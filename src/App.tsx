@@ -14,56 +14,46 @@ import {
 } from 'lucide-react';
 import changelogData from './data/changelog.json';
 import { analyzeBeam } from './engine/beamSolver';
+import { analyzeColumn } from './engine/columnSolver';
 import { useBeamStore } from './store/useBeamStore';
+import { useColumnStore } from './store/useColumnStore';
 import { ParamSidebar } from './components/ParamSidebar';
 import { BeamViewport3D } from './components/BeamViewport3D';
 import { ForceDiagrams } from './components/ForceDiagrams';
+import { ColumnParamSidebar } from './components/ColumnParamSidebar';
+import { ColumnViewport3D } from './components/ColumnViewport3D';
+import { InteractionDiagramPanel } from './components/InteractionDiagramPanel';
 import { CopDrawer } from './components/CopDrawer';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { UI_STRINGS } from './i18n/translations';
-import type { ChangelogEntry, ViewMode3D } from './types/structural';
+import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
-const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.2.0';
+const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.3.0';
 const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
 
 export function App() {
-  const {
-    lang,
-    inputs,
-    activePreset,
-    viewMode3D,
-    showNeutralAxis,
-    showLoadArrows,
-    hoverX,
-    selectedStepId,
-    changelogOpen,
-    setLang,
-    updateInput,
-    setInputs,
-    applyPreset,
-    setViewMode3D,
-    toggleNeutralAxis,
-    toggleLoadArrows,
-    setHoverX,
-    setSelectedStepId,
-    setChangelogOpen,
-    encodeShareUrl,
-  } = useBeamStore();
+  const beamStore = useBeamStore();
+  const colStore = useColumnStore();
+  const { lang, activeElement, changelogOpen, setLang, setActiveElement, setChangelogOpen } =
+    beamStore;
 
   const t = UI_STRINGS[lang];
+  const isEn = lang === 'en';
   const [copiedUrl, setCopiedUrl] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const result = useMemo(() => analyzeBeam(inputs), [inputs]);
+  const beamResult = useMemo(() => analyzeBeam(beamStore.inputs), [beamStore.inputs]);
+  const colResult = useMemo(() => analyzeColumn(colStore.inputs), [colStore.inputs]);
 
   const handleExportJson = () => {
+    const isCol = activeElement === 'column';
     const payload = {
       app: 'HKStructViz',
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
-      element: 'beam',
-      inputs,
+      element: activeElement,
+      inputs: isCol ? colStore.inputs : beamStore.inputs,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -71,7 +61,7 @@ export function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `hkstructviz-beam-v${LATEST_VERSION}.hkstruct.json`;
+    a.download = `hkstructviz-${activeElement}-v${LATEST_VERSION}.hkstruct.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -84,8 +74,14 @@ export function App() {
       try {
         const parsed = JSON.parse(String(reader.result));
         const nextInputs = parsed.inputs ?? parsed;
-        if (nextInputs && typeof nextInputs.spanM === 'number') {
-          setInputs(nextInputs, null);
+        if (parsed.element === 'column' || typeof nextInputs?.clearHeightM === 'number') {
+          colStore.setInputs(nextInputs, null);
+          setActiveElement('column');
+        } else if (nextInputs && typeof nextInputs.spanM === 'number') {
+          beamStore.setInputs(nextInputs, null);
+          setActiveElement('beam');
+        } else {
+          alert(t.importError);
         }
       } catch {
         alert(t.importError);
@@ -96,7 +92,8 @@ export function App() {
   };
 
   const handleShareUrl = async () => {
-    const url = encodeShareUrl();
+    const url =
+      activeElement === 'column' ? colStore.encodeShareUrl() : beamStore.encodeShareUrl();
     try {
       await navigator.clipboard.writeText(url);
       setCopiedUrl(true);
@@ -112,19 +109,21 @@ export function App() {
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
-  const roadmapTabs = [
-    { id: 'beam', label: t.navBeam, active: true },
-    { id: 'column', label: t.navColumn, active: false },
-    { id: 'slab', label: t.navSlab, active: false },
-    { id: 'wall', label: t.navWall, active: false },
-    { id: 'staircase', label: t.navStaircase, active: false },
+  const elementTabs: { id: ActiveElement | 'slab' | 'wall' | 'staircase'; label: string; enabled: boolean }[] = [
+    { id: 'beam', label: t.navBeam, enabled: true },
+    { id: 'column', label: t.navColumn, enabled: true },
+    { id: 'slab', label: t.navSlab, enabled: false },
+    { id: 'wall', label: t.navWall, enabled: false },
+    { id: 'staircase', label: t.navStaircase, enabled: false },
   ];
+
+  const activePrintResult = activeElement === 'column' ? colResult : beamResult;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
       {/* Top Header Bar (hidden on print) */}
       <header className="print:hidden sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow">
               <Box className="h-4.5 w-4.5 text-white" />
@@ -137,19 +136,35 @@ export function App() {
             </div>
           </div>
 
-          <nav className="hidden xl:flex items-center gap-1 ml-2 pl-3 border-l border-slate-800">
-            {roadmapTabs.map((tab) => (
-              <span
-                key={tab.id}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                  tab.active
-                    ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                    : 'text-slate-500 cursor-not-allowed'
-                }`}
-              >
-                {tab.label}
-              </span>
-            ))}
+          {/* Element Switcher Navigation */}
+          <nav className="flex items-center gap-1 pl-2 border-l border-slate-800">
+            {elementTabs.map((tab) => {
+              const isSelected = tab.id === activeElement;
+              if (!tab.enabled) {
+                return (
+                  <span
+                    key={tab.id}
+                    className="hidden 2xl:inline-block rounded-md px-2 py-1 text-xs font-medium text-slate-600 cursor-not-allowed"
+                  >
+                    {tab.label}
+                  </span>
+                );
+              }
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveElement(tab.id as ActiveElement)}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold border transition-colors ${
+                    isSelected
+                      ? 'bg-sky-500/20 text-sky-300 border-sky-500/50 shadow-sm'
+                      : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </nav>
         </div>
 
@@ -240,158 +255,362 @@ export function App() {
       </header>
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
-        {/* Left: Parametric Slider & Direct Input Deck */}
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
-          <ParamSidebar
-            lang={lang}
-            inputs={inputs}
-            result={result}
-            activePreset={activePreset}
-            onChange={updateInput}
-            onApplyPreset={applyPreset}
-          />
-        </div>
-
-        {/* Center: 3D Model + Force Diagrams */}
-        <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
-          {/* Quick Engineering KPI Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">{t.kpiMoment}</div>
-              <div className="font-mono text-sm font-bold text-rose-300">
-                {result.governingMoment_kNm.toFixed(2)} / {result.flexure.Mu_cap_kNm.toFixed(1)} kNm
-              </div>
-            </div>
-            <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">{t.kpiAsReqProv}</div>
-              <div
-                className={`font-mono text-xs sm:text-sm font-bold ${
-                  result.flexure.asProvOk ? 'text-sky-300' : 'text-red-400'
-                }`}
-              >
-                {result.flexure.As_req_mm2.toFixed(0)} / {result.flexure.As_prov_mm2.toFixed(0)} mm² ({result.flexure.mainBarLabel})
-              </div>
-            </div>
-            <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">{t.kpiShearLinks}</div>
-              <div
-                className={`font-mono text-sm font-bold ${
-                  result.shear.status === 'FAIL_WEB_CRUSHING' ? 'text-red-400' : 'text-emerald-300'
-                }`}
-              >
-                {result.shear.linkLabel} · {inputs.linkSteelGrade}
-              </div>
-            </div>
-            <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">{t.kpiDeflection}</div>
-              <div
-                className={`font-mono text-sm font-bold ${
-                  result.deflection.pass ? 'text-emerald-300' : 'text-red-400'
-                }`}
-              >
-                {result.deflection.actualRatio.toFixed(2)} / {result.deflection.allowableRatio.toFixed(2)}
-              </div>
-            </div>
-          </div>
-
-          {/* 3D Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1">
-              {viewModes.map((m) => {
-                const Icon = m.icon;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setViewMode3D(m.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
-                      viewMode3D === m.id
-                        ? 'bg-sky-600 border-sky-400 text-white'
-                        : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" /> {m.label}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex items-center gap-3 text-xs text-slate-300">
-              <label className="flex items-center gap-1.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={showNeutralAxis}
-                  onChange={toggleNeutralAxis}
-                  className="accent-amber-500"
-                />
-                {t.toggleNeutralAxis} (x={result.flexure.x_mm.toFixed(1)}mm)
-              </label>
-              <label className="flex items-center gap-1.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={showLoadArrows}
-                  onChange={toggleLoadArrows}
-                  className="accent-amber-500"
-                />
-                {t.toggleLoadArrows}
-              </label>
-            </div>
-          </div>
-
-          {/* 3D Viewport */}
-          <div className="h-[320px] sm:h-[360px] lg:flex-1 lg:min-h-[300px]">
-            <BeamViewport3D
+      {activeElement === 'beam' ? (
+        <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <ParamSidebar
               lang={lang}
-              inputs={inputs}
-              result={result}
-              viewMode={viewMode3D}
-              showNeutralAxis={showNeutralAxis}
-              showLoadArrows={showLoadArrows}
-              hoverX={hoverX}
+              inputs={beamStore.inputs}
+              result={beamResult}
+              activePreset={beamStore.activePreset}
+              onChange={beamStore.updateInput}
+              onApplyPreset={beamStore.applyPreset}
             />
           </div>
 
-          {/* Synchronized BMD / SFD / AFD */}
-          <ForceDiagrams
-            lang={lang}
-            inputs={inputs}
-            result={result}
-            hoverX={hoverX}
-            onHoverX={setHoverX}
-          />
-        </section>
+          <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            {/* Beam KPI Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">{t.kpiMoment}</div>
+                <div className="font-mono text-sm font-bold text-rose-300">
+                  {beamResult.governingMoment_kNm.toFixed(2)} / {beamResult.flexure.Mu_cap_kNm.toFixed(1)} kNm
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">{t.kpiAsReqProv}</div>
+                <div
+                  className={`font-mono text-xs sm:text-sm font-bold ${
+                    beamResult.flexure.asProvOk ? 'text-sky-300' : 'text-red-400'
+                  }`}
+                >
+                  {beamResult.flexure.As_req_mm2.toFixed(0)} / {beamResult.flexure.As_prov_mm2.toFixed(0)} mm² ({beamResult.flexure.mainBarLabel})
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">{t.kpiShearLinks}</div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    beamResult.shear.status === 'FAIL_WEB_CRUSHING' ? 'text-red-400' : 'text-emerald-300'
+                  }`}
+                >
+                  {beamResult.shear.linkLabel} · {beamStore.inputs.linkSteelGrade}
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">{t.kpiDeflection}</div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    beamResult.deflection.pass ? 'text-emerald-300' : 'text-red-400'
+                  }`}
+                >
+                  {beamResult.deflection.actualRatio.toFixed(2)} / {beamResult.deflection.allowableRatio.toFixed(2)}
+                </div>
+              </div>
+            </div>
 
-        {/* Right: HK BD CoP Provenance Drawer */}
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
-          <CopDrawer
-            lang={lang}
-            result={result}
-            selectedStepId={selectedStepId}
-            onSelectStep={setSelectedStepId}
-          />
-        </div>
-      </main>
+            {/* Beam 3D Toolbar */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {viewModes.map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => beamStore.setViewMode3D(m.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
+                        beamStore.viewMode3D === m.id
+                          ? 'bg-sky-600 border-sky-400 text-white'
+                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" /> {m.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-3 text-xs text-slate-300">
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={beamStore.showNeutralAxis}
+                    onChange={beamStore.toggleNeutralAxis}
+                    className="accent-amber-500"
+                  />
+                  {t.toggleNeutralAxis} (x={beamResult.flexure.x_mm.toFixed(1)}mm)
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={beamStore.showLoadArrows}
+                    onChange={beamStore.toggleLoadArrows}
+                    className="accent-amber-500"
+                  />
+                  {t.toggleLoadArrows}
+                </label>
+              </div>
+            </div>
 
-      {/* Print-Only A4 BD-Style Calculation Sheet */}
+            <div className="h-[320px] sm:h-[360px] lg:flex-1 lg:min-h-[300px]">
+              <BeamViewport3D
+                lang={lang}
+                inputs={beamStore.inputs}
+                result={beamResult}
+                viewMode={beamStore.viewMode3D}
+                showNeutralAxis={beamStore.showNeutralAxis}
+                showLoadArrows={beamStore.showLoadArrows}
+                hoverX={beamStore.hoverX}
+              />
+            </div>
+
+            <ForceDiagrams
+              lang={lang}
+              inputs={beamStore.inputs}
+              result={beamResult}
+              hoverX={beamStore.hoverX}
+              onHoverX={beamStore.setHoverX}
+            />
+          </section>
+
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <CopDrawer
+              lang={lang}
+              result={beamResult}
+              selectedStepId={beamStore.selectedStepId}
+              onSelectStep={beamStore.setSelectedStepId}
+            />
+          </div>
+        </main>
+      ) : (
+        <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
+          {/* Left: Column Parametric Sidebar */}
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <ColumnParamSidebar
+              lang={lang}
+              inputs={colStore.inputs}
+              result={colResult}
+              activePreset={colStore.activePreset}
+              onChange={colStore.updateInput}
+              onApplyPreset={colStore.applyPreset}
+              onSelectLoadCase={colStore.setActiveLoadCase}
+              onUpdateLoadCase={colStore.updateLoadCase}
+              onAddLoadCase={colStore.addLoadCase}
+              onRemoveLoadCase={colStore.removeLoadCase}
+            />
+          </div>
+
+          {/* Center: Column KPI Strip + 3D Column Viewport + 4-Tab Interaction Diagram Hub */}
+          <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            {/* Column KPI Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Exact / BD DCR (Gov)' : '主控雙向使用率 (嚴謹 / BD)'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    colResult.governingCaseResult.dcrExact > 1
+                      ? 'text-red-400'
+                      : colResult.governingCaseResult.dcrExact > 0.9
+                      ? 'text-amber-300'
+                      : 'text-emerald-300'
+                  }`}
+                >
+                  {(colResult.governingCaseResult.dcrExact * 100).toFixed(1)}% /{' '}
+                  {(colResult.governingCaseResult.dcrSimplified * 100).toFixed(1)}%
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Axial Ratio N/(Ag·fcu)' : '最高軸壓比 N/(Ag·fcu)'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    colResult.detailing.axialRatioLimitOk ? 'text-sky-300' : 'text-amber-400'
+                  }`}
+                >
+                  {colResult.detailing.maxAxialRatio.toFixed(3)} · lcr={colResult.detailing.lcrGoverningMm.toFixed(0)}mm
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Slenderness le/h · le/b' : '長細比 le/h · le/b'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    colResult.activeCaseResult.slendernessOverMax
+                      ? 'text-red-400'
+                      : colResult.activeCaseResult.isSlender
+                      ? 'text-amber-300'
+                      : 'text-emerald-300'
+                  }`}
+                >
+                  {colResult.activeCaseResult.slenderRatioX.toFixed(1)} /{' '}
+                  {colResult.activeCaseResult.slenderRatioY.toFixed(1)} (
+                  {colResult.activeCaseResult.isSlender ? 'SLENDER' : 'SHORT'})
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Rebar & Links (HKCP-2020)' : '配筋率 ρ 與箍筋配置'}
+                </div>
+                <div
+                  className={`font-mono text-xs sm:text-sm font-bold ${
+                    colResult.detailing.rhoOk && colResult.detailing.linkDiaOk
+                      ? 'text-sky-300'
+                      : 'text-red-400'
+                  }`}
+                >
+                  {colResult.rhoPct.toFixed(2)}% · {colResult.barSummaryLabel}
+                </div>
+              </div>
+            </div>
+
+            {/* Column 3D Toolbar */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {viewModes.map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => colStore.setViewMode3D(m.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
+                        colStore.viewMode3D === m.id
+                          ? 'bg-sky-600 border-sky-400 text-white'
+                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" /> {m.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-3 text-xs text-slate-300">
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={colStore.showSectionOverlay}
+                    onChange={colStore.toggleSectionOverlay}
+                    className="accent-amber-500"
+                  />
+                  {isEn ? 'Live Section & NA' : '即時截面與中性軸'}
+                </label>
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={colStore.showLoadArrows}
+                    onChange={colStore.toggleLoadArrows}
+                    className="accent-amber-500"
+                  />
+                  {t.toggleLoadArrows}
+                </label>
+              </div>
+            </div>
+
+            {/* 3D Column Viewport */}
+            <div className="h-[295px] sm:h-[325px] shrink-0">
+              <ColumnViewport3D
+                lang={lang}
+                inputs={colStore.inputs}
+                result={colResult}
+                viewMode={colStore.viewMode3D}
+                showLoadArrows={colStore.showLoadArrows}
+                showSectionOverlay={colStore.showSectionOverlay}
+              />
+            </div>
+
+            {/* 4-Tab Interactive Diagram Center */}
+            <InteractionDiagramPanel
+              lang={lang}
+              inputs={colStore.inputs}
+              result={colResult}
+              activeTab={colStore.diagramTab}
+              onChangeTab={colStore.setDiagramTab}
+              onSelectLoadCase={colStore.setActiveLoadCase}
+            />
+          </section>
+
+          {/* Right: HK BD CoP Provenance Drawer */}
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <CopDrawer
+              lang={lang}
+              result={colResult}
+              selectedStepId={colStore.selectedStepId}
+              onSelectStep={colStore.setSelectedStepId}
+            />
+          </div>
+        </main>
+      )}
+
+      {/* Print-Only A4 BD-Style Calculation Sheet (Beam or Column) */}
       <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">
-              HKStructViz — Reinforced Concrete Beam Design Calculation Sheet
+              {activeElement === 'column'
+                ? 'HKStructViz — Reinforced Concrete Column Design Calculation Sheet (Biaxial & Multi-Load-Case)'
+                : 'HKStructViz — Reinforced Concrete Beam Design Calculation Sheet'}
             </h1>
             <p className="text-[11px] text-slate-600">
               Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
             </p>
-            <p className="text-[10px] text-slate-600 mt-1 font-mono">
-              Section: {inputs.widthMm}×{inputs.depthMm} mm | C{inputs.fcu} | Main: Grade {inputs.mainSteelGrade} ({result.flexure.mainBarLabel}, As,prov={result.flexure.As_prov_mm2.toFixed(2)} mm²) | Links: Grade {inputs.linkSteelGrade} ({result.shear.linkLabel})
-            </p>
+            {activeElement === 'column' ? (
+              <p className="text-[10px] text-slate-600 mt-1 font-mono">
+                Section:{' '}
+                {colStore.inputs.shape === 'circular'
+                  ? `Circular Ø${colStore.inputs.diameterMm} mm`
+                  : `Rectangular ${colStore.inputs.widthMm}×${colStore.inputs.depthMm} mm`}{' '}
+                | L₀={colStore.inputs.clearHeightM.toFixed(2)}m ({colStore.inputs.bracing}) | C{colStore.inputs.fcu} | Rebar: {colResult.barSummaryLabel} (Asc={colResult.Asc_mm2.toFixed(0)} mm², ρ={colResult.rhoPct.toFixed(2)}%) | Links: {colResult.linkSummaryLabel}
+              </p>
+            ) : (
+              <p className="text-[10px] text-slate-600 mt-1 font-mono">
+                Section: {beamStore.inputs.widthMm}×{beamStore.inputs.depthMm} mm | C{beamStore.inputs.fcu} | Main: Grade {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}, As,prov={beamResult.flexure.As_prov_mm2.toFixed(2)} mm²) | Links: Grade {beamStore.inputs.linkSteelGrade} ({beamResult.shear.linkLabel})
+              </p>
+            )}
           </div>
           <div className="text-right font-mono text-[11px]">
             <div>Version: v{LATEST_VERSION} ({GIT_SHA})</div>
             <div>Date: {new Date().toISOString().slice(0, 10)}</div>
-            <div>Status: {result.overallStatus}</div>
+            <div>Status: {activePrintResult.overallStatus}</div>
           </div>
         </div>
+
+        {/* Column Multi-Load-Case Summary Table on Print */}
+        {activeElement === 'column' && (
+          <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
+            <thead>
+              <tr className="bg-slate-100">
+                <th className="border border-slate-700 p-1 text-left">Load Case</th>
+                <th className="border border-slate-700 p-1 text-right">N (kN)</th>
+                <th className="border border-slate-700 p-1 text-right">Mdx (kNm)</th>
+                <th className="border border-slate-700 p-1 text-right">Mdy (kNm)</th>
+                <th className="border border-slate-700 p-1 text-right">N/(Ag·fcu)</th>
+                <th className="border border-slate-700 p-1 text-right">Exact DCR</th>
+                <th className="border border-slate-700 p-1 text-right">BD Simplified</th>
+                <th className="border border-slate-700 p-1 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {colResult.caseResults
+                .filter((c) => c.enabled)
+                .map((c) => (
+                  <tr key={c.caseId}>
+                    <td className="border border-slate-700 p-1">{c.caseName}</td>
+                    <td className="border border-slate-700 p-1 text-right">{c.N_kN.toFixed(1)}</td>
+                    <td className="border border-slate-700 p-1 text-right">{c.Mdx_kNm.toFixed(1)}</td>
+                    <td className="border border-slate-700 p-1 text-right">{c.Mdy_kNm.toFixed(1)}</td>
+                    <td className="border border-slate-700 p-1 text-right">{c.axialRatio.toFixed(3)}</td>
+                    <td className="border border-slate-700 p-1 text-right">{(c.dcrExact * 100).toFixed(1)}%</td>
+                    <td className="border border-slate-700 p-1 text-right">{(c.dcrSimplified * 100).toFixed(1)}%</td>
+                    <td className="border border-slate-700 p-1 text-center font-bold">{c.status}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        )}
 
         <table className="w-full border-collapse border border-slate-700 mb-4 text-[11px]">
           <thead>
@@ -405,7 +624,7 @@ export function App() {
             </tr>
           </thead>
           <tbody>
-            {result.steps.map((step) => (
+            {activePrintResult.steps.map((step) => (
               <tr key={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">

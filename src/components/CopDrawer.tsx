@@ -1,11 +1,11 @@
 import { BookOpen, CheckCircle2, AlertTriangle, XCircle, Info, ChevronDown, ChevronUp } from 'lucide-react';
-import type { BeamAnalysisResult, Language, TraceableStep } from '../types/structural';
+import type { Language, TraceableResultLike, TraceableStep } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
 
 interface CopDrawerProps {
   lang: Language;
-  result: BeamAnalysisResult;
+  result: TraceableResultLike;
   selectedStepId: string | null;
   onSelectStep: (id: string | null) => void;
 }

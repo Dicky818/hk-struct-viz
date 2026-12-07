@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { BeamInputs, Language, ViewMode3D } from '../types/structural';
+import type { ActiveElement, BeamInputs, Language, ViewMode3D } from '../types/structural';
 import { HK_BEAM_PRESETS } from '../engine/beamSolver';
 
 const STORAGE_KEY = 'hkstructviz_beam_inputs_v020';
@@ -73,8 +73,26 @@ function loadInitialLang(): Language {
   return 'zh-HK';
 }
 
+function loadInitialActiveElement(): ActiveElement {
+  try {
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
+      const encoded = window.location.hash.slice('#state='.length);
+      const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+      if (parsed && parsed.element === 'column') return 'column';
+    }
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('hkstructviz_active_element');
+      if (saved === 'column' || saved === 'beam') return saved;
+    }
+  } catch {
+    // ignore
+  }
+  return 'beam';
+}
+
 interface BeamStoreState {
   lang: Language;
+  activeElement: ActiveElement;
   inputs: BeamInputs;
   activePreset: string | null;
   viewMode3D: ViewMode3D;
@@ -85,6 +103,7 @@ interface BeamStoreState {
   changelogOpen: boolean;
 
   setLang: (lang: Language) => void;
+  setActiveElement: (el: ActiveElement) => void;
   updateInput: <K extends keyof BeamInputs>(key: K, value: BeamInputs[K]) => void;
   setInputs: (inputs: BeamInputs, presetKey?: string | null) => void;
   applyPreset: (presetKey: string) => void;
@@ -99,6 +118,7 @@ interface BeamStoreState {
 
 export const useBeamStore = create<BeamStoreState>((set, get) => ({
   lang: loadInitialLang(),
+  activeElement: loadInitialActiveElement(),
   inputs: loadInitialInputs(),
   activePreset: 'residential',
   viewMode3D: 'rebar',
@@ -115,6 +135,15 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
       // ignore
     }
     set({ lang });
+  },
+
+  setActiveElement: (activeElement) => {
+    try {
+      window.localStorage.setItem('hkstructviz_active_element', activeElement);
+    } catch {
+      // ignore
+    }
+    set({ activeElement });
   },
 
   updateInput: (key, value) =>

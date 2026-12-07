@@ -126,7 +126,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
   'zh-HK': {
     appSubtitle: '香港屋宇署 CoP 互動式 3D 結構分析平台',
     navBeam: 'Beam 梁',
-    navColumn: 'Column 柱 (規劃中)',
+    navColumn: 'Column 柱',
     navSlab: 'Slab 樓板 (規劃中)',
     navWall: 'Wall 牆 (規劃中)',
     navStaircase: 'Staircase 樓梯 (規劃中)',
@@ -251,7 +251,7 @@ export const UI_STRINGS: Record<Language, UiStrings> = {
   en: {
     appSubtitle: 'HK Buildings Department CoP Interactive 3D Structural Platform',
     navBeam: 'Beam',
-    navColumn: 'Column (Planned)',
+    navColumn: 'Column',
     navSlab: 'Slab (Planned)',
     navWall: 'Wall (Planned)',
     navStaircase: 'Staircase (Planned)',

@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.3.0",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CS2:2012",
+    "calculationImpact": true,
+    "summary": "正式推出第二構件「Column 柱」完整互動設計模組：涵蓋矩形／正方形柱（支援 nx×ny 配筋與四角加大筋）及圓形柱（含 Eq. 6.58a–c 圓柱抗剪及螺旋／圓形箍筋）、HKCP-2020 雙軌軸壓－雙向彎矩互動圖（2D N–M、定 N 雙向切面、3D 破壞曲面）、多荷載工況包絡（Multi-Load-Case Envelope）及 2024 年 4 月延性構造檢核。",
+    "added": [
+      "新增 Column（柱）互動設計模組並啟用頂部「Beam 梁 / Column 柱」雙構件切換，同步支援矩形／正方形對稱配筋柱與圓形柱（Circular Column）。",
+      "新增雙軌 HKCP-2020 軸壓－雙向彎矩計算引擎：同時運行「精確多邊形半平面裁切 3D 應變協調求解器（C30–C100，含 Fig. 6.1 高強混凝土 εcu 與 s=0.90/0.80/0.72x）」及「屋宇署 Table 6.14 / Eq. 6.57–6.58 簡化雙向彎矩法」，同框對比兩種方法之承載力使用率（DCR）。",
+      "新增四合一互動圖分析中心：2D N–M 互動曲線（可切 N–Mx / N–My / 斜向剖面 N–Mθ，附 Eq. 6.55 & 6.56 軸力上限及懸停讀數）、定軸力 N 之 Mx–My 雙向切面（實線嚴謹包絡 vs 虛線 Table 6.14 包絡）、Three.js 可旋轉 3D N–Mx–My 極限破壞曲面，以及沿柱高 AFD / BMD（含一階 vs P–Δ 總彎矩）/ SFD 內力圖。",
+      "新增多荷載工況包絡（Multi-Load-Case Envelope）管理器：支援新增、刪除、啟用／停用與逐一編輯多個軸力－雙向端彎矩－剪力工況點，於 2D/3D 互動圖上同框顯示並自動標註主控工況（Governing Case ★）。",
+      "新增完整長細柱二階效應（Cl. 6.2.1.1–6.2.1.3，Table 6.11/6.12 有／無側向支撐有效長度、最小偏心距 emin、Eq. 6.48–6.53 附加彎矩 Madd 及可選 Eq. 6.49 軸力折減係數 K）。",
+      "新增矩形柱 nx×ny 周界配筋與四角加大筋（含 Cl. 9.9.2.1(a) 最小鋼筋 ≥ 2/3 最大鋼筋檢核），以及圓形柱 ≥6 支圓周配筋、螺旋／圓形箍筋與 HKCP-2020 Cl. 6.2.1.4(e)(iii) Eq. 6.58a–6.58c 圓柱抗剪（並嚴格套用 Eq. 6.22 Note 2 Vh/M ≤ 1.0 上限）。",
+      "新增 3D 柱體視口（含臨界區 lcr 加密箍筋／3D 連續螺旋箍筋、放大變形模式、應力雲圖）與右下角即時 2D 截面圖（動態顯示斜向中性軸、混凝土受壓應力塊及逐支鋼筋拉壓狀態）。",
+      "新增香港柱延性與 2024 年 4 月修訂構造檢核（Cl. 9.5 & Cl. 9.9.2：0.8% 最低含鋼率、4.0% 延性上限、軸壓比 N/(Ag·fcu) 分段臨界區 lcr 與 0.60 警戒、Fig. 9.5(g)–(i) 135° 彎鉤約束）及 A4 列印計算書多工況總表。"
+    ],
+    "changed": [
+      "抽取共用香港規範材料庫（src/engine/hkcpMaterials.ts）與雙向兩位小數數值控制元件（src/components/NumericParamField.tsx），統一 Beam 與 Column 兩大構件的規範來源與操作體驗。",
+      "將 CopDrawer 泛化支援任意構件之 TraceableResultLike，並擴充 Vitest 基準驗算測試至 27 組（既有 Beam 15 組＋新增 Column 12 組解析與基準驗證，誤差均 < 0.5%）。"
+    ],
+    "fixed": [],
+    "removed": []
+  },
+  {
     "version": "0.2.0",
     "releaseDate": "2026-12-07",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CS2:2012 | CoP DIL 2011 (2021 Ed.)",

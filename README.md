@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.2.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--07-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.3.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -14,6 +14,7 @@
 - **滑桿＋直接數字輸入（保留小數後兩位）與繁體中文／英文雙語介面**：所有幾何、荷載與配筋參數皆支援即時滑動與精確數值輸入，並提供一鍵 `繁體中文 / EN` 切換。
 - **多元支承與完整荷載求解（直接剛度法 DSM）**：支援簡支梁、懸臂梁及 **2 至 5 跨連續梁**，同步求解 **UDL（均布荷載）**、**TDL（對稱／遞增／遞減三角形分佈荷載）**、**任意位置集中荷載（Point Load）** 及軸向力。
 - **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
+- **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（嚴謹應變協調法 vs Table 6.14 簡化法同框對照）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
 - **即時 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部 $M(x), V(x), N(x), \delta(x)$。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
@@ -27,15 +28,21 @@
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
-| **Beam（梁）** | 已上線 (`v0.1.0`) | Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1 |
-| **Column（柱）** | 規劃中 (`v0.2.0`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 |
-| **Slab（樓板）** | 規劃中 (`v0.3.0`) | Cl. 6.1.3 (Eq. 6.26–6.29, Table 6.4–6.8), Cl. 6.1.5 |
+| **Beam（梁）** | 已上線 (`v0.1.0` / `v0.2.0`) | Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1 |
+| **Column（柱）** | 已上線 (`v0.3.0`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Slab（樓板）** | 規劃中 (`v0.4.0`) | Cl. 6.1.3 (Eq. 6.26–6.29, Table 6.4–6.8), Cl. 6.1.5 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.3.0 (2026-12-08) `CoP 計算變動`
+> 正式推出第二構件「Column 柱」完整互動設計模組：涵蓋矩形／正方形柱（支援 nx×ny 配筋與四角加大筋）及圓形柱（含 Eq. 6.58a–c 圓柱抗剪及螺旋／圓形箍筋）、HKCP-2020 雙軌軸壓－雙向彎矩互動圖（2D N–M、定 N 雙向切面、3D 破壞曲面）、多荷載工況包絡（Multi-Load-Case Envelope）及 2024 年 4 月延性構造檢核。
+
+- **新增 (Added)**：新增 Column（柱）互動設計模組並啟用頂部「Beam 梁 / Column 柱」雙構件切換，同步支援矩形／正方形對稱配筋柱與圓形柱（Circular Column）。；新增雙軌 HKCP-2020 軸壓－雙向彎矩計算引擎：同時運行「精確多邊形半平面裁切 3D 應變協調求解器（C30–C100，含 Fig. 6.1 高強混凝土 εcu 與 s=0.90/0.80/0.72x）」及「屋宇署 Table 6.14 / Eq. 6.57–6.58 簡化雙向彎矩法」，同框對比兩種方法之承載力使用率（DCR）。；新增四合一互動圖分析中心：2D N–M 互動曲線（可切 N–Mx / N–My / 斜向剖面 N–Mθ，附 Eq. 6.55 & 6.56 軸力上限及懸停讀數）、定軸力 N 之 Mx–My 雙向切面（實線嚴謹包絡 vs 虛線 Table 6.14 包絡）、Three.js 可旋轉 3D N–Mx–My 極限破壞曲面，以及沿柱高 AFD / BMD（含一階 vs P–Δ 總彎矩）/ SFD 內力圖。；新增多荷載工況包絡（Multi-Load-Case Envelope）管理器：支援新增、刪除、啟用／停用與逐一編輯多個軸力－雙向端彎矩－剪力工況點，於 2D/3D 互動圖上同框顯示並自動標註主控工況（Governing Case ★）。；新增完整長細柱二階效應（Cl. 6.2.1.1–6.2.1.3，Table 6.11/6.12 有／無側向支撐有效長度、最小偏心距 emin、Eq. 6.48–6.53 附加彎矩 Madd 及可選 Eq. 6.49 軸力折減係數 K）。；新增矩形柱 nx×ny 周界配筋與四角加大筋（含 Cl. 9.9.2.1(a) 最小鋼筋 ≥ 2/3 最大鋼筋檢核），以及圓形柱 ≥6 支圓周配筋、螺旋／圓形箍筋與 HKCP-2020 Cl. 6.2.1.4(e)(iii) Eq. 6.58a–6.58c 圓柱抗剪（並嚴格套用 Eq. 6.22 Note 2 Vh/M ≤ 1.0 上限）。；新增 3D 柱體視口（含臨界區 lcr 加密箍筋／3D 連續螺旋箍筋、放大變形模式、應力雲圖）與右下角即時 2D 截面圖（動態顯示斜向中性軸、混凝土受壓應力塊及逐支鋼筋拉壓狀態）。；新增香港柱延性與 2024 年 4 月修訂構造檢核（Cl. 9.5 & Cl. 9.9.2：0.8% 最低含鋼率、4.0% 延性上限、軸壓比 N/(Ag·fcu) 分段臨界區 lcr 與 0.60 警戒、Fig. 9.5(g)–(i) 135° 彎鉤約束）及 A4 列印計算書多工況總表。
+- **優化與更新 (Changed)**：抽取共用香港規範材料庫（src/engine/hkcpMaterials.ts）與雙向兩位小數數值控制元件（src/components/NumericParamField.tsx），統一 Beam 與 Column 兩大構件的規範來源與操作體驗。；將 CopDrawer 泛化支援任意構件之 TraceableResultLike，並擴充 Vitest 基準驗算測試至 27 組（既有 Beam 15 組＋新增 Column 12 組解析與基準驗證，誤差均 < 0.5%）。
+
 ### v0.2.0 (2026-12-07) `CoP 計算變動`
 > 重大工程互動升級：新增雙向數字輸入（兩位小數）、繁體中文／英文介面切換、HKCP-2020 完整 10 種鋼筋直徑與剪力箍筋級別選擇、As,prov 實配鋼筋面積校核、UDL＋TDL＋可調位置集中荷載，以及 2 至 5 跨連續梁直接剛度法（DSM）求解器。
 

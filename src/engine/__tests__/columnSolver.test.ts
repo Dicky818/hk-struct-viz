@@ -319,4 +319,75 @@ describe('HKCP-2020 Column Solver — Benchmarks & Exact Mechanics QA', () => {
     expect(res.activeCaseResult.status).toBe('FAIL');
     expect(res.overallStatus).toBe('FAIL');
   });
+
+  it('Benchmark 13: C80 High-Strength Circular Spiral Column (Fig. 6.1, 3D surface, Eq. 6.58a-c & Cl. 6.1.2.5(k) tension shear)', () => {
+    const c80Spiral = analyzeColumn({
+      ...HK_COLUMN_PRESETS.circular_pier.inputs,
+      diameterMm: 800,
+      clearHeightM: 4.5,
+      coverMm: 40,
+      fcu: 80,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      circBarCount: 16,
+      circBarDia: 32,
+      circLinkType: 'spiral',
+      linkDia: 12,
+      linkSpacingCritMm: 100,
+      linkSpacingGenMm: 200,
+      activeLoadCaseId: 'LC3',
+      loadCases: [
+        {
+          id: 'LC3',
+          name: 'Low-N High-V Wind',
+          enabled: true,
+          N_kN: 1800,
+          MxTop_kNm: 1580,
+          MxBot_kNm: -1320,
+          MyTop_kNm: 820,
+          MyBot_kNm: -680,
+          Vx_kN: 580,
+          Vy_kN: 1150,
+        },
+        {
+          id: 'LC4',
+          name: 'Tension Uplift',
+          enabled: true,
+          N_kN: -850,
+          MxTop_kNm: -920,
+          MxBot_kNm: 760,
+          MyTop_kNm: -640,
+          MyBot_kNm: 510,
+          Vx_kN: 340,
+          Vy_kN: 520,
+        },
+      ],
+    });
+
+    // 1. Fig. 6.1 C80 high-strength parameters
+    expect(c80Spiral.eps_cu).toBeCloseTo(0.0035 - 0.00006 * Math.sqrt(20), 6);
+    expect(c80Spiral.stressBlockFactor).toBe(0.72);
+
+    // 2. 3D Failure Surface balanced-peak ring axisymmetry (< 0.25% spread)
+    const peakRing = c80Spiral.surface3D.rings[8];
+    const radii = peakRing.map((p) => Math.hypot(p.Mx, p.My));
+    const meanR = radii.reduce((a, b) => a + b, 0) / radii.length;
+    const spreadPct = ((Math.max(...radii) - Math.min(...radii)) / meanR) * 100;
+    expect(spreadPct).toBeLessThan(0.25);
+    expect(meanR).toBeGreaterThan(2300);
+
+    // 3. Eq. 6.58a & Eq. 6.58c circular spiral shear at LC3 (closed-form check)
+    const lc3 = c80Spiral.caseResults[0];
+    expect(lc3.shear.v_max_MPa).toBe(7.0); // min(0.8*sqrt(80)=7.155, 7.0)
+    expect(lc3.shear.bvd_mm2).toBeCloseTo(412177.75, 0);
+    expect(lc3.shear.vc_MPa).toBeCloseTo(0.771, 2); // Table 6.3 fcu capped at 40 MPa
+    expect(lc3.shear.vcEnhanced_MPa).toBeCloseTo(2.015, 2);
+    expect(lc3.shear.AsvReq_mm2).toBeCloseTo(108.15, 1);
+
+    // 4. Cl. 6.1.2.5(k) Eq. 6.22 axial tension (N = -850 kN) MUST reduce vc' below vc
+    const lc4 = c80Spiral.caseResults[1];
+    expect(lc4.shear.vcEnhanced_MPa).toBeLessThan(lc4.shear.vc_MPa);
+    expect(lc4.shear.vcEnhanced_MPa).toBeCloseTo(0.321, 2);
+    expect(lc4.shear.AsvReq_mm2).toBeCloseTo(115.6, 0);
+  });
 });

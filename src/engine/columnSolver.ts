@@ -694,13 +694,13 @@ function checkColumnShear(
     // Cl. 6.2.1.4(e)(iii)(3): As = half the total longitudinal steel area
     const vc = calcTable63Vc(inputs.fcu, 0.5 * Asc_mm2, bvd, dEff, true);
     const Mres = Math.hypot(Mdx_kNm, Mdy_kNm);
-    // Cl. 6.1.2.5(k) axial compression enhancement (conservative if tension)
+    // Cl. 6.1.2.5(k) Eq. 6.22 (p. 51): axial compression enhances vc', axial tension (N < 0) reduces vc'
     // HKCP-2020 Eq. 6.22 Note 2: Vh/M shall be taken as not greater than 1.0
     const vhOverMCirc = Mres > 1e-3 ? Math.min(1.0, (Vres * inputs.diameterMm) / (Mres * 1000)) : 1.0;
-    const vcEnhanced =
-      N_kN > 0
-        ? Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMCirc)
-        : vc;
+    const vcEnhanced = Math.max(
+      0,
+      Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMCirc)
+    );
 
     let AsvReq = 0;
     let svReq = inputs.linkSpacingCritMm;
@@ -761,12 +761,13 @@ function checkColumnShear(
   const exemptRectCheck = N_kN > 0 && mOverN_mm <= 0.6 * hGov && v <= vMax;
 
   const vc = calcTable63Vc(inputs.fcu, 0.5 * Asc_mm2, bvd, dGov, true);
+  // Cl. 6.1.2.5(k) Eq. 6.22 (p. 51): axial compression enhances vc', axial tension (N < 0) reduces vc'
   // HKCP-2020 Eq. 6.22 Note 2: Vh/M shall be taken as not greater than 1.0
   const vhOverMRect = Mgov > 1e-3 ? Math.min(1.0, (Vgov * hGov) / (Mgov * 1000)) : 1.0;
-  const vcEnhanced =
-    N_kN > 0
-      ? Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMRect)
-      : vc;
+  const vcEnhanced = Math.max(
+    0,
+    Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMRect)
+  );
 
   let AsvReq = 0;
   let svReq = inputs.linkSpacingCritMm;
@@ -1536,16 +1537,16 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       status: ac.shear.status,
       note:
         inputs.shape === 'circular'
-          ? `依 Cl. 6.2.1.4(e)(iii)：sin α = 2rs/(πr) → α = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)}°，d = ${ac.shear.d_eff_mm.toFixed(1)} mm，As 取總縱筋之一半計算 Table 6.3 vc。`
+          ? `依 Cl. 6.2.1.4(e)(iii)：sin α = 2rs/(πr) → α = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)}°，d = ${ac.shear.d_eff_mm.toFixed(1)} mm，As 取總縱筋一半計算 Table 6.3 vc（fcu 上限 40 MPa）；並按 Cl. 6.1.2.5(k) Eq. 6.22 計入軸力修正（含 N<0 拉力折減與 Vh/M ≤ 1.0 上限，Eq. 6.23 防剪裂參考值 vc' = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa）。`
           : ac.shear.exemptRectCheck
           ? '受壓矩形柱滿足 M/N ≤ 0.6h 且 v ≤ vmax，按 Cl. 6.2.1.4(e)(ii) 免額外抗剪配筋檢核。'
-          : `已按 Cl. 6.1.2.5(k) 考慮軸壓對混凝土抗剪強度之增強（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
+          : `已按 Cl. 6.1.2.5(k) Eq. 6.22 考慮軸力對抗剪強度之增強／拉力折減（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
       noteEn:
         inputs.shape === 'circular'
-          ? `Per Cl. 6.2.1.4(e)(iii): alpha = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)} deg, d = ${ac.shear.d_eff_mm.toFixed(1)} mm, Table 6.3 vc uses 0.5 Asc.`
+          ? `Per Cl. 6.2.1.4(e)(iii): alpha = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)} deg, d = ${ac.shear.d_eff_mm.toFixed(1)} mm, Table 6.3 vc uses 0.5 Asc (fcu capped at 40 MPa); Cl. 6.1.2.5(k) Eq. 6.22 includes both compression enhancement & N<0 tension reduction (Vh/M <= 1.0; Eq. 6.23 crack-control ref = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa).`
           : ac.shear.exemptRectCheck
           ? 'Rectangular section in compression satisfies M/N <= 0.6h and v <= vmax; exempt from further shear check per Cl. 6.2.1.4(e)(ii).'
-          : `Axial compression enhancement applied per Cl. 6.1.2.5(k) (vc = ${ac.shear.vc_MPa.toFixed(2)} -> vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
+          : `Cl. 6.1.2.5(k) Eq. 6.22 axial compression enhancement / tension reduction applied (vc = ${ac.shear.vc_MPa.toFixed(2)} -> vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
         inputs.shape === 'circular' ? 'Cl. 6.2.1.4(e)(iii)–(iv)' : 'Cl. 6.2.1.4(e)(i)–(ii) & Cl. 6.1.2.5(k)',

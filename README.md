@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.3.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.3.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -37,6 +37,12 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.3.1 (2026-12-08) `CoP 計算變動`
+> 針對 C80 高強混凝土圓形螺旋柱實測驗證發現之邊界條件進行修正：補齊 Cl. 6.1.2.5(k) Eq. 6.22 軸向拉力（N < 0）抗剪折減與 Eq. 6.23 防剪裂參考值，並新增 C80 圓形螺旋柱回歸基準測試。
+
+- **新增 (Added)**：於 columnSolver.test.ts 新增 Benchmark 13：C80 Ø800 圓形螺旋柱專屬基準測試，覆蓋 Fig. 6.1 高強本構（εcu = 0.00323、s = 0.72x）、3D 極限破壞曲面軸對稱精度、Eq. 6.58a–c 圓柱螺旋抗剪及拉力抗剪折減驗算（總測試組數擴充至 28 組）。；於屋宇署 CoP 公式溯源抽屜（col.shear）補充顯示 HKCP-2020 Cl. 6.1.2.5(k) Eq. 6.23 防剪裂參考抗剪強度 vc'，方便高軸壓柱工程師比對參考。
+- **錯誤修正 (Fixed)**：修正柱抗剪檢核（圓形柱與矩形柱）在軸向受拉工況（N < 0）時未依 HKCP-2020 Cl. 6.1.2.5(k) Eq. 6.22（p. 51）代入負值 N 折減混凝土抗剪強度 vc' 之偏不保守邊界問題，現已精確折減並設下限 0 MPa。
+
 ### v0.3.0 (2026-12-08) `CoP 計算變動`
 > 正式推出第二構件「Column 柱」完整互動設計模組：涵蓋矩形／正方形柱（支援 nx×ny 配筋與四角加大筋）及圓形柱（含 Eq. 6.58a–c 圓柱抗剪及螺旋／圓形箍筋）、HKCP-2020 雙軌軸壓－雙向彎矩互動圖（2D N–M、定 N 雙向切面、3D 破壞曲面）、多荷載工況包絡（Multi-Load-Case Envelope）及 2024 年 4 月延性構造檢核。
 

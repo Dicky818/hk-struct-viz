@@ -2,9 +2,12 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Grid, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import type { BeamAnalysisResult, BeamInputs, ViewMode3D } from '../types/structural';
+import type { BeamAnalysisResult, BeamInputs, Language, ViewMode3D } from '../types/structural';
+import { tdlIntensityAt } from '../engine/beamSolver';
+import { UI_STRINGS } from '../i18n/translations';
 
 interface BeamViewport3DProps {
+  lang: Language;
   inputs: BeamInputs;
   result: BeamAnalysisResult;
   viewMode: ViewMode3D;
@@ -67,18 +70,17 @@ function ConcreteBody({
   const b = inputs.widthMm / 1000;
 
   const geometry = useMemo(() => {
-    const segX = 64;
+    const segX = Math.min(180, Math.max(64, result.spanCount * 36));
     const geom = new THREE.BoxGeometry(L, h, b, segX, 4, 2);
     const pos = geom.attributes.position;
     const colors = new Float32Array(pos.count * 3);
 
-    // Visual deflection scale clamped to ~7% of span for crisp readability (threejs-engineering-viz)
     const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
-    const targetVisualDrop = viewMode === 'deformed' ? Math.min(L * 0.08, 0.55) : 0;
+    const targetVisualDrop = viewMode === 'deformed' ? Math.min(inputs.spanM * 0.09, 0.55) : 0;
     const scale = targetVisualDrop / maxDelta;
 
     for (let i = 0; i < pos.count; i++) {
-      const vx = pos.getX(i); // [-L/2, +L/2]
+      const vx = pos.getX(i);
       const vy = pos.getY(i);
       const xStation = vx + L / 2;
       const deltaMm = interpolateDelta(result, xStation);
@@ -97,7 +99,7 @@ function ConcreteBody({
     geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geom.computeVertexNormals();
     return geom;
-  }, [L, h, b, result, viewMode]);
+  }, [L, h, b, inputs.spanM, result, viewMode]);
 
   useEffect(() => {
     return () => geometry.dispose();
@@ -142,8 +144,9 @@ function RebarCage({
   const h = inputs.depthMm / 1000;
   const b = inputs.widthMm / 1000;
   const cover = inputs.coverMm / 1000;
-  const barR = Math.max((inputs.mainBarDia / 1000) * 0.65, 0.011);
-  const linkR = Math.max((inputs.linkDia / 1000) * 0.55, 0.0055);
+  const mainBarR = Math.max((inputs.mainBarDia / 1000) * 0.65, 0.009);
+  const compBarR = Math.max((inputs.compBarDia / 1000) * 0.65, 0.008);
+  const linkR = Math.max((inputs.linkDia / 1000) * 0.55, 0.005);
 
   const linkH = Math.max(h - 2 * cover, 0.08);
   const linkW = Math.max(b - 2 * cover, 0.08);
@@ -152,14 +155,15 @@ function RebarCage({
   const linkPositionsX = useMemo(() => {
     const start = -L / 2 + 0.08;
     const end = L / 2 - 0.08;
+    // Cap total rendered instanced stirrups at 280 for 60 FPS even on 5-span 60m beam
+    const step = Math.max(svM, (end - start) / 280);
     const arr: number[] = [];
-    for (let x = start; x <= end + 1e-6; x += svM) {
+    for (let x = start; x <= end + 1e-6; x += step) {
       arr.push(x);
     }
     return arr;
   }, [L, svM]);
 
-  // InstancedMesh for 4 sides of rectangular closed stirrups (60 FPS rule)
   const topRef = useRef<THREE.InstancedMesh>(null);
   const botRef = useRef<THREE.InstancedMesh>(null);
   const leftRef = useRef<THREE.InstancedMesh>(null);
@@ -168,12 +172,11 @@ function RebarCage({
   useEffect(() => {
     const dummy = new THREE.Object3D();
     const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
-    const scale = viewMode === 'deformed' ? Math.min(L * 0.08, 0.55) / maxDelta : 0;
+    const scale = viewMode === 'deformed' ? Math.min(inputs.spanM * 0.09, 0.55) / maxDelta : 0;
 
     linkPositionsX.forEach((x, idx) => {
       const yShift = viewMode === 'deformed' ? -interpolateDelta(result, x + L / 2) * scale : 0;
 
-      // Top & bottom horizontal legs along Z
       dummy.position.set(x, linkH / 2 + yShift, 0);
       dummy.rotation.set(Math.PI / 2, 0, 0);
       dummy.updateMatrix();
@@ -183,7 +186,6 @@ function RebarCage({
       dummy.updateMatrix();
       botRef.current?.setMatrixAt(idx, dummy.matrix);
 
-      // Left & right vertical legs along Y
       dummy.position.set(x, yShift, -linkW / 2);
       dummy.rotation.set(0, 0, 0);
       dummy.updateMatrix();
@@ -197,14 +199,13 @@ function RebarCage({
     [topRef, botRef, leftRef, rightRef].forEach((r) => {
       if (r.current) r.current.instanceMatrix.needsUpdate = true;
     });
-  }, [linkPositionsX, linkH, linkW, result, viewMode, L]);
+  }, [linkPositionsX, linkH, linkW, result, viewMode, L, inputs.spanM]);
 
-  // Main bars Z distribution
-  const bottomCount = Math.min(result.flexure.barCount, 8);
-  const topCount = Math.min(Math.max(result.flexure.compBarCount, 2), 6);
+  const bottomCount = Math.min(result.flexure.barCount, 12);
+  const topCount = Math.min(Math.max(result.flexure.compBarCount, 2), 10);
 
-  const zCoords = (count: number) => {
-    const innerW = Math.max(linkW - 2 * barR - 0.01, 0.04);
+  const zCoords = (count: number, r: number) => {
+    const innerW = Math.max(linkW - 2 * r - 0.01, 0.04);
     if (count <= 1) return [0];
     return Array.from({ length: count }, (_, i) => -innerW / 2 + (innerW * i) / (count - 1));
   };
@@ -212,39 +213,37 @@ function RebarCage({
   const isHoggingGoverning = inputs.supportType === 'cantilever';
   const bottomColor = isHoggingGoverning ? '#3B82F6' : '#EF4444';
   const topColor =
-    isHoggingGoverning || inputs.supportType === 'two-span-continuous'
-      ? '#EF4444'
-      : '#3B82F6';
+    isHoggingGoverning || inputs.supportType === 'continuous' ? '#EF4444' : '#3B82F6';
 
   if (viewMode === 'heatmap') return null;
 
   return (
     <group>
       {/* Bottom longitudinal bars */}
-      {zCoords(bottomCount).map((z, idx) => (
+      {zCoords(bottomCount, mainBarR).map((z, idx) => (
         <mesh
           key={`bot-${idx}`}
-          position={[0, -linkH / 2 + barR + linkR, z]}
+          position={[0, -linkH / 2 + mainBarR + linkR, z]}
           rotation={[0, 0, Math.PI / 2]}
         >
-          <cylinderGeometry args={[barR, barR, L - 0.06, 10]} />
+          <cylinderGeometry args={[mainBarR, mainBarR, L - 0.06, 10]} />
           <meshStandardMaterial color={bottomColor} metalness={0.6} roughness={0.3} />
         </mesh>
       ))}
 
       {/* Top longitudinal bars */}
-      {zCoords(topCount).map((z, idx) => (
+      {zCoords(topCount, compBarR).map((z, idx) => (
         <mesh
           key={`top-${idx}`}
-          position={[0, linkH / 2 - barR - linkR, z]}
+          position={[0, linkH / 2 - compBarR - linkR, z]}
           rotation={[0, 0, Math.PI / 2]}
         >
-          <cylinderGeometry args={[barR, barR, L - 0.06, 10]} />
+          <cylinderGeometry args={[compBarR, compBarR, L - 0.06, 10]} />
           <meshStandardMaterial color={topColor} metalness={0.6} roughness={0.3} />
         </mesh>
       ))}
 
-      {/* InstancedMesh closed shear links (green #10B981) */}
+      {/* InstancedMesh closed shear links (#10B981) */}
       <instancedMesh
         ref={topRef}
         args={[undefined, undefined, linkPositionsX.length]}
@@ -295,19 +294,17 @@ function Supports({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysis
     );
   }
 
-  const supportXs =
-    inputs.supportType === 'simply-supported'
-      ? [-L / 2 + 0.08, L / 2 - 0.08]
-      : [-L / 2 + 0.08, 0, L / 2 - 0.08];
-
   return (
     <group>
-      {supportXs.map((sx, idx) => (
-        <mesh key={idx} position={[sx, -h / 2 - 0.22, 0]}>
-          <coneGeometry args={[0.24, 0.44, 4]} />
-          <meshStandardMaterial color="#475569" roughness={0.7} />
-        </mesh>
-      ))}
+      {result.supportPositionsM.map((sxM, idx) => {
+        const clampedX = Math.max(0.08, Math.min(L - 0.08, sxM)) - L / 2;
+        return (
+          <mesh key={idx} position={[clampedX, -h / 2 - 0.22, 0]}>
+            <coneGeometry args={[0.24, 0.44, 4]} />
+            <meshStandardMaterial color="#475569" roughness={0.7} />
+          </mesh>
+        );
+      })}
     </group>
   );
 }
@@ -315,50 +312,87 @@ function Supports({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysis
 function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysisResult }) {
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
-  const count = Math.max(7, Math.min(19, Math.round(L * 1.6)));
-  const xs = Array.from({ length: count }, (_, i) => -L / 2 + (L * i) / (count - 1));
-  const arrowLen = Math.min(0.65, Math.max(0.28, result.wd_kNm / 160));
+  const spanL = inputs.spanM;
 
-  const ptXs =
-    result.Pd_kN > 0.1
-      ? inputs.supportType === 'cantilever'
-        ? [L / 2 - 0.05]
-        : inputs.supportType === 'simply-supported'
-        ? [0]
-        : [-L / 4, L / 4]
-      : [];
+  // UDL arrows (amber)
+  const udlCount = Math.max(7, Math.min(35, Math.round(L * 1.4)));
+  const udlXs = Array.from({ length: udlCount }, (_, i) => -L / 2 + (L * i) / (udlCount - 1));
+  const udlLen = result.wd_kNm > 0.1 ? Math.min(0.62, Math.max(0.24, result.wd_kNm / 160)) : 0;
+
+  // TDL arrows (purple, triangular envelope per span!)
+  const tdlArrows: { x: number; len: number }[] = [];
+  if (result.tdlPeakWd_kNm > 0.1) {
+    const perSpanPts = 9;
+    const maxTdlLen = Math.min(0.7, Math.max(0.26, result.tdlPeakWd_kNm / 140));
+    for (let sp = 0; sp < result.spanCount; sp++) {
+      for (let j = 0; j < perSpanPts; j++) {
+        const xi = (spanL * j) / (perSpanPts - 1);
+        const q = tdlIntensityAt(xi, spanL, result.tdlPeakWd_kNm, inputs.tdlShape);
+        const frac = q / result.tdlPeakWd_kNm;
+        if (frac > 0.06) {
+          tdlArrows.push({
+            x: sp * spanL + xi - L / 2,
+            len: maxTdlLen * frac,
+          });
+        }
+      }
+    }
+  }
+
+  // Movable Point Load arrow (crimson) at exact pointLoadPosClampedM
+  const hasPoint = result.Pd_kN > 0.1;
+  const ptX = result.pointLoadPosClampedM - L / 2;
 
   return (
     <group>
-      {xs.map((x, i) => (
-        <group key={i} position={[x, h / 2 + arrowLen / 2 + 0.06, 0]}>
+      {/* UDL arrows */}
+      {udlLen > 0 &&
+        udlXs.map((x, i) => (
+          <group key={`udl-${i}`} position={[x, h / 2 + udlLen / 2 + 0.06, 0]}>
+            <mesh>
+              <cylinderGeometry args={[0.012, 0.012, udlLen, 6]} />
+              <meshStandardMaterial color="#F59E0B" />
+            </mesh>
+            <mesh position={[0, -udlLen / 2 - 0.04, 0]} rotation={[Math.PI, 0, 0]}>
+              <coneGeometry args={[0.036, 0.085, 8]} />
+              <meshStandardMaterial color="#F59E0B" />
+            </mesh>
+          </group>
+        ))}
+
+      {/* TDL triangular arrows (offset slightly in +Z so both UDL & TDL stay distinct) */}
+      {tdlArrows.map((a, i) => (
+        <group key={`tdl-${i}`} position={[a.x, h / 2 + udlLen + a.len / 2 + 0.14, 0.06]}>
           <mesh>
-            <cylinderGeometry args={[0.012, 0.012, arrowLen, 6]} />
-            <meshStandardMaterial color="#F59E0B" />
+            <cylinderGeometry args={[0.014, 0.014, a.len, 6]} />
+            <meshStandardMaterial color="#A855F7" />
           </mesh>
-          <mesh position={[0, -arrowLen / 2 - 0.04, 0]} rotation={[Math.PI, 0, 0]}>
-            <coneGeometry args={[0.038, 0.09, 8]} />
-            <meshStandardMaterial color="#F59E0B" />
+          <mesh position={[0, -a.len / 2 - 0.035, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.038, 0.08, 8]} />
+            <meshStandardMaterial color="#A855F7" />
           </mesh>
         </group>
       ))}
-      {ptXs.map((px, i) => (
-        <group key={`pt-${i}`} position={[px, h / 2 + arrowLen + 0.35, 0]}>
+
+      {/* Movable Point Load arrow */}
+      {hasPoint && (
+        <group position={[ptX, h / 2 + udlLen + 0.55, -0.04]}>
           <mesh>
-            <cylinderGeometry args={[0.03, 0.03, 0.55, 8]} />
+            <cylinderGeometry args={[0.032, 0.032, 0.65, 10]} />
             <meshStandardMaterial color="#F43F5E" />
           </mesh>
-          <mesh position={[0, -0.32, 0]} rotation={[Math.PI, 0, 0]}>
-            <coneGeometry args={[0.08, 0.18, 10]} />
+          <mesh position={[0, -0.38, 0]} rotation={[Math.PI, 0, 0]}>
+            <coneGeometry args={[0.09, 0.2, 10]} />
             <meshStandardMaterial color="#F43F5E" />
           </mesh>
         </group>
-      ))}
+      )}
     </group>
   );
 }
 
 export function BeamViewport3D({
+  lang,
   inputs,
   result,
   viewMode,
@@ -366,6 +400,7 @@ export function BeamViewport3D({
   showLoadArrows,
   hoverX,
 }: BeamViewport3DProps) {
+  const t = UI_STRINGS[lang];
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
   const b = inputs.widthMm / 1000;
@@ -373,18 +408,18 @@ export function BeamViewport3D({
   const naY =
     inputs.supportType === 'cantilever' ? -h / 2 + naFromTopM : h / 2 - naFromTopM;
 
-  const camDist = Math.max(L * 0.92, 5.2);
+  const camDist = Math.max(L * 0.85, 5.2);
 
   return (
     <div className="relative h-full w-full bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
       <Canvas
-        camera={{ position: [camDist * 0.55, camDist * 0.36, camDist * 0.82], fov: 38 }}
+        camera={{ position: [camDist * 0.52, camDist * 0.34, camDist * 0.84], fov: 38 }}
         dpr={[1, 2]}
       >
         <color attach="background" args={['#090E1A']} />
         <ambientLight intensity={0.65} />
-        <directionalLight position={[10, 14, 10]} intensity={1.1} />
-        <directionalLight position={[-8, -6, -8]} intensity={0.35} />
+        <directionalLight position={[12, 16, 12]} intensity={1.1} />
+        <directionalLight position={[-10, -6, -10]} intensity={0.35} />
 
         <ConcreteBody inputs={inputs} result={result} viewMode={viewMode} />
         <RebarCage inputs={inputs} result={result} viewMode={viewMode} />
@@ -426,12 +461,12 @@ export function BeamViewport3D({
 
         <Grid
           position={[0, -h / 2 - 0.45, 0]}
-          args={[30, 30]}
+          args={[Math.max(30, L * 1.8), Math.max(30, L * 1.8)]}
           cellSize={0.5}
           cellColor="#1E293B"
           sectionSize={2}
           sectionColor="#334155"
-          fadeDistance={24}
+          fadeDistance={Math.max(24, L * 1.6)}
         />
         <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
       </Canvas>
@@ -441,26 +476,36 @@ export function BeamViewport3D({
         {viewMode === 'heatmap' ? (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-sky-500" /> 低應力 (&lt;50%)
+              <span className="h-2.5 w-2.5 rounded-full bg-sky-500" /> {t.legendLowStress}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> 高利用率 (50–90%)
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> {t.legendHighUtil}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-600" /> 超限 (&gt;100%)
+              <span className="h-2.5 w-2.5 rounded-full bg-red-600" /> {t.legendOverlimit}
             </span>
           </>
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> 受拉主筋 ({result.flexure.barCount}T{inputs.mainBarDia})
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> {t.legendTensionBar} ({result.flexure.mainBarLabel})
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> 受壓／架立筋 ({result.flexure.compBarCount}T{inputs.mainBarDia})
+              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> {t.legendCompBar} ({result.flexure.compBarLabel})
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> 抗剪箍筋 (T{inputs.linkDia}-{result.shear.sv_mm})
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> {t.legendShearLink} ({result.shear.linkLabel})
             </span>
+            {result.tdlPeakWd_kNm > 0.1 && (
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-purple-500" /> {t.legendTdl}
+              </span>
+            )}
+            {result.Pd_kN > 0.1 && (
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" /> {t.legendPointLoad} @{result.pointLoadPosClampedM.toFixed(2)}m
+              </span>
+            )}
           </>
         )}
       </div>

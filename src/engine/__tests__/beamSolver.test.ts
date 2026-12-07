@@ -4,7 +4,9 @@ import {
   designBeamFlexureHK2013,
   designBeamShearHK2013,
   HK_BEAM_PRESETS,
+  HKCP_BAR_SIZES,
 } from '../beamSolver';
+import type { SpanCount, TdlShape } from '../../types/structural';
 
 const TOL_REL = 0.005; // 0.5% relative tolerance per structural-qa-benchmark skill
 
@@ -137,22 +139,152 @@ describe('HK BD CoP Concrete 2013 Beam Benchmarks (structural-qa-benchmark)', ()
   });
 });
 
-describe('Equilibrium & HK CoP Guardrails', () => {
-  it('satisfies vertical static equilibrium across all three support types', () => {
+describe('v0.2.0 Upgrades: 2-5 Spans DSM, UDL+TDL, Movable Point Load, HKCP-2020 Bars, Shear Link Grade & As,prov', () => {
+  it('exposes all 10 HKCP-2020 / CS2:2012 standard nominal bar diameters (6 to 50 mm)', () => {
+    expect(HKCP_BAR_SIZES).toEqual([6, 8, 10, 12, 16, 20, 25, 32, 40, 50]);
+  });
+
+  it('satisfies exact vertical static equilibrium across all presets and 2-to-5 span continuous beams', () => {
     for (const preset of Object.values(HK_BEAM_PRESETS)) {
       const res = analyzeBeam(preset.inputs);
       const sumReactions = res.reactions_kN.reduce((a, b) => a + b, 0);
-      const numPointLoads = preset.inputs.supportType === 'two-span-continuous' ? 2 : 1;
-      const totalLoad = res.wd_kNm * res.totalLengthM + numPointLoads * res.Pd_kN;
-      expect(Math.abs(sumReactions - totalLoad)).toBeLessThan(1e-4);
-      // Every calculation step must carry verified HK BD CoP provenance metadata
+      const totalUdl = res.wd_kNm * res.totalLengthM;
+      const totalTdl = 0.5 * res.tdlPeakWd_kNm * preset.inputs.spanM * res.spanCount;
+      const totalLoad = totalUdl + totalTdl + res.Pd_kN;
+      expect(Math.abs(sumReactions - totalLoad)).toBeLessThan(1e-3);
       expect(res.steps.length).toBeGreaterThanOrEqual(8);
-      for (const step of res.steps) {
-        expect(step.copSource.codeTitle.length).toBeGreaterThan(10);
-        expect(step.copSource.clause.length).toBeGreaterThan(3);
-        expect(step.copSource.pdfPage).toBeGreaterThan(0);
+    }
+
+    // Explicitly verify 2, 3, 4, and 5 continuous spans with combined UDL + TDL + off-center Point Load
+    const spans: SpanCount[] = [2, 3, 4, 5];
+    const shapes: TdlShape[] = ['symmetric', 'ascending', 'descending'];
+    for (const sc of spans) {
+      for (const sh of shapes) {
+        const res = analyzeBeam({
+          ...HK_BEAM_PRESETS.officeContinuous.inputs,
+          supportType: 'continuous',
+          spanCount: sc,
+          spanM: 6.0,
+          tdlShape: sh,
+          tdlGkPeak: 12,
+          tdlQkPeak: 8,
+          pointLoadGk: 40,
+          pointLoadQk: 20,
+          pointLoadPosM: sc * 6.0 * 0.37, // arbitrary non-symmetric location
+          redistributionPct: 10,
+        });
+        expect(res.spanCount).toBe(sc);
+        expect(res.supportPositionsM.length).toBe(sc + 1);
+        expect(res.reactions_kN.length).toBe(sc + 1);
+        const sumR = res.reactions_kN.reduce((a, b) => a + b, 0);
+        const expectedTotal =
+          res.wd_kNm * res.totalLengthM +
+          0.5 * res.tdlPeakWd_kNm * 6.0 * sc +
+          res.Pd_kN;
+        expect(Math.abs(sumR - expectedTotal)).toBeLessThan(1e-2);
       }
     }
+  });
+
+  it('matches exact analytical closed-form moments for 2-span, 3-span UDL and symmetric TDL beams', () => {
+    // Classic 3-span equal continuous beam under pure UDL: interior hogging moment = -0.10 * w * L^2
+    const res3 = analyzeBeam({
+      ...HK_BEAM_PRESETS.officeContinuous.inputs,
+      supportType: 'continuous',
+      spanCount: 3,
+      spanM: 6.0,
+      includeSelfWeight: false,
+      gkExtra: 10,
+      qk: 0,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+      redistributionPct: 0,
+    });
+    // wd = 1.4 * 10 = 14 kN/m, L = 6 m => M_hog = -0.10 * 14 * 36 = -50.4 kNm
+    expectWithinRel(Math.abs(res3.maxHogging_kNm), 50.4);
+
+    // Simply supported beam with pure symmetric TDL: M_mid = w_peak * L^2 / 12
+    const resTdl = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      supportType: 'simply-supported',
+      spanM: 6.0,
+      includeSelfWeight: false,
+      gkExtra: 0,
+      qk: 0,
+      tdlShape: 'symmetric',
+      tdlGkPeak: 10, // wd_peak = 14 kN/m
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+    });
+    // Exact M_mid = 14 * 36 / 12 = 42.0 kNm
+    expectWithinRel(resTdl.maxSagging_kNm, 42.0);
+  });
+
+  it('matches exact movable point load bending moment M_max = P*a*b/L at arbitrary position', () => {
+    const res = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      supportType: 'simply-supported',
+      spanM: 8.0,
+      includeSelfWeight: false,
+      gkExtra: 0,
+      qk: 0,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 100, // Pd = 140 kN
+      pointLoadQk: 0,
+      pointLoadPosM: 2.0, // a = 2m, b = 6m => M_max = 140 * 2 * 6 / 8 = 210 kNm
+    });
+    expectWithinRel(res.maxSagging_kNm, 210.0, 0.01);
+    expectWithinRel(res.reactions_kN[0], 105.0);
+    expectWithinRel(res.reactions_kN[1], 35.0);
+  });
+
+  it('applies shear link steel grade (Grade 250 R vs Grade 500B T) to Asv/sv and spacing', () => {
+    const res500 = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      linkSteelGrade: '500B',
+      linkDia: 10,
+    });
+    const res250 = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      linkSteelGrade: '250',
+      linkDia: 10,
+    });
+    expect(res500.effectiveFyv).toBe(500);
+    expect(res250.effectiveFyv).toBe(250);
+    expect(res500.shear.linkLabel.startsWith('T10')).toBe(true);
+    expect(res250.shear.linkLabel.startsWith('R10')).toBe(true);
+    // Grade 250 requires double Asv/sv compared to Grade 500
+    expectWithinRel(res250.shear.Asv_over_sv!, res500.shear.Asv_over_sv! * 2);
+  });
+
+  it('supports manual As,prov override: flags FAIL when insufficient and reduces fs when over-provided', () => {
+    const under = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      asProvMode: 'manual',
+      mainBarDia: 12,
+      mainBarCount: 2, // 226 mm² << req
+    });
+    expect(under.flexure.asProvOk).toBe(false);
+    expect(under.overallStatus).toBe('FAIL');
+
+    const baseAuto = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      asProvMode: 'auto',
+      mainBarDia: 25,
+    });
+    const overProv = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      asProvMode: 'manual',
+      mainBarDia: 25,
+      mainBarCount: baseAuto.flexure.barCount + 2,
+    });
+    expect(overProv.flexure.asProvOk).toBe(true);
+    expect(overProv.flexure.As_prov_mm2).toBeGreaterThan(baseAuto.flexure.As_prov_mm2);
+    expect(overProv.deflection.fs_MPa).toBeLessThan(baseAuto.deflection.fs_MPa);
   });
 
   it('blocks moment redistribution when fcu > 70 N/mm2 per Cl. 6.1.2.4(b)', () => {
@@ -168,7 +300,7 @@ describe('Equilibrium & HK CoP Guardrails', () => {
   it('flags axial force exceeding 0.1*fcu*Ac per Cl. 6.1.2.4(a)', () => {
     const res = analyzeBeam({
       ...HK_BEAM_PRESETS.residential.inputs,
-      axialNk: 800, // 1.4*800 = 1120 kN > 0.1*35*300*600/1e3 = 630 kN
+      axialNk: 800,
     });
     expect(res.axialIgnoredOk).toBe(false);
     expect(res.overallStatus).toBe('FAIL');

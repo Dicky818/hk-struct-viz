@@ -1,8 +1,10 @@
 import { X, GitCommitHorizontal, PlusCircle, Sparkles, Wrench, Trash2, ShieldAlert } from 'lucide-react';
 import changelogData from '../data/changelog.json';
-import type { ChangelogEntry } from '../types/structural';
+import type { ChangelogEntry, Language } from '../types/structural';
+import { UI_STRINGS } from '../i18n/translations';
 
 interface ChangelogModalProps {
+  lang: Language;
   open: boolean;
   onClose: () => void;
   gitSha: string;
@@ -10,8 +12,9 @@ interface ChangelogModalProps {
 
 const entries = changelogData as ChangelogEntry[];
 
-export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
+export function ChangelogModal({ lang, open, onClose, gitSha }: ChangelogModalProps) {
   if (!open) return null;
+  const t = UI_STRINGS[lang];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
@@ -20,17 +23,17 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
           <div>
             <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
               <GitCommitHorizontal className="h-5 w-5 text-violet-400" />
-              版本歷史與更新總結（Release Changelog）
+              {t.clTitle}
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              單一事實來源 <code className="text-violet-300">src/data/changelog.json</code> · 構建雜湊 <code className="text-sky-300">{gitSha}</code>
+              {t.clSubtitlePrefix} <code className="text-violet-300">src/data/changelog.json</code> · {t.clBuildHash} <code className="text-sky-300">{gitSha}</code>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
-            aria-label="關閉版本日誌"
+            aria-label={t.clCloseLabel}
           >
             <X className="h-5 w-5" />
           </button>
@@ -54,7 +57,7 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
                   )}
                   {entry.calculationImpact && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
-                      <ShieldAlert className="h-3 w-3" /> CoP 計算變動
+                      <ShieldAlert className="h-3 w-3" /> {t.clCopImpact}
                     </span>
                   )}
                 </div>
@@ -63,14 +66,14 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
 
               <p className="text-sm text-slate-200 leading-relaxed">{entry.summary}</p>
               <div className="text-[11px] text-slate-400">
-                規範基準：{entry.copBaseline}
+                {t.clCopBaseline}{entry.copBaseline}
               </div>
 
               <div className="space-y-2.5 pt-1 text-xs">
                 {entry.added.length > 0 && (
                   <div className="space-y-1">
                     <div className="font-semibold text-emerald-400 flex items-center gap-1.5">
-                      <PlusCircle className="h-3.5 w-3.5" /> 新增功能 (Added)
+                      <PlusCircle className="h-3.5 w-3.5" /> {t.clAdded}
                     </div>
                     <ul className="list-disc pl-5 space-y-1 text-slate-300">
                       {entry.added.map((item, i) => (
@@ -83,7 +86,7 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
                 {entry.changed.length > 0 && (
                   <div className="space-y-1">
                     <div className="font-semibold text-sky-400 flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5" /> 優化與更新 (Optimized & Changed)
+                      <Sparkles className="h-3.5 w-3.5" /> {t.clChanged}
                     </div>
                     <ul className="list-disc pl-5 space-y-1 text-slate-300">
                       {entry.changed.map((item, i) => (
@@ -96,7 +99,7 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
                 {entry.fixed.length > 0 && (
                   <div className="space-y-1">
                     <div className="font-semibold text-amber-400 flex items-center gap-1.5">
-                      <Wrench className="h-3.5 w-3.5" /> 錯誤修正 (Fixed)
+                      <Wrench className="h-3.5 w-3.5" /> {t.clFixed}
                     </div>
                     <ul className="list-disc pl-5 space-y-1 text-slate-300">
                       {entry.fixed.map((item, i) => (
@@ -109,7 +112,7 @@ export function ChangelogModal({ open, onClose, gitSha }: ChangelogModalProps) {
                 {entry.removed.length > 0 && (
                   <div className="space-y-1">
                     <div className="font-semibold text-rose-400 flex items-center gap-1.5">
-                      <Trash2 className="h-3.5 w-3.5" /> 移除／剷除項目 (Removed)
+                      <Trash2 className="h-3.5 w-3.5" /> {t.clRemoved}
                     </div>
                     <ul className="list-disc pl-5 space-y-1 text-slate-300">
                       {entry.removed.map((item, i) => (

@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.1.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--07-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.2.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--07-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -11,7 +11,10 @@
 
 ## 核心功能
 
-- **即時滑桿與 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖` 及 `中性軸平面` 切換。
+- **滑桿＋直接數字輸入（保留小數後兩位）與繁體中文／英文雙語介面**：所有幾何、荷載與配筋參數皆支援即時滑動與精確數值輸入，並提供一鍵 `繁體中文 / EN` 切換。
+- **多元支承與完整荷載求解（直接剛度法 DSM）**：支援簡支梁、懸臂梁及 **2 至 5 跨連續梁**，同步求解 **UDL（均布荷載）**、**TDL（對稱／遞增／遞減三角形分佈荷載）**、**任意位置集中荷載（Point Load）** 及軸向力。
+- **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
+- **即時 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部 $M(x), V(x), N(x), \delta(x)$。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
   - *Code of Practice for Structural Use of Concrete 2013 (2020 Edition)*（含 2022 年 2 月、2023 年 6 月及 2024 年 4 月修訂）
@@ -33,6 +36,14 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.2.0 (2026-12-07) `CoP 計算變動`
+> 重大工程互動升級：新增雙向數字輸入（兩位小數）、繁體中文／英文介面切換、HKCP-2020 完整 10 種鋼筋直徑與剪力箍筋級別選擇、As,prov 實配鋼筋面積校核、UDL＋TDL＋可調位置集中荷載，以及 2 至 5 跨連續梁直接剛度法（DSM）求解器。
+
+- **新增 (Added)**：新增繁體中文／英文（zh-HK / EN）即時介面切換器，涵蓋參數側欄、KPI 狀態列、3D 圖例、內力圖表、屋宇署 CoP 溯源抽屜、更新日誌與列印計算書。；所有數值參數全面升級為「滑桿＋直接數字輸入框（保留小數後兩位）」，支援精確輸入任意工程數值並自動驗證上下限。；新增 HKCP-2020 / CS2:2012 全部 10 種標準鋼筋直徑（6, 8, 10, 12, 16, 20, 25, 32, 40, 50 mm，附單支截面積 mm²），覆蓋受拉主筋、受壓／架立筋與抗剪箍筋。；新增獨立之抗剪箍筋鋼材級別選擇器（Grade 500B / 500C / 250，Table 3.3），自動聯動 R／T 標記、Asv/sv 及箍筋間距計算。；新增實配鋼筋面積（As,prov）控制與即時校核面板：支援「自動優化配筋」與「自訂主筋／壓筋支數」，即時比較 As,req、As,min 與 As,prov（含 PASS/FAIL 警示，並即時聯動 Table 6.3 抗剪 vc 及 Table 7.4 使用應力 fs 修正係數）。；新增三角形分佈荷載 TDL（支援對稱三角形 0→峰→0、左遞增 0→峰、左遞減 峰→0 三種形狀），並於 3D 視口以紫色三角形箭頭群即時呈現。；新增集中荷載（Point Load）位置控制參數 x_P（0.00 m 至全梁總長），可自由滑動或輸入精確座標，3D 荷載箭頭與內力圖同步移動。；連續梁升級支援 2 跨至 5 跨自由選擇（2 / 3 / 4 / 5 Spans），採用一維直接剛度法（Direct Stiffness Method）精確求解多跨彎矩、剪力、支座反力與 SLS 彈性撓度。
+- **優化與更新 (Changed)**：3D 視口與 SVG 內力圖升級支援多跨支座標記、集中荷載定位線與 2 位小數即時數值顯示。；擴充 Vitest 基準驗算測試至 16 組，新增 2–5 跨連續梁 DSM 靜力平衡、3 跨解析閉合解（-0.10 wL²）、對稱 TDL 解析解（wL²/12）、偏心集中荷載（Pab/L）、Grade 250 箍筋與 As,prov 覆寫測試。
+- **錯誤修正 (Fixed)**：修正先前版本無法獨立選擇抗剪箍筋鋼材級別（fyv）之介面缺口。
+- **移除／剷除 (Removed)**：移除舊版固定「兩跨連續梁（two-span-continuous）」硬編碼分支，統一由支援 2–5 跨之直接剛度法連續梁引擎取代（保留舊版 LocalStorage / URL 分享連結自動向下兼容遷移）。
+
 ### v0.1.1 (2026-12-07)
 > 啟用 GitHub Pages 自動初始化管線並清理建置暫存追蹤檔。
 

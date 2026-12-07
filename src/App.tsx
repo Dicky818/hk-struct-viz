@@ -10,6 +10,7 @@ import {
   Activity,
   Flame,
   Check,
+  Languages,
 } from 'lucide-react';
 import changelogData from './data/changelog.json';
 import { analyzeBeam } from './engine/beamSolver';
@@ -20,13 +21,15 @@ import { ForceDiagrams } from './components/ForceDiagrams';
 import { CopDrawer } from './components/CopDrawer';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
+import { UI_STRINGS } from './i18n/translations';
 import type { ChangelogEntry, ViewMode3D } from './types/structural';
 
-const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.1.0';
+const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.2.0';
 const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
 
 export function App() {
   const {
+    lang,
     inputs,
     activePreset,
     viewMode3D,
@@ -35,6 +38,7 @@ export function App() {
     hoverX,
     selectedStepId,
     changelogOpen,
+    setLang,
     updateInput,
     setInputs,
     applyPreset,
@@ -47,6 +51,7 @@ export function App() {
     encodeShareUrl,
   } = useBeamStore();
 
+  const t = UI_STRINGS[lang];
   const [copiedUrl, setCopiedUrl] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -83,7 +88,7 @@ export function App() {
           setInputs(nextInputs, null);
         }
       } catch {
-        alert('無法讀取專案檔案，請確認為有效的 .hkstruct.json 格式。');
+        alert(t.importError);
       }
     };
     reader.readAsText(file);
@@ -97,22 +102,22 @@ export function App() {
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2000);
     } catch {
-      window.prompt('複製以下分享網址（含所有滑桿參數）：', url);
+      window.prompt(t.sharePrompt, url);
     }
   };
 
   const viewModes: { id: ViewMode3D; label: string; icon: typeof Eye }[] = [
-    { id: 'rebar', label: '3D 鋼筋籠', icon: Eye },
-    { id: 'deformed', label: '放大變形', icon: Activity },
-    { id: 'heatmap', label: '應力雲圖', icon: Flame },
+    { id: 'rebar', label: t.modeRebar, icon: Eye },
+    { id: 'deformed', label: t.modeDeformed, icon: Activity },
+    { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
   const roadmapTabs = [
-    { id: 'beam', label: 'Beam 梁', active: true },
-    { id: 'column', label: 'Column 柱 (v0.2)', active: false },
-    { id: 'slab', label: 'Slab 樓板 (v0.3)', active: false },
-    { id: 'wall', label: 'Wall 牆 (v0.6)', active: false },
-    { id: 'staircase', label: 'Staircase 樓梯 (v0.7)', active: false },
+    { id: 'beam', label: t.navBeam, active: true },
+    { id: 'column', label: t.navColumn, active: false },
+    { id: 'slab', label: t.navSlab, active: false },
+    { id: 'wall', label: t.navWall, active: false },
+    { id: 'staircase', label: t.navStaircase, active: false },
   ];
 
   return (
@@ -128,13 +133,11 @@ export function App() {
               <h1 className="text-sm font-bold tracking-tight text-white leading-tight">
                 HKStructViz
               </h1>
-              <p className="text-[10px] text-slate-400">
-                香港屋宇署 CoP 互動式 3D 結構分析平台
-              </p>
+              <p className="text-[10px] text-slate-400">{t.appSubtitle}</p>
             </div>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-1 ml-2 pl-3 border-l border-slate-800">
+          <nav className="hidden xl:flex items-center gap-1 ml-2 pl-3 border-l border-slate-800">
             {roadmapTabs.map((tab) => (
               <span
                 key={tab.id}
@@ -150,8 +153,35 @@ export function App() {
           </nav>
         </div>
 
-        {/* Right Actions & Version Badge */}
+        {/* Right Actions, Language Toggle & Version Badge */}
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* Traditional Chinese / English Switcher */}
+          <div className="inline-flex items-center rounded-md border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-semibold">
+            <Languages className="h-3.5 w-3.5 text-sky-400 mx-1.5" />
+            <button
+              type="button"
+              onClick={() => setLang('zh-HK')}
+              className={`rounded px-2 py-0.5 transition-colors ${
+                lang === 'zh-HK'
+                  ? 'bg-sky-600 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              繁體中文
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`rounded px-2 py-0.5 transition-colors ${
+                lang === 'en'
+                  ? 'bg-sky-600 text-white'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
           <input
             ref={fileInputRef}
             type="file"
@@ -163,17 +193,15 @@ export function App() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-            title="匯入 .hkstruct.json"
           >
-            <Upload className="h-3.5 w-3.5" /> 匯入
+            <Upload className="h-3.5 w-3.5" /> {t.btnImport}
           </button>
           <button
             type="button"
             onClick={handleExportJson}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-            title="匯出 .hkstruct.json"
           >
-            <Download className="h-3.5 w-3.5" /> 匯出
+            <Download className="h-3.5 w-3.5" /> {t.btnExport}
           </button>
           <button
             type="button"
@@ -182,11 +210,11 @@ export function App() {
           >
             {copiedUrl ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" /> 已複製連結
+                <Check className="h-3.5 w-3.5 text-emerald-400" /> {t.btnCopied}
               </>
             ) : (
               <>
-                <Share2 className="h-3.5 w-3.5" /> 分享參數
+                <Share2 className="h-3.5 w-3.5" /> {t.btnShare}
               </>
             )}
           </button>
@@ -195,7 +223,7 @@ export function App() {
             onClick={() => window.print()}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
           >
-            <Printer className="h-3.5 w-3.5" /> 列印 BD 計算書
+            <Printer className="h-3.5 w-3.5" /> {t.btnPrint}
           </button>
 
           {/* Clickable Version Badge -> Opens Changelog Modal */}
@@ -203,21 +231,22 @@ export function App() {
             type="button"
             onClick={() => setChangelogOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-md border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-mono font-semibold text-violet-300 hover:bg-violet-500/25 transition-colors"
-            title="點擊查看每一版本的優化、更新與移除總結"
           >
             <GitBranch className="h-3.5 w-3.5" />
             v{LATEST_VERSION}
-            <span className="hidden sm:inline text-[10px] text-violet-400">· 更新日誌</span>
+            <span className="hidden sm:inline text-[10px] text-violet-400">· {t.btnChangelog}</span>
           </button>
         </div>
       </header>
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[290px_1fr_360px] xl:grid-cols-[310px_1fr_400px] min-h-0">
-        {/* Left: Parametric Slider Deck */}
+      <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
+        {/* Left: Parametric Slider & Direct Input Deck */}
         <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <ParamSidebar
+            lang={lang}
             inputs={inputs}
+            result={result}
             activePreset={activePreset}
             onChange={updateInput}
             onApplyPreset={applyPreset}
@@ -229,33 +258,39 @@ export function App() {
           {/* Quick Engineering KPI Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">主控彎矩 MEd / Mu</div>
+              <div className="text-[10px] text-slate-400">{t.kpiMoment}</div>
               <div className="font-mono text-sm font-bold text-rose-300">
-                {result.governingMoment_kNm.toFixed(1)} / {result.flexure.Mu_cap_kNm.toFixed(0)} kNm
+                {result.governingMoment_kNm.toFixed(2)} / {result.flexure.Mu_cap_kNm.toFixed(1)} kNm
               </div>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">建議縱向主筋 (As)</div>
-              <div className="font-mono text-sm font-bold text-sky-300">
-                {result.flexure.barCount}T{inputs.mainBarDia} ({result.flexure.As_prov_mm2.toFixed(0)} mm²)
+              <div className="text-[10px] text-slate-400">{t.kpiAsReqProv}</div>
+              <div
+                className={`font-mono text-xs sm:text-sm font-bold ${
+                  result.flexure.asProvOk ? 'text-sky-300' : 'text-red-400'
+                }`}
+              >
+                {result.flexure.As_req_mm2.toFixed(0)} / {result.flexure.As_prov_mm2.toFixed(0)} mm² ({result.flexure.mainBarLabel})
               </div>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">抗剪箍筋配置 (Cl. 6.1.2.5)</div>
-              <div className="font-mono text-sm font-bold text-emerald-300">
-                {result.shear.status === 'FAIL_WEB_CRUSHING'
-                  ? 'FAIL (v > vmax)'
-                  : `T${inputs.linkDia}-${result.shear.sv_mm} (2L)`}
+              <div className="text-[10px] text-slate-400">{t.kpiShearLinks}</div>
+              <div
+                className={`font-mono text-sm font-bold ${
+                  result.shear.status === 'FAIL_WEB_CRUSHING' ? 'text-red-400' : 'text-emerald-300'
+                }`}
+              >
+                {result.shear.linkLabel} · {inputs.linkSteelGrade}
               </div>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-              <div className="text-[10px] text-slate-400">跨高比 L/d (Cl. 7.3.4)</div>
+              <div className="text-[10px] text-slate-400">{t.kpiDeflection}</div>
               <div
                 className={`font-mono text-sm font-bold ${
                   result.deflection.pass ? 'text-emerald-300' : 'text-red-400'
                 }`}
               >
-                {result.deflection.actualRatio.toFixed(1)} / {result.deflection.allowableRatio.toFixed(1)}
+                {result.deflection.actualRatio.toFixed(2)} / {result.deflection.allowableRatio.toFixed(2)}
               </div>
             </div>
           </div>
@@ -289,7 +324,7 @@ export function App() {
                   onChange={toggleNeutralAxis}
                   className="accent-amber-500"
                 />
-                中性軸平面 (x={result.flexure.x_mm.toFixed(0)}mm)
+                {t.toggleNeutralAxis} (x={result.flexure.x_mm.toFixed(1)}mm)
               </label>
               <label className="flex items-center gap-1.5 cursor-pointer">
                 <input
@@ -298,7 +333,7 @@ export function App() {
                   onChange={toggleLoadArrows}
                   className="accent-amber-500"
                 />
-                荷載箭頭
+                {t.toggleLoadArrows}
               </label>
             </div>
           </div>
@@ -306,6 +341,7 @@ export function App() {
           {/* 3D Viewport */}
           <div className="h-[320px] sm:h-[360px] lg:flex-1 lg:min-h-[300px]">
             <BeamViewport3D
+              lang={lang}
               inputs={inputs}
               result={result}
               viewMode={viewMode3D}
@@ -317,6 +353,7 @@ export function App() {
 
           {/* Synchronized BMD / SFD / AFD */}
           <ForceDiagrams
+            lang={lang}
             inputs={inputs}
             result={result}
             hoverX={hoverX}
@@ -327,6 +364,7 @@ export function App() {
         {/* Right: HK BD CoP Provenance Drawer */}
         <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <CopDrawer
+            lang={lang}
             result={result}
             selectedStepId={selectedStepId}
             onSelectStep={setSelectedStepId}
@@ -343,6 +381,9 @@ export function App() {
             </h1>
             <p className="text-[11px] text-slate-600">
               Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+            </p>
+            <p className="text-[10px] text-slate-600 mt-1 font-mono">
+              Section: {inputs.widthMm}×{inputs.depthMm} mm | C{inputs.fcu} | Main: Grade {inputs.mainSteelGrade} ({result.flexure.mainBarLabel}, As,prov={result.flexure.As_prov_mm2.toFixed(2)} mm²) | Links: Grade {inputs.linkSteelGrade} ({result.shear.linkLabel})
             </p>
           </div>
           <div className="text-right font-mono text-[11px]">
@@ -368,7 +409,7 @@ export function App() {
               <tr key={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">
-                    {step.title} — [{step.status}]
+                    {lang === 'en' ? step.titleEn : step.title} — [{step.status}]
                   </div>
                   <div>
                     <MathBlock latex={step.formulaLatex} />
@@ -376,7 +417,11 @@ export function App() {
                   <div>
                     <MathBlock latex={step.substitutionLatex} />
                   </div>
-                  {step.note && <div className="text-slate-600">{step.note}</div>}
+                  {(lang === 'en' ? step.noteEn ?? step.note : step.note) && (
+                    <div className="text-slate-600">
+                      {lang === 'en' ? step.noteEn ?? step.note : step.note}
+                    </div>
+                  )}
                 </td>
                 <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
                   <div className="font-bold">{step.copSource.clause}</div>
@@ -395,6 +440,7 @@ export function App() {
       </section>
 
       <ChangelogModal
+        lang={lang}
         open={changelogOpen}
         onClose={() => setChangelogOpen(false)}
         gitSha={GIT_SHA}

@@ -1,7 +1,9 @@
 import type { MouseEvent } from 'react';
-import type { BeamAnalysisResult, BeamInputs } from '../types/structural';
+import type { BeamAnalysisResult, BeamInputs, Language } from '../types/structural';
+import { UI_STRINGS } from '../i18n/translations';
 
 interface ForceDiagramsProps {
+  lang: Language;
   inputs: BeamInputs;
   result: BeamAnalysisResult;
   hoverX: number | null;
@@ -9,25 +11,35 @@ interface ForceDiagramsProps {
 }
 
 const W = 520;
-const H = 138;
-const PAD_L = 48;
+const H = 142;
+const PAD_L = 50;
 const PAD_R = 16;
 const PAD_T = 18;
-const PAD_B = 22;
+const PAD_B = 24;
 
 function getStationAtX(result: BeamAnalysisResult, x: number) {
   const s = result.stations;
-  const idx = Math.round((x / result.totalLengthM) * (s.length - 1));
-  return s[Math.max(0, Math.min(s.length - 1, idx))];
+  if (s.length === 0) return null;
+  let best = s[0];
+  let bestDist = Math.abs(s[0].x - x);
+  for (let i = 1; i < s.length; i++) {
+    const dist = Math.abs(s[i].x - x);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = s[i];
+    }
+  }
+  return best;
 }
 
-export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagramsProps) {
+export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceDiagramsProps) {
+  const t = UI_STRINGS[lang];
   const L = result.totalLengthM;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
   const midY = PAD_T + plotH / 2;
 
-  const xToPx = (x: number) => PAD_L + (x / L) * plotW;
+  const xToPx = (x: number) => PAD_L + (L > 0 ? (x / L) * plotW : 0);
 
   const handleMouseMove = (e: MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -40,12 +52,11 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
     }
   };
 
-  // Scaling ranges
   const maxM = Math.max(result.governingMoment_kNm, result.flexure.Mu_cap_kNm * 0.6, 10) * 1.18;
   const maxV = Math.max(result.maxShear_kN, 10) * 1.18;
   const maxN = Math.max(Math.abs(result.Nd_kN) * 1.35, result.axialIgnoreLimit_kN * 0.5, 50);
 
-  // BMD: Tension-side-down (positive sagging M plots DOWNWARD +Y in SVG!)
+  // BMD: Tension-side-down (positive sagging M plots DOWNWARD +Y in SVG)
   const mToPx = (m: number) => midY + (m / maxM) * (plotH * 0.44);
   const vToPx = (v: number) => midY - (v / maxV) * (plotH * 0.44);
   const nToPx = (n: number) => midY - (n / maxN) * (plotH * 0.42);
@@ -64,6 +75,39 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
   const V_vcvr_kN =
     ((result.shear.vc_MPa + result.shear.vr_MPa) * inputs.widthMm * result.d_mm) / 1e3;
 
+  const renderSupportTicks = () =>
+    result.supportPositionsM.map((sx, idx) => (
+      <g key={`sup-${idx}`}>
+        <line
+          x1={xToPx(sx)}
+          y1={PAD_T}
+          x2={xToPx(sx)}
+          y2={H - PAD_B}
+          stroke="#334155"
+          strokeWidth={1}
+          strokeDasharray="2 2"
+        />
+        <polygon
+          points={`${xToPx(sx)},${H - PAD_B} ${xToPx(sx) - 3.5},${H - PAD_B + 6} ${xToPx(sx) + 3.5},${H - PAD_B + 6}`}
+          fill="#64748B"
+        />
+      </g>
+    ));
+
+  const renderPointLoadMarker = () =>
+    result.Pd_kN > 0.1 ? (
+      <line
+        x1={xToPx(result.pointLoadPosClampedM)}
+        y1={PAD_T}
+        x2={xToPx(result.pointLoadPosClampedM)}
+        y2={H - PAD_B}
+        stroke="#F43F5E"
+        strokeWidth={1}
+        strokeDasharray="3 3"
+        strokeOpacity={0.55}
+      />
+    ) : null;
+
   return (
     <div className="flex flex-col gap-2">
       {/* Live Synchronized Readout Strip */}
@@ -71,24 +115,24 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
         <span className="text-slate-400">
           {hovered ? (
             <>
-              剖面位置 <strong className="text-sky-400">x = {hovered.x.toFixed(2)} m</strong>
+              {t.hoverSectionPos} <strong className="text-sky-400">x = {hovered.x.toFixed(2)} m</strong>
             </>
           ) : (
-            '滑鼠移至下方任一內力圖即可聯動 3D 切面檢視'
+            t.hoverPrompt
           )}
         </span>
         {hovered ? (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-rose-400">M = {hovered.M.toFixed(1)} kNm</span>
-            <span className="text-emerald-400">V = {hovered.V.toFixed(1)} kN</span>
-            <span className="text-amber-400">N = {hovered.N.toFixed(1)} kN</span>
+            <span className="text-rose-400">M = {hovered.M.toFixed(2)} kNm</span>
+            <span className="text-emerald-400">V = {hovered.V.toFixed(2)} kN</span>
+            <span className="text-amber-400">N = {hovered.N.toFixed(2)} kN</span>
             <span className="text-sky-300">δ ≈ {hovered.deltaMm.toFixed(2)} mm</span>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-3 text-slate-300">
-            <span>M+max = {result.maxSagging_kNm.toFixed(1)} kNm</span>
-            <span>M-max = {result.maxHogging_kNm.toFixed(1)} kNm</span>
-            <span>Vmax = {result.maxShear_kN.toFixed(1)} kN</span>
+            <span>M+ = {result.maxSagging_kNm.toFixed(2)} kNm</span>
+            <span>M- = {result.maxHogging_kNm.toFixed(2)} kNm</span>
+            <span>Vmax = {result.maxShear_kN.toFixed(2)} kN</span>
           </div>
         )}
       </div>
@@ -98,8 +142,8 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
         {/* 1. BMD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
           <div className="mb-1 flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-rose-400">彎矩圖 BMD (kNm · 受拉側向下)</span>
-            <span className="font-mono text-slate-400">Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(0)}</span>
+            <span className="font-semibold text-rose-400">{t.bmdTitle}</span>
+            <span className="font-mono text-slate-400">Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(1)}</span>
           </div>
           <svg
             viewBox={`0 0 ${W} ${H}`}
@@ -107,8 +151,9 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             onMouseMove={handleMouseMove}
             onMouseLeave={() => onHoverX(null)}
           >
+            {renderSupportTicks()}
+            {renderPointLoadMarker()}
             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
-            {/* Capacity dashed lines ±Mu */}
             {result.flexure.Mu_cap_kNm < maxM && (
               <>
                 <line
@@ -136,19 +181,19 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             {hoverX !== null && (
               <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
             )}
-            <text x={6} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxM.toFixed(0)}</text>
-            <text x={6} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={6} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxM.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">0m</text>
-            <text x={W - PAD_R - 24} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(1)}m</text>
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxM.toFixed(0)}</text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxM.toFixed(0)}</text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">0.00m</text>
+            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
           </svg>
         </div>
 
         {/* 2. SFD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
           <div className="mb-1 flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-emerald-400">剪力圖 SFD (kN · d 臨界截面)</span>
-            <span className="font-mono text-slate-400">Vd = {result.shear.V_crit_kN.toFixed(0)} kN</span>
+            <span className="font-semibold text-emerald-400">{t.sfdTitle}</span>
+            <span className="font-mono text-slate-400">Vd = {result.shear.V_crit_kN.toFixed(1)} kN</span>
           </div>
           <svg
             viewBox={`0 0 ${W} ${H}`}
@@ -156,7 +201,8 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             onMouseMove={handleMouseMove}
             onMouseLeave={() => onHoverX(null)}
           >
-            {/* Critical d zone shading near left support */}
+            {renderSupportTicks()}
+            {renderPointLoadMarker()}
             <rect
               x={PAD_L}
               y={PAD_T}
@@ -166,7 +212,6 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
               fillOpacity={0.12}
             />
             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
-            {/* vc & vc+vr reference lines */}
             {V_vc_kN < maxV && (
               <line x1={PAD_L} y1={vToPx(V_vc_kN)} x2={W - PAD_R} y2={vToPx(V_vc_kN)} stroke="#10B981" strokeDasharray="3 3" strokeOpacity={0.5} />
             )}
@@ -178,18 +223,18 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             {hoverX !== null && (
               <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
             )}
-            <text x={6} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxV.toFixed(0)}</text>
-            <text x={6} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={6} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxV.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">0m (d={d_m.toFixed(2)}m)</text>
-            <text x={W - PAD_R - 24} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(1)}m</text>
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxV.toFixed(0)}</text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxV.toFixed(0)}</text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">0m (d={d_m.toFixed(2)}m)</text>
+            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
           </svg>
         </div>
 
         {/* 3. AFD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
           <div className="mb-1 flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-amber-400">軸力圖 AFD (kN · +壓 / -拉)</span>
+            <span className="font-semibold text-amber-400">{t.afdTitle}</span>
             <span className="font-mono text-slate-400">0.1fcuAc = {result.axialIgnoreLimit_kN.toFixed(0)}</span>
           </div>
           <svg
@@ -198,6 +243,7 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             onMouseMove={handleMouseMove}
             onMouseLeave={() => onHoverX(null)}
           >
+            {renderSupportTicks()}
             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
             {result.axialIgnoreLimit_kN < maxN && (
               <line
@@ -215,11 +261,11 @@ export function ForceDiagrams({ inputs, result, hoverX, onHoverX }: ForceDiagram
             {hoverX !== null && (
               <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
             )}
-            <text x={6} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxN.toFixed(0)}</text>
-            <text x={6} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={6} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxN.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">Nd = {result.Nd_kN.toFixed(1)} kN</text>
-            <text x={W - PAD_R - 24} y={H - 5} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(1)}m</text>
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxN.toFixed(0)}</text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxN.toFixed(0)}</text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">Nd = {result.Nd_kN.toFixed(2)} kN</text>
+            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
           </svg>
         </div>
       </div>

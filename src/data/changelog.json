@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.1.1",
+    "releaseDate": "2026-12-07",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) & CoP DIL 2011 (2021 Ed.)",
+    "calculationImpact": false,
+    "summary": "啟用 GitHub Pages 自動初始化管線並清理建置暫存追蹤檔。",
+    "added": [
+      "在 GitHub Actions 工作流加入 actions/configure-pages@v5（enablement: true），支援自動啟用與配置 GitHub Pages 靜態託管。"
+    ],
+    "changed": [
+      "於 .gitignore 新增 *.tsbuildinfo 規則，保持 Git 歷史紀錄整潔。"
+    ],
+    "fixed": [
+      "修正首次推送至全新倉庫時因 GitHub Pages 尚未啟用而導致 actions/deploy-pages@v4 回傳 404 的部署問題。"
+    ],
+    "removed": [
+      "從版本追蹤中移除本機 TypeScript 增量建置暫存檔 tsconfig.tsbuildinfo。"
+    ]
+  },
+  {
     "version": "0.1.0",
     "releaseDate": "2026-12-07",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) & CoP DIL 2011 (2021 Ed.)",

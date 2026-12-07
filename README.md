@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.1.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--07-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.1.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--07-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -33,6 +33,14 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.1.1 (2026-12-07)
+> 啟用 GitHub Pages 自動初始化管線並清理建置暫存追蹤檔。
+
+- **新增 (Added)**：在 GitHub Actions 工作流加入 actions/configure-pages@v5（enablement: true），支援自動啟用與配置 GitHub Pages 靜態託管。
+- **優化與更新 (Changed)**：於 .gitignore 新增 *.tsbuildinfo 規則，保持 Git 歷史紀錄整潔。
+- **錯誤修正 (Fixed)**：修正首次推送至全新倉庫時因 GitHub Pages 尚未啟用而導致 actions/deploy-pages@v4 回傳 404 的部署問題。
+- **移除／剷除 (Removed)**：從版本追蹤中移除本機 TypeScript 增量建置暫存檔 tsconfig.tsbuildinfo。
+
 ### v0.1.0 (2026-12-07) `CoP 計算變動`
 > HKStructViz 初始版本上線：推出 Beam（梁）完整 3D 互動原型、BMD/SFD/AFD 聯動圖表、屋宇署 CoP 公式溯源抽屜及純前端 GitHub Pages 部署管線。
 

@@ -1,0 +1,22 @@
+[
+  {
+    "version": "0.1.0",
+    "releaseDate": "2026-12-07",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) & CoP DIL 2011 (2021 Ed.)",
+    "calculationImpact": true,
+    "summary": "HKStructViz 初始版本上線：推出 Beam（梁）完整 3D 互動原型、BMD/SFD/AFD 聯動圖表、屋宇署 CoP 公式溯源抽屜及純前端 GitHub Pages 部署管線。",
+    "added": [
+      "新增 Beam（梁）互動設計模組，支援簡支梁（Simply Supported）、懸臂梁（Cantilever）及兩跨連續梁（Two-Span Continuous），即時調整幾何、材料（C30–C100）、保護層、荷載與彎矩重分佈。",
+      "新增 Three.js / React Three Fiber 互動式 3D 視口，支援鋼筋籠實體透視（InstancedMesh 箍筋間距聯動）、放大變形模式、應力利用率雲圖及中性軸平面顯示。",
+      "新增同步懸停聯動的 SVG 彎矩圖（BMD，受拉側向下＋抗彎承載力包絡）、剪力圖（SFD，d 距離臨界截面＋vc/vr/vmax 門檻色帶）與軸力圖（AFD）。",
+      "新增屋宇署 CoP 公式溯源抽屜，逐行以 KaTeX 呈現標準公式與即時代入數值，並標註精確條文、公式編號、附表及官方 PDF 頁碼。",
+      "新增頂部版本號徽章與歷代更新總結視窗（Changelog Modal），清楚分類展示每次發布的新增、優化、修正與移除項目。",
+      "新增純前端 LocalStorage 自動暫存、.hkstruct.json 專案檔匯出／匯入、URL 參數分享連結及 A4 屋宇署計算紙列印樣式（零 Supabase／零後端）。"
+    ],
+    "changed": [
+      "建立單一事實來源版本同步機制（scripts/sync_release.mjs）與 GitHub Actions CI/CD 管線，每次更新自動校核基準測試並同步更新 README.md 與 GitHub Pages。"
+    ],
+    "fixed": [],
+    "removed": []
+  }
+]

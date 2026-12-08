@@ -124,6 +124,18 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
               ...(beamResult.sectionType === 'rectangular'
                 ? []
                 : [{ id: 'beam.flange.beff', name: `翼緣 · b_eff = ${Number(beamResult.effectiveFlangeWidthMm.toFixed(2))} mm` }]),
+              ...(beamResult.transferBeam
+                ? [
+                    {
+                      id: 'beam.transfer.stm_strut_nodes',
+                      name: `壓拉桿 STM · θ=${beamResult.transferBeam.thetaLeftDeg.toFixed(1)}° · σs=${beamResult.transferBeam.sigmaStrutMPa.toFixed(1)}/${beamResult.transferBeam.fceStrutMPa.toFixed(1)} MPa`,
+                    },
+                    {
+                      id: 'beam.transfer.stm_tie_web',
+                      name: `底拉桿 As,tie=${beamResult.transferBeam.As_tie_req_mm2.toFixed(0)} mm² · ρweb=${beamResult.transferBeam.webRhoProvidedPct.toFixed(2)}%`,
+                    },
+                  ]
+                : []),
             ].map(({ id, name }) => (
               <button
                 key={id}
@@ -143,6 +155,39 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
               </button>
             ))}
           </nav>
+
+          {beamResult.transferBeam && (
+            <div
+              data-testid="transfer-beam-banner"
+              className="rounded-lg border border-amber-500/40 bg-amber-950/20 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 font-mono font-bold text-amber-200">
+                  {beamResult.transferBeam.isDeepBeam ? 'TRANSFER BEAM · DEEP STM (Cl. 6.9)' : 'TRANSFER BEAM · FLEXURAL + D-REGION'}
+                </span>
+                <span className="font-mono text-slate-200">
+                  l₀/h = {beamResult.transferBeam.l0OverH.toFixed(2)} · av/d = {beamResult.transferBeam.avOverD.toFixed(2)}
+                </span>
+                <span className="font-mono text-slate-300">
+                  上柱承壓 {beamResult.transferBeam.sigmaNodeTopCCC_MPa.toFixed(2)}/{beamResult.transferBeam.fcbBedded_MPa.toFixed(1)} MPa
+                </span>
+                <span className="font-mono text-slate-400">
+                  Cl. 5.5(g) Δ≤{beamResult.transferBeam.lateralDriftLimitMm.toFixed(1)} mm
+                </span>
+              </div>
+              <span
+                className={`font-mono font-bold px-2 py-0.5 rounded border ${
+                  beamResult.transferBeam.status === 'FAIL'
+                    ? 'border-red-500/50 bg-red-950/60 text-red-300'
+                    : beamResult.transferBeam.status === 'WARN'
+                    ? 'border-amber-500/50 bg-amber-950/60 text-amber-300'
+                    : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300'
+                }`}
+              >
+                STM {beamResult.transferBeam.status}
+              </span>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">

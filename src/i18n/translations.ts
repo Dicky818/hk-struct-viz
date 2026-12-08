@@ -251,6 +251,10 @@ const BILINGUAL_STRINGS: UiStrings = {
       label: '高強固端重載梁 · C80 Fixed–Fixed Heavy Beam (K′=0.094)',
       desc: '7.00m Fixed–Fixed 固端梁，觸發 K > K′ 雙筋設計與 αz = 0.36',
     },
+    transferBeam: {
+      label: '香港平台深轉換梁 · HK Podium Transfer Beam (6.0m · 1000×2600 · C50)',
+      desc: '承托上層轉換柱 6,080 kN (ULS)，觸發 Cl. 6.9 (2024修訂) 壓拉桿 STM、Cl. 6.1.2.5(g) 短剪跨增強與 0.25% 防裂腰筋',
+    },
   },
 };
 

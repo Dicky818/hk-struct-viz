@@ -618,6 +618,9 @@ export function BeamViewport3D({
         <RebarCage inputs={inputs} result={result} viewMode={viewMode} />
         <Supports inputs={inputs} result={result} />
         {showLoadArrows && <LoadArrows inputs={inputs} result={result} />}
+        {inputs.isTransferBeam && result.transferBeam && (
+          <TransferBeam3DOverlay inputs={inputs} result={result} />
+        )}
 
         {/* Neutral axis plane (amber #F59E0B) */}
         {showNeutralAxis && (
@@ -671,6 +674,14 @@ export function BeamViewport3D({
             ? `RECT ${inputs.widthMm}×${inputs.depthMm} mm`
             : `${result.sectionType.toUpperCase()} 設計有效寬 Design beff=${result.effectiveFlangeWidthMm.toFixed(0)} × hf=${result.flangeThicknessMm} / bw=${inputs.widthMm}×h=${inputs.depthMm} mm`}
         </span>
+        {result.transferBeam && (
+          <>
+            <span className="text-slate-500">|</span>
+            <span className="font-bold text-amber-400">
+              TRANSFER BEAM · STM θ={result.transferBeam.thetaLeftDeg.toFixed(1)}°
+            </span>
+          </>
+        )}
         <span className="text-slate-500">|</span>
         <span className="text-sky-300">
           {result.leftSupport.toUpperCase()}–{result.rightSupport.toUpperCase()}
@@ -733,9 +744,115 @@ export function BeamViewport3D({
                 {result.pointLoadPosClampedM.toFixed(2)}m
               </span>
             )}
+            {result.transferBeam && (
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" /> Cl. 6.9 STM 斜壓桿 Strut &amp; Tie
+              </span>
+            )}
           </>
         )}
       </div>
     </div>
+  );
+}
+
+function TransferBeam3DOverlay({
+  inputs,
+  result,
+}: {
+  inputs: BeamInputs;
+  result: BeamAnalysisResult;
+}) {
+  const L = result.totalLengthM;
+  const h = inputs.depthMm / 1000;
+  const b = inputs.widthMm / 1000;
+  const cx = Math.max(0.25, (inputs.transferColWidthMm ?? 900) / 1000);
+  const cy = Math.max(0.25, (inputs.transferColDepthMm ?? 900) / 1000);
+  const ws = Math.max(0.3, (inputs.supportColWidthMm ?? 1000) / 1000);
+  const ptX = result.pointLoadPosClampedM - L / 2;
+  const topNodeY = h / 2 - Math.min(0.22, h * 0.1);
+  const botNodeY = -h / 2 + Math.min(0.22, h * 0.12);
+  const leftSupX = -L / 2 + Math.min(ws * 0.35, 0.35);
+  const rightSupX = L / 2 - Math.min(ws * 0.35, 0.35);
+
+  const makeStrutProps = (x1: number, y1: number, x2: number, y2: number) => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.sqrt(dx * dx + dy * dy);
+    const angle = Math.atan2(dy, dx) - Math.PI / 2;
+    return { pos: [(x1 + x2) / 2, (y1 + y2) / 2, 0] as [number, number, number], len, angle };
+  };
+  const leftStrut = makeStrutProps(ptX, topNodeY, leftSupX, botNodeY);
+  const rightStrut = makeStrutProps(ptX, topNodeY, rightSupX, botNodeY);
+  const strutColor = result.transferBeam?.status === 'FAIL' ? '#EF4444' : '#F59E0B';
+
+  // Side-face horizontal skin bars (Cl. 6.9.3.5)
+  const skinSpacingM = Math.max(0.15, (inputs.transferWebSpacingMm ?? 200) / 1000);
+  const skinCount = Math.min(12, Math.max(2, Math.floor((h - 0.35) / skinSpacingM)));
+  const skinYs = Array.from({ length: skinCount }, (_, i) => {
+    const frac = (i + 1) / (skinCount + 1);
+    return -h / 2 + 0.15 + frac * (h - 0.3);
+  });
+  const skinZ = Math.max(0.05, b / 2 - (inputs.coverMm + inputs.linkDia) / 1000);
+
+  return (
+    <group>
+      {/* Upper Discontinued Transferred Column Stub */}
+      <mesh position={[ptX, h / 2 + 0.75, 0]}>
+        <boxGeometry args={[cx, 1.5, cy]} />
+        <meshStandardMaterial color="#64748B" transparent opacity={0.5} roughness={0.55} />
+      </mesh>
+      {/* Upper Column Vertical Starter Bars Extending into Transfer Beam */}
+      {[-0.35, 0.35].map((fx, ix) =>
+        [-0.35, 0.35].map((fz, iz) => (
+          <mesh
+            key={`starter-${ix}-${iz}`}
+            position={[ptX + fx * cx, h / 2 + 0.25, fz * cy]}
+          >
+            <cylinderGeometry args={[0.018, 0.018, 1.6, 8]} />
+            <meshStandardMaterial color="#F43F5E" metalness={0.6} roughness={0.3} />
+          </mesh>
+        ))
+      )}
+      {/* Lower Supporting Podium Columns */}
+      {[-L / 2, L / 2].map((sx, idx) => (
+        <mesh key={`pod-col-${idx}`} position={[sx, -h / 2 - 0.85, 0]}>
+          <boxGeometry args={[ws, 1.7, Math.max(b, 0.8)]} />
+          <meshStandardMaterial color="#475569" transparent opacity={0.65} roughness={0.65} />
+        </mesh>
+      ))}
+      {/* 3D STM Inclined Compression Struts (Cl. 6.9) */}
+      {[leftStrut, rightStrut].map((st, idx) => (
+        <mesh key={`stm-strut-${idx}`} position={st.pos} rotation={[0, 0, st.angle]}>
+          <cylinderGeometry args={[Math.min(0.14, b * 0.2), Math.min(0.18, b * 0.25), st.len, 12]} />
+          <meshStandardMaterial
+            color={strutColor}
+            transparent
+            opacity={0.42}
+            emissive={strutColor}
+            emissiveIntensity={0.25}
+            depthWrite={false}
+          />
+        </mesh>
+      ))}
+      {/* 3D STM Bottom Tension Tie Indicator */}
+      <mesh position={[0, botNodeY, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.04, 0.04, rightSupX - leftSupX, 10]} />
+        <meshStandardMaterial color="#38BDF8" emissive="#0284C7" emissiveIntensity={0.35} />
+      </mesh>
+      {/* Side-Face Orthogonal Web Skin Bars (Cl. 6.9.3.5) */}
+      {skinYs.map((sy, idx) => (
+        <group key={`skin-${idx}`}>
+          <mesh position={[0, sy, skinZ]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.01, 0.01, L - 0.12, 6]} />
+            <meshStandardMaterial color="#FBBF24" metalness={0.5} roughness={0.35} />
+          </mesh>
+          <mesh position={[0, sy, -skinZ]} rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.01, 0.01, L - 0.12, 6]} />
+            <meshStandardMaterial color="#FBBF24" metalness={0.5} roughness={0.35} />
+          </mesh>
+        </group>
+      ))}
+    </group>
   );
 }

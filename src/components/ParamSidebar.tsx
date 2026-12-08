@@ -391,6 +391,121 @@ export function ParamSidebar({
           </div>
         </div>
 
+        {/* Transfer Beam Mode Toggle (HK BD CoP Cl. 5.5 & Apr 2024 Cl. 6.9 STM) */}
+        <div className="rounded-lg border border-amber-500/40 bg-amber-950/20 p-2.5 space-y-2.5">
+          <label className="flex items-center justify-between gap-2 cursor-pointer">
+            <div>
+              <div className="text-[11px] font-bold text-amber-300">
+                轉換梁模式 Transfer Beam (Cl. 5.5 &amp; Cl. 6.9 STM)
+              </div>
+              <div className="text-[10px] text-slate-400">
+                啟用深轉換梁壓拉桿、短剪跨增強與 0.25% 腹板腰筋檢核
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              checked={Boolean(inputs.isTransferBeam)}
+              onChange={(e) => {
+                const enabled = e.target.checked;
+                onChange('isTransferBeam', enabled);
+                if (enabled) {
+                  if (inputs.depthMm < 1200) onChange('depthMm', 2000);
+                  if (inputs.widthMm < 600) onChange('widthMm', 800);
+                  if (inputs.pointLoadGk < 500) onChange('pointLoadGk', 2500);
+                  if (inputs.pointLoadQk < 200) onChange('pointLoadQk', 800);
+                }
+              }}
+              className="accent-amber-500 h-4 w-4 shrink-0"
+            />
+          </label>
+
+          {inputs.isTransferBeam && (
+            <div className="space-y-2.5 pt-2 border-t border-amber-500/25">
+              <NumericParamField
+                label="上層轉換柱寬 Upper Col cx"
+                value={inputs.transferColWidthMm ?? 900}
+                min={250}
+                max={2500}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('transferColWidthMm', v)}
+              />
+              <NumericParamField
+                label="上層轉換柱深 Upper Col cy"
+                value={inputs.transferColDepthMm ?? 900}
+                min={250}
+                max={2000}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('transferColDepthMm', v)}
+              />
+              <NumericParamField
+                label="支座柱寬 Support ws"
+                value={inputs.supportColWidthMm ?? 1000}
+                min={300}
+                max={2500}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('supportColWidthMm', v)}
+              />
+              <label className="block space-y-1 text-xs">
+                <span className="text-[11px] text-slate-400">腹板正交腰筋直徑 Web Steel Dia (Cl. 6.9.3.5)</span>
+                <select
+                  value={inputs.transferWebBarDia ?? 20}
+                  onChange={(e) => onChange('transferWebBarDia', Number(e.target.value) as HkBarDia)}
+                  className="w-full rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-slate-100 font-mono text-xs"
+                >
+                  {HKCP_BAR_SIZES.filter((d) => d >= 10 && d <= 32).map((d) => (
+                    <option key={d} value={d}>
+                      T{d} (2 Faces)
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <NumericParamField
+                label="腹板腰筋間距 Web Spacing s_web"
+                value={inputs.transferWebSpacingMm ?? 200}
+                min={100}
+                max={300}
+                step={25}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('transferWebSpacingMm', v)}
+              />
+              <NumericParamField
+                label="下層層高 Hs (Cl. 5.5(g))"
+                value={inputs.transferStoreyHeightBelowM ?? 5.5}
+                min={2.8}
+                max={12.0}
+                step={0.1}
+                unit="m"
+                onChange={(v) => onChange('transferStoreyHeightBelowM', v)}
+              />
+              {result.transferBeam && (
+                <div className="rounded bg-slate-950/80 border border-slate-800 px-2 py-1.5 text-[10px] font-mono space-y-0.5 text-slate-200">
+                  <div className="flex justify-between">
+                    <span className="text-amber-300">
+                      {result.transferBeam.isDeepBeam ? 'DEEP BEAM STM' : 'FLEXURAL TRANSFER'}
+                    </span>
+                    <span className={result.transferBeam.status === 'FAIL' ? 'text-red-400 font-bold' : result.transferBeam.status === 'WARN' ? 'text-amber-300 font-bold' : 'text-emerald-300 font-bold'}>
+                      {result.transferBeam.status}
+                    </span>
+                  </div>
+                  <div>
+                    θ = {result.transferBeam.thetaLeftDeg.toFixed(1)}° / {result.transferBeam.thetaRightDeg.toFixed(1)}° · σs = {result.transferBeam.sigmaStrutMPa.toFixed(2)}/{result.transferBeam.fceStrutMPa.toFixed(1)} MPa
+                  </div>
+                  <div>
+                    As,tie = {result.transferBeam.As_tie_req_mm2.toFixed(0)} mm² · ρweb = {result.transferBeam.webRhoProvidedPct.toFixed(2)}%
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
         {/* Flange Geometry Controls (T-Beam / L-Beam) */}
         {sectionType !== 'rectangular' && (
           <div className="rounded-lg border border-amber-500/35 bg-amber-950/15 p-2 space-y-2.5">
@@ -625,7 +740,7 @@ export function ParamSidebar({
             label={t.lblWidth}
             value={inputs.widthMm}
             min={150}
-            max={1200}
+            max={inputs.isTransferBeam ? 2000 : 1200}
             step={25}
             unit="mm"
             onChange={(v) => onChange('widthMm', v)}
@@ -634,7 +749,7 @@ export function ParamSidebar({
             label={t.lblDepth}
             value={inputs.depthMm}
             min={250}
-            max={1800}
+            max={inputs.isTransferBeam ? 3500 : 1800}
             step={25}
             unit="mm"
             onChange={(v) => onChange('depthMm', v)}
@@ -816,7 +931,7 @@ export function ParamSidebar({
               label={t.lblMainBarCount}
               value={inputs.mainBarCount}
               min={2}
-              max={16}
+              max={inputs.isTransferBeam ? 24 : 12}
               step={1}
               integerOnly
               unit="bars"
@@ -969,20 +1084,20 @@ export function ParamSidebar({
             )}
           </div>
           <NumericParamField
-            label={t.lblPointGk}
+            label={inputs.isTransferBeam ? '轉換柱恆載 Col Gk' : t.lblPointGk}
             value={inputs.pointLoadGk}
             min={0}
-            max={500}
-            step={1}
+            max={inputs.isTransferBeam ? 15000 : 500}
+            step={inputs.isTransferBeam ? 50 : 1}
             unit="kN"
             onChange={(v) => onChange('pointLoadGk', v)}
           />
           <NumericParamField
-            label={t.lblPointQk}
+            label={inputs.isTransferBeam ? '轉換柱活載 Col Qk' : t.lblPointQk}
             value={inputs.pointLoadQk}
             min={0}
-            max={500}
-            step={1}
+            max={inputs.isTransferBeam ? 6000 : 500}
+            step={inputs.isTransferBeam ? 25 : 1}
             unit="kN"
             onChange={(v) => onChange('pointLoadQk', v)}
           />

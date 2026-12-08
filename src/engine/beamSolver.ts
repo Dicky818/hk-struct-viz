@@ -15,11 +15,13 @@ import type {
   SteelGrade,
   TdlShape,
   TraceableStep,
+  TransferBeamResult,
 } from '../types/structural';
 import { buildBeamFlangeTrace } from './beamFlangeTrace';
 import { createBeamDepthTrace, resolveBeamDepthGeometry } from './beamDepthTrace';
 import { beamUlsDsmStep, buildBeamUlsWorkingGroups, populateBeamUlsExtrema, unifyBeamUlsStations } from './beamLoadTrace';
 import { createBeamConcreteShearTrace, resolveBeamConcreteShear } from './beamShearTrace';
+import { evaluateTransferBeam } from './transferBeamDesign';
 
 const COP_CONCRETE_2013 = {
   codeId: 'BD_CoP_SUC_2013_2020Ed',
@@ -926,6 +928,7 @@ export function designBeamShearHK2013(params: {
   fyv?: number;
   linkPrefix?: 'R' | 'T';
   linkDia?: number;
+  maxLinkSpacingCapMm?: number;
 }): BeamShearDesignOutput {
   const {
     V_kN,
@@ -936,6 +939,7 @@ export function designBeamShearHK2013(params: {
     fyv = 500,
     linkPrefix = fyv <= 250 ? 'R' : 'T',
     linkDia = 10,
+    maxLinkSpacingCapMm,
   } = params;
   const V_max_kN = params.V_max_kN ?? V_kN;
 
@@ -971,7 +975,7 @@ export function designBeamShearHK2013(params: {
   const minLinkRatio = (vr_MPa * bv) / (0.87 * fyv);
   const governingRatio =
     Asv_over_sv && Asv_over_sv > 0 ? Asv_over_sv : minLinkRatio;
-  const maxSpacingCode = Math.min(0.75 * d, 300);
+  const maxSpacingCode = Math.min(0.75 * d, 300, maxLinkSpacingCapMm ?? 300);
   const rawSpacing = governingRatio > 0 ? Asv_2legs / governingRatio : maxSpacingCode;
   const sv_mm = Math.max(75, Math.floor(Math.min(rawSpacing, maxSpacingCode) / 25) * 25);
   const providedLinkRatio = Asv_2legs / sv_mm;
@@ -1710,6 +1714,9 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     fyv,
     linkPrefix,
     linkDia,
+    maxLinkSpacingCapMm: inputs.isTransferBeam
+      ? Math.min(150, 8 * inputs.mainBarDia)
+      : undefined,
   });
 
   // Populate envelope utilization ratios on every station for 3D heatmap
@@ -1892,7 +1899,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       `Actual span/depth L/d = ${deflection.actualRatio.toFixed(2)} exceeds allowable ${deflection.allowableRatio.toFixed(2)} (Cl. 7.3.4 Tables 7.3–7.5).`
     );
   }
-  if ((maxSpanM * 1000) / h < 3.0) {
+  if ((maxSpanM * 1000) / h < 3.0 && !inputs.isTransferBeam) {
     warnings.push(
       `跨深比 L/h = ${((maxSpanM * 1000) / h).toFixed(2)} < 3.0（深梁區間）：建議按 2024 年 4 月修訂新增之 Cl. 6.9 拉壓桿模型覆核。`
     );
@@ -2239,6 +2246,39 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     },
   ];
 
+  // Optional Hong Kong Transfer Beam (Deep Beam / Cl. 6.9 STM + Cl. 6.1.2.5(g) Enhanced Shear)
+  let transferBeam: TransferBeamResult | undefined;
+  let finalOverallStatus = overallStatus;
+  if (inputs.isTransferBeam) {
+    const tbEval = evaluateTransferBeam({
+      inputs,
+      totalLengthM,
+      governingSpanM: maxSpanM,
+      pointLoadPosClampedM,
+      d_mm,
+      effectiveFy: fy,
+      effectiveFyv: fyv,
+      Pd_kN,
+      wd_kNm,
+      maxSagging_kNm,
+      maxShear_kN,
+      reactions_kN: primaryCase.reactions_kN,
+      As_prov_bottom_mm2: saggingFlexure.As_prov_mm2,
+      vc_base_MPa: shear.vc_MPa,
+      v_max_MPa: shear.v_max_MPa,
+      linkSpacing_mm: shear.sv_mm,
+    });
+    transferBeam = tbEval.result;
+    steps.push(...tbEval.steps);
+    warnings.push(...tbEval.warnings);
+    warningsEn.push(...tbEval.warningsEn);
+    if (tbEval.result.status === 'FAIL') {
+      finalOverallStatus = 'FAIL';
+    } else if (tbEval.result.status === 'WARN' && finalOverallStatus === 'PASS') {
+      finalOverallStatus = 'WARN';
+    }
+  }
+
   return {
     spanCount,
     spanLengthsM,
@@ -2285,7 +2325,8 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     hoggingFlexure,
     shear,
     deflection,
-    overallStatus,
+    transferBeam,
+    overallStatus: finalOverallStatus,
     warnings,
     warningsEn,
     steps,
@@ -2455,6 +2496,54 @@ export const HK_BEAM_PRESETS: Record<string, { inputs: BeamInputs }> = {
       redistributionPct: 0,
       loadCases: createDefaultBeamLoadCases(false),
       activeLoadCaseId: 'envelope',
+    },
+  },
+  transferBeam: {
+    inputs: {
+      supportType: 'simply-supported',
+      spanCount: 2,
+      spanM: 6.0,
+      spanMode: 'equal',
+      spanLengthsM: [6.0, 6.0],
+      leftSupport: 'pinned',
+      rightSupport: 'roller',
+      sectionType: 'rectangular',
+      flangeWidthMode: 'manual',
+      flangeWidthMm: 1000,
+      flangeThicknessMm: 200,
+      slabClearDistMm: 2000,
+      widthMm: 1000,
+      depthMm: 2600,
+      coverMm: 50,
+      fcu: 50,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      mainBarDia: 40,
+      compBarDia: 32,
+      linkDia: 16,
+      asProvMode: 'manual',
+      mainBarCount: 12,
+      compBarCount: 6,
+      includeSelfWeight: true,
+      gkExtra: 25.0,
+      qk: 15.0,
+      tdlShape: 'symmetric',
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 3200.0,
+      pointLoadQk: 1000.0,
+      pointLoadPosM: 3.0,
+      axialNk: 0,
+      redistributionPct: 0,
+      loadCases: createDefaultBeamLoadCases(false),
+      activeLoadCaseId: 'envelope',
+      isTransferBeam: true,
+      transferColWidthMm: 900,
+      transferColDepthMm: 900,
+      supportColWidthMm: 1000,
+      transferWebBarDia: 20,
+      transferWebSpacingMm: 200,
+      transferStoreyHeightBelowM: 5.5,
     },
   },
 };

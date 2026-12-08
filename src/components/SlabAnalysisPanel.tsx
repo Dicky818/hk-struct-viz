@@ -303,6 +303,51 @@ function SlabPlanMap({
             </>
           )}
 
+          {/* Transfer Plate 3D STM Plan Projection (Upper Col -> 4 Lower Podium Columns) */}
+          {inputs.slabType === 'transfer-slab' && result.transferSlab && (
+            <>
+              {[
+                [x0 + 14, y0 + 14],
+                [x0 + rw - 14, y0 + 14],
+                [x0 + 14, y0 + rh - 14],
+                [x0 + rw - 14, y0 + rh - 14],
+              ].map(([lxPos, lyPos], idx) => (
+                <g key={`tp-plan-col-${idx}`}>
+                  <line
+                    x1={W / 2}
+                    y1={H / 2}
+                    x2={lxPos}
+                    y2={lyPos}
+                    stroke="#F59E0B"
+                    strokeWidth={2.5}
+                    strokeDasharray="5 3"
+                  />
+                  <rect
+                    x={lxPos - 11}
+                    y={lyPos - 11}
+                    width={22}
+                    height={22}
+                    fill="#334155"
+                    stroke="#38BDF8"
+                    strokeWidth={1.5}
+                  />
+                </g>
+              ))}
+              <rect
+                x={W / 2 - 14}
+                y={H / 2 - 14}
+                width={28}
+                height={28}
+                fill="rgba(244,63,94,0.35)"
+                stroke="#F43F5E"
+                strokeWidth={2}
+              />
+              <text x={W / 2} y={H / 2 + 28} textAnchor="middle" fontSize={9.5} fill="#FDE68A" fontWeight="bold">
+                Upper Col ({result.transferSlab.N_up_ULS_kN.toFixed(0)} kN) → 4 Lower Cols (θ={result.transferSlab.thetaDeg.toFixed(1)}°)
+              </text>
+            </>
+          )}
+
           {/* Dimensions */}
           <text x={W / 2} y={y0 - 6} textAnchor="middle" fontSize={10} fill="#94A3B8" fontFamily="monospace">
             Lx = {inputs.lxM.toFixed(2)} m (max={maxDim.toFixed(1)}m)
@@ -390,6 +435,25 @@ function SlabPlanMap({
               <div>Max V = {result.maxShearKNPerM.toFixed(2)} kN/m</div>
               <div>
                 Eq. 6.35 Shear v = {result.slabShearStressMPa.toFixed(2)} / vc = {result.slabVcMPa.toFixed(2)} MPa
+              </div>
+            </div>
+          )}
+          {inputs.slabType === 'transfer-slab' && result.transferSlab && (
+            <div className="space-y-1 font-mono text-[11px] text-slate-300">
+              <div className="text-amber-300 font-semibold">
+                N_up,ULS = {result.transferSlab.N_up_ULS_kN.toFixed(0)} kN · V_low = {result.transferSlab.V_lower_ULS_kN.toFixed(0)} kN
+              </div>
+              <div>
+                Upper Punch v₀/v₁ = {result.transferSlab.upperPunching.v0FaceMPa.toFixed(2)} / {result.transferSlab.upperPunching.v1MPa.toFixed(2)} MPa (vc={result.transferSlab.upperPunching.vcMPa.toFixed(2)})
+              </div>
+              <div>
+                Lower Punch v₀/v₁ = {result.transferSlab.lowerPunching.v0FaceMPa.toFixed(2)} / {result.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa (vc={result.transferSlab.lowerPunching.vcMPa.toFixed(2)})
+              </div>
+              <div className="text-sky-300">
+                Cl. 6.9 STM: θ={result.transferSlab.thetaDeg.toFixed(1)}° · σs={result.transferSlab.sigmaStrutMPa.toFixed(2)}/{result.transferSlab.fceStrutMPa.toFixed(1)} MPa · As,tie={result.transferSlab.AsTieReqMm2PerM.toFixed(0)} mm²/m
+              </div>
+              <div>
+                Bearing Up/Low = {result.transferSlab.sigmaBearUpperMPa.toFixed(2)} / {result.transferSlab.sigmaBearLowerMPa.toFixed(2)} ≤ {result.transferSlab.fcbBeddedMPa.toFixed(1)} MPa
               </div>
             </div>
           )}

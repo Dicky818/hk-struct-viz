@@ -443,6 +443,7 @@ function SlabScene({
   const coverM = inputs.coverMm / 1000;
 
   const isColSupported = inputs.slabType === 'flat-slab' || inputs.slabType === 'waffle';
+  const isTransferSlab = inputs.slabType === 'transfer-slab';
   const cxM = inputs.colWidthXmm / 1000;
   const cyM = inputs.colWidthYmm / 1000;
 
@@ -516,7 +517,7 @@ function SlabScene({
         )}
 
         {/* Edge Support Beams for One-Way / Two-Way */}
-        {!isColSupported && (
+        {!isColSupported && !isTransferSlab && (
           <group>
             {/* Left edge support beam */}
             <mesh position={[-lx / 2, -hM / 2 - 0.14, 0]}>
@@ -678,6 +679,15 @@ function SlabScene({
         {/* Downward UDL Load Arrows */}
         {showLoadArrows && <AreaLoadArrows lx={lx} ly={ly} yTop={hM / 2} />}
 
+        {/* Transfer Plate 3D Upper Transferred Column, 4 Lower Podium Columns & 3D STM Struts */}
+        {isTransferSlab && result.transferSlab && (
+          <TransferPlate3DOverlay
+            inputs={inputs}
+            result={result}
+            showPunchingCones={showPunchingCones}
+          />
+        )}
+
         {/* Synchronized Hover Section Cutting Plane (#38BDF8) */}
         {hoverPosX !== null && (
           <mesh position={[-lx / 2 + hoverPosX, 0, 0]}>
@@ -764,6 +774,11 @@ export function SlabViewport3D({
             {((result.punching.perimeters[1]?.vOverVc ?? 0) * 100).toFixed(0)}%
           </span>
         )}
+        {result.transferSlab && (
+          <span className="rounded bg-amber-950/90 border border-amber-500/60 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">
+            3D STM θ={result.transferSlab.thetaDeg.toFixed(1)}° · {result.transferSlab.barLayers}L Rebar
+          </span>
+        )}
       </div>
 
       {/* Bottom Legend */}
@@ -787,6 +802,12 @@ export function SlabViewport3D({
               {isEn ? '1.5d Cone / Links' : '1.5d 沖切區／箍筋'}
             </span>
           )}
+          {result.transferSlab && (
+            <span className="inline-flex items-center gap-1">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+              {isEn ? 'Cl. 6.9 3D Compression Struts' : 'Cl. 6.9 三維斜壓桿'}
+            </span>
+          )}
           {inputs.hasOpening && (
             <span className="inline-flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
@@ -799,5 +820,135 @@ export function SlabViewport3D({
         </span>
       </div>
     </div>
+  );
+}
+
+function TransferPlate3DOverlay({
+  inputs,
+  result,
+  showPunchingCones,
+}: {
+  inputs: SlabInputs;
+  result: SlabAnalysisResult;
+  showPunchingCones: boolean;
+}) {
+  const tp = result.transferSlab;
+  if (!tp) return null;
+
+  const lx = inputs.lxM;
+  const ly = inputs.lyM;
+  const hM = inputs.thicknessMm / 1000;
+  const cxUp = Math.max(0.3, (inputs.transferUpperColXmm ?? 900) / 1000);
+  const cyUp = Math.max(0.3, (inputs.transferUpperColYmm ?? 900) / 1000);
+  const cxLow = Math.max(0.4, inputs.colWidthXmm / 1000);
+  const cyLow = Math.max(0.4, inputs.colWidthYmm / 1000);
+  const eccX = Math.max(-0.35 * lx, Math.min(0.35 * lx, (inputs.transferEccXmm ?? 0) / 1000));
+  const eccZ = Math.max(-0.35 * ly, Math.min(0.35 * ly, (inputs.transferEccYmm ?? 0) / 1000));
+
+  const lowerCorners: [number, number][] = [
+    [-lx / 2 + cxLow / 2, -ly / 2 + cyLow / 2],
+    [lx / 2 - cxLow / 2, -ly / 2 + cyLow / 2],
+    [-lx / 2 + cxLow / 2, ly / 2 - cyLow / 2],
+    [lx / 2 - cxLow / 2, ly / 2 - cyLow / 2],
+  ];
+
+  const topNode = new THREE.Vector3(eccX, hM / 2 - Math.min(0.25, hM * 0.12), eccZ);
+  const strutColor = tp.strutUtilRatio > 1 ? '#EF4444' : '#F59E0B';
+  const upPunchColor =
+    tp.upperPunching.status === 'FAIL'
+      ? '#EF4444'
+      : tp.upperPunching.status === 'WARN'
+      ? '#F59E0B'
+      : '#10B981';
+  const lowPunchColor =
+    tp.lowerPunching.status === 'FAIL'
+      ? '#EF4444'
+      : tp.lowerPunching.status === 'WARN'
+      ? '#F59E0B'
+      : '#38BDF8';
+
+  const dAvgM = tp.dAvgMm / 1000;
+
+  return (
+    <group>
+      {/* Upper Discontinued Tower Column Standing ON TOP of Transfer Plate */}
+      <mesh position={[eccX, hM / 2 + 1.1, eccZ]}>
+        <boxGeometry args={[cxUp, 2.2, cyUp]} />
+        <meshStandardMaterial color="#64748B" roughness={0.55} />
+        <Edges color="#F59E0B" threshold={15} />
+      </mesh>
+      {/* Heavy Gravity Arrow on Upper Transferred Column */}
+      <group position={[eccX, hM / 2 + 2.65, eccZ]}>
+        <mesh>
+          <cylinderGeometry args={[0.07, 0.07, 0.75, 10]} />
+          <meshStandardMaterial color="#F43F5E" emissive="#BE123C" emissiveIntensity={0.3} />
+        </mesh>
+        <mesh position={[0, -0.45, 0]} rotation={[Math.PI, 0, 0]}>
+          <coneGeometry args={[0.18, 0.35, 12]} />
+          <meshStandardMaterial color="#F43F5E" emissive="#BE123C" emissiveIntensity={0.3} />
+        </mesh>
+      </group>
+
+      {/* 4 Lower Supporting Podium Columns Under Panel Corners */}
+      {lowerCorners.map(([cx, cz], idx) => {
+        const botNode = new THREE.Vector3(cx, -hM / 2 + Math.min(0.25, hM * 0.12), cz);
+        const dir = new THREE.Vector3().subVectors(botNode, topNode);
+        const len = dir.length();
+        const mid = new THREE.Vector3().addVectors(topNode, botNode).multiplyScalar(0.5);
+        const quat = new THREE.Quaternion().setFromUnitVectors(
+          new THREE.Vector3(0, 1, 0),
+          dir.clone().normalize()
+        );
+        return (
+          <group key={`tp-lower-${idx}`}>
+            <mesh position={[cx, -hM / 2 - 1.15, cz]}>
+              <boxGeometry args={[cxLow, 2.3, cyLow]} />
+              <meshStandardMaterial color="#475569" roughness={0.6} />
+              <Edges color="#94A3B8" threshold={15} />
+            </mesh>
+            {/* 3D Inclined Compression Strut from Upper Column to Lower Support */}
+            <mesh position={[mid.x, mid.y, mid.z]} quaternion={quat}>
+              <cylinderGeometry args={[0.16, 0.24, len, 10]} />
+              <meshStandardMaterial
+                color={strutColor}
+                transparent
+                opacity={0.38}
+                emissive={strutColor}
+                emissiveIntensity={0.2}
+                depthWrite={false}
+              />
+            </mesh>
+          </group>
+        );
+      })}
+
+      {/* Dual Punching Shear 1.5d Critical Perimeters (Upper Column & Governing Lower Corner) */}
+      {showPunchingCones && (
+        <>
+          <mesh position={[eccX, 0.02, eccZ]}>
+            <boxGeometry
+              args={[
+                Math.min(lx, cxUp + 3 * dAvgM),
+                hM + 0.04,
+                Math.min(ly, cyUp + 3 * dAvgM),
+              ]}
+            />
+            <meshStandardMaterial color={upPunchColor} transparent opacity={0.14} depthWrite={false} />
+            <Edges color={upPunchColor} threshold={15} />
+          </mesh>
+          <mesh position={[lowerCorners[0][0], -0.02, lowerCorners[0][1]]}>
+            <boxGeometry
+              args={[
+                Math.min(lx * 0.65, cxLow + 1.5 * dAvgM),
+                hM + 0.04,
+                Math.min(ly * 0.65, cyLow + 1.5 * dAvgM),
+              ]}
+            />
+            <meshStandardMaterial color={lowPunchColor} transparent opacity={0.12} depthWrite={false} />
+            <Edges color={lowPunchColor} threshold={15} />
+          </mesh>
+        </>
+      )}
+    </group>
   );
 }

@@ -27,6 +27,7 @@ const SLAB_TYPES: { id: SlabType; zh: string; en: string }[] = [
   { id: 'two-way', zh: '雙向板', en: 'Two-Way' },
   { id: 'flat-slab', zh: '無梁樓蓋', en: 'Flat Slab' },
   { id: 'waffle', zh: '井字／密肋', en: 'Waffle' },
+  { id: 'transfer-slab', zh: '轉換板 Transfer Plate', en: 'Transfer Plate' },
 ];
 
 const TWO_WAY_CASES: { id: TwoWayCaseId; zh: string; en: string }[] = [
@@ -48,6 +49,7 @@ export function SlabParamSidebar({
 }: SlabParamSidebarProps) {
   const isEn = lang === 'en';
   const showColControls = inputs.slabType === 'flat-slab' || inputs.slabType === 'waffle';
+  const isTransferSlab = inputs.slabType === 'transfer-slab';
 
   return (
     <aside className="h-full overflow-y-auto bg-slate-900/75 border-r border-slate-800 p-3 space-y-4">
@@ -95,10 +97,26 @@ export function SlabParamSidebar({
             <button
               key={st.id}
               type="button"
-              onClick={() => onChange('slabType', st.id)}
+              onClick={() => {
+                onChange('slabType', st.id);
+                if (st.id === 'transfer-slab' && inputs.thicknessMm < 1000) {
+                  onChange('thicknessMm', 2200);
+                  onChange('coverMm', 50);
+                  onChange('fcu', 50);
+                  onChange('barDiaX', 32);
+                  onChange('barDiaY', 32);
+                  onChange('topBarDia', 32);
+                  onChange('colWidthXmm', 1200);
+                  onChange('colWidthYmm', 1200);
+                }
+              }}
               className={`rounded-md px-2 py-1.5 text-xs font-semibold border transition-colors ${
+                st.id === 'transfer-slab' ? 'col-span-2' : ''
+              } ${
                 inputs.slabType === st.id
-                  ? 'bg-sky-600 border-sky-400 text-white'
+                  ? st.id === 'transfer-slab'
+                    ? 'bg-amber-600 border-amber-400 text-white'
+                    : 'bg-sky-600 border-sky-400 text-white'
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -199,11 +217,23 @@ export function SlabParamSidebar({
           onChange={(v) => onChange('lyM', v)}
         />
         <NumericParamField
-          label={inputs.slabType === 'waffle' ? (isEn ? 'Overall Depth h' : '井字板總深 h') : (isEn ? 'Slab Thickness h' : '樓板厚度 h')}
+          label={
+            isTransferSlab
+              ? isEn
+                ? 'Transfer Plate Depth h'
+                : '轉換板厚度 h (1000–3500)'
+              : inputs.slabType === 'waffle'
+              ? isEn
+                ? 'Overall Depth h'
+                : '井字板總深 h'
+              : isEn
+              ? 'Slab Thickness h'
+              : '樓板厚度 h'
+          }
           value={inputs.thicknessMm}
-          min={100}
-          max={800}
-          step={5}
+          min={isTransferSlab ? 600 : 100}
+          max={isTransferSlab ? 4000 : 800}
+          step={isTransferSlab ? 50 : 5}
           unit="mm"
           integerOnly
           onChange={(v) => onChange('thicknessMm', v)}
@@ -212,13 +242,120 @@ export function SlabParamSidebar({
           label={isEn ? 'Nominal Cover c' : '名義保護層 c'}
           value={inputs.coverMm}
           min={15}
-          max={60}
+          max={isTransferSlab ? 75 : 60}
           step={5}
           unit="mm"
           integerOnly
           onChange={(v) => onChange('coverMm', v)}
         />
       </section>
+
+      {/* 2B. Transfer Slab / Transfer Plate Parameters (Cl. 5.5, Cl. 6.1.5.7 & Apr 2024 Cl. 6.9) */}
+      {isTransferSlab && (
+        <section className="space-y-2.5 pt-2 border-t border-slate-800">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400">
+            <ShieldAlert className="h-3.5 w-3.5" />
+            {isEn ? 'Transfer Plate & 3D STM (Cl. 5.5 / 6.9)' : '轉換柱荷載、支承與三維壓拉桿 (Cl. 5.5 / 6.9)'}
+          </div>
+          <div className="rounded-lg border border-amber-500/35 bg-amber-950/15 p-2.5 space-y-2.5">
+            <NumericParamField
+              label={isEn ? 'Upper Col Gk' : '上層轉換柱恆載 Gk,up'}
+              value={inputs.transferUpperLoadGkKN ?? 6500}
+              min={0}
+              max={25000}
+              step={100}
+              unit="kN"
+              integerOnly
+              onChange={(v) => onChange('transferUpperLoadGkKN', v)}
+            />
+            <NumericParamField
+              label={isEn ? 'Upper Col Qk' : '上層轉換柱活載 Qk,up'}
+              value={inputs.transferUpperLoadQkKN ?? 1800}
+              min={0}
+              max={10000}
+              step={50}
+              unit="kN"
+              integerOnly
+              onChange={(v) => onChange('transferUpperLoadQkKN', v)}
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <NumericParamField
+                label="上柱 cx,up"
+                value={inputs.transferUpperColXmm ?? 900}
+                min={300}
+                max={2400}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('transferUpperColXmm', v)}
+              />
+              <NumericParamField
+                label="上柱 cy,up"
+                value={inputs.transferUpperColYmm ?? 900}
+                min={300}
+                max={2400}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('transferUpperColYmm', v)}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <NumericParamField
+                label="下柱 cx,low"
+                value={inputs.colWidthXmm}
+                min={400}
+                max={2500}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('colWidthXmm', v)}
+              />
+              <NumericParamField
+                label="下柱 cy,low"
+                value={inputs.colWidthYmm}
+                min={400}
+                max={2500}
+                step={50}
+                unit="mm"
+                integerOnly
+                onChange={(v) => onChange('colWidthYmm', v)}
+              />
+            </div>
+            <NumericParamField
+              label="水平傳力偏距 STM ah"
+              value={inputs.transferStrutOffsetMm ?? 3000}
+              min={500}
+              max={6000}
+              step={100}
+              unit="mm"
+              integerOnly
+              onChange={(v) => onChange('transferStrutOffsetMm', v)}
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <NumericParamField
+                label="配筋層數 Layers"
+                value={inputs.transferBarLayers ?? 2}
+                min={1}
+                max={5}
+                step={1}
+                unit="層"
+                integerOnly
+                onChange={(v) => onChange('transferBarLayers', v)}
+              />
+              <NumericParamField
+                label="下層層高 Hs"
+                value={inputs.transferStoreyHeightBelowM ?? 6.0}
+                min={2.8}
+                max={12.0}
+                step={0.1}
+                unit="m"
+                onChange={(v) => onChange('transferStoreyHeightBelowM', v)}
+              />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 3. Waffle / Ribbed Geometry (Cl. 6.1.4) */}
       {inputs.slabType === 'waffle' && (

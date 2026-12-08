@@ -6,7 +6,7 @@ import type {
   TraceableResultLike,
 } from './structural';
 
-export type SlabType = 'one-way' | 'two-way' | 'flat-slab' | 'waffle';
+export type SlabType = 'one-way' | 'two-way' | 'flat-slab' | 'waffle' | 'transfer-slab';
 
 export type OneWaySupportType = 'simply-supported' | 'cantilever' | 'continuous';
 
@@ -92,6 +92,17 @@ export interface SlabInputs {
 
   /** User confirmation only; solver does not model curtailment / anchorage geometry. */
   slabShearAnchorageConfirmed?: boolean;
+
+  // Transfer Slab / Transfer Plate specific (HK BD CoP 2013 Cl. 5.5, Cl. 6.1.5.7, Apr 2024 Cl. 6.9)
+  transferUpperLoadGkKN?: number;       // Upper discontinued tower column/wall permanent load Gk (kN)
+  transferUpperLoadQkKN?: number;       // Upper discontinued tower column/wall imposed load Qk (kN)
+  transferUpperColXmm?: number;         // Upper transferred column width X (mm)
+  transferUpperColYmm?: number;         // Upper transferred column depth Y (mm)
+  transferEccXmm?: number;              // Upper column offset from panel centre along X (mm)
+  transferEccYmm?: number;              // Upper column offset from panel centre along Y (mm)
+  transferStrutOffsetMm?: number;       // Clear horizontal transfer offset a_h to supporting column (mm)
+  transferBarLayers?: number;           // Number of heavy main bar layers top & bottom (1..5)
+  transferStoreyHeightBelowM?: number;  // Storey height Hs below transfer plate for Cl. 5.5(g) Hs/700
 
   // Serviceability Crack Limit
   crackLimitMm: 0.3 | 0.2 | 0.1;
@@ -260,6 +271,81 @@ export interface FlatSlabStripSummary {
   edgeMtOk?: boolean;
 }
 
+export interface TransferPlatePunchingZone {
+  zoneLabel: string;
+  zoneLabelEn: string;
+  colWidthXmm: number;
+  colWidthYmm: number;
+  Vt_kN: number;
+  betaFactor: number;
+  Veff_kN: number;
+  u0Mm: number;
+  v0FaceMPa: number;
+  vMaxLimitMPa: number;
+  u1Mm: number;
+  v1MPa: number;
+  vcMPa: number;
+  vcWithLinksMPa: number;
+  v1OverVc: number;
+  linksRequired: boolean;
+  sumAsvReqMm2: number;
+  status: 'PASS' | 'WARN' | 'FAIL';
+}
+
+export interface TransferSlabResult {
+  applicable: boolean;
+  barLayers: number;
+  layerPitchMm: number;
+  dxMultiMm: number;
+  dyMultiMm: number;
+  dAvgMm: number;
+  // Gravity & Transferred Loads
+  plateSelfWeightKPa: number;
+  wUlsKPa: number;
+  N_up_Gk_kN: number;
+  N_up_Qk_kN: number;
+  N_up_ULS_kN: number;
+  V_lower_ULS_kN: number;
+  // Flexural Moment Decomposition
+  M0x_udl_kNm: number;
+  M0x_col_kNm: number;
+  M0y_udl_kNm: number;
+  M0y_col_kNm: number;
+  alphaLoadShareX: number;
+  alphaLoadShareY: number;
+  // Dual Punching Shear (Upper Transferred Column DOWN & Lower Supporting Column UP)
+  upperPunching: TransferPlatePunchingZone;
+  lowerPunching: TransferPlatePunchingZone;
+  governingPunchingZone: 'upper' | 'lower';
+  // Cl. 6.9 3D Strut-and-Tie Model (Apr 2024 Amendment)
+  ahOffsetMm: number;
+  zStmMm: number;
+  thetaDeg: number;
+  thetaWithin25To60: boolean;
+  strutForceTotalKN: number;
+  strutForcePerLegKN: number;
+  strutWidthMm: number;
+  sigmaStrutMPa: number;
+  fceStrutMPa: number;                  // Eq. 6.74: 0.32 * m * fcu
+  strutUtilRatio: number;
+  sigmaBearUpperMPa: number;
+  sigmaBearLowerMPa: number;
+  fcbBeddedMPa: number;                 // Eq. 6.79: 0.40 * m * fcu
+  fceNodeCCCMPa: number;                // Eq. 6.75: 0.45 * m * fcu
+  fceNodeCTTMPa: number;                // Eq. 6.77: 0.32 * m * fcu
+  tieForcePerM_kN: number;
+  AsTieReqMm2PerM: number;              // Eq. 6.81: T_tie / (0.87 * fy)
+  AsProvBottomMm2PerM: number;
+  tieUtilRatio: number;
+  // Cl. 6.9.3.5 Orthogonal Minimum Steel & Cl. 7.2.4 Mass Concrete Thermal Cracking
+  rhoProvidedBothFacesPct: number;
+  rhoStmMinPct: number;                 // 0.25% (Cl. 6.9.3.5)
+  stmMinSteelOk: boolean;
+  isMassConcrete: boolean;              // h >= 1000 mm -> Cl. 7.2.4 early thermal cracking advisory
+  lateralDriftLimitMm: number;          // Hs / 700 per Cl. 5.5(g)
+  status: 'PASS' | 'WARN' | 'FAIL';
+}
+
 /** Area loading and dimensional conversion; not a whole-panel or per-rib action. */
 export interface SlabLoadState {
   selfWeightKPa: number;
@@ -338,6 +424,7 @@ export interface SlabAnalysisResult extends TraceableResultLike {
   // Specialized modules
   twoWay?: TwoWaySummary;
   flatSlab?: FlatSlabStripSummary;
+  transferSlab?: TransferSlabResult;
   punching: PunchingCheckResult;
   waffle: WaffleCheckResult;
   deflection: SlabDeflectionResult;

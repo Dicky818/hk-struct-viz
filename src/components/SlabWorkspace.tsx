@@ -138,6 +138,39 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
             </div>
           </div>
 
+          {slabResult.transferSlab && (
+            <div
+              data-testid="transfer-slab-banner"
+              className="rounded-lg border border-amber-500/40 bg-amber-950/20 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 font-mono font-bold text-amber-200">
+                  TRANSFER PLATE · {slabResult.transferSlab.barLayers}L · Cl. 5.5 &amp; 6.9
+                </span>
+                <span className="font-mono text-slate-200">
+                  上柱沖切 v₁={slabResult.transferSlab.upperPunching.v1MPa.toFixed(2)} / 下柱 v₁={slabResult.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa
+                </span>
+                <span className="font-mono text-slate-300">
+                  3D STM θ={slabResult.transferSlab.thetaDeg.toFixed(1)}° · σs={slabResult.transferSlab.sigmaStrutMPa.toFixed(2)}/{slabResult.transferSlab.fceStrutMPa.toFixed(1)} MPa
+                </span>
+                <span className="font-mono text-slate-400">
+                  Cl. 5.5(g) Δ≤{slabResult.transferSlab.lateralDriftLimitMm.toFixed(1)} mm
+                </span>
+              </div>
+              <span
+                className={`font-mono font-bold px-2 py-0.5 rounded border ${
+                  slabResult.transferSlab.status === 'FAIL'
+                    ? 'border-red-500/50 bg-red-950/60 text-red-300'
+                    : slabResult.transferSlab.status === 'WARN'
+                    ? 'border-amber-500/50 bg-amber-950/60 text-amber-300'
+                    : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300'
+                }`}
+              >
+                TP {slabResult.transferSlab.status}
+              </span>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1">
               {viewModes.map((m) => {

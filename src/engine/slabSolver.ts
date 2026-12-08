@@ -21,6 +21,7 @@ import {
 } from './slabTables';
 import type { TraceableStep } from '../types/structural';
 import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';
+import { evaluateTransferSlab } from './transferSlabDesign';
 import type {
   FlatSlabStripSummary,
   PunchingCheckResult,
@@ -721,6 +722,234 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   const alphaMin = calcHkAlphaMin(inputs.fcu, fy);
   const rhoBasePct = fy === 250 ? 0.24 : 0.13;
   const rhoMinPct = rhoBasePct * alphaMin;
+
+  // ------------------------------------------------------------
+  // BRANCH 0: TRANSFER SLAB / TRANSFER PLATE (HK BD CoP Cl. 5.5, Cl. 6.1.5.7 & Apr 2024 Cl. 6.9)
+  // ------------------------------------------------------------
+  if (inputs.slabType === 'transfer-slab') {
+    const tpEval = evaluateTransferSlab(inputs);
+    const tp = tpEval.transferSlab;
+    const tpStrips = tpEval.strips;
+    const tpGovStrip = tpStrips.reduce((best, cur) => (cur.utilRatio > best.utilRatio ? cur : best), tpStrips[0]);
+    const tpMaxMoment = Math.max(...tpStrips.map((s) => s.momentKNmPerM));
+    const tpMaxShear = tp.V_lower_ULS_kN / Math.max(2 * (inputs.colWidthXmm + inputs.colWidthYmm) / 1000, 1);
+
+    // SLS Deflection (Table 7.3-7.5 using multi-layer effective depth)
+    const tpGovSpanM = Math.max(lx, ly);
+    const tpDeflD = tp.dxMultiMm;
+    const tpActualSpanOverD = (tpGovSpanM * 1000) / Math.max(1, tpDeflD);
+    const tpBasicRatio = lookupTable73BasicRatio('continuous', 1.0);
+    const tpLongSpanFactor = tpGovSpanM > 10.0 ? 10.0 / tpGovSpanM : 1.0;
+    const tpSagStrip = tpStrips.find((s) => s.id === 'tp-sag-x') ?? tpGovStrip;
+    const tpServiceStressFs = Math.min(
+      (2 / 3) * fy,
+      ((2 / 3) * fy * Math.max(tpSagStrip.AsReqMm2PerM, 1)) / Math.max(tpSagStrip.AsProvMm2PerM, 1)
+    );
+    const tpTensionMod = calcTable74TensionFactor(tpSagStrip.momentKNmPerM, 1000, tpDeflD, tpServiceStressFs);
+    const tpCompMod = calcTable75CompFactor(0, 1000, tpDeflD);
+    const tpAllowSpanOverD = tpBasicRatio * tpLongSpanFactor * tpTensionMod * tpCompMod;
+    const tpDeflUtil = tpActualSpanOverD / Math.max(0.1, tpAllowSpanOverD);
+    const tpLimitL250Mm = (tpGovSpanM * 1000) / 250;
+    const tpEstDeflMm = tpLimitL250Mm * tpDeflUtil * 0.72;
+    const tpDeflStatus: SlabDeflectionResult['status'] =
+      tpDeflUtil > 1.0 ? 'FAIL' : tpDeflUtil > 0.9 ? 'WARN' : 'PASS';
+
+    const tpDeflection: SlabDeflectionResult = {
+      governingSpanM: tpGovSpanM,
+      governingSpanLabel: 'Transfer Plate Span max(Lx, Ly)',
+      dEffMm: tpDeflD,
+      actualSpanOverD: tpActualSpanOverD,
+      basicRatioTable73: tpBasicRatio,
+      longSpanFactor: tpLongSpanFactor,
+      flatSlabDropFactor: 1.0,
+      tensionModTable74: tpTensionMod,
+      compModTable75: tpCompMod,
+      serviceStressFsMPa: tpServiceStressFs,
+      allowableSpanOverD: tpAllowSpanOverD,
+      utilRatio: tpDeflUtil,
+      estDeflectionMm: tpEstDeflMm,
+      limitL250Mm: tpLimitL250Mm,
+      status: tpDeflStatus,
+    };
+
+    // SLS Crack Width (Cl. 7.2.3 Eq. 7.1 & Cl. 9.3.1.1(b) HK Max Spacing)
+    const tpMaxAllowSpacingMain = Math.min(3 * inputs.thicknessMm, 400);
+    const tpMaxAllowSpacingSec = Math.min(3.5 * inputs.thicknessMm, 450);
+    const tpDtsSpacingOk =
+      inputs.barSpacingXmm <= tpMaxAllowSpacingMain && inputs.barSpacingYmm <= tpMaxAllowSpacingSec;
+    const tpCrackCalc = calcDirectCrackWidth({
+      Msls_kNmPerM: tpSagStrip.momentKNmPerM * 0.68,
+      bMm: 1000,
+      hMm: inputs.thicknessMm,
+      dMm: tpDeflD,
+      coverMm: inputs.coverMm,
+      barDia: inputs.barDiaX,
+      barSpacingMm: inputs.barSpacingXmm,
+      AsProvMm2: tpSagStrip.AsProvMm2PerM,
+      fcu: inputs.fcu,
+      crackLimitMm: inputs.crackLimitMm,
+    });
+    const tpSpacingCurve: { spacingMm: number; wkMm: number }[] = [];
+    for (let sp = 100; sp <= 350; sp += 25) {
+      const pt = calcDirectCrackWidth({
+        Msls_kNmPerM: tpSagStrip.momentKNmPerM * 0.68,
+        bMm: 1000,
+        hMm: inputs.thicknessMm,
+        dMm: tpDeflD,
+        coverMm: inputs.coverMm,
+        barDia: inputs.barDiaX,
+        barSpacingMm: sp,
+        AsProvMm2: tp.barLayers * ((barAreaMm2(inputs.barDiaX) * 1000) / sp),
+        fcu: inputs.fcu,
+        crackLimitMm: inputs.crackLimitMm,
+      });
+      tpSpacingCurve.push({ spacingMm: sp, wkMm: pt.wkMm });
+    }
+    const tpDirectCrackOk = tpCrackCalc.wkMm <= inputs.crackLimitMm;
+    const tpCrackStatus: SlabCrackResult['status'] =
+      !tpDirectCrackOk || !tpDtsSpacingOk
+        ? 'FAIL'
+        : tpCrackCalc.wkMm > 0.85 * inputs.crackLimitMm
+        ? 'WARN'
+        : 'PASS';
+    const tpCracking: SlabCrackResult = {
+      maxAllowSpacingMainMm: tpMaxAllowSpacingMain,
+      maxAllowSpacingSecMm: tpMaxAllowSpacingSec,
+      actualSpacingMainMm: inputs.barSpacingXmm,
+      actualSpacingSecMm: inputs.barSpacingYmm,
+      dtsSpacingOk: tpDtsSpacingOk,
+      acrMm: tpCrackCalc.acrMm,
+      xCrackedMm: tpCrackCalc.xCrackedMm,
+      eps1: tpCrackCalc.eps1,
+      epsM: tpCrackCalc.epsM,
+      wkMm: tpCrackCalc.wkMm,
+      wkLimitMm: inputs.crackLimitMm,
+      directCrackOk: tpDirectCrackOk,
+      spacingCurve: tpSpacingCurve,
+      status: tpCrackStatus,
+    };
+
+    // Build X & Y BMD/SFD stations reflecting combined thick-plate + upper transferred column moment
+    const mHogX = tpStrips[0]?.momentKNmPerM ?? 0;
+    const mSagX = tpStrips[1]?.momentKNmPerM ?? 0;
+    const mHogY = tpStrips[2]?.momentKNmPerM ?? 0;
+    const mSagY = tpStrips[3]?.momentKNmPerM ?? 0;
+    const tpStationsX = buildStripStations(lx, tp.wUlsKPa + tp.N_up_ULS_kN / (lx * ly), mHogX, mSagX, mHogX, false, tpEstDeflMm);
+    const tpStationsY = buildStripStations(ly, tp.wUlsKPa + tp.N_up_ULS_kN / (lx * ly), mHogY, mSagY, mHogY, false, tpEstDeflMm);
+
+    const tpSteps: TraceableStep[] = [
+      ...tpEval.steps,
+      {
+        stepId: 'slab.flexure.governing',
+        category: 'FLEXURE',
+        title: `轉換板多層抗彎配筋檢核（${tpGovStrip.label}）`,
+        titleEn: `Transfer Plate Multi-Layer Flexure (${tpGovStrip.labelEn})`,
+        symbol: 'K, As,prov',
+        value: `${tpGovStrip.AsReqMm2PerM.toFixed(0)} / ${tpGovStrip.AsProvMm2PerM.toFixed(0)}`,
+        unit: 'mm²/m',
+        sourcePages: [46, 68, 136],
+        formulaLatex: String.raw`M_{0} = M_{0,\text{udl}} + \alpha M_{0,\text{col}},\quad K = \frac{M}{f_{cu} b d^2} \le K',\quad A_{s,\text{req}} = \max\!\left(\frac{M}{0.87 f_y z},\; 0.13\alpha_{\min}\% b h\right)`,
+        substitutionLatex: String.raw`M = ${tpGovStrip.momentKNmPerM.toFixed(1)}\text{ kNm/m},\; d = ${tpGovStrip.dEffMm.toFixed(0)}\text{ mm},\; K = ${tpGovStrip.K.toFixed(4)} \le ${tpGovStrip.Kprime.toFixed(3)},\; A_{s,\text{min}} = ${tpGovStrip.AsMinMm2PerM.toFixed(0)}\text{ mm}^2/\text{m}`,
+        status: tpGovStrip.status,
+        note: `表 9.1 轉換板最小配筋率 ρ_min = ${rhoMinPct.toFixed(3)}%（α_min = ${alphaMin.toFixed(3)}）對應 ${tpGovStrip.AsMinMm2PerM.toFixed(0)} mm²/m；現配 ${tp.barLayers} 層主筋 ${tpGovStrip.barLabel}（${tpGovStrip.AsProvMm2PerM.toFixed(0)} mm²/m）。`,
+        noteEn: `Table 9.1 minimum steel rho_min = ${rhoMinPct.toFixed(3)}% (${tpGovStrip.AsMinMm2PerM.toFixed(0)} mm2/m); provided ${tp.barLayers}-layer ${tpGovStrip.barLabel} (${tpGovStrip.AsProvMm2PerM.toFixed(0)} mm2/m).`,
+        copSource: makeCopRef('Section 6 & 9 — Flexure & Min Steel', 'Cl. 6.1.2.4, Cl. 6.1.5.2 & Table 9.1', 68, 'Eq. 6.11–6.12', 'Table 6.10 & Table 9.1'),
+      },
+      {
+        stepId: 'slab.sls.deflection',
+        category: 'SLS',
+        title: '轉換板 SLS 撓度跨高比檢核（Table 7.3–7.5）',
+        titleEn: 'Transfer Plate SLS Span/Depth Check (Table 7.3–7.5)',
+        symbol: 'l / d',
+        value: `${tpActualSpanOverD.toFixed(1)} / ${tpAllowSpanOverD.toFixed(1)}`,
+        unit: tpDeflStatus,
+        formulaLatex: String.raw`\left(\frac{l}{d}\right)_{\text{act}} \le \left(\frac{l}{d}\right)_{\text{basic}} \cdot k_{\text{long}} \cdot M_{\text{tens}}`,
+        substitutionLatex: String.raw`\frac{${(tpGovSpanM * 1000).toFixed(0)}}{${tpDeflD.toFixed(0)}} = ${tpActualSpanOverD.toFixed(2)} \le ${tpAllowSpanOverD.toFixed(1)}`,
+        status: tpDeflStatus,
+        note: `厚轉換板剛度高（l/d = ${tpActualSpanOverD.toFixed(2)}），估算參考撓度 ≈ ${tpEstDeflMm.toFixed(1)} mm（L/250 = ${tpLimitL250Mm.toFixed(1)} mm）；仍須依 Cl. 5.5(c)(f) 於整棟模型複核長期徐變與支承柱壓縮差。`,
+        noteEn: `Thick transfer plate stiffness l/d = ${tpActualSpanOverD.toFixed(2)}, ref deflection ~ ${tpEstDeflMm.toFixed(1)} mm; verify long-term creep & differential shortening per Cl. 5.5.`,
+        copSource: makeCopRef('Section 7 — SLS Deflection', 'Cl. 7.3.4.2 – Cl. 7.3.4.5', 107, undefined, 'Table 7.3 – Table 7.5'),
+      },
+      {
+        stepId: 'slab.sls.cracking',
+        category: 'SLS',
+        title: '轉換板裂縫寬度與大體積早期熱裂縫檢核（Cl. 7.2.3 & Cl. 7.2.4）',
+        titleEn: 'Transfer Plate Crack Width (Eq. 7.1) & Early Thermal Cracking (Cl. 7.2.4)',
+        symbol: 'w_k',
+        value: `${tpCrackCalc.wkMm.toFixed(3)} / ${inputs.crackLimitMm.toFixed(2)}`,
+        unit: 'mm',
+        formulaLatex: String.raw`w_k = \frac{3 a_{cr} \varepsilon_m}{1 + 2\left(\frac{a_{cr} - c_{\min}}{h - x}\right)},\quad s_{\max,\text{main}} = \min(3h, 400\text{ mm})`,
+        substitutionLatex: String.raw`a_{cr}=${tpCrackCalc.acrMm.toFixed(1)}\text{ mm},\; x=${tpCrackCalc.xCrackedMm.toFixed(1)}\text{ mm} \Rightarrow w_k = ${tpCrackCalc.wkMm.toFixed(3)}\text{ mm}`,
+        status: tpCrackStatus,
+        note: `香港 Cl. 9.3.1.1(b) 主筋最大間距 ${tpMaxAllowSpacingMain} mm（實配 ${inputs.barSpacingXmm} mm）；h ≥ 1000 mm 須依 Cl. 7.2.4 控溫防裂（ΔT ≤ 20°C）。`,
+        noteEn: `HKCP Cl. 9.3.1.1(b) max spacing ${tpMaxAllowSpacingMain} mm; h >= 1000 mm requires Cl. 7.2.4 early thermal crack control (deltaT <= 20 C).`,
+        copSource: makeCopRef('Section 7 — Cracking & Early Thermal', 'Cl. 7.2.3, Cl. 7.2.4 & Cl. 9.3.1.1(b)', 105, 'Eq. 7.1 – 7.2', 'Cl. 7.2.4 (p. 105)'),
+      },
+    ];
+
+    const tpOverallStatus: 'PASS' | 'WARN' | 'FAIL' =
+      tp.status === 'FAIL' || tpDeflStatus === 'FAIL' || tpCrackStatus === 'FAIL'
+        ? 'FAIL'
+        : tp.status === 'WARN' || tpDeflStatus === 'WARN' || tpCrackStatus === 'WARN'
+        ? 'WARN'
+        : 'PASS';
+
+    const govPunch = tp.governingPunchingZone === 'upper' ? tp.upperPunching : tp.lowerPunching;
+    const emptyWaffle: WaffleCheckResult = {
+      applicable: false,
+      direction: inputs.waffleDirection,
+      clearRibGapMm: 0,
+      ribDepthBelowFlangeMm: 0,
+      maxRibDepthMm: 0,
+      minToppingMm: 50,
+      ribSpacingOk: true,
+      ribDepthOk: true,
+      toppingOk: true,
+      neutralAxisInFlange: true,
+      ribShearKN: 0,
+      ribShearStressMPa: 0,
+      ribVcMPa: 0,
+      ribShearStatus: 'PASS',
+      toppingMeshMinMm2PerM: 0,
+      bwOverB: 1,
+    };
+
+    return {
+      slabType: 'transfer-slab',
+      loadWorkings,
+      selfWeightKPa: tp.plateSelfWeightKPa,
+      gkTotalKPa: tp.plateSelfWeightKPa + inputs.gkFinishesKPa,
+      qkKPa,
+      nUlsKPa: tp.wUlsKPa,
+      nSlsKPa,
+      dxMm: tp.dxMultiMm,
+      dyMm: tp.dyMultiMm,
+      alphaMin,
+      rhoMinPct,
+      strips: tpStrips,
+      governingStrip: tpGovStrip,
+      maxMomentKNmPerM: tpMaxMoment,
+      maxShearKNPerM: tpMaxShear,
+      slabShearStressMPa: govPunch.v1MPa,
+      slabVcMPa: govPunch.vcMPa,
+      slabVmaxMPa: govPunch.vMaxLimitMPa,
+      slabShearStatus: govPunch.status,
+      transferSlab: tp,
+      punching: tpEval.punching,
+      waffle: emptyWaffle,
+      deflection: tpDeflection,
+      cracking: tpCracking,
+      stationsX: tpStationsX,
+      stationsY: tpStationsY,
+      mainRebarLabelX: tpEval.mainRebarLabelX,
+      mainRebarLabelY: tpEval.mainRebarLabelY,
+      topRebarLabel: tpEval.topRebarLabel,
+      overallStatus: tpOverallStatus,
+      warnings: tpEval.warnings,
+      warningsEn: tpEval.warningsEn,
+      steps: tpSteps,
+    };
+  }
 
   const warnings: string[] = [];
   const warningsEn: string[] = [];

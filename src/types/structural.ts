@@ -141,6 +141,14 @@ export interface BeamInputs {
   // Multi-Load-Case Envelope
   loadCases?: BeamLoadCase[];
   activeLoadCaseId?: 'envelope' | string;
+  // Transfer Beam (HK BD CoP 2013 Cl. 5.5, Cl. 6.1.2.5(g), Apr 2024 Amend. Cl. 6.9)
+  isTransferBeam?: boolean;
+  transferColWidthMm?: number;          // Upper discontinued column width cx along beam span (mm)
+  transferColDepthMm?: number;          // Upper discontinued column depth cy across beam width (mm)
+  supportColWidthMm?: number;           // Lower supporting podium column width ws along span (mm)
+  transferWebBarDia?: HkBarDia;         // Orthogonal side-face web skin bar diameter (Cl. 6.9.3.5)
+  transferWebSpacingMm?: number;        // Orthogonal web skin bar spacing (mm)
+  transferStoreyHeightBelowM?: number;  // Storey height Hs below transfer beam for Cl. 5.5(g) Hs/700
 }
 
 export interface StationResult {
@@ -286,6 +294,61 @@ export interface DeflectionCheckOutput {
   pass: boolean;
 }
 
+export interface TransferBeamResult {
+  applicable: boolean;
+  regime: 'DEEP_BEAM_STM' | 'FLEXURAL_TRANSFER';
+  clearSpanMm: number;
+  l0OverH: number;
+  deepBeamLimit: number;                // 2.0 (simply supported) or 2.5 (continuous), Cl. 5.2.1.1(a)
+  isDeepBeam: boolean;
+  avLeftMm: number;
+  avRightMm: number;
+  avMinMm: number;
+  avOverD: number;
+  // Cl. 6.9 Strut-and-Tie Model (Apr 2024 Amendment)
+  zStmMm: number;
+  thetaLeftDeg: number;
+  thetaRightDeg: number;
+  thetaGoverningDeg: number;
+  thetaWithin25To60: boolean;           // Cl. 6.9.2: 25 deg <= theta <= 60 deg
+  Pd_col_kN: number;                    // Transferred upper column ULS load
+  R_left_kN: number;
+  R_right_kN: number;
+  Cs_left_kN: number;                   // Diagonal compression strut force (left)
+  Cs_right_kN: number;                  // Diagonal compression strut force (right)
+  Cs_max_kN: number;
+  T_tie_kN: number;                     // Bottom tension tie demand
+  As_tie_req_mm2: number;               // Cl. 6.9.3.4 Eq. 6.81: T_tie / (0.87 * fy)
+  As_tie_prov_mm2: number;
+  tieUtilRatio: number;
+  // Concrete Strut & Node Stresses (Eq. 6.74 - 6.79)
+  confinementFactorM: number;           // m = sqrt(A2/A1) <= 2.0 (conservative m = 1.0 in web)
+  wStrutMm: number;
+  sigmaStrutMPa: number;
+  fceStrutMPa: number;                  // Eq. 6.74: 0.32 * m * fcu
+  strutUtilRatio: number;
+  sigmaNodeTopCCC_MPa: number;          // Bearing/CCC node under upper transferred column
+  fceNodeCCC_MPa: number;               // Eq. 6.75: 0.45 * m * fcu
+  fcbBedded_MPa: number;                // Eq. 6.79: 0.40 * m * fcu (monolithic bearing)
+  topBearingUtilRatio: number;
+  sigmaNodeSupCCT_MPa: number;          // CCT node over supporting podium column
+  fceNodeCCT_MPa: number;               // Eq. 6.76: 0.40 * m * fcu
+  supBearingUtilRatio: number;
+  // Cl. 6.1.2.5(g) Enhanced Shear Near Supports
+  shortShearSpanApplicable: boolean;    // av < 2d
+  vcBaseMPa: number;
+  vcEnhancedMPa: number;                // vc * 2d / av (capped by Eq. 6.19)
+  vSupportMPa: number;
+  vMaxEq619MPa: number;                 // min(0.8 * sqrt(fcu), 7.0)
+  // Cl. 6.9.3.5 Minimum Orthogonal Web Steel & Cl. 9.9.1.3(b) Ductility
+  webRhoProvidedPct: number;            // Both faces combined orthogonal ratio (%)
+  webRhoMinPct: number;                 // 0.25% (Cl. 6.9.3.5)
+  webSteelOk: boolean;
+  ductilityMaxLinkSpacingMm: number;    // min(150 mm, 8 * db) per Cl. 9.9.1.3(b)
+  lateralDriftLimitMm: number;          // Hs / 700 per Cl. 5.5(g)
+  status: 'PASS' | 'WARN' | 'FAIL';
+}
+
 export interface BeamAnalysisResult extends TraceableResultLike {
   spanCount: number;
   spanLengthsM: number[];
@@ -335,6 +398,7 @@ export interface BeamAnalysisResult extends TraceableResultLike {
   hoggingFlexure: FlexureDesignOutput;
   shear: ShearDesignOutput;
   deflection: DeflectionCheckOutput;
+  transferBeam?: TransferBeamResult;
 }
 
 // ============================================================

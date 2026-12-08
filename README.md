@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.14.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.15.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -15,7 +15,8 @@
 - **梁（Beam）翼緣截面、獨立支座、不等跨連續梁與多工況包絡（`v0.5.0`）**：支援**矩形／T 形梁／L 形梁**（Cl. 5.2.1.2 Eq. 5.1–5.3 有效翼緣寬度與 Cl. 6.1.2.4(d) Eq. 6.17–6.18）、**左右兩端獨立支座（Fixed / Pinned / Roller / Free）**、**2 至 5 跨等跨／不等跨連續梁（直接剛度法 DSM）**、**多荷載工況包絡（Multi-Load-Case Envelope，含棋盤活載分佈）**、UDL／TDL／可移動集中荷載及香港屋宇署標準混凝土容重 **24.5 kN/m³**（CoP DIL 2011 Appendix A）。
 - **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
 - **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（數值應變相容分析；對稱矩形柱另比較 Table 6.14 簡化法）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
-- **樓板（Slab）四大結構系統與沖切／裂縫全檢核（`v0.4.0`）**：同步支援**單向板（Table 6.4／Cl. 9.4 懸臂）**、**雙向板（Table 6.5–6.7 九大約束工況與角部抗扭）**、**無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Table 6.10 柱／跨中帶、Eq. 6.39 邊柱傳彎與 Eq. 6.40–6.45 多圈沖切抗剪＋Fig. 6.14 MEP 開孔徑向扣減）**及**井字／密肋板（Waffle / Ribbed Cl. 6.1.4、3D 空腔肋格、Solid Head 沖切與 Eq. 6.36 肋剪力）**，並內建統一 SLS 跨高比（Table 7.3–7.5）與 Eq. 7.1–7.2 直接裂縫寬度曲線。
+- **樓板（Slab）五大結構系統與沖切／裂縫全檢核（`v0.4.0` → `v0.15.0`）**：同步支援**單向板（Table 6.4／Cl. 9.4 懸臂）**、**雙向板（Table 6.5–6.7 九大約束工況與角部抗扭）**、**無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Table 6.10 柱／跨中帶、Eq. 6.39 邊柱傳彎與 Eq. 6.40–6.45 多圈沖切抗剪＋Fig. 6.14 MEP 開孔徑向扣減）**、**井字／密肋板（Waffle / Ribbed Cl. 6.1.4、3D 空腔肋格、Solid Head 沖切與 Eq. 6.36 肋剪力）**及**轉換板（Transfer Plate，600–4000 mm 多層鋼筋形心、上下柱雙重沖切與 Cl. 6.9 三維壓拉桿模型）**，並內建統一 SLS 跨高比（Table 7.3–7.5）與 Eq. 7.1–7.2 直接裂縫寬度曲線。
+- **轉換梁與轉換板專項設計（`v0.15.0`）**：在 Beam 內建可選**轉換梁（Transfer Beam）**模式、在 Slab 內建**轉換板（Transfer Plate）**，全面依屋宇署《混凝土作業守則 2013》2024 年 4 月修訂版 **Cl. 6.9（Eq. 6.74–6.81 壓桿／節點／承壓／拉桿與 Cl. 6.9.3.5 0.25% 腹板鋼筋網）**、**Cl. 5.5(g) 下層側移限值 $H_s/700$**、**Cl. 6.1.2.5(g) 短剪跨強化抗剪**、**Cl. 6.1.5.7 雙重沖切**與 **Cl. 7.2.4 大體積混凝土早期熱裂檢核**實作，並於 3D 視口即時繪製上層轉換柱、下層承重柱與空間壓拉桿。
 - **即時 3D 結構視口（Three.js / React Three Fiber）**：視構件而定，梁等模組支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部內力；樓梯顯示 $M(x), V(x), N(x)$，不計算撓度或應力雲圖。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
@@ -117,6 +118,12 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.15.0 (2026-12-09) `CoP 計算變動`
+> 轉換結構專項升級：於梁（Beam）構件新增香港平台「轉換梁（Transfer Beam）」模式，並於樓板（Slab）構件新增「轉換板（Transfer Slab / Transfer Plate）」第 5 種結構系統，全面接入屋宇署《混凝土作業守則 2013》2024 年 4 月修訂版 Cl. 6.9 壓拉桿模型（Eq. 6.74–6.81）、Cl. 5.5(g) 相對側移限值 Hs/700、Cl. 6.1.2.5(g) 支座近距強化抗剪、上下雙重沖切抗剪（Cl. 6.1.5.7）與 3D 壓拉桿立體視口視覺化。
+
+- **新增 (Added)**：新增轉換梁核心引擎 src/engine/transferBeamDesign.ts：自動識別深梁／壓拉桿工況（Cl. 5.2.1.1(a) l0/h ≤ 2.0 簡支／≤ 2.5 連續），執行 2024 年 4 月修訂 Cl. 6.9 壓拉桿校核（Cl. 6.9.2 斜壓桿角度 25°–60°、Eq. 6.74 壓桿 0.32 fcu、Eq. 6.75–6.77 節點 C-C-C/C-C-T/C-T-T、Eq. 6.79 整體支承承壓 0.40 fcu、Eq. 6.81 底部拉桿配筋 As,tie 與 Fig. 6.25 錨固要求、Cl. 6.9.3.5 雙面正交 0.25% 腹板抗裂鋼筋網）、Cl. 6.1.2.5(g) 支座強化抗剪 2d·vc/av、Cl. 9.9.1.3(b) 延性箍筋最大間距及 Cl. 5.5(g) 下層側移限值 Hs/700。；新增轉換板核心引擎 src/engine/transferSlabDesign.ts 與預設案例 HK_SLAB_PRESETS.transfer_plate：支援 600–4000 mm 厚轉換板、1–4 層多層鋼筋形心有效深度 dx/dy、上層轉換柱及下層四角承重柱雙重沖切抗剪（Cl. 6.1.5.7 柱邊 v0 ≤ min(0.8√fcu, 7.0) MPa 及 1.5d 臨界周長 v1）、Cl. 6.9 三維壓拉桿模型（斜壓桿角度、Eq. 6.74/6.79 承壓與 Eq. 6.81 底部雙向拉桿）、Table 9.1 / Cl. 6.9.3.5 最小配筋率與 Cl. 7.2.4 大體積混凝土早期水化熱警示。；新增獨立 Python 手算基準測試套件 src/engine/__tests__/transferBeamAndSlab.test.ts（TB-01–TB-05 與 TS-01–TS-04），涵蓋所有轉換梁／轉換板公式精度（< 0.5%）、Fail-Closed 邊界觸發與既有非轉換預設零迴歸驗證。
+- **優化與更新 (Changed)**：升級 Beam 模組（ParamSidebar.tsx、BeamWorkspace.tsx、BeamViewport3D.tsx、beamSolver.ts）：新增「香港平台轉換梁」預設與側欄開關／上下柱尺寸／腹板腰筋參數、STM 狀態橫幅與 3D 上層轉換柱＋插筋＋下層承重柱＋Cl. 6.9 斜壓桿與拉桿視覺化，同時保持所有既有非轉換梁計算路徑零變動。；升級 Slab 模組（SlabParamSidebar.tsx、SlabWorkspace.tsx、SlabViewport3D.tsx、SlabAnalysisPanel.tsx、slabSolver.ts）：新增第 5 類「轉換板 Transfer Plate」選項、雙重沖切與 3D STM 狀態橫幅、2D 平面壓拉桿傳力路徑圖及 3D 上層轉換柱＋下層四角柱＋四向空間壓桿與雙沖切錐視覺化。
+
 ### v0.14.0 (2026-12-09) `CoP 計算變動`
 > Phase 3 工程級傳力閉環與進階荷載：新增 1–10 層多層框架重力累積與 DIL 2011 Table 3.12 活載折減、接入香港《風力效應作業守則 2019》（Table 3.1 參考風壓插值、Eq. 2-1 樓層風力與 Cl. 2.2.2 ±0.05B 偶然扭轉）、為獨立基礎補齊開裂基底無拉力重分布與 BD CoP Foundations Cl. 2.5.4 抗傾覆／抗滑移安全係數檢核，並打通全閉環一鍵傳力（S1→板、B1/B2→梁、C1–C4→柱／基礎）與跨構件整套 A4 屋宇署計算書聯打預覽。
 
@@ -141,13 +148,6 @@
 
 - **新增 (Added)**：新增第 7 個專案自訂 Skill：skills/structural-calculation-audit/SKILL.md，固化固定版本證據凍結、雙向規則清冊、Pilot Tests A/B/C、PASS/FAIL 嚴格門檻紀律、舊檔缺欄遷移、Level-3 瀏覽器實測、4 項突變驗證（Test the Tests）及發布審批／歷史影響結案雙軌分立流程。；內建可執行稽核腳本（scripts/run_calculation_audit.ts）、臨時沙盒 4 項突變驗證腳本（scripts/run_mutation_check.py）、未來版本稽核範本（templates/audit-evidence-register.md）及 v0.11.0（28debde）實證基準報告（references/v0.11.0-audit-baseline.md），誠實登記 5 項待修決策邏輯差異（DISC-01 至 DISC-05）。
 - **優化與更新 (Changed)**：README.md 專案自訂 Skills 索引表新增第 7 項 structural-calculation-audit。
-
-### v0.11.0 (2026-12-08) `CoP 計算變動`
-> 階段 C 交付：新增第 6 個核心構件「獨立基礎 Pad Footing」（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7）、擴展單一數據源算例庫至 30 個算例（PF1–PF5），並由單一數據源自動生成全新繁中加英文雙語 PDF 使用說明書（v0.11.0）。
-
-- **新增 (Added)**：新增獨立基礎求解核心（src/engine/padFootingSolver.ts）、狀態管理（src/store/usePadFootingStore.ts）、3D 與 2D 基底反力熱圖及臨界截面視覺化（src/components/PadFootingVisuals.tsx），以及統一三欄互動工作區（src/components/PadFootingWorkspace.tsx）。；強制要求用戶明確輸入岩土容許承載力 qa（標示 Gross 或 Net）與地質依據（欠填即 Fail-Closed 封鎖，絕不以隱藏預設土力假裝通過）；嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）。；實作基底部分脫空 Fail-Closed 封鎖（q_min < 0 時於 2D 反力熱圖以紅斜線標示脫空區並直接封鎖，絕不把負壓截斷歸零）、q_min = 0 剛接觸邊界警示，以及獨立誠實檢核表（沉降 Settlement 與滑移／傾覆 Sliding/Overturning 明示 NOT ASSESSED，絕不輸出虛假全構件 PASS）。；新增 5 個獨立基礎單一數據源驗算例題（PF1 軸心受壓基準、PF2 單向偏心核內、PF3 雙向偏心 q_min=0 邊界、PF4 部分脫空 Fail-Closed 封鎖、PF5 薄基 1.5d 沖切不足 + 厚 550 mm 單參數對照），並於「工程模型 Project」新增柱底荷載一鍵傳送至獨立基礎功能。；由單一數據源快照（src/data/workedExamples.snapshot.json）以 Typst 自動生成全新繁中加英文雙語《HKStructViz v0.11.0 結構工程師使用說明書》（public/HKStructViz-User-Manual-v0.11.0.pdf，共 15 頁，涵蓋全部 30 個算例、階段 B 傳力基準與屋宇署規範對照），並於頂部右上角按鈕提供直接下載。；將經核實之香港屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7 條文納入專案 Skill 參考庫（skills/hk-bd-cop-structural/references/cop-foundations-2017.md）。
-- **優化與更新 (Changed)**：單一數據源算例庫擴充至 6 大構件共 30 個算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5），獨立 Python 第一性原理驗算腳本增至 107 項全數通過。；頂部右上角 PDF 下載按鈕更新指向 HKStructViz-User-Manual-v0.11.0.pdf（繁中加英文雙語版）。
-- **移除／剷除 (Removed)**：移除舊版 v0.8.0 說明書（public/HKStructViz-User-Manual-v0.8.0.pdf），由單一數據源生成的 v0.11.0 繁中加英文說明書完全取代。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

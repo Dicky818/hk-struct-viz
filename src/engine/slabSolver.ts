@@ -29,6 +29,8 @@ import type {
   SlabDeflectionResult,
   SlabInputs,
   SlabSectionStation,
+  SlabLoadState,
+  SlabLoadWorkings,
   SlabStripDesign,
   TwoWaySummary,
   WaffleCheckResult,
@@ -36,6 +38,45 @@ import type {
 
 const GAMMA_CONCRETE_KN_M3 = 24.5; // HK CoP DIL 2011 reinforced concrete unit weight
 const ES_MPA = 200_000;
+
+/** Preserve the existing solver's geometry normalization and signed load inputs. */
+export function calculateSlabLoadWorkings(inputs: SlabInputs): SlabLoadWorkings {
+  const isWaffle = inputs.slabType === 'waffle';
+  const toppingMm = isWaffle ? Math.min(inputs.thicknessMm - 20, inputs.toppingMm) : inputs.thicknessMm;
+  const ribDepthMm = isWaffle ? Math.max(0, inputs.thicknessMm - toppingMm) : 0;
+  const ribSpacingMm = isWaffle ? Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm) : 0;
+  const ribWidthMm = isWaffle ? Math.min(ribSpacingMm - 20, inputs.ribWidthMm) : 0;
+  const ribVolumeFraction = isWaffle
+    ? inputs.waffleDirection === 'two-way'
+      ? (2 * ribSpacingMm * ribWidthMm - ribWidthMm * ribWidthMm) / (ribSpacingMm * ribSpacingMm)
+      : ribWidthMm / ribSpacingMm
+    : 0;
+  const equivalentThicknessM = (toppingMm + ribDepthMm * ribVolumeFraction) / 1000;
+  const analyticalStripWidthM = 1.0;
+  const state = (includeSelfWeight: boolean): SlabLoadState => {
+    const selfWeightKPa = includeSelfWeight ? equivalentThicknessM * GAMMA_CONCRETE_KN_M3 : 0;
+    const gkTotalKPa = selfWeightKPa + inputs.gkFinishesKPa;
+    const qkKPa = inputs.qkImposedKPa;
+    const nUlsKPa = 1.4 * gkTotalKPa + 1.6 * qkKPa;
+    const stripLineLoadKNPerM = nUlsKPa * analyticalStripWidthM;
+    return {
+      selfWeightKPa, gkTotalKPa, qkKPa, nUlsKPa,
+      nSlsKPa: gkTotalKPa + qkKPa,
+      stripLineLoadKNPerM,
+      simpleStripMomentKNm: inputs.slabType === 'one-way' && inputs.oneWaySupport === 'simply-supported'
+        ? stripLineLoadKNPerM * Math.max(0.5, inputs.lxM) ** 2 / 8 : undefined,
+    };
+  };
+  const selfWeightOn = state(true);
+  const selfWeightOff = state(false);
+  return {
+    unitWeightKNPerM3: GAMMA_CONCRETE_KN_M3, gammaG: 1.4, gammaQ: 1.6,
+    analyticalStripWidthM, equivalentThicknessM,
+    geometry: { overallDepthMm: inputs.thicknessMm, toppingMm, ribDepthMm, ribSpacingMm, ribWidthMm, ribVolumeFraction },
+    current: inputs.includeSelfWeight ? selfWeightOn : selfWeightOff,
+    selfWeightOn, selfWeightOff,
+  };
+}
 
 /**
  * HKCP-2020 Cl. 6.1.2.4(b)-(c) three concrete strength tiers for flexural K' and x/d limit.
@@ -662,23 +703,9 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   const ratioLyOverLx = Math.max(1.0, longSpan / Math.max(0.5, shortSpan));
 
   // Self-weight (solid slab vs waffle equivalent thickness)
-  let equivThicknessM = inputs.thicknessMm / 1000;
-  if (inputs.slabType === 'waffle') {
-    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);
-    const hRib = Math.max(0, inputs.thicknessMm - hf);
-    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);
-    const bw = Math.min(sr - 20, inputs.ribWidthMm);
-    const ribVolFrac =
-      inputs.waffleDirection === 'two-way'
-        ? (2 * sr * bw - bw * bw) / (sr * sr)
-        : bw / sr;
-    equivThicknessM = (hf + hRib * ribVolFrac) / 1000;
-  }
-  const selfWeightKPa = inputs.includeSelfWeight ? equivThicknessM * GAMMA_CONCRETE_KN_M3 : 0;
-  const gkTotalKPa = selfWeightKPa + inputs.gkFinishesKPa;
-  const qkKPa = inputs.qkImposedKPa;
-  const nUlsKPa = 1.4 * gkTotalKPa + 1.6 * qkKPa;
-  const nSlsKPa = 1.0 * gkTotalKPa + 1.0 * qkKPa;
+  const loadWorkings = calculateSlabLoadWorkings(inputs);
+  const equivThicknessM = loadWorkings.equivalentThicknessM;
+  const { selfWeightKPa, gkTotalKPa, qkKPa, nUlsKPa, nSlsKPa } = loadWorkings.current;
 
   // Effective depths (outer layer = X short span, inner layer = Y long span)
   const dxMm = Math.max(40, inputs.thicknessMm - inputs.coverMm - inputs.barDiaX / 2);
@@ -1702,6 +1729,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   // ------------------------------------------------------------
   // HK BD CoP TRACEABLE STEPS (EXACT CLAUSE, EQUATION & PDF PAGE)
   // ------------------------------------------------------------
+  const classicalOneWay = inputs.slabType === 'one-way' && inputs.oneWaySupport !== 'continuous';
   const steps: TraceableStep[] = [
     {
       stepId: 'slab.load',
@@ -1709,25 +1737,21 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       title: '樓板 ULS / SLS 設計荷載組合',
       titleEn: 'Slab ULS & SLS Design Load Combination',
       symbol: 'n_{ULS}',
-      value: nUlsKPa.toFixed(2),
-      unit: 'kPa',
-      formulaLatex: String.raw`n_{\text{ULS}} = 1.4 G_k + 1.6 Q_k, \quad n_{\text{SLS}} = 1.0 G_k + 1.0 Q_k`,
-      substitutionLatex: String.raw`G_k = ${selfWeightKPa.toFixed(2)} + ${inputs.gkFinishesKPa.toFixed(2)} = ${gkTotalKPa.toFixed(2)},\; n_{\text{ULS}} = 1.4(${gkTotalKPa.toFixed(2)}) + 1.6(${qkKPa.toFixed(2)}) = ${nUlsKPa.toFixed(2)}\text{ kPa}`,
+      value: nUlsKPa,
+      unit: 'kN/m² (kPa)',
+      sourcePages: [11],
+      formulaLatex: String.raw`n_{\text{ULS}} = \gamma_g G_k + \gamma_q Q_k`,
+      substitutionLatex: String.raw`G_k = ${selfWeightKPa.toFixed(3)} + ${inputs.gkFinishesKPa.toFixed(3)} = ${gkTotalKPa.toFixed(3)},\; n_{\text{ULS}} = 1.4(${gkTotalKPa.toFixed(3)}) + 1.6(${qkKPa.toFixed(3)}) = ${nUlsKPa.toFixed(3)}\text{ kN/m}^2`,
       status: 'INFO',
-      note:
-        inputs.slabType === 'waffle'
-          ? `井字／密肋板自重已按等效實心厚度 ${(equivThicknessM * 1000).toFixed(0)} mm（γc = 24.5 kN/m³）精確扣除空腔計算。`
-          : `實心板自重按厚度 ${inputs.thicknessMm} mm × 24.5 kN/m³ = ${selfWeightKPa.toFixed(2)} kPa 計算。`,
-      noteEn:
-        inputs.slabType === 'waffle'
-          ? `Waffle self-weight computed from exact voided equivalent thickness ${(equivThicknessM * 1000).toFixed(0)} mm (gamma_c = 24.5 kN/m3).`
-          : `Solid slab self-weight = ${inputs.thicknessMm} mm x 24.5 kN/m3 = ${selfWeightKPa.toFixed(2)} kPa.`,
+      note: `自重 ${inputs.includeSelfWeight ? 'ON／計入' : 'OFF／不計入'}：等效厚度 ${equivThicknessM.toFixed(6)} m × 24.5 kN/m³（DIL 2011，2021 版，Appendix A，印刷 p.20／PDF p.24）；計入值 ${selfWeightKPa.toFixed(3)} kN/m²。1.0 m 分析板帶 w = n × 1.0 m = ${loadWorkings.current.stripLineLoadKNPerM.toFixed(3)} kN/m，是量綱換算，不是全板或每肋荷載。${inputs.slabType === 'waffle' ? '井字板採均勻重複肋單元，未另計柱頂實心頭、柱帽或托板附加體積。' : '未另計柱帽或托板附加體積。'}`,
+      noteEn: `Self-weight ${inputs.includeSelfWeight ? 'ON' : 'OFF'}: equivalent thickness ${equivThicknessM.toFixed(6)} m × 24.5 kN/m³ (DIL 2011, 2021 Ed., Appendix A, printed p.20 / PDF p.24); included value ${selfWeightKPa.toFixed(3)} kN/m². Analytical 1.0 m strip: w = n × 1.0 m = ${loadWorkings.current.stripLineLoadKNPerM.toFixed(3)} kN/m; dimensional conversion, not whole-panel or per-rib loading. Extra solid-head, column-head and drop-panel volumes are not separately included.`,
       copSource: makeCopRef(
         'Section 2 — Design Load Combinations',
-        'Cl. 2.3.1.3',
-        12,
+        'Cl. 2.3.2.1',
+        11,
         undefined,
-        'Table 2.1 (ULS 1.4Gk + 1.6Qk)'
+        'Table 2.1 (printed p.11; PDF p.25)',
+        'Combination 1, adverse dead and imposed gravity UDL only; not all ULS combinations or a signed/beneficial-load envelope.'
       ),
     },
     {
@@ -1740,6 +1764,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           ? '無梁樓蓋柱帶／跨中帶彎矩分配（Table 6.4 & 6.10）'
           : inputs.slabType === 'waffle'
           ? '井字／密肋板 T 形肋梁與實心頭彎矩'
+          : classicalOneWay
+          ? `單向${isCant ? '懸臂支座' : '簡支跨中'}彎矩與剪力（經典靜力學）`
           : '單向板設計彎矩與剪力（Table 6.4）',
       titleEn:
         inputs.slabType === 'two-way'
@@ -1748,12 +1774,20 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           ? 'Flat Slab Column & Middle Strip Moments (Table 6.4 & 6.10)'
           : inputs.slabType === 'waffle'
           ? 'Waffle / Ribbed Slab Flexural Distribution (Cl. 6.1.4.2)'
+          : classicalOneWay
+          ? `One-Way ${isCant ? 'Cantilever Root' : 'Simply Supported Midspan'} Moment & Shear (Classical Statics)`
           : 'One-Way Slab Design Moments & Shears (Table 6.4)',
       symbol: 'M_{\\max}',
       value: maxMomentKNmPerM.toFixed(2),
       unit: 'kNm/m',
+      formulaKind: classicalOneWay ? 'numerical' : undefined,
+      sourcePages: classicalOneWay ? [52] : undefined,
       formulaLatex:
-        inputs.slabType === 'two-way'
+        classicalOneWay
+          ? isCant
+            ? String.raw`M_{\mathrm{root}}=-w_{\mathrm{strip}}L^2/2,\quad V_{\mathrm{root}}=w_{\mathrm{strip}}L`
+            : String.raw`M_{\mathrm{mid}}=w_{\mathrm{strip}}L^2/8,\quad V_{\mathrm{end}}=w_{\mathrm{strip}}L/2`
+          : inputs.slabType === 'two-way'
           ? inputs.twoWayCase === 'table65_simply_supported'
             ? String.raw`m_{sx} = \alpha_{sx} n l_x^2,\quad m_{sy} = \alpha_{sy} n l_x^2`
             : String.raw`m_{sx} = \beta_{sx} n l_x^2,\quad m_{sy} = \beta_{sy} n l_x^2,\quad v_{sx} = \beta_{vx} n l_x`
@@ -1761,18 +1795,24 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           ? String.raw`M_{\text{col}}^- = ${flatSlabSummary?.negColPct.toFixed(0)}\% M^-,\; M_{\text{col}}^+ = ${flatSlabSummary?.posColPct.toFixed(0)}\% M^+`
           : String.raw`M = \beta \cdot n_{\text{ULS}} l^2, \quad K = \frac{M}{b d^2 f_{cu}} \le K'`,
       substitutionLatex:
-        inputs.slabType === 'two-way' && twoWaySummary
+        classicalOneWay
+          ? String.raw`w_{\mathrm{strip}}=${nUlsKPa.toFixed(3)}\,\mathrm{kN/m^2}\times1.0\,\mathrm m=${loadWorkings.current.stripLineLoadKNPerM.toFixed(3)}\,\mathrm{kN/m},\quad L=${lx.toFixed(3)}\,\mathrm m,\quad M=${isCant ? '-' : ''}${loadWorkings.current.stripLineLoadKNPerM.toFixed(3)}\times${lx.toFixed(3)}^2/${isCant ? '2' : '8'}=${(isCant ? -maxMomentKNmPerM : maxMomentKNmPerM).toFixed(3)}\,\mathrm{kN\,m},\quad V=${loadWorkings.current.stripLineLoadKNPerM.toFixed(3)}\times${lx.toFixed(3)}${isCant ? '' : '/2'}=${maxShearKNPerM.toFixed(3)}\,\mathrm{kN}`
+          : inputs.slabType === 'two-way' && twoWaySummary
           ? String.raw`l_y/l_x = ${twoWaySummary.ratioLyOverLx.toFixed(2)},\; \beta_{sx}^+ = ${twoWaySummary.betaSxPos.toFixed(3)},\; \beta_{sx}^- = ${twoWaySummary.betaSxNeg.toFixed(3)} \Rightarrow M_{\max} = ${maxMomentKNmPerM.toFixed(2)}\text{ kNm/m}`
           : String.raw`M_{\max} = ${maxMomentKNmPerM.toFixed(2)}\text{ kNm/m},\; K = ${governingStrip.K.toFixed(4)} \le K' = ${governingStrip.Kprime.toFixed(3)}`,
-      status: governingStrip.K <= governingStrip.Kprime ? 'PASS' : 'FAIL',
+      status: classicalOneWay ? 'INFO' : governingStrip.K <= governingStrip.Kprime ? 'PASS' : 'FAIL',
       note:
-        inputs.slabType === 'two-way' && twoWaySummary
+        classicalOneWay
+          ? '經典靜力學：單向板、全跨均布、1.0 m 分析板帶。彎矩 kN·m／剪力 kN 是該板帶作用；除以 1.0 m 板寬才是 kN·m/m／kN/m。懸臂支座負號表示上部受拉；結果摘要保留彎矩幅值。Cl. 6.1.3.2(a) 是彈性分析依據，不是上述公式的規範式號或 Table 6.4 查值；此步不代表設計 PASS。'
+          : inputs.slabType === 'two-way' && twoWaySummary
           ? `依 Fig. 6.6 劃分中間板帶（0.75l）與邊緣板帶（0.125l）；不連續角部抗扭配筋需求 ${twoWaySummary.cornerTorsionAsMm2PerM.toFixed(0)} mm²/m；Table 6.7 傳遞至長邊梁最大剪力 ${twoWaySummary.beamLoadLongEdgeKNPerM.toFixed(1)} kN/m。`
           : inputs.slabType === 'flat-slab' && flatSlabSummary
           ? `柱上板帶寬 ${(flatSlabSummary.colStripWidthXmm / 1000).toFixed(2)} m、跨中板帶寬 ${(flatSlabSummary.midStripWidthXmm / 1000).toFixed(2)} m；依 Cl. 6.1.5.3(a) 柱帶負筋之 2/3 須集中配置於柱心半寬範圍。`
           : `主控板帶「${governingStrip.label}」有效深度 d = ${governingStrip.dEffMm.toFixed(1)} mm、內力臂 z = ${governingStrip.zMm.toFixed(1)} mm。`,
       noteEn:
-        inputs.slabType === 'two-way' && twoWaySummary
+        classicalOneWay
+          ? 'Classical statics for a one-way full-span UDL on an analytical 1.0 m strip. M (kN·m) and V (kN) are strip actions; divide by 1.0 m width for kN·m/m and kN/m. Cantilever root sign denotes hogging; summary retains magnitude. Cl. 6.1.3.2(a) supports elastic analysis; these are not numbered code equations or Table 6.4 lookups, nor a design PASS.'
+          : inputs.slabType === 'two-way' && twoWaySummary
           ? `Middle strip 0.75l / edge strip 0.125l per Fig. 6.6; corner torsion steel = ${twoWaySummary.cornerTorsionAsMm2PerM.toFixed(0)} mm2/m; Table 6.7 beam shear = ${twoWaySummary.beamLoadLongEdgeKNPerM.toFixed(1)} kN/m.`
           : `Governing strip "${governingStrip.labelEn}": d = ${governingStrip.dEffMm.toFixed(1)} mm, z = ${governingStrip.zMm.toFixed(1)} mm.`,
       copSource: makeCopRef(
@@ -1783,8 +1823,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           ? 'Cl. 6.1.5.2(c) & Cl. 6.1.5.3'
           : inputs.slabType === 'waffle'
           ? 'Cl. 6.1.4.2–6.1.4.3'
-          : 'Cl. 6.1.3.2(d)',
-        inputs.slabType === 'two-way' ? 54 : inputs.slabType === 'flat-slab' ? 67 : inputs.slabType === 'waffle' ? 61 : 53,
+          : classicalOneWay ? 'Cl. 6.1.3.2(a) — elastic analysis basis only' : 'Cl. 6.1.3.2(d)',
+        inputs.slabType === 'two-way' ? 54 : inputs.slabType === 'flat-slab' ? 67 : inputs.slabType === 'waffle' ? 61 : classicalOneWay ? 52 : 53,
         inputs.slabType === 'two-way' ? 'Eq. 6.24 – 6.34' : inputs.slabType === 'flat-slab' ? 'Eq. 6.37 – 6.39' : undefined,
         inputs.slabType === 'two-way'
           ? 'Table 6.5, Table 6.6 & Table 6.7'
@@ -1792,7 +1832,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           ? 'Table 6.4, Table 6.10 & Fig. 6.9'
           : inputs.slabType === 'waffle'
           ? 'Table 6.9'
-          : 'Table 6.4'
+          : classicalOneWay ? undefined : 'Table 6.4'
       ),
     },
     {
@@ -1950,6 +1990,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
 
   return {
     slabType: inputs.slabType,
+    loadWorkings,
     selfWeightKPa,
     gkTotalKPa,
     qkKPa,

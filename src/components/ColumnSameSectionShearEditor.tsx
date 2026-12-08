@@ -23,6 +23,17 @@ export function ColumnSameSectionShearEditor({ loadCase, result, onChange }: Pro
         <span>附加同截面抗剪（可選）<br />Additional same-section shear (optional)</span>
       </label>
       {ss?.enabled === true && <>
+        <p className="font-semibold">同截面 N–Mx–My 需求紀錄 / Same-section demand record（不計抗彎容量 / flexural capacity NOT CHECKED）</p>
+        <p>工況 ID / Case ID: <strong>{loadCase.id}</strong> — {loadCase.name}{!loadCase.enabled && '（停用 / DISABLED）'}</p>
+        <div className="grid grid-cols-2 gap-2">
+          {(['sectionId', 'sectionLabel'] as const).map(key => <label key={key} className="space-y-1 min-w-0">
+            <span>{key === 'sectionId' ? '截面 ID / Section ID' : '截面標籤 / Section label'}</span>
+            <input type="text" aria-label={key === 'sectionId' ? 'Section ID / 截面 ID' : 'Section label / 截面標籤'}
+              value={ss[key] ?? ''} onChange={e => update({ [key]: e.target.value, verified: false })}
+              className="w-full rounded bg-slate-900 border border-slate-700 px-1.5 py-1 text-slate-200" />
+          </label>)}
+        </div>
+        <p>完整及已確認的 N、Mx、My 可作需求紀錄；Vx/Vy 留白不作零，附加抗剪將拒絕不完整五元組。圓形可記錄需求，但此附加抗剪只支援矩形。 / A complete attested triple is demand evidence only; blank shear inputs cannot produce shear PASS. Circular demand records are supported; optional shear is rectangular-only.</p>
         <p className="text-slate-400 leading-relaxed">輸入此荷載組合於同一截面之已分項 ULS 作用力，不可使用包絡／端部數值。N：正受壓、負受拉。M/V 可有正負號；Vh/M 使用幅值。Mx ↔ Vy（h/Y 平面），My ↔ Vx（b/X 平面）。空白不作零值。包絡檢核仍保留。</p>
         <p className="text-slate-400 leading-relaxed">Enter verified factored ULS actions at ONE section in this load combination, not envelope/end values. N: + compression, − tension. Signed M/V accepted; magnitudes enter Vh/M. Mx ↔ Vy (h/Y plane), My ↔ Vx (b/X plane). No missing value is zero. Envelope checks remain mandatory.</p>
         <label className="flex items-start gap-2 cursor-pointer">
@@ -43,7 +54,7 @@ export function ColumnSameSectionShearEditor({ loadCase, result, onChange }: Pro
         <label className="flex items-start gap-2 cursor-pointer">
           <input type="checkbox" className="accent-sky-500 mt-0.5" checked={ss.verified === true}
             onChange={e => update({ verified: e.target.checked })} />
-          <span>我確認全部作用力均屬同一截面及同一已分項 ULS 組合（按需要包括二階效應）。<br />I verify N, Mx, My, Vx, Vy belong to the SAME section and factored ULS combination (including second-order effects where required).</span>
+          <span>我確認全部作用力中已填寫的 N、Mx、My 及任何 V 均屬所列 ID 的同一截面及同一已分項 ULS 組合（按需要包括二階效應）；留白值仍未提供。<br />I verify N, Mx, My, Vx, Vy where supplied belong to the SAME identified section and factored ULS combination (including second-order effects where required). Blank values remain unknown.</span>
         </label>
         {result && <div role={result.status === 'FAIL' ? 'alert' : 'status'} className={`rounded border p-2 ${result.status === 'FAIL' ? 'border-red-500/50 text-red-300' : result.status === 'WARN' ? 'border-amber-500/50 text-amber-300' : 'border-emerald-500/40 text-emerald-300'}`}>
           <strong>附加檢核 / Additional check: {result.status}</strong>

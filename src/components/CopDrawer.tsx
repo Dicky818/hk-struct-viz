@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   BookOpen,
   AlertTriangle,
@@ -23,11 +24,12 @@ interface CopDrawerProps {
   lang: Language;
   result: TraceableResultLike;
   beamResult?: BeamAnalysisResult;
+  refinement?: { stepId: string; content: ReactNode; retainModelFormula?: boolean };
   selectedStepId: string | null;
   onSelectStep: (id: string | null) => void;
 }
 
-export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResult }: CopDrawerProps) {
+export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResult, refinement }: CopDrawerProps) {
   const t = UI_STRINGS[lang];
   const warningsZh = result.warnings ?? [];
   const warningsEn = result.warningsEn ?? [];
@@ -80,6 +82,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
         {result.steps.map((step) => {
           const isOpen = selectedStepId === step.stepId;
           const uls = step.stepId === 'beam.load.uls' ? beamResult : undefined;
+          const custom = refinement?.stepId === step.stepId ? refinement : undefined;
           const badgeText = [
             step.copSource.clause,
             step.copSource.equationNo,
@@ -136,7 +139,8 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
 
                 {/* Value Row + Wrapping Clause Pill (FIXES Clause box overflow / 出界) */}
                 <div className="flex flex-col gap-1 min-w-0">
-                  {!uls && <div className="font-mono text-xs font-bold text-sky-300 break-words">
+                  {custom?.retainModelFormula && <div className="font-mono text-[11px] text-sky-300 break-words">模型設計點 · Model design point: {step.value} {step.unit}</div>}
+                  {!uls && !custom && <div className="font-mono text-xs font-bold text-sky-300 break-words">
                     {step.symbol} = {step.value} {step.unit !== '-' ? step.unit : ''}
                   </div>}
                   <div className="min-w-0">
@@ -150,6 +154,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
 
               {isOpen && (
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">
+                  {custom && custom.content}
                   {uls ? <>
                     <BeamUlsValueDerivation result={uls} />
                     <details className="rounded border border-slate-800 bg-slate-950/70 p-2" data-testid="beam-uls-weight-detail">
@@ -178,7 +183,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
                       </nav>}
                       <CalculationWorkings groups={step.workingGroups} />
                     </details>
-                  </> : <>
+                  </> : (!custom || custom.retainModelFormula) && <>
                   <div className="rounded bg-slate-950/90 p-2 overflow-x-auto border border-slate-800">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
                       {derivedFormulaTitle(step.formulaKind) ?? t.copFormulaTitle}

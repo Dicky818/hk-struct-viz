@@ -34,6 +34,9 @@ import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
 import { BeamUlsValueDerivation } from './components/BeamUlsFactors';
 import { BeamUlsOverview } from './components/BeamUlsOverview';
+import { SlabUlsWorkings } from './components/SlabUlsWorkings';
+import { ColumnActionWorkings } from './components/ColumnActionWorkings';
+import { readRefinementExample } from './data/refinementRoute';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
@@ -48,10 +51,11 @@ export function App() {
 
   // A worked-example link should open at the specified calculation even on stacked layouts.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('example') !== 'beam-workings' ||
-        window.location.hash.startsWith('#state=')) return;
+    if (window.location.hash.startsWith('#state=')) return;
+    const example = readRefinementExample(window.location.search, window.location.hash);
+    if (!example && new URLSearchParams(window.location.search).get('example') !== 'beam-workings') return;
     const frame = requestAnimationFrame(() => {
-      const id = useBeamStore.getState().selectedStepId;
+      const id = example === 'slab-uls' ? 'slab.load' : example === 'column-actions' ? 'col.exact.biaxial' : useBeamStore.getState().selectedStepId;
       if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
     });
     return () => cancelAnimationFrame(frame);
@@ -150,6 +154,13 @@ export function App() {
 
   const activePrintResult =
     activeElement === 'slab' ? slabResult : activeElement === 'column' ? colResult : beamResult;
+
+  // Both screen and print consume exactly the same inputs/results; no second calculation in the sheet.
+  const refinement = activeElement === 'column' && !colStore.supportError
+    ? { stepId: 'col.exact.biaxial', content: <ColumnActionWorkings inputs={colStore.inputs} result={colResult} />, retainModelFormula: true }
+    : activeElement === 'slab'
+    ? { stepId: 'slab.load', content: <SlabUlsWorkings inputs={slabStore.inputs} result={slabResult} /> }
+    : undefined;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
@@ -440,6 +451,7 @@ export function App() {
           <>
           {/* Center: Column KPI Strip + 3D Column Viewport + 4-Tab Interaction Diagram Hub */}
           <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            <a className="self-start text-xs text-sky-300 underline underline-offset-2" href="?example=column-actions">核對同截面作用力 · Worked N–Mx–My example</a>
             {/* Column KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
@@ -576,6 +588,7 @@ export function App() {
             <CopDrawer
               lang={lang}
               result={colResult}
+              refinement={refinement}
               selectedStepId={colStore.selectedStepId}
               onSelectStep={colStore.setSelectedStepId}
             />
@@ -599,6 +612,7 @@ export function App() {
 
           {/* Center: Slab KPI Strip + 3D Slab Viewport + 4-Tab Analysis Panel */}
           <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            <a className="self-start text-xs text-sky-300 underline underline-offset-2" href="?example=slab-uls">核對自重開／關 · Worked 4 m slab example</a>
             {/* Slab KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
@@ -748,6 +762,7 @@ export function App() {
             <CopDrawer
               lang={lang}
               result={slabResult}
+              refinement={refinement}
               selectedStepId={slabStore.selectedStepId}
               onSelectStep={slabStore.setSelectedStepId}
             />
@@ -849,7 +864,7 @@ export function App() {
           <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
             <thead>
               <tr className="bg-slate-100">
-                <th className="border border-slate-700 p-1 text-left">Load Case</th>
+                <th className="border border-slate-700 p-1 text-left">工況設計值 · Case design demands (not a station record)</th>
                 <th className="border border-slate-700 p-1 text-right">N (kN)</th>
                 <th className="border border-slate-700 p-1 text-right">Mdx (kNm)</th>
                 <th className="border border-slate-700 p-1 text-right">Mdy (kNm)</th>
@@ -893,11 +908,12 @@ export function App() {
             {activePrintResult.steps.map((step) => (
               <Fragment key={step.stepId}>
               <tr data-print-step={step.stepId}>
-                <td className="border border-slate-700 p-2 align-top space-y-1">
+                <td className="border border-slate-700 p-2 align-top space-y-1" colSpan={refinement?.stepId === step.stepId ? 2 : 1}>
                   <div className="font-bold">
                     {step.title} — [{step.status}]
                   </div>
-                  {activeElement === 'beam' && step.stepId === 'beam.load.uls' ? <BeamUlsOverview result={beamResult} step={step} /> : <>
+                  {refinement?.stepId === step.stepId && (activeElement === 'column' ? <ColumnActionWorkings inputs={colStore.inputs} result={colResult} print /> : refinement.content)}
+                  {activeElement === 'beam' && step.stepId === 'beam.load.uls' ? <BeamUlsOverview result={beamResult} step={step} /> : (refinement?.stepId !== step.stepId || refinement.retainModelFormula) && <>
                   <div>
                     {step.formulaKind && <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>}
                     <MathBlock latex={step.formulaLatex} />
@@ -905,19 +921,24 @@ export function App() {
                   <div>
                     <MathBlock latex={step.substitutionLatex} />
                   </div>
-                  {step.note && <div className="text-slate-600">{step.note}</div>}
-                  {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
+                  {refinement?.stepId !== step.stepId && step.note && <div className="text-slate-600">{step.note}</div>}
+                  {refinement?.stepId !== step.stepId && step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
                   </>}
                 </td>
-                <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
+                {refinement?.stepId !== step.stepId && <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
                   <div className="font-bold">{step.copSource.clause}</div>
                   {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
                   {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
                   <div>CoP p. {step.copSource.pdfPage}</div>
                   {step.stepId === 'beam.geometry.depth' ? <BeamDepthSources /> : <ConcretePageLinks pages={step.sourcePages} />}
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
-                </td>
+                </td>}
               </tr>
+              {refinement?.stepId === step.stepId && <tr><td colSpan={2} className="border border-slate-700 p-2 text-[10px]">
+                <strong>{step.copSource.codeTitle}</strong> · {step.copSource.clause} · {step.copSource.tableOrFigure} · p. {step.copSource.pdfPage}
+                <ConcretePageLinks pages={step.sourcePages} />
+                {step.note && <div>{step.note}</div>}{step.noteEn && step.noteEn !== step.note && <div>{step.noteEn}</div>}
+              </td></tr>}
               {activeElement === 'beam' && step.stepId === 'beam.load.uls' && <>
                 <tr data-print-uls-derivation><td colSpan={2} className="border border-slate-700 p-2"><BeamUlsValueDerivation result={beamResult} /></td></tr>
                 <tr data-print-uls-weight><td colSpan={2} className="border border-slate-700 p-2">

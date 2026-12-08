@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.5.5-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.5.6-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -55,19 +55,31 @@
 
 三維截面模型的材料假設、迭代、測試及限制見 [Column interaction model notes](COLUMN_INTERACTION_MODEL_AUDIT.md)。以上數值模型及測試均不代替註冊結構工程師審核。
 
+## 同一算例覆核：Slab／Column
+
+- **[Slab：4 m 簡支板自重開／關](https://dicky818.github.io/hk-struct-viz/?example=slab-uls)**：厚 160 mm，附加恆載 2 kN/m²，活載 3 kN/m²。開啟自重的貢獻為 `0.160 × 24.5 = 3.920 kN/m²`，關閉後為零。`g_k` 由 5.920 變 2.000 kN/m²；`n_d` 由 13.088 變 7.600 kN/m²。乘 1.000 m 分析板帶寬，`w_strip` 由 13.088 變 7.600 **kN/m**；本例跨中每米板寬彎矩由 26.176 變 15.200 kNm/m。關閉自重不會改變板厚、跨度、附加恆載或活載輸入。1 m 比較板帶不是整幅板、平板柱帶或單條肋。
+- **[Column：同工況、同截面的作用組](https://dicky818.github.io/hk-struct-viz/?example=column-actions)**：LC-A／S1 的已分項需求為 `N=+1000 kN, Mx=−56 kNm, My=+62 kNm`（正 N 為壓）。按專案局部軸，600 和 400 kN 分別作用於 `(x,y)=(+0.05,−0.12)`、`(+0.08,+0.04) m`：`Mx=600(−0.12)+400(+0.04)`、`My=600(+0.05)+400(+0.08)`。此為合力手算，**不代表該點已通過抗彎**；同一 LC-A 中，模型逐軸選取設計彎矩，實際採用 `N=+1000 kN, Mdx=−90 kNm, Mdy=+95 kNm` 計算 DCR，不是 S1 的同截面作用。
+
 ## 構件模組開發進度
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
 | **Beam（梁）** | 已更新 (`v0.5.5`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
-| **Column（柱）** | 已更新 (`v0.5.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
-| **Slab（樓板）** | 已上線 (`v0.4.0`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
+| **Column（柱）** | 已更新 (`v0.5.6`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Slab（樓板）** | 已更新 (`v0.5.6`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.5.6 (2026-12-08)
+> 樓板面荷載與板帶荷載分列；柱按同工況、同截面展示帶符號作用。 Traceable slab strip loads and signed column station actions.
+
+- **新增 (Added)**：樓板 ULS 自重開／關算例及柱 N–Mx–My 同截面算例；兩者均支援直接連結及列印。 Worked examples for slab self-weight and signed column station demands on screen and print.
+- **優化與更新 (Changed)**：樓板分開 n_d（kN/m²）及 1 m 板帶 w_strip（kN/m），列出自重來源、數值代入及只更改自重時的差別。 Area pressure and unit-strip line load are identified separately.；柱分開顯示同截面帶符號作用、工況設計作用、CoP 規定及數值模型，不把各方向的極值拼成截面作用。 Station inputs are distinguished from the numerical model design demand.
+- **錯誤修正 (Fixed)**：更正樓板 ULS 荷載分項的規範來源；板帶換算不是 CoP 獨立公式。 Clarified ULS factor provenance and dimensional conversion.
+
 ### v0.5.5 (2026-12-08)
 > Beam ULS：先看一條重力組合式，再讀工況數值，最後核對來源。 Formula, values, then derivation.
 
@@ -96,14 +108,6 @@
 - **新增 (Added)**：ULS 荷載卡及列印頁顯示梁肋與翼緣面積、單位轉換、未分項自重和是否計入。 ULS and print show the non-overlapping areas and their load contribution.；手算示例 ?example=beam-area：0.300(0.750−0.160)+3.300×0.160=0.705 m²。 Worked example with independent load and design widths.
 - **優化與更新 (Changed)**：矩形梁維持 b×h；T/L 梁可輸入含肋的總自重寬。舊資料未指定時標示暫用有效寬度，需核實翼緣荷載分攤。 Existing projects retain an explicit provisional width assumption.
 - **錯誤修正 (Fixed)**：自重不再必須跟隨抗彎有效寬度，亦不會因輸入較闊荷載板帶而提升設計截面抗力。 Loading width does not enlarge the design section.
-
-### v0.5.1 (2026-12-08) `CoP 計算變動`
-> 柱端條件與計算溯源修訂 · Column free end, axial shear and numerical-method provenance.
-
-- **新增 (Added)**：柱頂 Condition 4 自由端：Table 6.12 只列無支撐（unbraced）柱頂 4／底 1，β = 2.2；另核對 Eq. 6.47 淨高限制。 Top free-end check with tabulated applicability limits.；溯源抽屜與列印頁加入 PASS、INFO、WARN、FAIL 繁中英圖例；已核對的柱條文提供屋宇署 PDF 原文連結。 Bilingual status key and direct links to verified code pages.；各矩形柱工況可另輸入並確認同截面的 N、Mx、My、Vx、Vy，直接檢核 Eq. 6.22；附加檢核不替代原包絡。 Optional station-specific shear check, in addition to the existing envelope.
-- **優化與更新 (Changed)**：雙向應變相容分析標為數值截面模型，另列對稱矩形柱的規範簡化法。 Distinguish the numerical interaction model from the rectangular simplified check.；數值模型改回傳已達軸力平衡的迭代點；圓柱依實際離散鋼筋方向計算，不再複製另一方向的曲線。 Return the evaluated convergence point; calculate circular bending directions separately.；矩形柱分別檢核兩個方向，按 Table 6.3（p.49）修正混凝土等級與有效深度因子，並獨立檢核剪壓上限。未能確認同截面內力的包絡，不採用有利軸壓修正。 Check both shear planes; never claim favourable axial credit from unpaired envelope actions.；圓柱及樓板保留原有抗剪算值；畫面與列印提示其舊版 Table 6.3 因子須另行覆核。 Legacy circular-column and slab shear results are flagged for review.
-- **錯誤修正 (Fixed)**：矩形柱抗剪顯示 Cl. 6.1.2.5(k) Eq. 6.22（書頁 51）的軸力修正、Vh/M 上限及 Cl. 6.2.1.4(e)(ii)（書頁 84）的受壓豁免條件。 Show signed axial correction, cap and separate exemption.
-- **移除／剷除 (Removed)**：移除「Exact」及書頁 83 直接載有三維使用率公式的誤導標示。 Removed misleading exactness / direct-equation attribution.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

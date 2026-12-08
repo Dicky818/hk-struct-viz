@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.5.6",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",
+    "calculationImpact": false,
+    "summary": "樓板面荷載與板帶荷載分列；柱按同工況、同截面展示帶符號作用。 Traceable slab strip loads and signed column station actions.",
+    "added": [
+      "樓板 ULS 自重開／關算例及柱 N–Mx–My 同截面算例；兩者均支援直接連結及列印。 Worked examples for slab self-weight and signed column station demands on screen and print."
+    ],
+    "changed": [
+      "樓板分開 n_d（kN/m²）及 1 m 板帶 w_strip（kN/m），列出自重來源、數值代入及只更改自重時的差別。 Area pressure and unit-strip line load are identified separately.",
+      "柱分開顯示同截面帶符號作用、工況設計作用、CoP 規定及數值模型，不把各方向的極值拼成截面作用。 Station inputs are distinguished from the numerical model design demand."
+    ],
+    "fixed": [
+      "更正樓板 ULS 荷載分項的規範來源；板帶換算不是 CoP 獨立公式。 Clarified ULS factor provenance and dimensional conversion."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.5.5",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",

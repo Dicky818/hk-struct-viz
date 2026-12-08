@@ -25,6 +25,8 @@ import {
   stressBlockStressMPa,
 } from './hkcpMaterials';
 
+import { snapshotColumnActions } from './columnActions';
+
 const ES_MPA = 200000; // HKCP-2020 Cl. 3.2.4: Es = 200 kN/mm2
 
 // ============================================================
@@ -1229,6 +1231,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       caseId: lc.id,
       caseName: lc.name,
       enabled: lc.enabled,
+      actionSets: snapshotColumnActions(lc),
       N_kN: N,
       axialRatio,
       betaEffX,
@@ -1579,7 +1582,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       value: `${(ac.dcrExact * 100).toFixed(1)}%`,
       unit: ac.dcrExact <= 1 ? 'PASS' : 'FAIL',
       formulaLatex: String.raw`N_u = f_{cd}A_{block} + \sum_i [f_{si}-f_{cd}I_i]A_{si},\quad (M_{ux},M_{uy})=f_{cd}A_{block}(\bar y,\bar x)+\sum_i [f_{si}-f_{cd}I_i]A_{si}(y_i,x_i),\quad f_{si}=\operatorname{clip}(E_s\varepsilon_{cu}(1-d_i/x),-f_y/1.15,f_y/1.15),\quad \mathrm{DCR}_{model}=M_{res,d}/M_{res,u}(N_d)`,
-      substitutionLatex: String.raw`M_{\text{res}} = ${ac.Mres_kNm.toFixed(1)}\text{ kNm} \;/\; M_{u,\text{res}}(N=${ac.N_kN.toFixed(0)}) = ${ac.MresCapAtN_kNm.toFixed(1)}\text{ kNm} \Rightarrow \text{DCR} = ${(ac.dcrExact * 100).toFixed(1)}\%`,
+      substitutionLatex: String.raw`N_d=${ac.N_kN}\text{ kN},\ M_{dx}=${ac.Mdx_kNm}\text{ kNm},\ M_{dy}=${ac.Mdy_kNm}\text{ kNm};\quad M_{\text{res}} = ${ac.Mres_kNm.toFixed(3)}\text{ kNm} \;/\; M_{u,\text{res}}(N=${ac.N_kN}) = ${ac.MresCapAtN_kNm.toFixed(3)}\text{ kNm} \Rightarrow \text{DCR} = ${(ac.dcrExact * 100).toFixed(3)}\%`,
       status: ac.dcrExact <= 0.9 ? 'PASS' : ac.dcrExact <= 1.0001 ? 'WARN' : 'FAIL',
       note: `採 Cl. 6.2.1.4(a) 引用之平截面、忽略混凝土拉力及 Fig. 6.1 簡化應力塊；多邊形裁切積分與離散鋼筋、扣除塊內鋼筋置換混凝土（I_i=1）。此為數值平衡式，非 p.83 規範方程，非 Fig. 3.8 非線性纖維積分。α 為受壓法線 ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)}°，x=${ac.neutralAxisDepthMm > 9999 ? '∞' : ac.neutralAxisDepthMm.toFixed(1)} mm。圓形用等面積48邊形；曲線及曲面為有限取樣，鋼筋以中心點判定應力塊，未包含圍束增強或獨立非線性二階分析。`,
       noteEn: `Cl. 6.2.1.4(a) adopts plane sections, no concrete tension and the optional Fig. 6.1 block. Polygon clipping integrates that uniform block; discrete bars deduct displaced concrete when I_i=1. This is a numerical equilibrium formula, not a code equation on p.83 and not Fig. 3.8 nonlinear fibre integration. Alpha is the compression-normal angle ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)} deg; x=${ac.neutralAxisDepthMm > 9999 ? 'Inf' : ac.neutralAxisDepthMm.toFixed(1)} mm. Limitations: equal-area 48-gon for circles, sampled curves/surface, bar-centre block membership, no confinement enhancement or independent nonlinear second-order analysis.`,
@@ -1712,6 +1715,10 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       ),
     },
   ];
+
+  const interactionStep = steps.find(step => step.stepId === 'col.exact.biaxial')!;
+  interactionStep.note = `工況 ${ac.caseId}：N 為工況軸力；Mdx/Mdy 由兩軸各自端部／二階候選控制，並非已核實的同截面作用組。獨立同截面 N–Mx–My 未作抗彎容量檢核；附加抗剪不等於抗彎通過。 ${interactionStep.note}`;
+  interactionStep.noteEn = `Case ${ac.caseId}: numerical solver demand uses separate axis-wise end/second-order envelopes, not a verified coincident section tuple. Independent same-section N–Mx–My flexural capacity is NOT CHECKED; additional shear is not flexural acceptance. ${interactionStep.noteEn}`;
 
   const shearSummary = steps.find(step => step.stepId === 'col.shear')!;
   Object.assign(shearSummary, { sourcePages: inputs.shape === 'circular' ? [48, 49, 51, 84, 85] : [48, 49, 51, 84] });

@@ -670,11 +670,29 @@ export function ColumnParamSidebar({
               </span>
               <input
                 type="text"
+                aria-label="Case label / 工況標籤"
                 value={activeLc.name}
                 onChange={(e) => onUpdateLoadCase(activeLc.id, 'name', e.target.value)}
                 className="w-[155px] rounded bg-slate-900 border border-slate-700 px-1.5 py-0.5 text-[11px] text-slate-200 focus:border-sky-400 focus:outline-none"
               />
             </div>
+
+            <label className="block text-[11px] space-y-1">
+              <span>工況 ID / Case ID（離開欄位時確認 / apply on blur）</span>
+              <input key={activeLc.id} type="text" aria-label="Case ID / 工況 ID" defaultValue={activeLc.id}
+                onBlur={e => {
+                  const nextId = e.target.value.trim();
+                  if (!nextId || inputs.loadCases.some(c => c.id === nextId && c.id !== activeLc.id)) {
+                    e.target.value = activeLc.id;
+                    return;
+                  }
+                  if (nextId !== activeLc.id) {
+                    onUpdateLoadCase(activeLc.id, 'id', nextId);
+                    onSelectLoadCase(nextId);
+                  }
+                }}
+                className="w-full rounded bg-slate-900 border border-slate-700 px-1.5 py-1 text-slate-200" />
+            </label>
 
             <NumericParamField
               label={isEn ? 'Axial Load N (+Comp)' : '設計軸力 N (+受壓)'}
@@ -741,7 +759,7 @@ export function ColumnParamSidebar({
                 onChange={(v) => onUpdateLoadCase(activeLc.id, 'Vx_kN', v)}
               />
             </div>
-            {inputs.shape === 'rectangular' && <ColumnSameSectionShearEditor
+            {<ColumnSameSectionShearEditor
               key={activeLc.id}
               lang={lang}
               loadCase={activeLc}

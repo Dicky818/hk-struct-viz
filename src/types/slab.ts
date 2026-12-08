@@ -257,9 +257,41 @@ export interface FlatSlabStripSummary {
   edgeMtOk?: boolean;
 }
 
+/** Area loading and dimensional conversion; not a whole-panel or per-rib action. */
+export interface SlabLoadState {
+  selfWeightKPa: number;
+  gkTotalKPa: number;
+  qkKPa: number;
+  nUlsKPa: number;
+  nSlsKPa: number;
+  stripLineLoadKNPerM: number;
+  /** Only for one-way, simply supported, full-span UDL. */
+  simpleStripMomentKNm?: number;
+}
+
+export interface SlabLoadWorkings {
+  unitWeightKNPerM3: number;
+  gammaG: number;
+  gammaQ: number;
+  analyticalStripWidthM: number;
+  equivalentThicknessM: number;
+  geometry: {
+    overallDepthMm: number;
+    toppingMm: number;
+    ribDepthMm: number;
+    ribSpacingMm: number;
+    ribWidthMm: number;
+    ribVolumeFraction: number;
+  };
+  current: SlabLoadState;
+  selfWeightOn: SlabLoadState;
+  selfWeightOff: SlabLoadState;
+}
+
 export interface SlabAnalysisResult extends TraceableResultLike {
   slabType: SlabType;
   // Loading summary
+  loadWorkings: SlabLoadWorkings;
   selfWeightKPa: number;
   gkTotalKPa: number;
   qkKPa: number;

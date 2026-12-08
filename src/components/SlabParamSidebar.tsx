@@ -704,15 +704,15 @@ export function SlabParamSidebar({
 
         <label className="flex items-center justify-between text-xs cursor-pointer">
           <span className="text-slate-300">
-            {isEn
-              ? `Include Self-Weight (${result.selfWeightKPa.toFixed(2)} kPa)`
-              : `計入樓板自重 (${result.selfWeightKPa.toFixed(2)} kPa)`}
+            {`計入樓板自重 / Include slab self-weight (${result.selfWeightKPa.toFixed(3)} kN/m²)`}
           </span>
           <input
             type="checkbox"
+            aria-label="計入樓板自重 / Include slab self-weight"
+            data-testid="slab-include-self-weight"
             checked={inputs.includeSelfWeight}
             onChange={(e) => onChange('includeSelfWeight', e.target.checked)}
-            className="accent-sky-500"
+            className="accent-sky-500 h-4 w-4 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
           />
         </label>
 

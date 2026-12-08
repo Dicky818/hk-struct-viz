@@ -352,6 +352,9 @@ export type ColumnDiagramTab = 'nm-2d' | 'mxmy-slice' | 'surface-3d' | 'forces';
 export interface ColumnSameSectionShearInput {
   enabled: boolean;
   verified?: boolean;
+  /** Durable engineering station identity; absent in legacy inputs. */
+  sectionId?: string;
+  sectionLabel?: string;
   reuseCaseN?: boolean;
   N_kN?: number | null;
   Mx_kNm?: number | null;
@@ -476,6 +479,8 @@ export interface ColumnLoadCaseResult {
   caseId: string;
   caseName: string;
   enabled: boolean;
+  /** Signed input snapshots, never the independent-axis design envelope. */
+  actionSets?: ColumnActionSet[];
   N_kN: number;
   axialRatio: number; // N / (Ag * fcu)
   // Effective lengths & slenderness
@@ -548,6 +553,21 @@ export interface ColumnStationResult {
   Vy: number;
   deflectX_mm: number;
   deflectY_mm: number;
+}
+
+export interface ColumnActionSet {
+  caseId: string;
+  caseLabel: string;
+  caseEnabled: boolean;
+  sectionId: string;
+  sectionLabel: string;
+  origin: 'engineer-section-input' | 'end-input-uniform-N';
+  state: 'VERIFIED' | 'MODELLED' | 'INCOMPLETE' | 'UNVERIFIED' | 'DISABLED';
+  N_kN: number | null;
+  Mx_kNm: number | null;
+  My_kNm: number | null;
+  missing: string[];
+  note: string;
 }
 
 export interface ColumnDetailingResult {

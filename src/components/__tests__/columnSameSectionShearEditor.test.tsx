@@ -16,7 +16,9 @@ describe('Same-section shear editor', () => {
     const html = renderToStaticMarkup(<ColumnSameSectionShearEditor lang="zh-HK"
       loadCase={{ ...loadCase, sameSectionShear: { enabled: true } }} onChange={() => {}} />);
     expect(html.match(/type="number"/g)).toHaveLength(5);
-    expect(html.match(/value=""/g)).toHaveLength(5);
+    expect(html.match(/value=""/g)).toHaveLength(7);
+    expect(html).toContain('Section ID / 截面 ID');
+    expect(html).toContain('Section label / 截面標籤');
     expect(html).toContain('同截面 / Section N (kN)');
     expect(html).toContain('同截面 / Section Mx (kNm)');
     expect(html).toContain('+ compression, − tension');

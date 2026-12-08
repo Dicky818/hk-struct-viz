@@ -234,7 +234,9 @@ export function WallCheckStations({ r, onStation }: { r: WallResult; onStation: 
   );
 }
 
-export function WallWorkspace({ store, version, sha }: { store: ReturnType<typeof useWallStore.getState>; version: string; sha: string }) {
+export function WallWorkspace({ store: externalStore, version, sha }: { store?: ReturnType<typeof useWallStore.getState>; version: string; sha: string }) {
+  const hookedStore = useWallStore();
+  const store = externalStore ?? hookedStore;
   const i = store.inputs;
   const r = useMemo(() => analyzeWall(i), [i]);
   const s = useMemo(() => (!store.error && r.valid ? wallStation(i, store.stationM) : null), [i, r.valid, store.stationM, store.error]);

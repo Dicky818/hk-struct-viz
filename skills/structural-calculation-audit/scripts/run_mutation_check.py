@@ -95,7 +95,7 @@ def main() -> int:
             (
                 "M4: Make column report select last case instead of max DCR",
                 "src/engine/columnSolver.ts",
-                "const governingCaseResult = pool.reduce(\n    (best, c) => (c.dcrExact > best.dcrExact ? c : best),\n    pool[0]\n  );",
+                "const governingCaseResult = pool.reduce((best, c) => {\n    const cFail = c.status === 'FAIL';\n    const bFail = best.status === 'FAIL';\n    if (cFail !== bFail) return cFail ? c : best;\n    return c.dcrExact > best.dcrExact ? c : best;\n  }, pool[0]);",
                 "const governingCaseResult = pool[pool.length - 1]; // MUTANT M4",
                 "PILOT-C (Combined Case C",
             ),

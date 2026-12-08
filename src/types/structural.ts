@@ -629,6 +629,9 @@ export interface ColumnAnalysisResult extends TraceableResultLike {
   caseResults: ColumnLoadCaseResult[];
   activeCaseResult: ColumnLoadCaseResult;
   governingCaseResult: ColumnLoadCaseResult;
+  governingFlexureCaseResult?: ColumnLoadCaseResult;
+  governingShearCaseResult?: ColumnLoadCaseResult;
+  noEnabledCases?: boolean;
   // Along-height stations for active load case
   stations: ColumnStationResult[];
   detailing: ColumnDetailingResult;

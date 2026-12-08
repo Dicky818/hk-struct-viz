@@ -1151,7 +1151,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
 
     let status: 'PASS' | 'WARN' | 'FAIL' = 'PASS';
     if (
-      exactSolved.dcrExact > 1.0001 ||
+      exactSolved.dcrExact > 1.0 ||
       shear.status === 'FAIL' ||
       sameSectionShear?.status === 'FAIL' ||
       slendernessOverMax
@@ -1160,7 +1160,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
     } else if (
       shear.status === 'WARN' ||
       sameSectionShear?.status === 'WARN' ||
-      dcrSimplified > 1.0001 ||
+      dcrSimplified > 1.0 ||
       (inputs.ductilityMode && axialRatio > 0.6) ||
       exactSolved.dcrExact > 0.9
     ) {
@@ -1225,11 +1225,26 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
   const activeCaseResult =
     caseResults.find((c) => c.caseId === activeId) ?? caseResults[0];
   const enabledCases = caseResults.filter((c) => c.enabled);
+  const noEnabledCases = enabledCases.length === 0;
   const pool = enabledCases.length > 0 ? enabledCases : caseResults;
-  const governingCaseResult = pool.reduce(
+  const governingFlexureCaseResult = pool.reduce(
     (best, c) => (c.dcrExact > best.dcrExact ? c : best),
     pool[0]
   );
+  const governingShearCaseResult = pool.reduce((best, c) => {
+    const cFail = c.shear.status === 'FAIL' || c.sameSectionShear?.status === 'FAIL';
+    const bFail = best.shear.status === 'FAIL' || best.sameSectionShear?.status === 'FAIL';
+    if (cFail !== bFail) return cFail ? c : best;
+    const cUtil = c.shear.v_MPa / Math.max(1e-9, c.shear.v_max_MPa);
+    const bUtil = best.shear.v_MPa / Math.max(1e-9, best.shear.v_max_MPa);
+    return cUtil > bUtil ? c : best;
+  }, pool[0]);
+  const governingCaseResult = pool.reduce((best, c) => {
+    const cFail = c.status === 'FAIL';
+    const bFail = best.status === 'FAIL';
+    if (cFail !== bFail) return cFail ? c : best;
+    return c.dcrExact > best.dcrExact ? c : best;
+  }, pool[0]);
 
   // Oblique N-M curve along active load case's compression angle
   const curveNMOblique = generateNMInteractionCurve(ctx, activeObliqueAlpha, 60);
@@ -1401,19 +1416,38 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       `Link detailing fails: critical zone requires dia >= ${linkDiaMinCritMm} mm, sv <= ${linkSpacingMaxCritMm} mm; general zone sv <= ${linkSpacingMaxGenMm} mm (Cl. 9.5.2 / 9.9.2.2).`
     );
   }
-  if (governingCaseResult.dcrExact > 1.0001) {
+  if (noEnabledCases) {
+    warnings.push(
+      `全部荷載工況已停用；無有效啟用工況，已封鎖合格（PASS）判定。請至少啟用一項荷載工況。`
+    );
+    warningsEn.push(
+      `All load cases are disabled; PASS verdict is blocked until at least one load case is enabled.`
+    );
+  }
+  if (governingCaseResult.dcrExact > 1.0) {
     warnings.push(
       `主控工況「${governingCaseResult.caseName}」數值截面模型雙向承載力超限（DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%）。`
     );
     warningsEn.push(
       `Governing case "${governingCaseResult.caseName}" exceeds numerical section-model biaxial capacity (DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%).`
     );
-  } else if (governingCaseResult.dcrSimplified > 1.0001) {
+  } else if (governingCaseResult.dcrSimplified > 1.0) {
     warnings.push(
       `主控工況「${governingCaseResult.caseName}」數值模型通過（${(governingCaseResult.dcrExact * 100).toFixed(1)}%），但屋宇署簡化法（Table 6.14）超限（${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%）；兩種方法並非等同。`
     );
     warningsEn.push(
       `Governing case "${governingCaseResult.caseName}" passes the numerical model (${(governingCaseResult.dcrExact * 100).toFixed(1)}%) but exceeds the BD simplified method (${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%); these are distinct methods.`
+    );
+  }
+  if (
+    governingShearCaseResult.shear.status === 'FAIL' &&
+    governingShearCaseResult.caseId !== governingFlexureCaseResult.caseId
+  ) {
+    warnings.push(
+      `抗剪主控工況「${governingShearCaseResult.caseName}」超限，已自動提升為整體主控工況（彎矩最大工況為「${governingFlexureCaseResult.caseName}」，DCR = ${(governingFlexureCaseResult.dcrExact * 100).toFixed(1)}%）。`
+    );
+    warningsEn.push(
+      `Shear-failing case "${governingShearCaseResult.caseName}" governs overall status (highest-flexure case is "${governingFlexureCaseResult.caseName}" at DCR = ${(governingFlexureCaseResult.dcrExact * 100).toFixed(1)}%).`
     );
   }
   if (governingCaseResult.forcedBiaxial) {
@@ -1427,6 +1461,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
 
   let overallStatus: 'PASS' | 'WARN' | 'FAIL' = 'PASS';
   if (
+    noEnabledCases ||
     pool.some((c) => c.status === 'FAIL') ||
     !rhoOk ||
     !linkDiaOk ||
@@ -1525,7 +1560,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       unit: ac.dcrExact <= 1 ? 'PASS' : 'FAIL',
       formulaLatex: String.raw`N_u = f_{cd}A_{block} + \sum_i [f_{si}-f_{cd}I_i]A_{si},\quad (M_{ux},M_{uy})=f_{cd}A_{block}(\bar y,\bar x)+\sum_i [f_{si}-f_{cd}I_i]A_{si}(y_i,x_i),\quad f_{si}=\operatorname{clip}(E_s\varepsilon_{cu}(1-d_i/x),-f_y/1.15,f_y/1.15),\quad \mathrm{DCR}_{model}=M_{res,d}/M_{res,u}(N_d)`,
       substitutionLatex: String.raw`N_d=${ac.N_kN}\text{ kN},\ M_{dx}=${ac.Mdx_kNm}\text{ kNm},\ M_{dy}=${ac.Mdy_kNm}\text{ kNm};\quad M_{\text{res}} = ${ac.Mres_kNm.toFixed(3)}\text{ kNm} \;/\; M_{u,\text{res}}(N=${ac.N_kN}) = ${ac.MresCapAtN_kNm.toFixed(3)}\text{ kNm} \Rightarrow \text{DCR} = ${(ac.dcrExact * 100).toFixed(3)}\%`,
-      status: ac.dcrExact <= 0.9 ? 'PASS' : ac.dcrExact <= 1.0001 ? 'WARN' : 'FAIL',
+      status: ac.dcrExact <= 0.9 ? 'PASS' : ac.dcrExact <= 1.0 ? 'WARN' : 'FAIL',
       note: `採 Cl. 6.2.1.4(a) 引用之平截面、忽略混凝土拉力及 Fig. 6.1 簡化應力塊；多邊形裁切積分與離散鋼筋、扣除塊內鋼筋置換混凝土（I_i=1）。此為數值平衡式，非 p.83 規範方程，非 Fig. 3.8 非線性纖維積分。α 為受壓法線 ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)}°，x=${ac.neutralAxisDepthMm > 9999 ? '∞' : ac.neutralAxisDepthMm.toFixed(1)} mm。圓形用等面積48邊形；曲線及曲面為有限取樣，鋼筋以中心點判定應力塊，未包含圍束增強或獨立非線性二階分析。`,
       noteEn: `Cl. 6.2.1.4(a) adopts plane sections, no concrete tension and the optional Fig. 6.1 block. Polygon clipping integrates that uniform block; discrete bars deduct displaced concrete when I_i=1. This is a numerical equilibrium formula, not a code equation on p.83 and not Fig. 3.8 nonlinear fibre integration. Alpha is the compression-normal angle ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)} deg; x=${ac.neutralAxisDepthMm > 9999 ? 'Inf' : ac.neutralAxisDepthMm.toFixed(1)} mm. Limitations: equal-area 48-gon for circles, sampled curves/surface, bar-centre block membership, no confinement enhancement or independent nonlinear second-order analysis.`,
       copSource: makeCopRef(
@@ -1561,7 +1596,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
         inputs.shape === 'circular'
           ? String.raw`M_{\text{res}} = ${ac.Mprime_kNm.toFixed(1)}\text{ kNm} \;/\; M_u = ${ac.MuUniCap_kNm.toFixed(1)}\text{ kNm} \Rightarrow ${(ac.dcrSimplified * 100).toFixed(1)}\%`
           : String.raw`\frac{N}{bhf_{cu}}=${ac.axialRatio.toFixed(3)} \Rightarrow \beta=${ac.betaBiaxial.toFixed(3)},\; M'_{${ac.governingAxis}} = ${ac.Mprime_kNm.toFixed(1)}\text{ kNm} \;/\; M_{u,${ac.governingAxis}} = ${ac.MuUniCap_kNm.toFixed(1)}\text{ kNm}`,
-      status: ac.dcrSimplified <= 1.0001 ? 'PASS' : 'WARN',
+      status: ac.dcrSimplified <= 1.0 ? 'PASS' : 'WARN',
       note:
         inputs.shape === 'circular'
           ? '圓形不適用 Eq. 6.57–6.58；此為同一數值模型之需求方向合彎矩檢核，保留離散鋼筋方向性，非獨立屋宇署簡化法。'
@@ -1722,6 +1757,9 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
     caseResults,
     activeCaseResult,
     governingCaseResult,
+    governingFlexureCaseResult,
+    governingShearCaseResult,
+    noEnabledCases,
     stations,
     detailing,
     overallStatus,

@@ -1480,7 +1480,24 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
         ];
 
   const loadCaseResults: BeamLoadCaseSummary[] = effectiveLoadCases.map((lc) =>
-    solveSingleBeamLoadCase({
+    {
+      const requiredCaseFields: (keyof BeamLoadCase)[] = [
+        'gammaG',
+        'gammaGMin',
+        'gammaQ',
+        'extraUdl_kNm',
+        'extraPoint_kN',
+        'axialScale',
+      ];
+      for (const field of requiredCaseFields) {
+        const val = lc[field];
+        if (typeof val !== 'number' || !Number.isFinite(val)) {
+          throw new Error(
+            `BeamLoadCase "${lc.id}" 缺少或包含無效數值欄位 "${String(field)}"（舊版存檔請先完成欄位遷移，不得靜默傳播 NaN）。 / Missing or non-finite numeric field "${String(field)}" in BeamLoadCase "${lc.id}".`
+          );
+        }
+      }
+      return solveSingleBeamLoadCase({
       lc,
       spanLengthsM,
       leftSupport,
@@ -1499,7 +1516,8 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       axialNk,
       redistFactor,
       EI_kNm2,
-    })
+      });
+    }
   );
 
   unifyBeamUlsStations(loadCaseResults);

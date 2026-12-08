@@ -177,9 +177,9 @@ function designFlexuralStrip(params: {
     : `${barPrefix}${barDia}-${Math.round(barSpacingMm)}`;
 
   const utilRatio = AsProvPerM > 1e-4 ? AsDesignReqPerM / AsProvPerM : 9.99;
-  const overK = K > Kprime + 1e-4;
+  const overK = K > Kprime;
   const status: SlabStripDesign['status'] =
-    overK || utilRatio > 1.001 ? 'FAIL' : utilRatio > 0.9 ? 'WARN' : 'PASS';
+    overK || utilRatio > 1.0 ? 'FAIL' : utilRatio > 0.9 ? 'WARN' : 'PASS';
 
   return {
     id,
@@ -1578,7 +1578,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   const limitL250Mm = (governingSpanM * 1000) / 250;
   const estDeflectionMm = limitL250Mm * deflUtil * 0.78;
   const deflStatus: SlabDeflectionResult['status'] =
-    deflUtil > 1.001 ? 'FAIL' : deflUtil > 0.9 ? 'WARN' : 'PASS';
+    deflUtil > 1.0 ? 'FAIL' : deflUtil > 0.9 ? 'WARN' : 'PASS';
 
   if (deflStatus === 'FAIL') {
     warnings.push(
@@ -1672,7 +1672,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     spacingCurve.push({ spacingMm: sp, wkMm: pt.wkMm });
   }
 
-  const directCrackOk = crackCalc.wkMm <= inputs.crackLimitMm + 1e-4;
+  const directCrackOk = crackCalc.wkMm <= inputs.crackLimitMm;
   const crackStatus: SlabCrackResult['status'] =
     !directCrackOk || !dtsSpacingOk
       ? 'FAIL'

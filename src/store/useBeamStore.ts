@@ -10,6 +10,7 @@ import {
   createDefaultBeamLoadCases,
   HK_BEAM_PRESETS,
 } from '../engine/beamSolver';
+import { useAppUiStore } from './useAppUiStore';
 
 const STORAGE_KEY = 'hkstructviz_beam_inputs_v050';
 
@@ -227,6 +228,9 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     } catch {
       // ignore
     }
+    if (useAppUiStore.getState().activeElement !== activeElement) {
+      useAppUiStore.getState().setActiveElement(activeElement);
+    }
     set({ activeElement });
   },
 
@@ -425,3 +429,20 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     return `${base}#state=${encoded}`;
   },
 }));
+
+useBeamStore.subscribe((state, prev) => {
+  if (state.activeElement !== prev.activeElement && useAppUiStore.getState().activeElement !== state.activeElement) {
+    useAppUiStore.setState({ activeElement: state.activeElement });
+  }
+  if (state.changelogOpen !== prev.changelogOpen && useAppUiStore.getState().changelogOpen !== state.changelogOpen) {
+    useAppUiStore.setState({ changelogOpen: state.changelogOpen });
+  }
+});
+useAppUiStore.subscribe((state, prev) => {
+  if (state.activeElement !== prev.activeElement && useBeamStore.getState().activeElement !== state.activeElement) {
+    useBeamStore.setState({ activeElement: state.activeElement });
+  }
+  if (state.changelogOpen !== prev.changelogOpen && useBeamStore.getState().changelogOpen !== state.changelogOpen) {
+    useBeamStore.setState({ changelogOpen: state.changelogOpen });
+  }
+});

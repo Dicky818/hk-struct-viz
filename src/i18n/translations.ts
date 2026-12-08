@@ -127,7 +127,7 @@ const BILINGUAL_STRINGS: UiStrings = {
   navBeam: '梁 Beam',
   navColumn: '柱 Column',
   navSlab: '樓板 Slab',
-  navWall: '剪力牆 Wall (規劃中)',
+  navWall: '牆 Wall',
   navStaircase: '樓梯 Staircase (規劃中)',
   btnImport: '匯入 Import',
   btnExport: '匯出 Export',

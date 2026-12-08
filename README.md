@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.5.6-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.6.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -60,6 +60,15 @@
 - **[Slab：4 m 簡支板自重開／關](https://dicky818.github.io/hk-struct-viz/?example=slab-uls)**：厚 160 mm，附加恆載 2 kN/m²，活載 3 kN/m²。開啟自重的貢獻為 `0.160 × 24.5 = 3.920 kN/m²`，關閉後為零。`g_k` 由 5.920 變 2.000 kN/m²；`n_d` 由 13.088 變 7.600 kN/m²。乘 1.000 m 分析板帶寬，`w_strip` 由 13.088 變 7.600 **kN/m**；本例跨中每米板寬彎矩由 26.176 變 15.200 kNm/m。關閉自重不會改變板厚、跨度、附加恆載或活載輸入。1 m 比較板帶不是整幅板、平板柱帶或單條肋。
 - **[Column：同工況、同截面的作用組](https://dicky818.github.io/hk-struct-viz/?example=column-actions)**：LC-A／S1 的已分項需求為 `N=+1000 kN, Mx=−56 kNm, My=+62 kNm`（正 N 為壓）。按專案局部軸，600 和 400 kN 分別作用於 `(x,y)=(+0.05,−0.12)`、`(+0.08,+0.04) m`：`Mx=600(−0.12)+400(+0.04)`、`My=600(+0.05)+400(+0.08)`。此為合力手算，**不代表該點已通過抗彎**；同一 LC-A 中，模型逐軸選取設計彎矩，實際採用 `N=+1000 kN, Mdx=−90 kNm, Mdy=+95 kNm` 計算 DCR，不是 S1 的同截面作用。
 
+## Wall：全牆作用與每米豎筋 / First-order wall analysis
+
+[開啟 6 m 結構牆算例及圖表](https://dicky818.github.io/hk-struct-viz/?example=wall-cantilever)。實心、等截面、底固頂自由，單一面內工況 LC-1。可直接修改尺寸、已分項頂部水平力、沿牆高的已分項均布水平荷載和頂部軸力，或切換牆身自重。3D 模型、BMD/SFD/AFD、計算卡及列印使用同一截面座標 `z`，由固定底向上。無 WebGL 時提供立面及平面圖。
+
+- **全截面**：H = 6 m，L = 3 m，t = 250 mm；P = +120 kN，q = +10 kN/m，Nₜ = +600 kN（壓為正）。`a = H − z`；`V = P + qa`，`M = Pa + qa²/2`。A = 0.75 m²，牆身自重 = 24.5 × 0.75 = 18.375 kN/m。γG = 1.4 僅乘自重；牆底 **N = +754.35 kN、V = +180 kN、M = +900 kN·m**。關閉自重，N 變 +600 kN，V 及 M 不變。此 6 m 算例是專案獨立示例，不是摘錄手冊的例題。
+- **每米牆帶**：在非搭接區、兩面均勻且等量，每面 T12 @ 200 mm 時，`As,prov = 2 × (π × 12²/4) × 1000/200 = 1130.973 mm²/m`。0.4% 最小值為 1000 mm²/m。僅比對垂直筋面積與間距，並非軸彎或抗剪承載力；不代表整牆通過。
+- **適用範圍**：[Concrete CoP 2013 (2020 Edition), Cl. 6.2.2.2(d)，印刷 p.86／PDF 100](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=100) 容許從單牆靜力求面內彎矩，以上是平衡推導，不是編號規範式。[Cl. 5.4，p.43／PDF 57](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=57) 要求從整體分析分配結構牆側力；本版只接收已分配荷載，沒有自動風壓或側力分配。構件定義 L/t > 4，等於 4 本模組停止；[Cl. 9.6.1–2，pp.143–144／PDF 157–158](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=157) 的詳圖範圍另寫為 ≥ 4。開孔、耦合牆、面外／二階、邊界構件、完整強度／延性及 SLS **未檢核**。
+- **手冊與守則分列**：香港房屋委員會網站的 [*Manual for Design and Detailing of Reinforced Concrete to the Code of Practice for Structural Use of Concrete 2013*，September 2013，§7 Walls，p.106／PDF 110](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=110) 為解說及算例來源；[Worked Example 7.1，p.108／PDF 112](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=112) 是軸力＋面內彎矩**截面設計**，不是本版內力或承載力驗證。以現行屋宇署 CoP 及適用修訂為準。[本專案規範技能及手冊索引](skills/hk-bd-cop-structural/SKILL.md)。
+
 ## 構件模組開發進度
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
@@ -67,12 +76,18 @@
 | **Beam（梁）** | 已更新 (`v0.5.5`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
 | **Column（柱）** | 已更新 (`v0.5.6`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已更新 (`v0.5.6`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
-| **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
+| **Wall（結構牆／剪力牆）** | 已實作：單牆內力及局部豎筋 (`v0.6.0`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.6.0 (2026-12-08) `CoP 計算變動`
+> 新增結構牆：單片固定底牆的面內內力與每米牆帶豎筋。 New isolated-wall actions and local vertical-bar detailing.
+
+- **新增 (Added)**：牆的 3D 幾何、同步 BMD／SFD／AFD、帶符號全截面 N/V/M、荷載及自重手算、雙面豎筋面積與間距檢查。 Single-wall worked example, diagrams and equal-face detailing.；房委會網站所載 2013 年 9 月 RC Manual 第 7 章及例 7.1 定位；手冊、CoP 與平衡推導分列。 Official-source links and evidence hierarchy.
+- **優化與更新 (Changed)**：Wall 由規劃中改為可操作，支援 A4 列印、JSON 及分享連結；無新增梁、柱或板的抗力模型。 Wall workspace is now available; existing element solvers are unchanged.
+
 ### v0.5.6 (2026-12-08)
 > 樓板面荷載與板帶荷載分列；柱按同工況、同截面展示帶符號作用。 Traceable slab strip loads and signed column station actions.
 
@@ -101,13 +116,6 @@
 - **新增 (Added)**：有效深度卡顯示保護層、箍筋與主筋形心的逐項尺寸。 Effective depth is traced from the compression face to the assumed tension steel centroid.；ULS 卡及列印頁按啟用工況顯示均布荷載和控制內力；集中及三角形荷載不當作均布荷載。 Factored uniform, triangular and point actions are distinguished.；新增 9 m 簡支 T 梁可重現算例，能直接開啟三項算式。 A linked nine-metre worked example with independent self-weight dimensions.
 - **優化與更新 (Changed)**：翼緣卡區分可用幾何寬 bᵢ、單側有效寬 b_eff,i 與總寬 b_eff，列出三項數值限制及所用零彎矩點間距。 Show all three side-width limits and distinguish automatic from manual design width.；無效或觸發內部下限的有效深度明示為 FAIL；多跨及額外臨界站的 3D 插值依實際 x 位置。 Guarded depth is not accepted as physical geometry; 3D interpolation follows actual station coordinates.
 - **錯誤修正 (Fixed)**：澄清舊版 bᵢ 欄位不是計算所得有效寬。 Existing side-width input is not itself a calculated effective width.；彎矩及剪力包絡檢查跨內臨界點，以及支座與集中力兩側，不再只靠固定取樣點。Reported extrema include interior critical points and the two sides of action discontinuities; some previous peaks may change.
-
-### v0.5.2 (2026-12-08) `CoP 計算變動`
-> 梁自重：逐步顯示混凝土面積，區分自重分攤寬度與設計有效寬度。 Beam self-weight now has its own flange width and a worked area trace.
-
-- **新增 (Added)**：ULS 荷載卡及列印頁顯示梁肋與翼緣面積、單位轉換、未分項自重和是否計入。 ULS and print show the non-overlapping areas and their load contribution.；手算示例 ?example=beam-area：0.300(0.750−0.160)+3.300×0.160=0.705 m²。 Worked example with independent load and design widths.
-- **優化與更新 (Changed)**：矩形梁維持 b×h；T/L 梁可輸入含肋的總自重寬。舊資料未指定時標示暫用有效寬度，需核實翼緣荷載分攤。 Existing projects retain an explicit provisional width assumption.
-- **錯誤修正 (Fixed)**：自重不再必須跟隨抗彎有效寬度，亦不會因輸入較闊荷載板帶而提升設計截面抗力。 Loading width does not enlarge the design section.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

@@ -34,6 +34,8 @@ import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
 import { BeamUlsValueDerivation } from './components/BeamUlsFactors';
 import { BeamUlsOverview } from './components/BeamUlsOverview';
+import { WallWorkspace } from './components/WallWorkspace';
+import { useWallStore, parseWallProject, wallPayload, wallShareUrl } from './store/useWallStore';
 import { SlabUlsWorkings } from './components/SlabUlsWorkings';
 import { ColumnActionWorkings } from './components/ColumnActionWorkings';
 import { readRefinementExample } from './data/refinementRoute';
@@ -47,6 +49,7 @@ export function App() {
   const beamStore = useBeamStore();
   const colStore = useColumnStore();
   const slabStore = useSlabStore();
+  const wallStore = useWallStore();
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = beamStore;
 
   // A worked-example link should open at the specified calculation even on stacked layouts.
@@ -54,6 +57,7 @@ export function App() {
     if (window.location.hash.startsWith('#state=')) return;
     const example = readRefinementExample(window.location.search, window.location.hash);
     if (!example && new URLSearchParams(window.location.search).get('example') !== 'beam-workings') return;
+    if (example === 'wall-cantilever') return;
     const frame = requestAnimationFrame(() => {
       const id = example === 'slab-uls' ? 'slab.load' : example === 'column-actions' ? 'col.exact.biaxial' : useBeamStore.getState().selectedStepId;
       if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
@@ -69,6 +73,7 @@ export function App() {
   const colResult = useMemo(() => analyzeColumn(colStore.inputs), [colStore.inputs]);
   const slabResult = useMemo(() => analyzeSlab(slabStore.inputs), [slabStore.inputs]);
 
+  const wallTransferBlocked = activeElement === 'wall' && (!!wallStore.error || !parseWallProject(wallPayload(wallStore)));
   const handleExportJson = () => {
     const exportInputs =
       activeElement === 'column'
@@ -80,8 +85,7 @@ export function App() {
       app: 'HKStructViz',
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
-      element: activeElement,
-      inputs: exportInputs,
+      ...(activeElement === 'wall' ? wallPayload(wallStore) : {element: activeElement, inputs: exportInputs}),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -102,7 +106,10 @@ export function App() {
       try {
         const parsed = JSON.parse(String(reader.result));
         const nextInputs = parsed.inputs ?? parsed;
-        if (parsed.element === 'slab' || typeof nextInputs?.lxM === 'number') {
+        if (parsed.element === 'wall') {
+          wallStore.importProject(parsed);
+          setActiveElement('wall');
+        } else if (parsed.element === 'slab' || typeof nextInputs?.lxM === 'number') {
           slabStore.setInputs(nextInputs, null);
           setActiveElement('slab');
         } else if (parsed.element === 'column' || typeof nextInputs?.clearHeightM === 'number') {
@@ -124,7 +131,7 @@ export function App() {
 
   const handleShareUrl = async () => {
     const url =
-      activeElement === 'slab'
+      activeElement === 'wall' ? wallShareUrl(wallStore, window.location.href) : activeElement === 'slab'
         ? slabStore.encodeShareUrl()
         : activeElement === 'column'
         ? colStore.encodeShareUrl()
@@ -144,11 +151,11 @@ export function App() {
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
-  const elementTabs: { id: ActiveElement | 'wall' | 'staircase'; label: string; enabled: boolean }[] = [
+  const elementTabs: { id: ActiveElement | 'staircase'; label: string; enabled: boolean }[] = [
     { id: 'beam', label: t.navBeam, enabled: true },
     { id: 'column', label: t.navColumn, enabled: true },
     { id: 'slab', label: t.navSlab, enabled: true },
-    { id: 'wall', label: t.navWall, enabled: false },
+    { id: 'wall', label: t.navWall, enabled: true },
     { id: 'staircase', label: t.navStaircase, enabled: false },
   ];
 
@@ -229,6 +236,7 @@ export function App() {
           </button>
           <button
             type="button"
+            disabled={wallTransferBlocked}
             onClick={handleExportJson}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
           >
@@ -236,6 +244,7 @@ export function App() {
           </button>
           <button
             type="button"
+            disabled={wallTransferBlocked}
             onClick={handleShareUrl}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
           >
@@ -271,7 +280,7 @@ export function App() {
       </header>
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      {activeElement === 'beam' ? (
+      {activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
           <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
             <ParamSidebar
@@ -778,7 +787,7 @@ export function App() {
           <p>Cl. 6.2.1.1(e), Tables 6.11/6.12, printed p. 77. Correct the end conditions before producing a calculation sheet.</p>
         </section>
       )}
-      <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
+      {activeElement !== 'wall' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">
@@ -960,7 +969,7 @@ export function App() {
         <p className="text-[10px] text-slate-600 border-t border-slate-400 pt-2">
           Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
         </p>
-      </section>
+      </section>}
 
       <ChangelogModal
         lang={lang}

@@ -2,6 +2,10 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
 import { analyzeWall, wallStation, type WallInputs, type WallResult, type WallStation } from '../engine/wallSolver';
 import { analyzeWallBars } from '../engine/wallDetailing';
+import { analyzeWallDesign, DEFAULT_WALL_DESIGN_OPTIONS } from '../engine/wallCapacity';
+import { CONCRETE_GRADES, HKCP_BAR_SIZES } from '../engine/hkcpMaterials';
+import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
+import { MathBlock } from './MathBlock';
 import { useWallStore, WALL_FIELDS, type WallField } from '../store/useWallStore';
 import { WallVisuals } from './WallVisuals';
 import { WallDetailing } from './WallDetailing';
@@ -238,9 +242,11 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
   const hookedStore = useWallStore();
   const store = externalStore ?? hookedStore;
   const i = store.inputs;
+  const designOptions = store.designOptions ?? DEFAULT_WALL_DESIGN_OPTIONS;
   const r = useMemo(() => analyzeWall(i), [i]);
   const s = useMemo(() => (!store.error && r.valid ? wallStation(i, store.stationM) : null), [i, r.valid, store.stationM, store.error]);
   const barsResult = useMemo(() => analyzeWallBars(i, store.bars), [i, store.bars]);
+  const capResult = useMemo(() => analyzeWallDesign(i, store.bars, designOptions), [i, store.bars, designOptions]);
 
   if (store.error) {
     return (
@@ -350,6 +356,99 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
               頂部軸力不得重複包含此牆身自重。Do not double-count wall weight in the tip load.
             </p>
           </section>
+
+          {/* HKCP-2020 Cl. 6.2.2 Capacity & Slenderness Parameters */}
+          {typeof store.updateDesignOption === 'function' && (
+            <section className="space-y-2.5 border-t border-slate-800 pt-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+                <Sliders className="h-3.5 w-3.5" />
+                承載力與水平筋 · Cl. 6.2.2 &amp; 9.6.3
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">混凝土 fcu</span>
+                  <select
+                    value={designOptions.fcu}
+                    onChange={(e) => store.updateDesignOption('fcu', Number(e.target.value) as ConcreteGrade)}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-200"
+                  >
+                    {CONCRETE_GRADES.map((g) => (
+                      <option key={g} value={g}>C{g}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">鋼筋等級 fy</span>
+                  <select
+                    value={designOptions.steelGrade}
+                    onChange={(e) => store.updateDesignOption('steelGrade', e.target.value as SteelGrade)}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-200"
+                  >
+                    <option value="500B">Grade 500B</option>
+                    <option value="500C">Grade 500C</option>
+                    <option value="250">Grade 250</option>
+                  </select>
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">側向支撐 Bracing</span>
+                  <select
+                    value={designOptions.braced ? 'braced' : 'unbraced'}
+                    onChange={(e) => store.updateDesignOption('braced', e.target.value === 'braced')}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs text-sky-200"
+                  >
+                    <option value="braced">有支撐 Braced</option>
+                    <option value="unbraced">無支撐 Unbraced</option>
+                  </select>
+                </label>
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">有效高度係數 β</span>
+                  <input
+                    type="number"
+                    step={0.05}
+                    min={0.75}
+                    max={2.2}
+                    value={designOptions.effectiveHeightBeta}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      if (Number.isFinite(v) && v >= 0.5 && v <= 2.5) store.updateDesignOption('effectiveHeightBeta', v);
+                    }}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-300"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">水平筋直徑 (兩面)</span>
+                  <select
+                    value={designOptions.horizontalDiaMm}
+                    onChange={(e) => store.updateDesignOption('horizontalDiaMm', Number(e.target.value) as HkBarDia)}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-200"
+                  >
+                    {HKCP_BAR_SIZES.filter((d) => d >= 8 && d <= 25).map((d) => (
+                      <option key={d} value={d}>T{d}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="space-y-0.5">
+                  <span className="text-[10px] text-slate-400">水平筋間距 s_h (mm)</span>
+                  <input
+                    type="number"
+                    step={25}
+                    min={75}
+                    max={400}
+                    value={designOptions.horizontalSpacingMm}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      if (Number.isFinite(v) && v >= 50 && v <= 500) store.updateDesignOption('horizontalSpacingMm', v);
+                    }}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-300"
+                  />
+                </label>
+              </div>
+            </section>
+          )}
         </aside>
       </div>
 
@@ -469,7 +568,82 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
             </div>
 
             <WallVisuals inputs={i} result={r} station={s} onStation={store.setStation} />
+            <WallVisuals inputs={i} result={r} station={s} onStation={store.setStation} bars={store.bars} designOptions={designOptions} />
             <WallCheckStations r={r} onStation={store.setStation} />
+
+            {/* Phase 2: Multi-Load-Case Capacity Envelope Summary (HKCP-2020 Cl. 6.2.2) */}
+            {capResult.valid && (
+              <section className="wall-card space-y-2" data-testid="wall-capacity-envelope">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xs font-bold text-slate-100">
+                    多工況牆體承載力包絡 · HKCP-2020 Cl. 6.2.2 Multi-Case Capacity Envelope
+                  </h3>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                      capResult.overallStatus === 'FAIL'
+                        ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                        : capResult.overallStatus === 'WARN'
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                        : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                    }`}
+                  >
+                    CAPACITY: {capResult.overallStatus}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                    <div className="text-[10px] text-slate-400">長細比 le/t (Table 6.15)</div>
+                    <div className="font-mono font-bold text-sky-300">
+                      {capResult.slendernessRatio.toFixed(1)} / {capResult.slendernessLimit} ({capResult.isSlender ? 'Slender' : 'Stocky'})
+                    </div>
+                  </div>
+                  <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                    <div className="text-[10px] text-slate-400">面內壓彎 M_Ed/Mu(N)</div>
+                    <div className={`font-mono font-bold ${capResult.governingFlexureCase?.flexureStatus === 'FAIL' ? 'text-red-400' : 'text-emerald-300'}`}>
+                      {capResult.governingFlexureCase ? `${(capResult.governingFlexureCase.flexureUtilization * 100).toFixed(1)}% (${capResult.governingFlexureCase.caseId})` : '—'}
+                    </div>
+                  </div>
+                  <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                    <div className="text-[10px] text-slate-400">面內抗剪 v / v_cap</div>
+                    <div className={`font-mono font-bold ${capResult.governingShearCase?.shearStatus === 'FAIL' ? 'text-red-400' : 'text-emerald-300'}`}>
+                      {capResult.governingShearCase ? `${capResult.governingShearCase.shearStressMPa.toFixed(2)} / ${capResult.governingShearCase.vCapWithLinksMPa.toFixed(2)} MPa` : '—'}
+                    </div>
+                  </div>
+                  <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                    <div className="text-[10px] text-slate-400">延性軸壓比 Ncr (Eq. 9.8)</div>
+                    <div className={`font-mono font-bold ${capResult.ncrStatus === 'FAIL' ? 'text-red-400' : capResult.boundaryElementRequired ? 'text-amber-300' : 'text-emerald-300'}`}>
+                      {capResult.ncrGravityRatio.toFixed(3)} / 0.75 {capResult.boundaryElementRequired ? '(BE)' : ''}
+                    </div>
+                  </div>
+                </div>
+                <div className="max-w-full overflow-x-auto">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>工況 Case</th>
+                        <th>|M|max (kNm)</th>
+                        <th>Mu(N) (kNm)</th>
+                        <th>v / v_cap (MPa)</th>
+                        <th>OOP Util</th>
+                        <th>判定 Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {capResult.cases.map((c) => (
+                        <tr key={c.caseId}>
+                          <td>{c.label}</td>
+                          <td className="font-mono">{c.maxAbsMomentKNm.toFixed(1)}</td>
+                          <td className="font-mono">{c.inPlaneMomentCapacityKNm.toFixed(1)}</td>
+                          <td className="font-mono">{c.shearStressMPa.toFixed(2)} / {c.vCapWithLinksMPa.toFixed(2)}</td>
+                          <td className="font-mono">{(c.oopUtilization * 100).toFixed(1)}%</td>
+                          <td className="font-mono font-bold">{c.overallStatus}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
           </>
         )}
       </section>
@@ -528,6 +702,29 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
               )}
               <WallDetailing wall={i} bars={store.bars} onChange={store.setBars} />
             </div>
+
+            {capResult.valid && capResult.steps.length > 0 && (
+              <section className="wall-card space-y-2" data-testid="wall-capacity-steps">
+                <SectionTitle num="03B">承載力與抗剪溯源 / Cl. 6.2.2 Capacity Steps</SectionTitle>
+                <div className="space-y-2">
+                  {capResult.steps.map((st) => (
+                    <div key={st.stepId} className="rounded-lg border border-slate-800 bg-slate-950/70 p-2 space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="font-semibold text-slate-100">{st.title} · {st.titleEn}</span>
+                        <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.status === 'FAIL' ? 'bg-red-500/20 text-red-300' : st.status === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                          {st.status}
+                        </span>
+                      </div>
+                      <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
+                      <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
+                      <p className="text-[10px] text-slate-400">
+                        {st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <Sources />
           </div>

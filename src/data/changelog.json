@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.13.0",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 6.1.2.5, 6.2.2, 6.6.1–6.6.2, 7.3.4, 8.4.4, 9.3.1, 9.6.2–9.6.3, 9.9.3.1",
+    "calculationImpact": true,
+    "summary": "Phase 2 構件工程深度拉齊與 3D 視覺升級：為結構牆補齊 HKCP-2020 Cl. 6.2.2 短牆／長細軸壓、24 層面內壓彎應變協調、面內抗剪、Cl. 9.6.3 水平筋、Cl. 9.9.3.1 軸壓比及多工況包絡；為樓梯補齊可選上下平台分段靜力、Eq. 6.70 整體有效跨、Table 6.3 抗剪、Table 7.3–7.4 + Cl. 6.6.2.1 撓度與陰角開裂配筋檢核；並全面升級牆／樓梯／基腳 Three.js InstancedMesh 3D 鋼筋籠。",
+    "added": [
+      "新增牆承載力引擎 src/engine/wallCapacity.ts：支援多工況包絡（LC-1/2/3，全停用時 Fail-Closed）、Table 6.15 長細限值、Eq. 6.59 與 Cl. 6.2.1.3 平面外長細附加彎矩、24 層纖維面內 N–M 應變協調、Table 6.3 + 水平筋面內抗剪及 Eq. 9.8 延性軸壓比檢核。",
+      "新增樓梯進階設計引擎 src/engine/stairDesign.ts：支援可選上下平台、Eq. 6.70 整體現澆有效跨度、分段均布荷載平衡、Table 6.3 無箍筋腰板抗剪（下限 0.67、fcu 上限 80 MPa）、Table 7.3–7.4 + Cl. 6.6.2.1 撓度及 Cl. 8.4.4 陰角交叉錨固長計算。",
+      "新增基準測試 src/engine/__tests__/phase2WallStair.test.ts 並通過獨立 Python 手算驗證。"
+    ],
+    "changed": [
+      "WallVisuals.tsx、StairVisuals.tsx 與 PadFootingVisuals.tsx 全面採用 THREE.InstancedMesh 繪製雙面／雙向 3D 鋼筋籠（符合 60 FPS 與 threejs-engineering-viz 色票標準），樓梯 3D 並即時同步上下平台幾何。"
+    ],
+    "fixed": [],
+    "removed": []
+  },
+  {
     "version": "0.12.0",
     "releaseDate": "2026-12-09",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 5.1.3.3, 6.2.1.1(b) · BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011",

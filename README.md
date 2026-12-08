@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.12.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.13.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -117,6 +117,12 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.13.0 (2026-12-09) `CoP 計算變動`
+> Phase 2 構件工程深度拉齊與 3D 視覺升級：為結構牆補齊 HKCP-2020 Cl. 6.2.2 短牆／長細軸壓、24 層面內壓彎應變協調、面內抗剪、Cl. 9.6.3 水平筋、Cl. 9.9.3.1 軸壓比及多工況包絡；為樓梯補齊可選上下平台分段靜力、Eq. 6.70 整體有效跨、Table 6.3 抗剪、Table 7.3–7.4 + Cl. 6.6.2.1 撓度與陰角開裂配筋檢核；並全面升級牆／樓梯／基腳 Three.js InstancedMesh 3D 鋼筋籠。
+
+- **新增 (Added)**：新增牆承載力引擎 src/engine/wallCapacity.ts：支援多工況包絡（LC-1/2/3，全停用時 Fail-Closed）、Table 6.15 長細限值、Eq. 6.59 與 Cl. 6.2.1.3 平面外長細附加彎矩、24 層纖維面內 N–M 應變協調、Table 6.3 + 水平筋面內抗剪及 Eq. 9.8 延性軸壓比檢核。；新增樓梯進階設計引擎 src/engine/stairDesign.ts：支援可選上下平台、Eq. 6.70 整體現澆有效跨度、分段均布荷載平衡、Table 6.3 無箍筋腰板抗剪（下限 0.67、fcu 上限 80 MPa）、Table 7.3–7.4 + Cl. 6.6.2.1 撓度及 Cl. 8.4.4 陰角交叉錨固長計算。；新增基準測試 src/engine/__tests__/phase2WallStair.test.ts 並通過獨立 Python 手算驗證。
+- **優化與更新 (Changed)**：WallVisuals.tsx、StairVisuals.tsx 與 PadFootingVisuals.tsx 全面採用 THREE.InstancedMesh 繪製雙面／雙向 3D 鋼筋籠（符合 60 FPS 與 threejs-engineering-viz 色票標準），樓梯 3D 並即時同步上下平台幾何。
+
 ### v0.12.0 (2026-12-09) `CoP 計算變動`
 > Phase 1 底層加固與效能升級：一次清零 v0.11.0 唯讀稽核發現的五項決策邏輯差異（DISC-01 至 DISC-05，獨立稽核達 20/20 PASS、4/4 突變驗證命中），並完成 App.tsx 模組拆解與 Vite 程式碼分包（主入口由 2,061 kB 壓降至 261.5 kB）。
 
@@ -142,13 +148,6 @@
 
 - **新增 (Added)**：新增重力荷載傳遞求解引擎（src/engine/projectTransferSolver.ts）與狀態管理（src/store/useProjectStore.ts），首版明確涵蓋單層純重力均布荷載：S1 (4.0m×6.0m) → B1/B2 (6.0m) → C1–C4，同時保留 SLS (1.0G+1.0Q) 與 ULS (1.4G+1.6Q) 多工況同步傳遞，嚴禁把包絡當作單一同時作用傳送。；新增工程模型三欄互動工作區（src/components/ProjectWorkspace.tsx）：內含可點擊荷載路徑平面拓撲圖、傳力預覽確認視窗（清晰標示梁向上反力 +Ry 轉為柱向下軸壓 +N_down）、T 梁翼緣自重歸屬（in-slab / web-drop-only / full-beam）、傳入荷載與本構件附加荷載分開顯示、完整傳力總帳與本機 JSON 匯入匯出。；實作全部 7 項防錯與反例測試（src/engine/__tests__/projectTransferSolver.test.ts）：原地冪等更新不重複累加、單位不符拒收、同名不同工況衝突拒收、已分項鎖定 ULS 禁再分項亦禁反推 SLS、循環連線（DAG）拒收、上游刪除保護，以及上游變更觸發下游「待重算 Stale」標記並封鎖 A4 列印。
 - **優化與更新 (Changed)**：頂部導覽列新增「工程模型 Project」分頁，保留原有 5 大獨立構件工作區不受影響。
-
-### v0.9.0 (2026-12-08)
-> 階段 A 交付：建立五大構件 25 個單一數據源算例庫（Worked Examples Library）、修正 ST1 說明書面層基準勘誤（1.0 kPa 基準 + 1.5 kPa 單項練習），並以獨立 Python 腳本完成 84 項手算核對（誤差 < 0.5%）。
-
-- **新增 (Added)**：新增單一數據源算例庫（src/data/workedExamples.ts 與頂欄「算例庫 Examples」視窗），完整收錄 5 大構件共 25 個獨立完整輸入快照（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5），載入時不依賴瀏覽器快取或隱式預設補欄。；新增網址深度連結（?example=ST1 等）、未儲存修改保護確認（另存副本 JSON 並載入／直接覆蓋／取消）、即時欄位差異比對橫幅（ActiveExampleBanner）與一鍵「還原此例」按鈕。；新增獨立 Python 第一性原理參考驗算腳本（scripts/verify_worked_examples.py）與單一數據源快照匯出腳本（scripts/export_worked_examples.ts），對全部 25 個算例執行 84 項獨立核對（誤差 < 0.5%）。；JSON 匯出檔與 A4 列印表頭同步加入算例 ID、修訂號、軟件版本與作用位置標記。
-- **優化與更新 (Changed)**：ST1 固定基準算例維持面層 1.0 kPa（自重 7.316 kPa、w_ULS=18.042 kN/m、M_max=29.228 kN·m/m），並明確附註「只改一項」練習（面層改為 1.5 kPa 得 w_ULS=18.742 kN/m、M_max=30.362 kN·m/m）；BM1 改為純均布荷載簡支梁基準。
-- **錯誤修正 (Fixed)**：修正舊手冊 ST1 輸入面層 1.5 kPa 與求解結果 18.042 kN/m（實由 1.0 kPa 算得）不一致的算例勘誤。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

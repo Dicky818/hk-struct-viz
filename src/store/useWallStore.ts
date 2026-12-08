@@ -1,6 +1,11 @@
 import { create } from 'zustand';
 import { DEFAULT_WALL, type WallInputs } from '../engine/wallSolver';
 import { DEFAULT_WALL_BARS, type WallBars } from '../engine/wallDetailing';
+import {
+  DEFAULT_WALL_DESIGN_OPTIONS,
+  type WallDesignOptions,
+  type WallLoadCase,
+} from '../engine/wallCapacity';
 
 const KEY = 'hkstructviz_wall_v060';
 export type WallSnapshot = { inputs: WallInputs; bars: WallBars; stationM: number };
@@ -54,15 +59,28 @@ function initial(): WallSnapshot & { error: string | null } {
 }
 function persist(s: WallSnapshot) { if (!parseWallProject(wallPayload(s))) return; try { if (typeof window !== 'undefined') window.localStorage.setItem(KEY, JSON.stringify(wallPayload(s))); } catch { /* Static app remains usable without storage. */ } }
 interface WallStore extends WallSnapshot {
-  error: string | null; update: <K extends keyof WallInputs>(k: K, value: WallInputs[K]) => void;
+  error: string | null;
+  designOptions: WallDesignOptions;
+  update: <K extends keyof WallInputs>(k: K, value: WallInputs[K]) => void;
+  updateDesignOption: <K extends keyof WallDesignOptions>(k: K, value: WallDesignOptions[K]) => void;
+  setLoadCases: (cases: WallLoadCase[] | undefined) => void;
   setBars: (b: WallBars) => void; setStation: (z: number) => void;
   importProject: (raw: unknown) => void; reset: () => void;
 }
 export const useWallStore = create<WallStore>((set, get) => ({
   ...initial(),
+  designOptions: { ...DEFAULT_WALL_DESIGN_OPTIONS },
   update: (k, value) => { if (get().error) return; const inputs = { ...get().inputs, [k]: value }; const s = { inputs, bars: get().bars, stationM: Math.min(get().stationM, inputs.heightM) }; persist(s); set(s); },
+  updateDesignOption: (k, value) => {
+    if (get().error) return;
+    set({ designOptions: { ...get().designOptions, [k]: value } });
+  },
+  setLoadCases: (cases) => {
+    if (get().error) return;
+    set({ designOptions: { ...get().designOptions, loadCases: cases } });
+  },
   setBars: bars => { if (get().error) return; const s = { inputs: get().inputs, stationM: get().stationM, bars: { ...bars } }; persist(s); set(s); },
   setStation: z => { if (Number.isFinite(z) && !get().error) set({ stationM: Math.max(0, Math.min(get().inputs.heightM, z)) }); },
   importProject: raw => { const s = parseWallProject(raw); if (!s) { set({error: rejected}); return; } persist(s); set({...s,error:null}); },
-  reset: () => { const s = makeWallExample(); persist(s); set({...s,error:null}); },
+  reset: () => { const s = makeWallExample(); persist(s); set({...s, error:null, designOptions: { ...DEFAULT_WALL_DESIGN_OPTIONS }}); },
 }));

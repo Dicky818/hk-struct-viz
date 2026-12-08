@@ -1,5 +1,7 @@
 import { Canvas } from '@react-three/fiber';
+import { useLayoutEffect, useRef } from 'react';
 import { OrbitControls, Line } from '@react-three/drei';
+import { InstancedMesh, Object3D } from 'three';
 import type { PadFootingInputs, PadFootingResult } from '../engine/padFootingSolver';
 
 function PadFooting3DScene({ inputs, result }: { inputs: PadFootingInputs; result: PadFootingResult }) {
@@ -24,6 +26,32 @@ function PadFooting3DScene({ inputs, result }: { inputs: PadFootingInputs; resul
 
   const yRebarX = -h / 2 + inputs.coverMm / 1000 + inputs.barDiaX / 2000;
   const yRebarY = yRebarX + (inputs.barDiaX + inputs.barDiaY) / 2000;
+  const xBarsRef = useRef<InstancedMesh>(null);
+  const yBarsRef = useRef<InstancedMesh>(null);
+
+  useLayoutEffect(() => {
+    const dummy = new Object3D();
+    if (xBarsRef.current) {
+      xBars.forEach((z, idx) => {
+        dummy.position.set(0, yRebarX, z);
+        dummy.rotation.set(0, 0, Math.PI / 2);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        xBarsRef.current!.setMatrixAt(idx, dummy.matrix);
+      });
+      xBarsRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (yBarsRef.current) {
+      yBars.forEach((x, idx) => {
+        dummy.position.set(x, yRebarY, 0);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        yBarsRef.current!.setMatrixAt(idx, dummy.matrix);
+      });
+      yBarsRef.current.instanceMatrix.needsUpdate = true;
+    }
+  }, [xBars, yBars, yRebarX, yRebarY]);
 
   return (
     <>
@@ -49,20 +77,28 @@ function PadFooting3DScene({ inputs, result }: { inputs: PadFootingInputs; resul
       </mesh>
 
       {/* Bottom Rebar X (Red-Orange) */}
-      {xBars.map((z, i) => (
-        <mesh key={`rx-${i}`} position={[0, yRebarX, z]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[inputs.barDiaX / 2000, inputs.barDiaX / 2000, lx - 0.12, 8]} />
-          <meshStandardMaterial color="#f97316" metalness={0.5} roughness={0.3} />
-        </mesh>
-      ))}
+      <instancedMesh ref={xBarsRef} args={[undefined, undefined, Math.max(1, xBars.length)]}>
+        <cylinderGeometry args={[inputs.barDiaX / 2000, inputs.barDiaX / 2000, Math.max(0.2, lx - 0.12), 8]} />
+        <meshStandardMaterial color="#EF4444" metalness={0.5} roughness={0.3} />
+      </instancedMesh>
 
       {/* Bottom Rebar Y (Cyan-Sky) */}
-      {yBars.map((x, i) => (
-        <mesh key={`ry-${i}`} position={[x, yRebarY, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[inputs.barDiaY / 2000, inputs.barDiaY / 2000, ly - 0.12, 8]} />
-          <meshStandardMaterial color="#38bdf8" metalness={0.5} roughness={0.3} />
-        </mesh>
-      ))}
+      <instancedMesh ref={yBarsRef} args={[undefined, undefined, Math.max(1, yBars.length)]}>
+        <cylinderGeometry args={[inputs.barDiaY / 2000, inputs.barDiaY / 2000, Math.max(0.2, ly - 0.12), 8]} />
+        <meshStandardMaterial color="#38BDF8" metalness={0.5} roughness={0.3} />
+      </instancedMesh>
+
+      {/* 1.0d One-Way Shear Critical Line (+X side) */}
+      {result.uls.oneWayShearX.applicable && (
+        <Line
+          points={[
+            [cx / 2 + result.uls.flexureX.dMm / 1000, h / 2 + 0.015, -ly / 2],
+            [cx / 2 + result.uls.flexureX.dMm / 1000, h / 2 + 0.015, ly / 2],
+          ]}
+          color="#F59E0B"
+          lineWidth={2}
+        />
+      )}
 
       {/* 1.5d Punching Perimeter Wireframe (shown if inside footing) */}
       {result.uls.punching.perimeterInsideFooting && (

@@ -2,6 +2,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
 import { CONCRETE_GRADES, HKCP_BAR_SIZES } from '../engine/hkcpMaterials';
 import { analyzeStair, stairStation, type StairInputs, type StairResult } from '../engine/stairSolver';
+import { analyzeStairDesign, DEFAULT_STAIR_DESIGN_OPTIONS, type StairSupportCondition } from '../engine/stairDesign';
+import type { HkBarDia } from '../types/structural';
+import { MathBlock } from './MathBlock';
 import { STAIR_FIELDS, useStairStore } from '../store/useStairStore';
 import { StairVisuals } from './StairVisuals';
 import './stairWorkspace.css';
@@ -274,6 +277,7 @@ function PrintInputs({ inputs, result }: { inputs: StairInputs; result: StairRes
 export function StairWorkspace({ version, sha }: { version: string; sha: string }) {
   const store = useStairStore();
   const inputs = store.inputs;
+  const designOptions = store.designOptions ?? DEFAULT_STAIR_DESIGN_OPTIONS;
   const [invalidDrafts, setInvalidDrafts] = useState<Record<string, boolean>>({});
   const payloadErrors = useMemo(() => validateStairWorkspaceInputs(inputs), [inputs]);
   const stationRatioValid =
@@ -289,6 +293,10 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
     }
   }, [inputs, blockedBeforeSolver]);
   const result = analysis.result;
+  const extResult = useMemo(() => {
+    if (blockedBeforeSolver || !result?.valid) return null;
+    return analyzeStairDesign(inputs, designOptions);
+  }, [inputs, designOptions, blockedBeforeSolver, result?.valid]);
   const station = useMemo(() => {
     if (!result?.valid || blockedBeforeSolver) return null;
     try {
@@ -457,6 +465,88 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                 面荷載按水平投影面積。Q = 4 是算例輸入，不自動代表 DIL 用途分類；須按實際用途確認活荷載。Area loads use horizontal projection. Q = 4 is an input, not an automatically selected DIL occupancy class.
               </p>
             </section>
+
+            {/* Phase 2: Optional Landings, Support Condition & Transverse Steel */}
+            {typeof store.updateDesignOption === 'function' && (
+              <section className="space-y-2.5 border-t border-slate-800 pt-3">
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <Sliders className="h-3.5 w-3.5" />
+                  上下平台與完整檢核 · Landings &amp; SLS/Shear
+                </div>
+                <label className="block space-y-0.5 text-xs">
+                  <span className="text-[10px] text-slate-400">支承型式 Support Condition (Cl. 6.6.1)</span>
+                  <select
+                    value={designOptions.supportCondition}
+                    onChange={(e) => store.updateDesignOption('supportCondition', e.target.value as StairSupportCondition)}
+                    className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs text-sky-200"
+                  >
+                    <option value="simply_supported">簡支 Simply Supported (Cl. 6.6.1.3)</option>
+                    <option value="monolithic">整體現澆含平台 Monolithic Eq. 6.70</option>
+                  </select>
+                </label>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <label className="space-y-0.5">
+                    <span className="text-[10px] text-slate-400">下平台長 l_b1 (m)</span>
+                    <input
+                      type="number"
+                      step={0.1}
+                      min={0}
+                      max={3.5}
+                      value={designOptions.lowerLandingM}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        if (Number.isFinite(v) && v >= 0 && v <= 4) store.updateDesignOption('lowerLandingM', v);
+                      }}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-300"
+                    />
+                  </label>
+                  <label className="space-y-0.5">
+                    <span className="text-[10px] text-slate-400">上平台長 l_b2 (m)</span>
+                    <input
+                      type="number"
+                      step={0.1}
+                      min={0}
+                      max={3.5}
+                      value={designOptions.upperLandingM}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        if (Number.isFinite(v) && v >= 0 && v <= 4) store.updateDesignOption('upperLandingM', v);
+                      }}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-300"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <label className="space-y-0.5">
+                    <span className="text-[10px] text-slate-400">橫向分布筋 φ</span>
+                    <select
+                      value={designOptions.transverseDiaMm}
+                      onChange={(e) => store.updateDesignOption('transverseDiaMm', Number(e.target.value) as HkBarDia)}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-200"
+                    >
+                      {HKCP_BAR_SIZES.filter((d) => d >= 8 && d <= 20).map((d) => (
+                        <option key={d} value={d}>T{d}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="space-y-0.5">
+                    <span className="text-[10px] text-slate-400">分布筋間距 (mm)</span>
+                    <input
+                      type="number"
+                      step={25}
+                      min={75}
+                      max={350}
+                      value={designOptions.transverseSpacingMm}
+                      onChange={(e) => {
+                        const v = Number(e.target.value);
+                        if (Number.isFinite(v) && v >= 50 && v <= 400) store.updateDesignOption('transverseSpacingMm', v);
+                      }}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-2 py-1 text-xs font-mono text-sky-300"
+                    />
+                  </label>
+                </div>
+              </section>
+            )}
           </aside>
         </div>
       )}
@@ -578,8 +668,78 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
 
               {/* 3D / SVG Visual Model & Synchronized Force Diagrams (directly under KPI strip, matching Beam/Column/Slab/Wall) */}
               <div id="stair-visuals" data-testid="stair-visuals-container">
-                <StairVisuals inputs={inputs} result={result} xM={station.xM} onStation={onStation} />
+                <StairVisuals inputs={inputs} result={result} xM={station.xM} onStation={onStation} designOptions={designOptions} />
               </div>
+
+              {/* Phase 2: Extended HKCP-2020 Shear, Deflection & Re-entrant Corner Panel */}
+              {extResult?.valid && (
+                <section className="stair-card space-y-2" data-testid="stair-extended-design">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xs font-bold text-slate-100">
+                      進階樓梯設計檢核 · HKCP-2020 Shear (Table 6.3), Deflection (Table 7.3–7.4) &amp; Landings
+                    </h3>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                        extResult.overallStatus === 'FAIL'
+                          ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                          : extResult.overallStatus === 'WARN'
+                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                          : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                      }`}
+                    >
+                      DESIGN: {extResult.overallStatus}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                    <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                      <div className="text-[10px] text-slate-400">有效跨 l_eff (Cl. 6.6.1)</div>
+                      <div className="font-mono font-bold text-sky-300">{extResult.effectiveSpanM.toFixed(3)} m</div>
+                      <div className="text-[10px] text-slate-400">Mmax={extResult.maxMomentKNmPerM.toFixed(1)} kNm/m</div>
+                    </div>
+                    <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                      <div className="text-[10px] text-slate-400">無箍筋抗剪 v / vc</div>
+                      <div className={`font-mono font-bold ${extResult.shearStatus === 'FAIL' ? 'text-red-400' : 'text-emerald-300'}`}>
+                        {extResult.vShearMPa.toFixed(3)} / {extResult.vcMPa.toFixed(3)} MPa
+                      </div>
+                      <div className="text-[10px] text-slate-400">{extResult.shearStatus} (Table 6.3)</div>
+                    </div>
+                    <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                      <div className="text-[10px] text-slate-400">撓度跨厚比 l/d (含+15%)</div>
+                      <div className={`font-mono font-bold ${extResult.deflectionStatus === 'FAIL' ? 'text-red-400' : 'text-emerald-300'}`}>
+                        {extResult.actualLD.toFixed(1)} / {extResult.allowableLD.toFixed(1)}
+                      </div>
+                      <div className="text-[10px] text-slate-400">{extResult.deflectionStatus} (×{extResult.flightBonusFactor.toFixed(2)})</div>
+                    </div>
+                    <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
+                      <div className="text-[10px] text-slate-400">分布筋與陰角錨固</div>
+                      <div className={`font-mono font-bold ${extResult.transverseStatus === 'FAIL' ? 'text-red-400' : 'text-sky-300'}`}>
+                        {extResult.transverseStatus} · L_anc={extResult.anchorageLengthMm}mm
+                      </div>
+                      <div className="text-[10px] text-slate-400">{extResult.reentrantCornerActive ? '含陰角交叉筋' : '直梯段'}</div>
+                    </div>
+                  </div>
+                  {extResult.reentrantCornerActive && (
+                    <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 p-2 text-[11px] text-amber-200">
+                      <strong>陰角防拉脫配筋提示 / Re-entrant Corner Detailing：</strong> {extResult.reentrantNote}
+                    </div>
+                  )}
+                  <div className="space-y-1.5 pt-1">
+                    {extResult.steps.map((st) => (
+                      <div key={st.stepId} className="rounded border border-slate-800 bg-slate-950/70 p-2 space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="font-semibold text-slate-100">{st.title}</span>
+                          <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.status === 'FAIL' ? 'bg-red-500/20 text-red-300' : st.status === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                            {st.status}
+                          </span>
+                        </div>
+                        <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
+                        <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
+                      <p className="text-[10px] text-slate-400">{st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}</p>
+                    </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* Same-Station Actions */}
               <section

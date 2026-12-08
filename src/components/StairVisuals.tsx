@@ -1,10 +1,12 @@
 import { Component, useEffect, useId, useMemo, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Edges, OrbitControls } from '@react-three/drei';
-import { DoubleSide, ExtrudeGeometry, PerspectiveCamera, Shape } from 'three';
+import { DoubleSide, ExtrudeGeometry, InstancedMesh, Object3D, PerspectiveCamera, Shape } from 'three';
 import { stairStation } from '../engine/stairSolver';
 import type { StairInputs, StairResult } from '../engine/stairSolver';
+import type { StairDesignOptions } from '../engine/stairDesign';
 import './stairVisuals.css';
 
 export interface StairVisualsProps {
@@ -12,6 +14,7 @@ export interface StairVisualsProps {
   result: StairResult;
   xM: number;
   onStation: (x: number) => void;
+  designOptions?: StairDesignOptions;
 }
 const CUT = '#38BDF8';
 const fmt = (n: number, d = 2) => Number.isFinite(n) ? n.toFixed(d) : '—';
@@ -54,7 +57,82 @@ function FitStairCamera({ run, rise, width, bearingExtent }: { run: number; rise
   }, [camera, invalidate, size, rise]);
   return null;
 }
-function StairScene({ inputs, result, xM, onStation }: StairVisualsProps) {
+function StairRebarCage({
+  inputs,
+  run,
+  rise,
+  t,
+  theta,
+  designOptions,
+}: {
+  inputs: StairInputs;
+  run: number;
+  rise: number;
+  t: number;
+  theta: number;
+  designOptions?: StairDesignOptions;
+}) {
+  const mainRef = useRef<InstancedMesh>(null);
+  const transRef = useRef<InstancedMesh>(null);
+  const slopeLen = Math.hypot(run, rise);
+  const cov = inputs.coverMm / 1000;
+  const dMain = inputs.barDiaMm / 1000;
+  const sMain = Math.max(0.08, inputs.barSpacingMm / 1000);
+  const dTrans = (designOptions?.transverseDiaMm ?? 10) / 1000;
+  const sTrans = Math.max(0.1, (designOptions?.transverseSpacingMm ?? 200) / 1000);
+  const mainCount = Math.min(40, Math.max(2, Math.floor((inputs.widthM - 0.08) / sMain) + 1));
+  const transCount = Math.min(50, Math.max(2, Math.floor((slopeLen - 0.1) / sTrans) + 1));
+
+  useLayoutEffect(() => {
+    const dummy = new Object3D();
+    const nx = -Math.sin(theta);
+    const ny = Math.cos(theta);
+    const offsetNormal = -t + cov + dMain / 2;
+    if (mainRef.current) {
+      for (let i = 0; i < mainCount; i++) {
+        const frac = mainCount > 1 ? i / (mainCount - 1) : 0.5;
+        const zPos = -(inputs.widthM / 2 - 0.04) + frac * (inputs.widthM - 0.08);
+        const midX = 0 + nx * offsetNormal;
+        const midY = rise / 2 + ny * offsetNormal;
+        dummy.position.set(midX, midY, zPos);
+        dummy.rotation.set(0, 0, theta - Math.PI / 2);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        mainRef.current.setMatrixAt(i, dummy.matrix);
+      }
+      mainRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (transRef.current) {
+      const transOffset = -t + cov + dMain + dTrans / 2;
+      for (let j = 0; j < transCount; j++) {
+        const frac = transCount > 1 ? j / (transCount - 1) : 0.5;
+        const xAlong = -run / 2 + frac * run;
+        const yAlong = frac * rise;
+        dummy.position.set(xAlong + nx * transOffset, yAlong + ny * transOffset, 0);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        transRef.current.setMatrixAt(j, dummy.matrix);
+      }
+      transRef.current.instanceMatrix.needsUpdate = true;
+    }
+  }, [inputs.widthM, run, rise, t, theta, cov, dMain, dTrans, mainCount, transCount]);
+
+  return (
+    <>
+      <instancedMesh ref={mainRef} args={[undefined, undefined, mainCount]} raycast={() => {}}>
+        <cylinderGeometry args={[dMain * 0.55, dMain * 0.55, Math.max(0.2, slopeLen - 0.06), 8]} />
+        <meshStandardMaterial color="#EF4444" metalness={0.45} roughness={0.35} />
+      </instancedMesh>
+      <instancedMesh ref={transRef} args={[undefined, undefined, transCount]} raycast={() => {}}>
+        <cylinderGeometry args={[dTrans * 0.55, dTrans * 0.55, Math.max(0.2, inputs.widthM - 0.06), 8]} />
+        <meshStandardMaterial color="#10B981" metalness={0.45} roughness={0.35} />
+      </instancedMesh>
+    </>
+  );
+}
+
+function StairScene({ inputs, result, xM, onStation, designOptions }: StairVisualsProps) {
   const { points, run, rise, t, theta } = useMemo(() => flightOutline(inputs), [inputs.steps, inputs.goingMm, inputs.riseMm, inputs.waistMm]);
   const geometry = useMemo(() => {
     const shape = new Shape();
@@ -63,12 +141,30 @@ function StairScene({ inputs, result, xM, onStation }: StairVisualsProps) {
     return new ExtrudeGeometry(shape, { depth: inputs.widthM, bevelEnabled: false, steps: 1 });
   }, [points, inputs.widthM]);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  const size = Math.max(run, rise, inputs.widthM), symbol = size * .035;
+  const lowerL = designOptions?.lowerLandingM ?? 0;
+  const upperL = designOptions?.upperLandingM ?? 0;
+  const landingH = (designOptions?.landingThicknessMm ?? 175) / 1000;
+  const size = Math.max(run + lowerL + upperL, rise, inputs.widthM), symbol = size * .035;
   const soffit = (x: number) => x * Math.tan(theta) - t / Math.cos(theta);
   const physicalX = result.offsetM + xM;
   return <>
-    <FitStairCamera run={run} rise={rise} width={inputs.widthM} bearingExtent={run + (inputs.supportLeftMm + inputs.supportRightMm) / 2000} />
+    <FitStairCamera run={run + lowerL + upperL} rise={rise} width={inputs.widthM} bearingExtent={run + lowerL + upperL + (inputs.supportLeftMm + inputs.supportRightMm) / 2000} />
     <ambientLight intensity={.85} /><directionalLight position={[size, size * 2, size]} intensity={1.4} />
+    <StairRebarCage inputs={inputs} run={run} rise={rise} t={t} theta={theta} designOptions={designOptions} />
+    {lowerL > 0 && (
+      <mesh position={[-run / 2 - lowerL / 2, -landingH / 2, 0]} raycast={() => {}}>
+        <boxGeometry args={[lowerL, landingH, inputs.widthM]} />
+        <meshStandardMaterial color="#94A3B8" transparent opacity={0.3} roughness={0.65} depthWrite={false} />
+        <Edges color="#38BDF8" />
+      </mesh>
+    )}
+    {upperL > 0 && (
+      <mesh position={[run / 2 + upperL / 2, rise - landingH / 2, 0]} raycast={() => {}}>
+        <boxGeometry args={[upperL, landingH, inputs.widthM]} />
+        <meshStandardMaterial color="#94A3B8" transparent opacity={0.3} roughness={0.65} depthWrite={false} />
+        <Edges color="#38BDF8" />
+      </mesh>
+    )}
     <mesh geometry={geometry} position={[-run / 2, 0, -inputs.widthM / 2]}
       onClick={e => onStation(clamp(e.point.x + run / 2 - result.offsetM, result.spanM))}>
       <meshStandardMaterial color="#94A3B8" transparent opacity={.28} roughness={.65} depthWrite={false} />
@@ -175,7 +271,7 @@ function StairForceDiagram({ force, title, unit, color, result, stations, statio
   </figure>;
 }
 
-export function StairVisuals({ inputs, result, xM, onStation }: StairVisualsProps) {
+export function StairVisuals({ inputs, result, xM, onStation, designOptions }: StairVisualsProps) {
   const [webgl, setWebgl] = useState(false), [schematicOnly, setSchematicOnly] = useState(false);
   useEffect(() => {
     try {
@@ -195,7 +291,7 @@ export function StairVisuals({ inputs, result, xM, onStation }: StairVisualsProp
   const actionsValid = station && [station.mKNm, station.vKN, station.nKN].every(Number.isFinite) && stations.every(s => [s.xM, s.mKNm, s.vKN, s.nKN].every(Number.isFinite));
   const active3D = webgl && !schematicOnly && valid && Boolean(actionsValid);
   const select = (x: number) => { if (valid && Number.isFinite(x)) onStation(clamp(x, result.spanM)); };
-  const modelProps = { inputs, result, xM: stationX, onStation: select };
+  const modelProps = { inputs, result, xM: stationX, onStation: select, designOptions };
   const size = Math.max(result.runM, result.riseM, inputs.widthM);
   return <section className="stair-visuals" data-testid="stair-visuals" data-x-m={stationX}>
     <header className="stair-visual-header"><h3>樓梯模型及內力 Stair model & actions</h3><span>1 m strip · straight flight · lower → upper</span></header>

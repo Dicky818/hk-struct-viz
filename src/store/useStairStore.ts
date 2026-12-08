@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { analyzeStair, DEFAULT_STAIR, type StairInputs } from '../engine/stairSolver';
 import { CONCRETE_GRADES, HKCP_BAR_SIZES } from '../engine/hkcpMaterials';
+import { DEFAULT_STAIR_DESIGN_OPTIONS, type StairDesignOptions } from '../engine/stairDesign';
 
 export type StairNumericKey = Exclude<keyof StairInputs, 'includeSelfWeight'>;
 type Field = {label:string; min:number; max:number; step:number; unit:string};
@@ -60,13 +61,18 @@ function persist(s:StairSnapshot) {
   try{window.localStorage.setItem(KEY,JSON.stringify(stairPayload(s)));}catch{/* storage optional */}
 }
 interface StairStore extends StairSnapshot {
-  error:string|null; update:<K extends keyof StairInputs>(k:K,v:StairInputs[K])=>void;
+  error:string|null;
+  designOptions: StairDesignOptions;
+  update:<K extends keyof StairInputs>(k:K,v:StairInputs[K])=>void;
+  updateDesignOption:<K extends keyof StairDesignOptions>(k:K,v:StairDesignOptions[K])=>void;
   setStationRatio:(r:number)=>void; reset:()=>void; importProject:(raw:unknown)=>void;
 }
 export const useStairStore=create<StairStore>((set,get)=>({
   ...initial(),
+  designOptions: { ...DEFAULT_STAIR_DESIGN_OPTIONS },
   update:(k,v)=>{ if(get().error)return;const s={inputs:{...get().inputs,[k]:v},stationRatio:get().stationRatio};persist(s);set(s); },
+  updateDesignOption:(k,v)=>{ if(get().error)return;set({designOptions:{...get().designOptions,[k]:v}}); },
   setStationRatio:r=>{if(finite(r)&&!get().error)set({stationRatio:Math.max(0,Math.min(1,r))});},
-  reset:()=>{const s=makeStairExample();persist(s);set({...s,error:null});},
+  reset:()=>{const s=makeStairExample();persist(s);set({...s,error:null,designOptions:{...DEFAULT_STAIR_DESIGN_OPTIONS}});},
   importProject:raw=>{const s=parseStairProject(raw);if(!s){set({error:rejected});return;}persist(s);set({...s,error:null});},
 }));

@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.14.0",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Wind Effects in HK 2019 (Table 3.1, Eq. 2-1, Cl. 2.2.2) · BD CoP DIL 2011 (2021 Ed.) Table 3.12 · BD CoP Foundations 2017 (2024 Ed.) Cl. 2.5.4 & 4.3 · HKCP-2020 Table 2.1",
+    "calculationImpact": true,
+    "summary": "Phase 3 工程級傳力閉環與進階荷載：新增 1–10 層多層框架重力累積與 DIL 2011 Table 3.12 活載折減、接入香港《風力效應作業守則 2019》（Table 3.1 參考風壓插值、Eq. 2-1 樓層風力與 Cl. 2.2.2 ±0.05B 偶然扭轉）、為獨立基礎補齊開裂基底無拉力重分布與 BD CoP Foundations Cl. 2.5.4 抗傾覆／抗滑移安全係數檢核，並打通全閉環一鍵傳力（S1→板、B1/B2→梁、C1–C4→柱／基礎）與跨構件整套 A4 屋宇署計算書聯打預覽。",
+    "added": [
+      "新增多層框架與風荷載引擎 src/engine/projectWindMultiStorey.ts：支援 1–10 層樓層重力累積、DIL 2011 Table 3.12 多層活載折減（0%–40%）、CoP Wind 2019 Table 3.1 Q_z 分段線性插值、Eq. 2-1 層風力與 Cl. 2.2.2 ±0.05B 偏心扭轉放大，以及 HKCP Table 2.1 同時重力＋風載極限組合。",
+      "新增跨構件整套 A4 屋宇署計算書聯打視窗 src/components/CombinedProjectReportModal.tsx（動態懶載入），一鍵彙整全域重力平衡、多層風荷載總表與六大構件即時驗算結果並列印為 A4 PDF。",
+      "新增 Phase 3 獨立基準測試套件 src/engine/__tests__/phase3ProjectPadStability.test.ts（涵蓋單向／雙向開裂基底重分布、抗傾覆／抗滑移 FOS、Wind 2019 Table 3.1 及 5 層風載基準）。"
+    ],
+    "changed": [
+      "升級 src/engine/padFootingSolver.ts 與 PadFootingWorkspace.tsx：新增可選開裂基底無拉力壓力重分布（單向解析三角塊＋雙向 24×24 阻尼牛頓求解，預設維持 Fail-Closed 不破壞既有 PF4 守衛）及 BD CoP Foundations Cl. 2.5.4 / 4.3 整體抗傾覆（FOS ≥ 2.0）與抗滑移（FOS ≥ 1.5）檢核。",
+      "升級 ProjectWorkspace.tsx 與 App.tsx：補齊多層與 Wind 2019 參數面板及樓層風力表，並打通全閉環一鍵傳力按鈕（S1→Slab、B1/B2→Beam、C1–C4→Column 與 C1–C4→Pad Footing 連同風彎矩與水平剪力）。"
+    ],
+    "fixed": [],
+    "removed": []
+  },
+  {
     "version": "0.13.0",
     "releaseDate": "2026-12-09",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 6.1.2.5, 6.2.2, 6.6.1–6.6.2, 7.3.4, 8.4.4, 9.3.1, 9.6.2–9.6.3, 9.9.3.1",

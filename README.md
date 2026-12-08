@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.13.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.14.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -117,6 +117,12 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.14.0 (2026-12-09) `CoP 計算變動`
+> Phase 3 工程級傳力閉環與進階荷載：新增 1–10 層多層框架重力累積與 DIL 2011 Table 3.12 活載折減、接入香港《風力效應作業守則 2019》（Table 3.1 參考風壓插值、Eq. 2-1 樓層風力與 Cl. 2.2.2 ±0.05B 偶然扭轉）、為獨立基礎補齊開裂基底無拉力重分布與 BD CoP Foundations Cl. 2.5.4 抗傾覆／抗滑移安全係數檢核，並打通全閉環一鍵傳力（S1→板、B1/B2→梁、C1–C4→柱／基礎）與跨構件整套 A4 屋宇署計算書聯打預覽。
+
+- **新增 (Added)**：新增多層框架與風荷載引擎 src/engine/projectWindMultiStorey.ts：支援 1–10 層樓層重力累積、DIL 2011 Table 3.12 多層活載折減（0%–40%）、CoP Wind 2019 Table 3.1 Q_z 分段線性插值、Eq. 2-1 層風力與 Cl. 2.2.2 ±0.05B 偏心扭轉放大，以及 HKCP Table 2.1 同時重力＋風載極限組合。；新增跨構件整套 A4 屋宇署計算書聯打視窗 src/components/CombinedProjectReportModal.tsx（動態懶載入），一鍵彙整全域重力平衡、多層風荷載總表與六大構件即時驗算結果並列印為 A4 PDF。；新增 Phase 3 獨立基準測試套件 src/engine/__tests__/phase3ProjectPadStability.test.ts（涵蓋單向／雙向開裂基底重分布、抗傾覆／抗滑移 FOS、Wind 2019 Table 3.1 及 5 層風載基準）。
+- **優化與更新 (Changed)**：升級 src/engine/padFootingSolver.ts 與 PadFootingWorkspace.tsx：新增可選開裂基底無拉力壓力重分布（單向解析三角塊＋雙向 24×24 阻尼牛頓求解，預設維持 Fail-Closed 不破壞既有 PF4 守衛）及 BD CoP Foundations Cl. 2.5.4 / 4.3 整體抗傾覆（FOS ≥ 2.0）與抗滑移（FOS ≥ 1.5）檢核。；升級 ProjectWorkspace.tsx 與 App.tsx：補齊多層與 Wind 2019 參數面板及樓層風力表，並打通全閉環一鍵傳力按鈕（S1→Slab、B1/B2→Beam、C1–C4→Column 與 C1–C4→Pad Footing 連同風彎矩與水平剪力）。
+
 ### v0.13.0 (2026-12-09) `CoP 計算變動`
 > Phase 2 構件工程深度拉齊與 3D 視覺升級：為結構牆補齊 HKCP-2020 Cl. 6.2.2 短牆／長細軸壓、24 層面內壓彎應變協調、面內抗剪、Cl. 9.6.3 水平筋、Cl. 9.9.3.1 軸壓比及多工況包絡；為樓梯補齊可選上下平台分段靜力、Eq. 6.70 整體有效跨、Table 6.3 抗剪、Table 7.3–7.4 + Cl. 6.6.2.1 撓度與陰角開裂配筋檢核；並全面升級牆／樓梯／基腳 Three.js InstancedMesh 3D 鋼筋籠。
 
@@ -142,12 +148,6 @@
 - **新增 (Added)**：新增獨立基礎求解核心（src/engine/padFootingSolver.ts）、狀態管理（src/store/usePadFootingStore.ts）、3D 與 2D 基底反力熱圖及臨界截面視覺化（src/components/PadFootingVisuals.tsx），以及統一三欄互動工作區（src/components/PadFootingWorkspace.tsx）。；強制要求用戶明確輸入岩土容許承載力 qa（標示 Gross 或 Net）與地質依據（欠填即 Fail-Closed 封鎖，絕不以隱藏預設土力假裝通過）；嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）。；實作基底部分脫空 Fail-Closed 封鎖（q_min < 0 時於 2D 反力熱圖以紅斜線標示脫空區並直接封鎖，絕不把負壓截斷歸零）、q_min = 0 剛接觸邊界警示，以及獨立誠實檢核表（沉降 Settlement 與滑移／傾覆 Sliding/Overturning 明示 NOT ASSESSED，絕不輸出虛假全構件 PASS）。；新增 5 個獨立基礎單一數據源驗算例題（PF1 軸心受壓基準、PF2 單向偏心核內、PF3 雙向偏心 q_min=0 邊界、PF4 部分脫空 Fail-Closed 封鎖、PF5 薄基 1.5d 沖切不足 + 厚 550 mm 單參數對照），並於「工程模型 Project」新增柱底荷載一鍵傳送至獨立基礎功能。；由單一數據源快照（src/data/workedExamples.snapshot.json）以 Typst 自動生成全新繁中加英文雙語《HKStructViz v0.11.0 結構工程師使用說明書》（public/HKStructViz-User-Manual-v0.11.0.pdf，共 15 頁，涵蓋全部 30 個算例、階段 B 傳力基準與屋宇署規範對照），並於頂部右上角按鈕提供直接下載。；將經核實之香港屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7 條文納入專案 Skill 參考庫（skills/hk-bd-cop-structural/references/cop-foundations-2017.md）。
 - **優化與更新 (Changed)**：單一數據源算例庫擴充至 6 大構件共 30 個算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5），獨立 Python 第一性原理驗算腳本增至 107 項全數通過。；頂部右上角 PDF 下載按鈕更新指向 HKStructViz-User-Manual-v0.11.0.pdf（繁中加英文雙語版）。
 - **移除／剷除 (Removed)**：移除舊版 v0.8.0 說明書（public/HKStructViz-User-Manual-v0.8.0.pdf），由單一數據源生成的 v0.11.0 繁中加英文說明書完全取代。
-
-### v0.10.0 (2026-12-08) `CoP 計算變動`
-> 階段 B 交付：新增「工程模型 Project」重力荷載可追溯傳遞模組（1-way Slab S1 → Simply-Supported Beams B1/B2 → Columns C1–C4），支援 283.2 kN 全域垂直平衡檢核（殘差 ≤ 0.0001 kN）、符號轉換預覽確認、待重算傳播與列印封鎖，以及 7 項防錯守衛。
-
-- **新增 (Added)**：新增重力荷載傳遞求解引擎（src/engine/projectTransferSolver.ts）與狀態管理（src/store/useProjectStore.ts），首版明確涵蓋單層純重力均布荷載：S1 (4.0m×6.0m) → B1/B2 (6.0m) → C1–C4，同時保留 SLS (1.0G+1.0Q) 與 ULS (1.4G+1.6Q) 多工況同步傳遞，嚴禁把包絡當作單一同時作用傳送。；新增工程模型三欄互動工作區（src/components/ProjectWorkspace.tsx）：內含可點擊荷載路徑平面拓撲圖、傳力預覽確認視窗（清晰標示梁向上反力 +Ry 轉為柱向下軸壓 +N_down）、T 梁翼緣自重歸屬（in-slab / web-drop-only / full-beam）、傳入荷載與本構件附加荷載分開顯示、完整傳力總帳與本機 JSON 匯入匯出。；實作全部 7 項防錯與反例測試（src/engine/__tests__/projectTransferSolver.test.ts）：原地冪等更新不重複累加、單位不符拒收、同名不同工況衝突拒收、已分項鎖定 ULS 禁再分項亦禁反推 SLS、循環連線（DAG）拒收、上游刪除保護，以及上游變更觸發下游「待重算 Stale」標記並封鎖 A4 列印。
-- **優化與更新 (Changed)**：頂部導覽列新增「工程模型 Project」分頁，保留原有 5 大獨立構件工作區不受影響。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

@@ -207,6 +207,36 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
             <DualSlider label="N_SLS (+向下)" unit="kN" value={inputs.nSlsKN} min={50} max={5000} step={10} onChange={(v) => set('nSlsKN', v)} />
             <DualSlider label="Mx_SLS (沿 X 偏心)" unit="kNm" value={inputs.mxSlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mxSlsKNm', v)} />
             <DualSlider label="My_SLS (沿 Y 偏心)" unit="kNm" value={inputs.mySlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mySlsKNm', v)} />
+            <label className="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                checked={inputs.allowCrackedUpliftRedistribution === true}
+                onChange={(e) => set('allowCrackedUpliftRedistribution', e.target.checked)}
+                className="accent-amber-500"
+              />
+              容許開裂基底無拉力重分布 · Allow Cracked-Base Uplift
+            </label>
+          </div>
+
+          {/* Phase 3: BD CoP Foundations Cl. 2.5.4 Stability Controls */}
+          <div className="border-t border-slate-800 pt-3 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                整體抗傾覆與抗滑移 · Stability FOS
+              </span>
+              <label className="flex items-center gap-1.5 text-[10px] text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={inputs.enableStabilityChecks === true || Math.abs(inputs.hxSlsKN ?? 0) > 0 || Math.abs(inputs.hySlsKN ?? 0) > 0}
+                  onChange={(e) => set('enableStabilityChecks', e.target.checked)}
+                  className="accent-amber-500"
+                />
+                啟用
+              </label>
+            </div>
+            <DualSlider label="水平剪力 Hx_SLS" unit="kN" value={inputs.hxSlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hxSlsKN', v)} />
+            <DualSlider label="水平剪力 Hy_SLS" unit="kN" value={inputs.hySlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hySlsKN', v)} />
+            <DualSlider label="基底摩擦係數 μ" unit="tanδ" value={inputs.baseFrictionCoeff ?? 0.45} min={0.25} max={0.65} step={0.05} onChange={(v) => set('baseFrictionCoeff', v)} />
           </div>
 
           {/* ULS Factored Actions */}
@@ -348,6 +378,9 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
             </div>
             <div className="text-[10px] text-slate-400">
               q_min={result.sls.grossCorners.qMin.toFixed(1)} kPa · {result.verdicts.slsBearing}
+              {result.sls.crackedRedistribution && (
+                <span className="text-amber-300"> · 接觸 {(result.sls.crackedRedistribution.contactAreaRatio * 100).toFixed(0)}%</span>
+              )}
             </div>
           </div>
           <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2 print:border-slate-300 print:bg-white">
@@ -379,6 +412,11 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
                 ? `${result.uls.punching.v1MPa.toFixed(3)} / ${result.uls.punching.vcMPa.toFixed(3)} MPa`
                 : 'OUT OF BOUNDS'}
             </div>
+            {result.stability && (
+              <div className="text-[10px] text-amber-300 mt-0.5">
+                FOS ot={Number.isFinite(result.stability.fosOverturningMin) ? result.stability.fosOverturningMin.toFixed(2) : '∞'} / slide={Number.isFinite(result.stability.fosSliding) ? result.stability.fosSliding.toFixed(2) : '∞'} ({result.stability.verdict})
+              </div>
+            )}
             <div className="text-[10px] text-slate-400">
               {result.verdicts.ulsPunching} · d_avg={result.uls.punching.dAvgMm.toFixed(0)}mm
             </div>

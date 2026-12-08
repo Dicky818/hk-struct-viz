@@ -325,11 +325,72 @@ export function App() {
             <ProjectWorkspace
               version={LATEST_VERSION}
               sha={GIT_SHA}
-              onSendColumnToPadFooting={(colId, evalResult) => {
+              onSendSlabToSlab={(slab) => {
+                void (async () => {
+                  const { useSlabStore } = await import('./store/useSlabStore');
+                  const cur = useSlabStore.getState().inputs;
+                  const selfWeight = (cur.thicknessMm / 1000) * 24.5;
+                  const sdlVal = slab.includesSelfWeight ? Math.max(0, slab.gkTotalKPa - selfWeight) : slab.gkTotalKPa;
+                  useSlabStore.getState().setInputs({
+                    ...cur,
+                    lxM: slab.spanShortM,
+                    lyM: slab.lengthLongM,
+                    gkFinishesKPa: Number(sdlVal.toFixed(2)),
+                    qkImposedKPa: Number(slab.qkKPa.toFixed(2)),
+                    includeSelfWeight: slab.includesSelfWeight,
+                  });
+                  setActiveElement('slab');
+                })();
+              }}
+              onSendBeamToBeam={(beam, beamSum) => {
+                void (async () => {
+                  const { useBeamStore } = await import('./store/useBeamStore');
+                  const cur = useBeamStore.getState().inputs;
+                  useBeamStore.getState().setInputs({
+                    ...cur,
+                    spanM: beam.spanM,
+                    widthMm: beam.widthMm,
+                    depthMm: beam.depthMm,
+                    gkExtra: Number(beamSum.totalGkLineKNm.toFixed(2)),
+                    qk: Number(beamSum.totalQkLineKNm.toFixed(2)),
+                    includeSelfWeight: false,
+                  });
+                  setActiveElement('beam');
+                })();
+              }}
+              onSendColumnToColumn={(colId, multiCol) => {
+                void (async () => {
+                  const { useColumnStore } = await import('./store/useColumnStore');
+                  const cur = useColumnStore.getState().inputs;
+                  const updatedCases = cur.loadCases.map((lc, idx) =>
+                    idx === 0
+                      ? {
+                          ...lc,
+                          name: `${colId} Project 1.4G+1.6Q`,
+                          N: Number(multiCol.nUlsGravityKN.toFixed(1)),
+                          Mx: Number(Math.max(15, multiCol.windBaseMomentKNm * 0.2).toFixed(1)),
+                        }
+                      : idx === 1
+                      ? {
+                          ...lc,
+                          name: `${colId} Project 1.2(G+Q+W)`,
+                          N: Number(multiCol.nUlsCombinedKN.toFixed(1)),
+                          Mx: Number((1.2 * multiCol.windBaseMomentKNm).toFixed(1)),
+                        }
+                      : lc
+                  );
+                  useColumnStore.getState().setInputs({
+                    ...cur,
+                    loadCases: updatedCases,
+                  });
+                  setActiveElement('column');
+                })();
+              }}
+              onSendColumnToPadFooting={(colId, evalResult, multiCol) => {
                 void (async () => {
                   const colSum = evalResult.columnSummaries[colId];
-                  const slsN = colSum?.caseTotals.find((c) => c.caseId === 'SLS1')?.totalDownKN;
-                  const ulsN = colSum?.caseTotals.find((c) => c.caseId === 'ULS1')?.totalDownKN;
+                  const slsN = multiCol?.nSlsGravityKN ?? colSum?.caseTotals.find((c) => c.caseId === 'SLS1')?.totalDownKN;
+                  const ulsN = multiCol?.nUlsGravityKN ?? colSum?.caseTotals.find((c) => c.caseId === 'ULS1')?.totalDownKN;
                   if (slsN && ulsN) {
                     const { usePadFootingStore } = await import('./store/usePadFootingStore');
                     const cur = usePadFootingStore.getState().inputs;
@@ -337,10 +398,13 @@ export function App() {
                       ...cur,
                       nSlsKN: Number(slsN.toFixed(2)),
                       nUlsKN: Number(ulsN.toFixed(2)),
-                      mxSlsKNm: 0,
+                      mxSlsKNm: Number((multiCol?.windBaseMomentKNm ?? 0).toFixed(2)),
                       mySlsKNm: 0,
-                      mxUlsKNm: 0,
+                      mxUlsKNm: Number((1.4 * (multiCol?.windBaseMomentKNm ?? 0)).toFixed(2)),
                       myUlsKNm: 0,
+                      hxSlsKN: Number((multiCol?.windBaseShearKN ?? 0).toFixed(2)),
+                      hySlsKN: 0,
+                      enableStabilityChecks: (multiCol?.windBaseShearKN ?? 0) > 0,
                       importedFromNode: `${colId} (${colSum.tracePaths.join('; ')})`,
                     });
                     setActiveElement('pad-footing');

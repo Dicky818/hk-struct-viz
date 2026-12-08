@@ -1,26 +1,49 @@
 import { useMemo } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  FileText,
   GitMerge,
   Layers,
   RefreshCw,
   ShieldAlert,
   Sliders,
   Trash2,
+  Wind,
 } from 'lucide-react';
 import {
   evaluateProjectModel,
+  type BeamResolvedSummary,
   type FlangeWeightOwnership,
+  type ProjectBeamNode,
   type ProjectEvaluationResult,
+  type ProjectSlabNode,
 } from '../engine/projectTransferSolver';
+import {
+  DEFAULT_MULTI_STOREY_WIND,
+  evaluateMultiStoreyWind,
+  type MultiStoreyColumnDemand,
+  type MultiStoreyWindOptions,
+} from '../engine/projectWindMultiStorey';
 import { useProjectStore } from '../store/useProjectStore';
+
+const CombinedProjectReportModal = lazy(() =>
+  import('./CombinedProjectReportModal').then((m) => ({ default: m.CombinedProjectReportModal }))
+);
 
 interface ProjectWorkspaceProps {
   version: string;
   sha: string;
-  onSendColumnToPadFooting?: (colId: string, evalResult: ProjectEvaluationResult) => void;
+  onSendSlabToSlab?: (slab: ProjectSlabNode) => void;
+  onSendBeamToBeam?: (beam: ProjectBeamNode, beamSum: BeamResolvedSummary) => void;
+  onSendColumnToColumn?: (colId: string, multiCol: MultiStoreyColumnDemand) => void;
+  onSendColumnToPadFooting?: (
+    colId: string,
+    evalResult: ProjectEvaluationResult,
+    multiCol?: MultiStoreyColumnDemand
+  ) => void;
 }
 
 function DualInput({
@@ -73,11 +96,24 @@ function DualInput({
   );
 }
 
-export function ProjectWorkspace({ version, sha, onSendColumnToPadFooting }: ProjectWorkspaceProps) {
+export function ProjectWorkspace({
+  version,
+  sha,
+  onSendSlabToSlab,
+  onSendBeamToBeam,
+  onSendColumnToColumn,
+  onSendColumnToPadFooting,
+}: ProjectWorkspaceProps) {
   const store = useProjectStore();
   const { model, selectedNodeId, previewOpen, lastError, lastActionNotice } = store;
+  const [windCfg, setWindCfg] = useState<MultiStoreyWindOptions>(DEFAULT_MULTI_STOREY_WIND);
+  const [combinedReportOpen, setCombinedReportOpen] = useState(false);
 
   const evalRes = useMemo(() => evaluateProjectModel(model), [model]);
+  const multiStoreyRes = useMemo(
+    () => evaluateMultiStoreyWind(model, evalRes, windCfg),
+    [model, evalRes, windCfg]
+  );
   const ulsEq = evalRes.equilibriumByCase.find((e) => e.caseId === 'ULS1') ?? evalRes.equilibriumByCase[0];
   const slsEq = evalRes.equilibriumByCase.find((e) => e.caseId === 'SLS1');
   const staleCount = evalRes.transferRecords.filter((r) => r.status === 'stale').length;
@@ -229,6 +265,15 @@ export function ProjectWorkspace({ version, sha, onSendColumnToPadFooting }: Pro
                   />
                   Gk 已包含板自重（避免下游重覆計重）
                 </label>
+                {onSendSlabToSlab && (
+                  <button
+                    type="button"
+                    onClick={() => onSendSlabToSlab(selectedSlab)}
+                    className="w-full rounded-md border border-sky-500/50 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/25"
+                  >
+                    將 {selectedSlab.id} 參數傳送至樓板模組 · Send to Slab →
+                  </button>
+                )}
               </div>
             )}
 
@@ -311,6 +356,16 @@ export function ProjectWorkspace({ version, sha, onSendColumnToPadFooting }: Pro
                   step={0.5}
                   onChange={(v) => store.updateBeam(selectedBeam.id, { localExtraQkLineKNm: v })}
                 />
+                {onSendBeamToBeam && selectedBeamSum && (
+                  <button
+                    type="button"
+                    disabled={evalRes.printBlocked}
+                    onClick={() => onSendBeamToBeam(selectedBeam, selectedBeamSum)}
+                    className="w-full rounded-md border border-sky-500/50 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40"
+                  >
+                    將 {selectedBeam.id} 合計線荷載傳送至梁模組 · Send to Beam →
+                  </button>
+                )}
               </div>
             )}
 
@@ -347,17 +402,95 @@ export function ProjectWorkspace({ version, sha, onSendColumnToPadFooting }: Pro
                   onChange={(v) => store.updateColumn(selectedCol.id, { localExtraQkKN: v })}
                 />
                 {onSendColumnToPadFooting && (
+                  <div className="space-y-1.5">
+                    {onSendColumnToColumn && multiStoreyRes.columns[selectedCol.id] && (
+                      <button
+                        type="button"
+                        disabled={evalRes.printBlocked}
+                        onClick={() => onSendColumnToColumn(selectedCol.id, multiStoreyRes.columns[selectedCol.id])}
+                        className="w-full rounded-md border border-sky-500/50 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40"
+                      >
+                        將 {selectedCol.id} ({windCfg.storeys}F+風載) 傳送至柱模組 · Send to Column →
+                      </button>
+                    )}
                   <button
                     type="button"
                     disabled={evalRes.printBlocked}
-                    onClick={() => onSendColumnToPadFooting(selectedCol.id, evalRes)}
+                    onClick={() =>
+                      onSendColumnToPadFooting(selectedCol.id, evalRes, multiStoreyRes.columns[selectedCol.id])
+                    }
                     className="w-full rounded-md border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 disabled:opacity-40"
                   >
-                    將 {selectedCol.id} 柱底軸力傳送至獨立基礎 · Send to Pad Footing →
+                    將 {selectedCol.id} ({windCfg.storeys}F+風剪力) 傳送至獨立基礎 · Send to Pad Footing →
                   </button>
+                  </div>
                 )}
               </div>
             )}
+          </div>
+
+          {/* Phase 3: Multi-Storey (DIL Table 3.12) & CoP Wind Effects 2019 Controls */}
+          <div className="border-t border-slate-800 pt-3 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                <Wind className="h-3.5 w-3.5" />
+                多層框架與風荷載 · Wind 2019
+              </span>
+              <label className="flex items-center gap-1 text-[10px] text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={windCfg.enableWind2019}
+                  onChange={(e) => setWindCfg((c) => ({ ...c, enableWind2019: e.target.checked }))}
+                  className="accent-sky-500"
+                />
+                啟用風載
+              </label>
+            </div>
+            <DualInput
+              label="樓層數 Storeys (DIL Table 3.12)"
+              unit="層"
+              value={windCfg.storeys}
+              min={1}
+              max={10}
+              step={1}
+              onChange={(v) => setWindCfg((c) => ({ ...c, storeys: Math.round(v) }))}
+            />
+            <DualInput
+              label="標準層高 Storey Height"
+              unit="m"
+              value={windCfg.storeyHeightM}
+              min={2.8}
+              max={6.0}
+              step={0.1}
+              onChange={(v) => setWindCfg((c) => ({ ...c, storeyHeightM: v }))}
+            />
+            <DualInput
+              label="地形放大係數 S_t (Cl. 3.3)"
+              unit="—"
+              value={windCfg.topographyFactorSt}
+              min={1.0}
+              max={1.6}
+              step={0.05}
+              onChange={(v) => setWindCfg((c) => ({ ...c, topographyFactorSt: v }))}
+            />
+            <DualInput
+              label="力係數 C_f (Table 4.1)"
+              unit="—"
+              value={windCfg.forceCoeffCf}
+              min={0.8}
+              max={1.6}
+              step={0.05}
+              onChange={(v) => setWindCfg((c) => ({ ...c, forceCoeffCf: v }))}
+            />
+            <button
+              type="button"
+              data-testid="open-combined-report-btn"
+              onClick={() => setCombinedReportOpen(true)}
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-violet-500/50 bg-violet-500/20 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/30"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              生成跨構件整套 A4 計算書 · Combined BD Report
+            </button>
           </div>
 
           {lastError && (
@@ -776,8 +909,61 @@ export function ProjectWorkspace({ version, sha, onSendColumnToPadFooting }: Pro
               </tbody>
             </table>
           </div>
+
+          {/* Phase 3: Multi-Storey CoP Wind Effects 2019 & DIL Table 3.12 Summary */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-2 print:border-slate-300 print:bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-xs font-bold text-sky-300 print:text-slate-900 flex items-center gap-1.5">
+                <Wind className="h-3.5 w-3.5" />
+                {multiStoreyRes.storeys} 層框架風荷載與活載折減總表 · CoP Wind 2019 &amp; DIL Table 3.12
+              </h3>
+              <span className="font-mono text-[11px] text-amber-300 print:text-slate-700">
+                H={multiStoreyRes.totalHeightM.toFixed(1)}m · DIL折減 {multiStoreyRes.dilReductionPct}% · V_base={multiStoreyRes.totalBaseShearKN.toFixed(1)} kN · M_ot={multiStoreyRes.totalOverturningMomentKNm.toFixed(0)} kNm
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[11px] border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-800 text-slate-400 text-left">
+                    <th className="py-1">樓層 Floor</th>
+                    <th className="py-1 text-right">標高 z (m)</th>
+                    <th className="py-1 text-right">Q_z (kPa)</th>
+                    <th className="py-1 text-right">層風力 W_z (kN)</th>
+                    <th className="py-1 text-right">累積剪力 V (kN)</th>
+                    <th className="py-1 text-right">基底傾覆 M_ot (kNm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...multiStoreyRes.storeyRows].reverse().map((wf) => (
+                    <tr key={wf.storey} className="border-b border-slate-800/50">
+                      <td className="py-1 font-mono font-bold text-slate-200 print:text-slate-900">{wf.storey}F</td>
+                      <td className="py-1 text-right font-mono">{wf.zTopM.toFixed(1)}</td>
+                      <td className="py-1 text-right font-mono text-sky-300 print:text-slate-800">{wf.qzEffKPa.toFixed(3)}</td>
+                      <td className="py-1 text-right font-mono text-amber-300 print:text-slate-800">{wf.storeyForceKN.toFixed(2)}</td>
+                      <td className="py-1 text-right font-mono">{wf.cumulativeShearKN.toFixed(2)}</td>
+                      <td className="py-1 text-right font-mono">{wf.cumulativeOverturningKNm.toFixed(1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
+
+      {combinedReportOpen && (
+        <Suspense fallback={null}>
+          <CombinedProjectReportModal
+            open={combinedReportOpen}
+            onClose={() => setCombinedReportOpen(false)}
+            version={version}
+            sha={sha}
+            model={model}
+            evalRes={evalRes}
+            multiStoreyRes={multiStoreyRes}
+          />
+        </Suspense>
+      )}
 
       {/* 3. RIGHT PANE: Full Transfer Ledger & Audit Provenance */}
       <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:block print:h-auto print:overflow-visible">

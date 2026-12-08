@@ -57,6 +57,48 @@ export interface PadFootingInputs {
 
   // Optional provenance tag when imported from Stage B Project Model
   importedFromNode?: string;
+
+  // Phase 3 (v0.14.0): Opt-in cracked-base partial uplift & stability FOS (BD CoP Foundations 2017 Cl. 2.5.4 / 4.3)
+  allowCrackedUpliftRedistribution?: boolean;
+  enableStabilityChecks?: boolean;
+  hxSlsKN?: number;
+  hySlsKN?: number;
+  baseFrictionCoeff?: number;      // tan(delta) concrete-on-soil, default 0.45
+  overturningFosRequired?: number; // BD CoP Foundations Cl. 2.5.4: 2.0
+  slidingFosRequired?: number;     // BD CoP Foundations Cl. 2.5.4: 1.5
+}
+
+export interface CrackedBaseResult {
+  active: boolean;
+  mode: 'uniaxial' | 'biaxial';
+  qMaxCrackedKPa: number;
+  contactAreaRatio: number;
+  upliftAreaRatio: number;
+  effectiveLengthM: number | null;
+  converged: boolean;
+  noteZh: string;
+}
+
+export interface PadStabilityResult {
+  assessed: boolean;
+  hxSlsKN: number;
+  hySlsKN: number;
+  hResultantKN: number;
+  frictionCoeff: number;
+  mStabX_KNm: number;
+  mOtX_KNm: number;
+  fosOverturningX: number;
+  mStabY_KNm: number;
+  mOtY_KNm: number;
+  fosOverturningY: number;
+  fosOverturningMin: number;
+  fosOverturningReq: number;
+  overturningVerdict: CheckVerdict;
+  slidingResistanceKN: number;
+  fosSliding: number;
+  fosSlidingReq: number;
+  slidingVerdict: CheckVerdict;
+  verdict: CheckVerdict;
 }
 
 export interface CornerPressures {
@@ -166,10 +208,12 @@ export interface PadFootingResult {
     integralMomentYResidualKNm: number;
     upliftDetected: boolean;
     atMiddleThirdBoundary: boolean;
+    crackedRedistribution?: CrackedBaseResult;
     verdict: CheckVerdict;
     noteZh: string;
     noteEn: string;
   };
+  stability?: PadStabilityResult;
 
   // Block 2: ULS Structural RC (Strictly net soil reaction from factored column actions)
   uls: {
@@ -194,7 +238,7 @@ export interface PadFootingResult {
     ulsOneWayShearY: CheckVerdict;
     ulsPunching: CheckVerdict;
     settlement: 'NOT_ASSESSED';
-    slidingOverturning: 'NOT_ASSESSED';
+    slidingOverturning: CheckVerdict;
   };
 
   warnings: string[];
@@ -354,7 +398,140 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
   const slsUpliftDetected = grossCorners.qMin < -UPLIFT_TOL;
   const atMiddleThirdBoundary = !slsUpliftDetected && Math.abs(grossCorners.qMin) <= UPLIFT_TOL;
 
-  if (slsUpliftDetected) {
+  // Phase 3: Opt-in non-linear no-tension cracked-base pressure redistribution
+  const allowCracked = inputs.allowCrackedUpliftRedistribution === true;
+  let crackedRedistribution: CrackedBaseResult | undefined;
+  let crackedResolved = false;
+
+  if (slsUpliftDetected && allowCracked && nTotalBaseKN > 0) {
+    const absEx = Math.abs(exM);
+    const absEy = Math.abs(eyM);
+    const stableInsideBase = absEx < lxM / 2 - 1e-4 && absEy < lyM / 2 - 1e-4;
+    if (stableInsideBase) {
+      if (absEy < 1e-6 && absEx > lxM / 6) {
+        const lEff = 3 * (lxM / 2 - absEx);
+        const qPeak = (2 * nTotalBaseKN) / (lyM * lEff);
+        const contactRatio = Math.min(1, lEff / lxM);
+        crackedResolved = contactRatio >= 0.25;
+        crackedRedistribution = {
+          active: true,
+          mode: 'uniaxial',
+          qMaxCrackedKPa: qPeak,
+          contactAreaRatio: contactRatio,
+          upliftAreaRatio: 1 - contactRatio,
+          effectiveLengthM: lEff,
+          converged: true,
+          noteZh: `單向開裂基底無拉力重分布：有效受壓長 L_eff = 3(Lx/2−|ex|) = ${lEff.toFixed(3)} m（接觸率 ${(contactRatio * 100).toFixed(1)}%），最大趾端總壓應力 q_max = ${qPeak.toFixed(2)} kPa。`,
+        };
+      } else if (absEx < 1e-6 && absEy > lyM / 6) {
+        const lEff = 3 * (lyM / 2 - absEy);
+        const qPeak = (2 * nTotalBaseKN) / (lxM * lEff);
+        const contactRatio = Math.min(1, lEff / lyM);
+        crackedResolved = contactRatio >= 0.25;
+        crackedRedistribution = {
+          active: true,
+          mode: 'uniaxial',
+          qMaxCrackedKPa: qPeak,
+          contactAreaRatio: contactRatio,
+          upliftAreaRatio: 1 - contactRatio,
+          effectiveLengthM: lEff,
+          converged: true,
+          noteZh: `單向開裂基底無拉力重分布：有效受壓寬 L_eff = 3(Ly/2−|ey|) = ${lEff.toFixed(3)} m（接觸率 ${(contactRatio * 100).toFixed(1)}%），最大趾端總壓應力 q_max = ${qPeak.toFixed(2)} kPa。`,
+        };
+      } else {
+        const NG = 24;
+        const dx = lxM / NG;
+        const dy = lyM / NG;
+        const dA = dx * dy;
+        let a = grossCorners.qAvg;
+        let b = (12 * inputs.mxSlsKNm) / (lyM * lxM ** 3);
+        let c = (12 * inputs.mySlsKNm) / (lxM * lyM ** 3);
+        let converged = false;
+        let contactCells = 0;
+        for (let iter = 0; iter < 40; iter++) {
+          let fN = 0, fMx = 0, fMy = 0;
+          let j00 = 0, j01 = 0, j02 = 0, j11 = 0, j12 = 0, j22 = 0;
+          contactCells = 0;
+          for (let ix = 0; ix < NG; ix++) {
+            const x = -lxM / 2 + (ix + 0.5) * dx;
+            for (let iy = 0; iy < NG; iy++) {
+              const y = -lyM / 2 + (iy + 0.5) * dy;
+              const q = a + b * x + c * y;
+              if (q > 0) {
+                contactCells++;
+                const qdA = q * dA;
+                fN += qdA;
+                fMx += qdA * x;
+                fMy += qdA * y;
+                j00 += dA;
+                j01 += x * dA;
+                j02 += y * dA;
+                j11 += x * x * dA;
+                j12 += x * y * dA;
+                j22 += y * y * dA;
+              }
+            }
+          }
+          const r0 = fN - nTotalBaseKN;
+          const r1 = fMx - inputs.mxSlsKNm;
+          const r2 = fMy - inputs.mySlsKNm;
+          if (Math.abs(r0) < 1e-2 && Math.abs(r1) < 1e-2 && Math.abs(r2) < 1e-2) {
+            converged = true;
+            break;
+          }
+          const reg = 1e-9;
+          const m00 = j00 + reg, m01 = j01, m02 = j02;
+          const m11 = j11 + reg, m12 = j12, m22 = j22 + reg;
+          const det =
+            m00 * (m11 * m22 - m12 * m12) -
+            m01 * (m01 * m22 - m12 * m02) +
+            m02 * (m01 * m12 - m11 * m02);
+          if (Math.abs(det) < 1e-14) break;
+          const da =
+            (r0 * (m11 * m22 - m12 * m12) -
+              m01 * (r1 * m22 - m12 * r2) +
+              m02 * (r1 * m12 - m11 * r2)) / det;
+          const db =
+            (m00 * (r1 * m22 - m12 * r2) -
+              r0 * (m01 * m22 - m12 * m02) +
+              m02 * (m01 * r2 - r1 * m02)) / det;
+          const dc =
+            (m00 * (m11 * r2 - r1 * m12) -
+              m01 * (m01 * r2 - r1 * m02) +
+              r0 * (m01 * m12 - m11 * m02)) / det;
+          a -= 0.7 * da;
+          b -= 0.7 * db;
+          c -= 0.7 * dc;
+        }
+        const qPeak = Math.max(
+          0,
+          a + b * (lxM / 2) + c * (lyM / 2),
+          a + b * (lxM / 2) - c * (lyM / 2),
+          a - b * (lxM / 2) + c * (lyM / 2),
+          a - b * (lxM / 2) - c * (lyM / 2)
+        );
+        const contactRatio = contactCells / (NG * NG);
+        crackedResolved = converged && contactRatio >= 0.25;
+        crackedRedistribution = {
+          active: true,
+          mode: 'biaxial',
+          qMaxCrackedKPa: qPeak,
+          contactAreaRatio: contactRatio,
+          upliftAreaRatio: 1 - contactRatio,
+          effectiveLengthM: null,
+          converged,
+          noteZh: `雙向開裂基底無拉力數值重分布（24×24 網格）：受壓接觸率 ${(contactRatio * 100).toFixed(1)}%，最大角點總壓應力 q_max = ${qPeak.toFixed(2)} kPa。`,
+        };
+      }
+      if (crackedRedistribution && crackedRedistribution.contactAreaRatio < 0.5) {
+        warnings.push(
+          `開裂基底接觸面積僅 ${(crackedRedistribution.contactAreaRatio * 100).toFixed(1)}%（< 50%），脫空區偏大，強烈建議加大基礎尺寸。`
+        );
+      }
+    }
+  }
+
+  if (slsUpliftDetected && !crackedResolved) {
     blockReasons.push({
       code: 'SLS_PARTIAL_UPLIFT',
       messageZh: `SLS 基底出現部分脫空（q_min = ${grossCorners.qMin.toFixed(2)} kPa < 0，核比 ${kernRatio.toFixed(3)} > 1.0）。首版嚴禁將負壓強行歸零或輸出 PASS，請加大基礎尺寸或另行進行非線性受壓區重算。`,
@@ -366,7 +543,11 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
     );
   }
 
-  const comparedMaxKPa = inputs.soilBearingBasis === 'gross' ? grossCorners.qMax : netCorners.qMax;
+  const grossPeakForCheck = crackedResolved && crackedRedistribution ? crackedRedistribution.qMaxCrackedKPa : grossCorners.qMax;
+  const netPeakForCheck = crackedResolved && crackedRedistribution
+    ? Math.max(0, crackedRedistribution.qMaxCrackedKPa - removedSoilOverburdenKPa)
+    : netCorners.qMax;
+  const comparedMaxKPa = inputs.soilBearingBasis === 'gross' ? grossPeakForCheck : netPeakForCheck;
   const allowableKPa = inputs.soilBearingKPa && inputs.soilBearingKPa > 0 ? inputs.soilBearingKPa : null;
   const slsUtil = allowableKPa ? comparedMaxKPa / allowableKPa : null;
 
@@ -374,7 +555,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
   let slsNoteZh = `全基底受壓接觸，最大${inputs.soilBearingBasis === 'gross' ? '總' : '淨'}壓應力 ≤ 容許承載力 qa。`;
   let slsNoteEn = `Full-base compression contact; max ${inputs.soilBearingBasis} pressure <= allowable qa.`;
 
-  if (missingSoil || slsUpliftDetected || blockReasons.some((b) => b.code === 'INVALID_GEOMETRY' || b.code === 'NON_POSITIVE_AXIAL')) {
+  if (missingSoil || (slsUpliftDetected && !crackedResolved) || blockReasons.some((b) => b.code === 'INVALID_GEOMETRY' || b.code === 'NON_POSITIVE_AXIAL')) {
     slsVerdict = 'BLOCKED';
     slsNoteZh = slsUpliftDetected
       ? '基底脫空（q_min < 0），已 Fail-Closed 封鎖。'
@@ -382,10 +563,14 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
     slsNoteEn = slsUpliftDetected
       ? 'Partial base uplift (q_min < 0); blocked fail-closed.'
       : 'Missing/invalid inputs or soil provenance; bearing check blocked.';
-  } else if (slsUtil !== null && slsUtil > 1.0 + 1e-6) {
+  } else if (slsUtil !== null && slsUtil > 1.0) {
     slsVerdict = 'FAIL';
     slsNoteZh = `最大${inputs.soilBearingBasis === 'gross' ? '總' : '淨'}地基反力 ${comparedMaxKPa.toFixed(2)} kPa 超出容許承載力 ${allowableKPa?.toFixed(2)} kPa。`;
     slsNoteEn = `Max ${inputs.soilBearingBasis} bearing pressure ${comparedMaxKPa.toFixed(2)} kPa exceeds allowable ${allowableKPa?.toFixed(2)} kPa.`;
+  } else if (crackedResolved && crackedRedistribution) {
+    slsVerdict = crackedRedistribution.contactAreaRatio < 0.5 ? 'WARN' : 'PASS';
+    slsNoteZh = crackedRedistribution.noteZh;
+    slsNoteEn = `Cracked no-tension redistribution active (contact ${(crackedRedistribution.contactAreaRatio * 100).toFixed(1)}%), peak ${comparedMaxKPa.toFixed(2)} kPa <= qa.`;
   } else if (atMiddleThirdBoundary) {
     slsVerdict = 'WARN';
     slsNoteZh = '最大壓應力低於 qa，但最小反力達零壓臨界邊界（q_min = 0 kPa）。';
@@ -399,7 +584,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
   const kernRatioUls = (6 * Math.abs(exUlsM)) / lxM + (6 * Math.abs(eyUlsM)) / lyM;
   const ulsUpliftDetected = ulsNetCorners.qMin < -UPLIFT_TOL;
 
-  if (ulsUpliftDetected) {
+  if (ulsUpliftDetected && !crackedResolved) {
     blockReasons.push({
       code: 'ULS_PARTIAL_UPLIFT',
       messageZh: `ULS 淨反力出現負壓脫空（p_min = ${ulsNetCorners.qMin.toFixed(2)} kPa < 0），線性反力彎矩與抗剪公式失效，已封鎖 ULS 抗力結論。`,
@@ -752,6 +937,82 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
     },
   ];
 
+  // Phase 3: BD CoP Foundations 2017 Cl. 2.5.4 & Cl. 4.3 Overturning & Sliding Stability Checks
+  const hxSlsKN = inputs.hxSlsKN ?? 0;
+  const hySlsKN = inputs.hySlsKN ?? 0;
+  const stabilityActive =
+    inputs.enableStabilityChecks === true || Math.abs(hxSlsKN) > 1e-9 || Math.abs(hySlsKN) > 1e-9;
+  const frictionCoeff = inputs.baseFrictionCoeff ?? 0.45;
+  const fosOtReq = inputs.overturningFosRequired ?? 2.0;
+  const fosSlideReq = inputs.slidingFosRequired ?? 1.5;
+  let stability: PadStabilityResult | undefined;
+  let slidingOverturningVerdict: CheckVerdict = 'NOT_ASSESSED';
+
+  if (stabilityActive && nTotalBaseKN > 0) {
+    const hBaseM = inputs.thicknessMm / 1000;
+    const mStabX = nTotalBaseKN * (lxM / 2);
+    const mOtX = Math.abs(inputs.mxSlsKNm) + Math.abs(hxSlsKN) * hBaseM;
+    const fosOtX = mOtX > 1e-9 ? mStabX / mOtX : Infinity;
+
+    const mStabY = nTotalBaseKN * (lyM / 2);
+    const mOtY = Math.abs(inputs.mySlsKNm) + Math.abs(hySlsKN) * hBaseM;
+    const fosOtY = mOtY > 1e-9 ? mStabY / mOtY : Infinity;
+
+    const fosOtMin = Math.min(fosOtX, fosOtY);
+    const overturningVerdict: CheckVerdict = fosOtMin < fosOtReq ? 'FAIL' : fosOtMin < fosOtReq * 1.15 ? 'WARN' : 'PASS';
+
+    const hRes = Math.hypot(hxSlsKN, hySlsKN);
+    const slidingRes = frictionCoeff * nTotalBaseKN;
+    const fosSlide = hRes > 1e-9 ? slidingRes / hRes : Infinity;
+    const slidingVerdict: CheckVerdict = fosSlide < fosSlideReq ? 'FAIL' : fosSlide < fosSlideReq * 1.15 ? 'WARN' : 'PASS';
+
+    slidingOverturningVerdict =
+      overturningVerdict === 'FAIL' || slidingVerdict === 'FAIL'
+        ? 'FAIL'
+        : overturningVerdict === 'WARN' || slidingVerdict === 'WARN'
+        ? 'WARN'
+        : 'PASS';
+
+    stability = {
+      assessed: true,
+      hxSlsKN,
+      hySlsKN,
+      hResultantKN: hRes,
+      frictionCoeff,
+      mStabX_KNm: mStabX,
+      mOtX_KNm: mOtX,
+      fosOverturningX: fosOtX,
+      mStabY_KNm: mStabY,
+      mOtY_KNm: mOtY,
+      fosOverturningY: fosOtY,
+      fosOverturningMin: fosOtMin,
+      fosOverturningReq: fosOtReq,
+      overturningVerdict,
+      slidingResistanceKN: slidingRes,
+      fosSliding: fosSlide,
+      fosSlidingReq: fosSlideReq,
+      slidingVerdict,
+      verdict: slidingOverturningVerdict,
+    };
+
+    steps.push({
+      id: 'pf.sls.stability',
+      titleZh: '抗傾覆與抗滑移整體穩定安全係數檢核',
+      titleEn: 'Overall Overturning & Sliding Stability FOS Checks',
+      formula: '\\text{FOS}_{\\text{ot}} = \\frac{N_{\\text{tot}} (L/2)}{|M_{\\text{SLS}}| + |H_{\\text{SLS}}| h} \\ge 2.0, \\quad \\text{FOS}_{\\text{slide}} = \\frac{\\mu N_{\\text{tot}}}{\\sqrt{H_x^2 + H_y^2}} \\ge 1.5',
+      values: `FOS_ot,min = ${Number.isFinite(fosOtMin) ? fosOtMin.toFixed(2) : '∞'} (≥${fosOtReq.toFixed(1)}) · FOS_slide = ${Number.isFinite(fosSlide) ? fosSlide.toFixed(2) : '∞'} (≥${fosSlideReq.toFixed(1)}) (${slidingOverturningVerdict})`,
+      derivation: `M_stab,x=${mStabX.toFixed(1)} / M_ot,x=${mOtX.toFixed(1)} kNm；水平剪力合力 H=${hRes.toFixed(1)} kN，基底摩擦阻力 μN=${slidingRes.toFixed(1)} kN（μ=${frictionCoeff.toFixed(2)}，保守忽略被動土壓力）。`,
+      verdict: slidingOverturningVerdict,
+      source: {
+        ...COP_FOUND_2017_BASE,
+        section: 'Section 2.5 & 4.3 — Stability of Foundations',
+        clause: 'Cl. 2.5.4 & Cl. 4.3',
+        pdfPage: 22,
+        applicabilityGuard: '香港屋宇署基礎作業守則規定整體抗傾覆 FOS >= 2.0、抗滑移 FOS >= 1.5（未計不可靠被動土壓）。',
+      },
+    });
+  }
+
   return {
     blocked,
     blockReasons,
@@ -775,10 +1036,12 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       integralMomentYResidualKNm: Math.abs(integralMy - inputs.mySlsKNm),
       upliftDetected: slsUpliftDetected,
       atMiddleThirdBoundary,
+      crackedRedistribution,
       verdict: slsVerdict,
       noteZh: slsNoteZh,
       noteEn: slsNoteEn,
     },
+    stability,
     uls: {
       netCorners: ulsNetCorners,
       upliftDetected: ulsUpliftDetected,
@@ -818,7 +1081,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       ulsOneWayShearY: oneWayShearY.verdict,
       ulsPunching: punchVerdict,
       settlement: 'NOT_ASSESSED',
-      slidingOverturning: 'NOT_ASSESSED',
+      slidingOverturning: slidingOverturningVerdict,
     },
     warnings,
     steps,

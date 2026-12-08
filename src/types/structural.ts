@@ -74,6 +74,8 @@ export interface TraceableStep {
   /** Verified PRINTED pages in the BD Concrete 2013 (2020 edition) PDF. */
   sourcePages?: number[];
   substitutionLatex: string;
+  /** Ordered solver-derived workings. Titles and notes are plain text; lines are KaTeX. */
+  workingGroups?: { id: string; title: string; note?: string; lines: string[] }[];
   status: 'PASS' | 'FAIL' | 'WARN' | 'INFO';
   note?: string;
   noteEn?: string;
@@ -165,7 +167,54 @@ export interface BeamLoadCaseSummary {
   maxDeflection_mm: number;
   Nd_kN: number;
   reactions_kN: number[];
+  /** Actual applied loads and analytical signed extrema; independent of the UI selector. */
+  ulsTrace?: BeamUlsCaseTrace;
   stations: { x: number; M: number; V: number; N: number; deltaMm: number }[];
+}
+
+export interface BeamUlsSpanTrace {
+  spanIndex: number;
+  startXM: number;
+  lengthM: number;
+  patternLoaded: boolean;
+  gammaG: number;
+  gammaQ: number;
+  appliedSelfWeight_kNm: number;
+  extraPermanent_kNm: number;
+  imposed_kNm: number;
+  extraFactoredUdl_kNm: number;
+  totalUdl_kNm: number;
+  tdlPeak_kNm: number;
+  tdlShape: TdlShape;
+  point_kN: number;
+  pointLocalXM: number | null;
+  totalVerticalLoad_kN: number;
+  endMomentLeft_kNm: number;
+  endMomentRight_kNm: number;
+  reactionLeft_kN: number;
+  reactionRight_kN: number;
+}
+
+export interface BeamUlsExtremum {
+  caseId: string;
+  caseName: string;
+  value: number;
+  absoluteValue: number;
+  unit: 'kNm' | 'kN';
+  xM: number;
+  localXM: number;
+  spanIndex: number;
+  side: 'left' | 'right' | 'interior';
+}
+
+export interface BeamUlsCaseTrace {
+  spans: BeamUlsSpanTrace[];
+  extrema: {
+    sagging: BeamUlsExtremum | null;
+    hogging: BeamUlsExtremum | null;
+    shear: BeamUlsExtremum | null;
+  };
+  steps: TraceableStep[];
 }
 
 export interface FlexureDesignOutput {

@@ -88,19 +88,34 @@ function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
 
 // An explicit worked-example URL starts a fresh in-memory illustration. It
 // neither overwrites saved inputs on open nor takes precedence over a shared project.
-function isBeamAreaExample(): boolean {
-  return typeof window !== 'undefined' && !window.location.hash.startsWith('#state=') &&
-    new URLSearchParams(window.location.search).get('example') === 'beam-area';
+function beamExample(): 'beam-area' | 'beam-workings' | null {
+  if (typeof window === 'undefined' || window.location.hash.startsWith('#state=')) return null;
+  const key = new URLSearchParams(window.location.search).get('example');
+  return key === 'beam-area' || key === 'beam-workings' ? key : null;
+}
+
+function initialStep(): string {
+  if (beamExample() === 'beam-workings') {
+    const view = new URLSearchParams(window.location.search).get('step');
+    return view === 'depth' ? 'beam.geometry.depth' : view === 'uls' ? 'beam.load.uls' : 'beam.flange.beff';
+  }
+  return beamExample() === 'beam-area' ? 'beam.load.uls' : 'beam.flexure.k_factor';
 }
 
 function loadInitialInputs(): BeamInputs {
-  if (isBeamAreaExample()) return {
-    ...HK_BEAM_PRESETS.residential.inputs, sectionType: 't-beam', widthMm: 300, depthMm: 750,
-    flangeThicknessMm: 160, flangeWidthMode: 'manual', flangeWidthMm: 2700,
-    selfWeightFlangeWidthMm: 3300, includeSelfWeight: true,
-    gkExtra: 0, qk: 0, tdlGkPeak: 0, tdlQkPeak: 0, pointLoadGk: 0, pointLoadQk: 0,
-    loadCases: [createDefaultBeamLoadCases(false)[0]], activeLoadCaseId: 'envelope',
-  };
+  const example = beamExample();
+  if (example) {
+    const workings = example === 'beam-workings';
+    return {
+      ...HK_BEAM_PRESETS.residential.inputs, sectionType: 't-beam', widthMm: 300, depthMm: 750,
+      flangeThicknessMm: 160, flangeWidthMode: workings ? 'auto' : 'manual', flangeWidthMm: 2700,
+      selfWeightFlangeWidthMm: 3300, includeSelfWeight: true,
+      gkExtra: workings ? 5 : 0, qk: workings ? 3 : 0,
+      tdlGkPeak: 0, tdlQkPeak: 0, pointLoadGk: 0, pointLoadQk: 0,
+      ...(workings && { spanM: 9, spanLengthsM: [9], slabClearDistMm: 1500, coverMm: 35 }),
+      loadCases: [createDefaultBeamLoadCases(false)[0]], activeLoadCaseId: 'envelope',
+    };
+  }
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
@@ -134,7 +149,7 @@ function loadInitialInputs(): BeamInputs {
 }
 
 function loadInitialActiveElement(): ActiveElement {
-  if (isBeamAreaExample()) return 'beam';
+  if (beamExample()) return 'beam';
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
@@ -195,12 +210,12 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   lang: 'zh-HK',
   activeElement: loadInitialActiveElement(),
   inputs: loadInitialInputs(),
-  activePreset: isBeamAreaExample() ? null : 'residential',
+  activePreset: beamExample() ? null : 'residential',
   viewMode3D: 'rebar',
   showNeutralAxis: false,
   showLoadArrows: true,
   hoverX: null,
-  selectedStepId: isBeamAreaExample() ? 'beam.load.uls' : 'beam.flexure.k_factor',
+  selectedStepId: initialStep(),
   changelogOpen: false,
 
   setActiveElement: (activeElement) => {

@@ -10,3 +10,8 @@
     color: #0f172a !important;
   }
 }
+
+/* Anchor a directly linked worked example just below the sticky toolbar on stacked layouts. */
+@media (max-width: 1023px) {
+  [data-step] > button, [data-working] { scroll-margin-top: 6rem; }
+}

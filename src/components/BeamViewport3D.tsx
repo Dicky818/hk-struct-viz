@@ -10,6 +10,7 @@ import type {
   ViewMode3D,
 } from '../types/structural';
 import { tdlIntensityAt } from '../engine/beamSolver';
+import { sampleBeamStations } from '../engine/beamStationSampling';
 import { UI_STRINGS } from '../i18n/translations';
 
 interface BeamViewport3DProps {
@@ -39,27 +40,11 @@ function utilToColor(u: number): THREE.Color {
 }
 
 function interpolateDelta(result: BeamAnalysisResult, x: number): number {
-  const stations = result.stations;
-  if (stations.length === 0) return 0;
-  const clamped = Math.max(0, Math.min(result.totalLengthM, x));
-  const idx = (clamped / result.totalLengthM) * (stations.length - 1);
-  const i0 = Math.floor(idx);
-  const i1 = Math.min(i0 + 1, stations.length - 1);
-  const t = idx - i0;
-  return stations[i0].deltaMm * (1 - t) + stations[i1].deltaMm * t;
+  return sampleBeamStations(result.stations, x, s => s.deltaMm);
 }
 
 function interpolateUtil(result: BeamAnalysisResult, x: number): number {
-  const stations = result.stations;
-  if (stations.length === 0) return 0;
-  const clamped = Math.max(0, Math.min(result.totalLengthM, x));
-  const idx = (clamped / result.totalLengthM) * (stations.length - 1);
-  const i0 = Math.floor(idx);
-  const i1 = Math.min(i0 + 1, stations.length - 1);
-  const t = idx - i0;
-  const u0 = Math.max(stations[i0].utilFlexure, stations[i0].utilShear);
-  const u1 = Math.max(stations[i1].utilFlexure, stations[i1].utilShear);
-  return u0 * (1 - t) + u1 * t;
+  return sampleBeamStations(result.stations, x, s => Math.max(s.utilFlexure, s.utilShear));
 }
 
 function buildDeformedColoredBox(

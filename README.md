@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.5.2-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.5.3-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -31,6 +31,16 @@
 
 例：`0.300 × (0.750 − 0.160) + 3.300 × 0.160 = 0.177 + 0.528 = 0.705 m²`，未分項自重 `0.705 × 24.5 = 17.2725 kN/m`。若改為 `2.700 m` 寬，則為 `0.609 m²` 及 `14.9205 kN/m`。只有當翼緣板帶的自重未計入其他荷載時，才可把整條板帶計入此梁。[DIL Cl. 2.2.1.1，書 p.2](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/DIL2011e.pdf#page=6) 規定按設計／已知尺寸及材料密度計算；[Appendix A，p.20](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/DIL2011e.pdf#page=24) 列 RC 容重。設計用有效寬度另見 [Concrete Cl. 5.2.1.2(a)，p.37](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=51)。
 
+### 梁手算：由鋼筋形心到 ULS 內力 / Beam worked calculation
+
+同一條 **9.00 m 單跨簡支 T 梁**可直接開啟[有效深度 d](https://dicky818.github.io/hk-struct-viz/?example=beam-workings&step=depth)、[ULS 荷載、彎矩及剪力](https://dicky818.github.io/hk-struct-viz/?example=beam-workings&step=uls) 或[翼緣寬度](https://dicky818.github.io/hk-struct-viz/?example=beam-workings&step=flange)。這些是會隨輸入更新的算例，而非固定的答案。
+
+- **有效深度**：單層受拉筋例子 `d = 750 − 35 − 10 − 25/2 = 692.5 mm`；35 mm 為混凝土表面至箍筋外緣的保護層。見 [Cl. 1.5 符號，書 p.4](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=18) 及 [Cl. 4.2.4.1 名義保護層，書 p.28](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=42)。截面尺寸相減是單層配筋的幾何推導，不是規範編號公式。
+- **均布荷載（每米）**：本例無三角形荷載或集中力；`Gk,self = 0.705 × 24.5 = 17.2725 kN/m`、額外 `Gk = 5 kN/m`、`Qk = 3 kN/m`。LC1 的 `wd = 1.4(17.2725 + 5) + 1.6(3) = 35.9815 kN/m`。只對此兩端簡支、全跨均布載重例，跨中 `M+ = wd L²/8 = +364.31 kN·m`，支座內側 `V(0+) = +161.92 kN`、`V(9−) = −161.92 kN`，`M− = 0`。數值作顯示時才四捨五入；連續梁、固定端及非均布載重不套這兩條簡支式。
+- **設計翼緣寬度**：對稱內梁的肋外側各有 `bᵢ = 1500 mm` 可用，簡支例的零彎矩點間距 `lπ = 9000 mm`。單側 `b_eff,i = min(0.2×1500 + 0.1×9000, 0.2×9000, 1500) = min(1200,1800,1500) = 1200 mm`，設計總寬 `b_eff = 300 + 1200 + 1200 = 2700 mm`，自重仍按分配總寬 3300 mm。若只把 `bᵢ` 改為 2000 mm，單側即為 1300 mm，而非 1200 mm。見 [Concrete Cl. 5.2.1.2(a)，Figs. 5.1、5.2a，Eqs. 5.1–5.3，書 p.37](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=51)。非本例的多跨、固定端及懸臂模型仍沿用最長跨乘軟件係數來估算 `lπ`，並非自動從彎矩圖找零點。須按工程實際零彎矩區段覆核。本例 `1200 > 0.1lπ = 900 mm`；依 Note 1(a) 須另核翼緣與肋交界剪力和橫向配筋，寬度結果不是該項驗算的合格證明。
+
+工況卡分開列出各跨的 UDL（kN/m）和跨內合力（kN）。設計正彎矩、負彎矩及剪力包絡分別尋找所有啟用工況的控制位置，三者不一定來自同一工況。支座和集中力處保留左右剪力，跨內亦檢查極值；因此舊版固定取樣可能遺漏的峰值會更新。
+
 ### 柱驗算：如何核對原文 / Reading a column check
 
 - **自由端 Free end**：按 [Table 6.12（印刷 p.77／PDF 91）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=91)，頂端可平移亦可轉動。無支撐柱頂 4、底 1 才有表列 β = 2.2；不得把破折號當數值。[Eq. 6.47（p.78）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=92) 另限制自由端柱的淨高。
@@ -47,7 +57,7 @@
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
-| **Beam（梁）** | 已上線 (`v0.5.0`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
+| **Beam（梁）** | 已更新 (`v0.5.3`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
 | **Column（柱）** | 已更新 (`v0.5.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已上線 (`v0.4.0`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
@@ -56,6 +66,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.5.3 (2026-12-08) `CoP 計算變動`
+> 梁的逐步驗算：有效深度、逐跨 ULS 均布荷載、控制彎矩及剪力、單側與總有效翼緣寬。 Worked beam depth, ULS actions and effective flange widths.
+
+- **新增 (Added)**：有效深度卡顯示保護層、箍筋與主筋形心的逐項尺寸。 Effective depth is traced from the compression face to the assumed tension steel centroid.；ULS 卡及列印頁按啟用工況顯示均布荷載和控制內力；集中及三角形荷載不當作均布荷載。 Factored uniform, triangular and point actions are distinguished.；新增 9 m 簡支 T 梁可重現算例，能直接開啟三項算式。 A linked nine-metre worked example with independent self-weight dimensions.
+- **優化與更新 (Changed)**：翼緣卡區分可用幾何寬 bᵢ、單側有效寬 b_eff,i 與總寬 b_eff，列出三項數值限制及所用零彎矩點間距。 Show all three side-width limits and distinguish automatic from manual design width.；無效或觸發內部下限的有效深度明示為 FAIL；多跨及額外臨界站的 3D 插值依實際 x 位置。 Guarded depth is not accepted as physical geometry; 3D interpolation follows actual station coordinates.
+- **錯誤修正 (Fixed)**：澄清舊版 bᵢ 欄位不是計算所得有效寬。 Existing side-width input is not itself a calculated effective width.；彎矩及剪力包絡檢查跨內臨界點，以及支座與集中力兩側，不再只靠固定取樣點。Reported extrema include interior critical points and the two sides of action discontinuities; some previous peaks may change.
+
 ### v0.5.2 (2026-12-08) `CoP 計算變動`
 > 梁自重：逐步顯示混凝土面積，區分自重分攤寬度與設計有效寬度。 Beam self-weight now has its own flange width and a worked area trace.
 
@@ -85,12 +102,6 @@
 - **優化與更新 (Changed)**：將樓板跨度與板厚（含托板加厚）尺寸標註整合至 SlabViewport3D 左上角 HUD 徽章列，風格與 ColumnViewport3D 保持一致。
 - **錯誤修正 (Fixed)**：修正 SlabViewport3D 內 <Html distanceFactor={14}> 在大跨樓板（8.0m–9.6m）視角下文字過大並遮擋左下角 3D 結構模型的問題。
 - **移除／剷除 (Removed)**：移除 SlabViewport3D 3D 場景內冗餘的 <Html> 漂浮尺寸標籤元件。
-
-### v0.4.0 (2026-12-08) `CoP 計算變動`
-> 正式推出第三構件「Slab 樓板」完整互動設計模組：涵蓋單向板（One-Way）、雙向板（Two-Way Table 6.5–6.7）、無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Fig. 6.14 開孔扣減與 Eq. 6.40–6.45 多圈沖切抗剪）、井字／密肋板（Waffle / Ribbed Cl. 6.1.4），以及統一 SLS 撓度（Table 7.3–7.5）與直接表面裂縫寬度（Eq. 7.1–7.2）檢核。
-
-- **新增 (Added)**：新增 Slab（樓板）互動設計模組並正式啟用頂部「Beam 梁 / Column 柱 / Slab 樓板」三構件切換，內建 4 組香港工程預設（標準住宅雙向連續板、商廈無梁樓蓋連開孔沖切、停車場大跨井字密肋板、連續單向板／陽台懸臂板）。；新增單向板（One-Way）求解器：支援簡支、2–5 跨連續板（Table 6.4 精確係數 0.086/−0.086/0.063/−0.063 及 0.40/0.60/0.50）、懸臂板（Cl. 9.4.1 >1200 mm 與最小板厚 110/125/150 mm 強制警戒）及 Eq. 6.35 線抗剪。；新增雙向板（Two-Way）完整官方附表引擎：內建 Table 6.5 簡支板（Eq. 6.26–6.27）、Table 6.6 全部 9 種約束邊界條件彎矩係數、Table 6.7 傳遞至支承梁剪力係數、Fig. 6.6 中間／邊緣板帶分配與不連續角部抗扭配筋（0.75 Asx / 0.375 Asx）。；新增無梁樓蓋（Flat Slab）Cl. 6.1.5 完整引擎：支援中柱／邊柱／角柱、托板 Drop Panel（含 Cl. 6.1.5.1(d) ≥ l/3 判別與托板外緣 1.5d_slab 沖切校核）、擴口柱帽（Eq. 6.37）、Table 6.10 柱／跨中板帶彎矩分配（75%/25% 負、55%/45% 正）及邊／角柱 Eq. 6.39 彎矩傳遞上限 Mt,max = 0.15 be d² fcu。；新增多圈沖切抗剪（Cl. 6.1.5.6–6.1.5.7）與互動 MEP 板面開孔系統：支援 Eq. 6.40/6.41 不平衡彎矩放大（精確 Mt 或簡化 1.15/1.40/1.25）、Eq. 6.42 柱面壓碎上限、Eq. 6.43–6.45 多圈周長（1.5d, 2.25d, 3.0d...）自動遞推至安全圈、香港規範 Table 6.2 vr 最低配筋下限、h ≤ 200 mm 嚴禁沖切箍筋硬性攔截、v > 2vc 超限判失敗，以及 Fig. 6.14 6d 內開孔徑向投影周長折減與 Fig. 6.15 自由邊截斷。；新增井字／密肋板（Waffle / Ribbed）Cl. 6.1.4 完整引擎：自動按空腔扣除精算等效自重、校核 sr ≤ 1500 mm／肋淨深 ≤ 4bw／Table 6.9 面層厚 hf ≥ max(50, 淨距/10)、T 形截面跨中抗彎（中性軸進肋腹自動拆分翼緣＋肋腹）、實心頭（Solid Head）多圈沖切、Eq. 6.36 肋梁抗剪與 Cl. 6.1.4.5 面層雙向 0.12% 焊網需求。；新增統一 SLS 撓度與裂縫檢核模組：Table 7.3–7.5 跨高比（含 >10m 之 10/L 折減、Waffle 翼緣查表與香港無托板無梁樓蓋預設 0.9 折減開關）、HKCP-2020 Cl. 9.3.1.1(a) 高強混凝土 αmin 最低鋼筋放大與 Cl. 9.3.1.1(b) 香港最大間距上限 min(3h, 400 mm)，以及 Cl. 7.2.3 Eq. 7.1–7.2 直接表面裂縫寬度 wk（井字板精確取肋寬 bt = bw）。；新增 60 FPS 樓板 3D 視覺化視口（SlabViewport3D）：支援實心板雙層鋼筋網、無梁樓蓋柱帽／托板／3D 沖切錐體／InstancedMesh 沖切箍筋圈／3D 開孔貫穿實體、井字板真實 3D 肋格空腔與實心頭、三種檢視模式（鋼筋籠／放大變形／應力雲圖）及懸停同步青色切面。；新增四分頁樓板分析中心（SlabAnalysisPanel）：X/Y 向同步 BMD/SFD 與板帶配筋表、平面板帶與 45° 傳荷示意圖、等比例多圈沖切與 Fig. 6.14 開孔徑向投影平面圖，以及 SLS 跨高比儀表與 wk 裂縫寬度－間距曲線。；於 slabSolver.test.ts 新增 15 組 HKCP-2020 樓板基準驗算測試（覆蓋四大樓板類型、Table 6.4–6.10、Eq. 6.39–6.45、Fig. 6.14 開孔、h≤200 禁箍、Waffle 幾何與 Eq. 7.1 裂縫單調性），全站回歸測試擴充至 43 組（43/43 通過）。
-- **優化與更新 (Changed)**：擴充 JSON 專案檔匯出／匯入、URL Hash 分享連結與 A4 屋宇署列印計算書，全面支援 Slab（樓板）控制板帶配筋總表與逐條 CoP 公式溯源列印。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

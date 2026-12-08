@@ -7,7 +7,15 @@ import {
 import type { Language, TraceableResultLike } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
-import { BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
+import { CalculationWorkings } from './CalculationWorkings';
+import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
+
+function jumpToWorking(root: HTMLElement, groupId: string) {
+  const card = root.closest('[data-step]');
+  const target = Array.from(card?.querySelectorAll<HTMLElement>('[data-working]') ?? []).find(el => el.dataset.working === groupId);
+  target?.scrollIntoView({ block: 'start' });
+  target?.focus({ preventScroll: true });
+}
 
 interface CopDrawerProps {
   lang: Language;
@@ -85,6 +93,8 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
           return (
             <div
               key={step.stepId}
+              id={`trace-${step.stepId}`}
+              data-step={step.stepId}
               className={`rounded-lg border overflow-hidden transition-colors ${
                 isOpen
                   ? 'border-amber-500/60 bg-slate-900'
@@ -135,6 +145,23 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
 
               {isOpen && (
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">
+                  {step.stepId === 'beam.load.uls' && !!step.workingGroups?.length && <nav aria-label="工況驗算索引 Load working index"
+                    className="flex flex-wrap gap-1.5 text-[11px]">
+                    {[
+                      { name: '均布荷載 · UDL', group: step.workingGroups.find(g => g.id.endsWith('.loads')) },
+                      { name: '彎矩 · M', group: step.workingGroups.find(g => g.id.endsWith('.sagging') && !g.id.startsWith('uls.envelope.')) },
+                      { name: '剪力 · V', group: step.workingGroups.find(g => g.id.endsWith('.shear') && !g.id.startsWith('uls.envelope.')) },
+                      { name: '包絡 · Envelope', group: step.workingGroups.find(g => g.id.startsWith('uls.envelope.')) },
+                    ].map(({ name, group }) => group && <button key={name} type="button"
+                      className="rounded border border-slate-700 px-1.5 py-1 text-sky-300 hover:border-sky-400"
+                      onClick={e => jumpToWorking(e.currentTarget, group.id)}>{name}</button>)}
+                    <select aria-label="跳至工況與算式 Jump to a case or calculation" defaultValue=""
+                      className="w-full min-w-0 rounded border border-slate-700 bg-slate-950 px-1.5 py-1.5 text-slate-200"
+                      onChange={e => { if (e.currentTarget.value) jumpToWorking(e.currentTarget, e.currentTarget.value); e.currentTarget.value = ''; }}>
+                      <option value="">選擇工況及步驟 · Jump to working…</option>
+                      {step.workingGroups.map(g => <option key={g.id} value={g.id}>{g.title}</option>)}
+                    </select>
+                  </nav>}
                   <div className="rounded bg-slate-950/90 p-2 overflow-x-auto border border-slate-800">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
                       {derivedFormulaTitle(step.formulaKind) ?? t.copFormulaTitle}
@@ -148,6 +175,8 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                     </div>
                     <MathBlock latex={step.substitutionLatex} className="text-sky-200 text-xs" />
                   </div>
+
+                  <CalculationWorkings groups={step.workingGroups} />
 
                   {(step.note || step.noteEn) && (
                     <div className="space-y-1 text-[11px] leading-relaxed break-words">
@@ -174,7 +203,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                       {step.copSource.tableOrFigure ? ` → ${step.copSource.tableOrFigure}` : ''}
                       {t.copPageFormat(step.copSource.pdfPage)}
                     </div>
-                    <ConcretePageLinks pages={step.sourcePages} />
+                    {step.stepId === 'beam.geometry.depth' ? <BeamDepthSources /> : <ConcretePageLinks pages={step.sourcePages} />}
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                     {step.copSource.applicabilityGuard && (
                       <div className="text-amber-200/90 pt-1 border-t border-amber-500/20">

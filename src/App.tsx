@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
   Download,
@@ -28,9 +28,10 @@ import { SlabParamSidebar } from './components/SlabParamSidebar';
 import { SlabViewport3D } from './components/SlabViewport3D';
 import { SlabAnalysisPanel } from './components/SlabAnalysisPanel';
 import { CopDrawer } from './components/CopDrawer';
-import { BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
+import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
+import { CalculationWorkings } from './components/CalculationWorkings';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
@@ -42,6 +43,17 @@ export function App() {
   const colStore = useColumnStore();
   const slabStore = useSlabStore();
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = beamStore;
+
+  // A worked-example link should open at the specified calculation even on stacked layouts.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('example') !== 'beam-workings' ||
+        window.location.hash.startsWith('#state=')) return;
+    const frame = requestAnimationFrame(() => {
+      const id = useBeamStore.getState().selectedStepId;
+      if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   const t = UI_STRINGS[lang];
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -304,6 +316,24 @@ export function App() {
                 </div>
               </div>
             </div>
+
+            <nav aria-label="梁計算步驟 Beam calculation steps" className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="mr-1 text-slate-400">逐步驗算 · Workings</span>
+              {[
+                { id: 'beam.geometry.depth', name: `有效深度 · d = ${Number(beamResult.d_mm.toFixed(2))} mm` },
+                { id: 'beam.load.uls', name: '荷載及內力 · UDL / M / V' },
+                ...(beamResult.sectionType === 'rectangular' ? [] : [{ id: 'beam.flange.beff', name: `翼緣 · b_eff = ${Number(beamResult.effectiveFlangeWidthMm.toFixed(2))} mm` }]),
+              ].map(({ id, name }) => <button key={id} type="button" aria-controls={`trace-${id}`}
+                className="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-medium text-sky-200 hover:border-sky-500 focus-visible:outline-sky-400"
+                onClick={() => {
+                  beamStore.setSelectedStepId(id);
+                  requestAnimationFrame(() => {
+                    const card = document.getElementById(`trace-${id}`);
+                    card?.scrollIntoView({ block: 'nearest' });
+                    card?.querySelector('button')?.focus({ preventScroll: true });
+                  });
+                }}>{name}</button>)}
+            </nav>
 
             {/* Beam 3D Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -858,7 +888,7 @@ export function App() {
           </thead>
           <tbody>
             {activePrintResult.steps.map((step) => (
-              <tr key={step.stepId}>
+              <Fragment key={step.stepId}><tr data-print-step={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">
                     {step.title} — [{step.status}]
@@ -871,16 +901,23 @@ export function App() {
                     <MathBlock latex={step.substitutionLatex} />
                   </div>
                   {step.note && <div className="text-slate-600">{step.note}</div>}
+                  {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
                 </td>
                 <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
                   <div className="font-bold">{step.copSource.clause}</div>
                   {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
                   {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
                   <div>CoP p. {step.copSource.pdfPage}</div>
-                  <ConcretePageLinks pages={step.sourcePages} />
+                  {step.stepId === 'beam.geometry.depth' ? <BeamDepthSources /> : <ConcretePageLinks pages={step.sourcePages} />}
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                 </td>
               </tr>
+              {step.workingGroups?.map((g, i) => <tr key={g.id} data-print-working={g.id}>
+                <td colSpan={2} className="border border-slate-700 p-2">
+                  <CalculationWorkings groups={[g]} startIndex={i} />
+                </td>
+              </tr>)}
+              </Fragment>
             ))}
           </tbody>
         </table>

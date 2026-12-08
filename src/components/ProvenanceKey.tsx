@@ -61,3 +61,14 @@ export function derivedFormulaTitle(kind: TraceableStep['formulaKind']) {
   if (kind === 'geometry-load') return '截面幾何與荷載組合 · Section geometry & load combination';
   return kind === 'numerical' ? numericalFormulaTitle : undefined;
 }
+
+/** Effective-depth symbols and nominal-cover definition, verified in the bundled BD PDF. */
+export function BeamDepthSources() {
+  const refs = [
+    ['有效深度符號 · Depth symbols: Cl. 1.5 (p.4)', 4],
+    ['名義保護層（包括箍筋） · Cover including links: Cl. 4.2.4.1(a) (p.28)', 28],
+  ] as const;
+  return <nav aria-label="Effective-depth geometry sources" className="mt-1 flex flex-col items-start gap-1 text-[10.5px]">
+    {refs.map(([name, page]) => <a key={page} href={`${concretePdf}#page=${page + 14}`} target="_blank" rel="noreferrer" className="underline text-sky-300 print:text-black">{name}</a>)}
+  </nav>;
+}

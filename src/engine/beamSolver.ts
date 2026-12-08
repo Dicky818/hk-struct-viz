@@ -16,6 +16,9 @@ import type {
   TdlShape,
   TraceableStep,
 } from '../types/structural';
+import { buildBeamFlangeTrace } from './beamFlangeTrace';
+import { createBeamDepthTrace, resolveBeamDepthGeometry } from './beamDepthTrace';
+import { beamUlsDsmStep, buildBeamUlsWorkingGroups, populateBeamUlsExtrema, unifyBeamUlsStations } from './beamLoadTrace';
 
 const COP_CONCRETE_2013 = {
   codeId: 'BD_CoP_SUC_2013_2020Ed',
@@ -84,8 +87,11 @@ export function concreteElasticModulus(fcu: number): number {
 }
 
 /**
- * HK BD CoP Concrete 2013 Cl. 5.2.1.2(a), Eq. 5.1 – 5.3 & Fig. 5.1 (p. 37):
- * Effective flange width b_eff for T-beam or L-beam.
+ * HK BD CoP Concrete 2013 Cl. 5.2.1.2(a), Eq. 5.1–5.3, Figs. 5.1/5.2a
+ * (printed p. 37, PDF p. 51). Legacy slabClearDistMm maps DIRECTLY to b_i:
+ * available width from web face to allocation boundary, not the full inter-web gap.
+ * No halving/migration is applied to old inputs. lpi factors and 500 mm floor below
+ * are the existing SOFTWARE approximation, not an exact zero-moment analysis.
  */
 export function calcEffectiveFlangeWidthHK2013(params: {
   sectionType: BeamSectionType;
@@ -97,7 +103,11 @@ export function calcEffectiveFlangeWidthHK2013(params: {
   leftSupport: 'fixed' | 'pinned' | 'roller';
   rightSupport: BeamEndSupport;
   spanCount: number;
-}): { beffMm: number; lpiMm: number; beffEachSideMm: number } {
+}): {
+  beffMm: number; lpiMm: number; beffEachSideMm: number;
+  biMm: number; candidatesMm: [number, number, number];
+  autoBeffMm: number; geometryCapMm: number; sideCount: number; lpiFactor: number;
+} {
   const {
     sectionType,
     bwMm,
@@ -111,7 +121,9 @@ export function calcEffectiveFlangeWidthHK2013(params: {
   } = params;
 
   if (sectionType === 'rectangular') {
-    return { beffMm: bwMm, lpiMm: govSpanM * 1000, beffEachSideMm: 0 };
+    return { beffMm: bwMm, lpiMm: govSpanM * 1000, beffEachSideMm: 0,
+      biMm: 0, candidatesMm: [0, 0, 0], autoBeffMm: bwMm,
+      geometryCapMm: bwMm, sideCount: 0, lpiFactor: 1 };
   }
 
   let lpiFactor = 1.0;
@@ -131,17 +143,20 @@ export function calcEffectiveFlangeWidthHK2013(params: {
 
   const lpiMm = Math.max(500, govSpanM * 1000 * lpiFactor);
   const bi = Number.isFinite(slabClearDistMm) ? Math.max(0, slabClearDistMm) : 0;
-  // Eq. 5.2 & Eq. 5.3: beff,i = min(0.2*bi + 0.1*lpi, 0.2*lpi, bi)
-  const beffEachSideMm = Math.min(0.2 * bi + 0.1 * lpiMm, 0.2 * lpiMm, bi);
-  const autoBeff =
-    sectionType === 't-beam' ? bwMm + 2 * beffEachSideMm : bwMm + beffEachSideMm;
+  const candidatesMm: [number, number, number] = [0.2 * bi + 0.1 * lpiMm, 0.2 * lpiMm, bi];
+  const beffEachSideMm = Math.min(...candidatesMm);
+  const sideCount = sectionType === 't-beam' ? 2 : 1;
+  // Fig. 5.2a: b = bw + b1 + b2. This modeled cap is NOT a self-weight width.
+  const geometryCapMm = bwMm + sideCount * bi;
+  const autoBeff = Math.min(bwMm + sideCount * beffEachSideMm, geometryCapMm);
 
   const beffMm =
     flangeWidthMode === 'manual'
       ? (Number.isFinite(manualFlangeWidthMm) ? Math.max(bwMm, manualFlangeWidthMm) : bwMm)
       : Math.max(bwMm, autoBeff);
 
-  return { beffMm, lpiMm, beffEachSideMm };
+  return { beffMm, lpiMm, beffEachSideMm, biMm: bi, candidatesMm,
+    autoBeffMm: autoBeff, geometryCapMm, sideCount, lpiFactor };
 }
 
 /**
@@ -472,7 +487,7 @@ function solveGeneralBeamDSM(params: {
     M_right.push(Math.abs(mRightSag) < 1e-9 ? 0 : mRightSag);
   }
 
-  return { spanResponses, M_left, M_right, supportPositions };
+  return { spanResponses, M_left, M_right, supportPositions, K, F, theta };
 }
 
 /**
@@ -994,6 +1009,8 @@ function solveSingleBeamLoadCase(params: {
   leftSupport: 'fixed' | 'pinned' | 'roller';
   rightSupport: BeamEndSupport;
   gkTotal: number;
+  selfWeight: number;
+  extraPermanent: number;
   qk: number;
   tdlShape: TdlShape;
   tdlGkPeak: number;
@@ -1063,6 +1080,9 @@ function solveSingleBeamLoadCase(params: {
   const stations: { x: number; M: number; V: number; N: number; deltaMm: number }[] = [];
   const reactions_kN: number[] = [];
 
+  const endMomentsLeft: number[] = [];
+  const endMomentsRight: number[] = [];
+  const analysisSteps: TraceableStep[] = [];
   if (isCantilever) {
     const L = spanLengthsM[0];
     const xs: number[] = [];
@@ -1080,6 +1100,8 @@ function solveSingleBeamLoadCase(params: {
     }
     const deltas = integrateCantileverDeflectionMm(xs, mSls, EI_kNm2);
     reactions_kN.push(wUdlPerSpan[0] * L + 0.5 * wTdlPerSpan[0] * L + Pd_kN);
+    endMomentsLeft.push(mUls[0]);
+    endMomentsRight.push(0);
     for (let i = 0; i <= stepsPerSpan; i++) {
       stations.push({ x: xs[i], M: mUls[i], V: vUls[i], N: Nd_kN, deltaMm: deltas[i] });
     }
@@ -1099,6 +1121,30 @@ function solveSingleBeamLoadCase(params: {
       redistFactor,
     });
 
+    endMomentsLeft.push(...ulsDsm.M_left);
+    endMomentsRight.push(...ulsDsm.M_right);
+    const fmt = (v: number) => Number(v.toPrecision(9)).toString();
+    analysisSteps.push(beamUlsDsmStep(lc.id, [{
+      id: `uls.${lc.id}.dsm`, title: `${lc.name} · 直接剛度求解 Direct stiffness solve`,
+      note: 'Uniform EI; t=EIθ (not rotation itself). Fixed DOF t=0; released ends/joints satisfy moment equilibrium. Software method, not numbered CoP equation. 均勻 EI；固定端 t=0，節點彎矩平衡。',
+      lines: [
+        'k_e=L^{-1}\\begin{bmatrix}4&2\\\\2&4\\end{bmatrix}',
+        'Kt=F,\\quad F=-\\sum f_{FE}',
+        ...ulsDsm.K.flatMap((row, j) => [
+          row.map((v, k) => v === 0 ? '' : `(${fmt(v)})t_{${k}}`).filter(Boolean).join('+') + `=${fmt(ulsDsm.F[j])}`,
+          `t_{${j}}=${fmt(ulsDsm.theta[j])}`,
+        ]),
+        ...ulsDsm.spanResponses.flatMap((r, j) => [
+          `f_{A,${j + 1}}=${fmt(r.mFA)},\\quad f_{B,${j + 1}}=${fmt(r.mFB)}\\;\\mathrm{kNm}`,
+          `M_A=-[f_A+2(2t_A+t_B)/L]`,
+          `M_{A,${j + 1},el}=-[${fmt(r.mFA)}+2(2(${fmt(ulsDsm.theta[j])})+(${fmt(ulsDsm.theta[j + 1])}))/${fmt(spanLengthsM[j])}]`,
+          `M_B=f_B+2(t_A+2t_B)/L`,
+          `M_{B,${j + 1},el}=${fmt(r.mFB)}+2((${fmt(ulsDsm.theta[j])})+2(${fmt(ulsDsm.theta[j + 1])}))/${fmt(spanLengthsM[j])}`,
+          `r_{redist}=${fmt(redistFactor)}`,
+          `M_{A,${j + 1},final}=${fmt(ulsDsm.M_left[j])},\\quad M_{B,${j + 1},final}=${fmt(ulsDsm.M_right[j])}\\;\\mathrm{kNm}`,
+        ]),
+      ],
+    }]));
     const slsDsm = solveGeneralBeamDSM({
       spanLengthsM,
       wUdlPerSpan: wSlsPerSpan,
@@ -1179,6 +1225,36 @@ function solveSingleBeamLoadCase(params: {
     if (Math.abs(s.deltaMm) > maxDeflection_mm) maxDeflection_mm = Math.abs(s.deltaMm);
   }
 
+  const ulsTrace: NonNullable<BeamLoadCaseSummary['ulsTrace']> = {
+    spans: spanLengthsM.map((L, sp) => {
+      const loaded = isSpanLoadedInPattern(sp, lc.patternMode);
+      const gammaG = loaded ? lc.gammaG : lc.gammaGMin;
+      const gammaQ = loaded ? lc.gammaQ : 0;
+      const startXM = spanLengthsM.slice(0, sp).reduce((a, b) => a + b, 0);
+      const point_kN = sp === ptSpanIdx ? Pd_kN : 0;
+      const pointLocalXM = sp === ptSpanIdx ? pointLoadPosClampedM - startXM : null;
+      const tdlCentroid = tdlShape === 'ascending' ? 2 * L / 3 : tdlShape === 'descending' ? L / 3 : L / 2;
+      const totalVerticalLoad_kN = wUdlPerSpan[sp] * L + wTdlPerSpan[sp] * L / 2 + point_kN;
+      const reactionLeft_kN = (endMomentsRight[sp] - endMomentsLeft[sp] + wUdlPerSpan[sp] * L * L / 2 + wTdlPerSpan[sp] * L / 2 * (L - tdlCentroid) + point_kN * (L - (pointLocalXM ?? 0))) / L;
+      return {
+        spanIndex: sp, startXM, lengthM: L, patternLoaded: loaded, gammaG, gammaQ,
+        appliedSelfWeight_kNm: gammaG * params.selfWeight,
+        extraPermanent_kNm: gammaG * params.extraPermanent,
+        imposed_kNm: gammaQ * qk, extraFactoredUdl_kNm: lc.extraUdl_kNm,
+        totalUdl_kNm: wUdlPerSpan[sp], tdlPeak_kNm: wTdlPerSpan[sp], tdlShape,
+        point_kN, pointLocalXM, totalVerticalLoad_kN,
+        endMomentLeft_kNm: endMomentsLeft[sp], endMomentRight_kNm: endMomentsRight[sp],
+        reactionLeft_kN, reactionRight_kN: totalVerticalLoad_kN - reactionLeft_kN,
+      };
+    }), extrema: { sagging: null, hogging: null, shear: null }, steps: analysisSteps,
+  };
+  populateBeamUlsExtrema(lc.id, lc.name, ulsTrace);
+  // Reactions from exact span equilibrium (including point loads exactly on supports).
+  reactions_kN.length = 0;
+  if (isCantilever) reactions_kN.push(ulsTrace.spans[0].totalVerticalLoad_kN);
+  else for (let node = 0; node <= nSpans; node++) reactions_kN.push(
+    (ulsTrace.spans[node]?.reactionLeft_kN ?? 0) + (ulsTrace.spans[node - 1]?.reactionRight_kN ?? 0)
+  );
   return {
     id: lc.id,
     name: lc.name,
@@ -1188,6 +1264,7 @@ function solveSingleBeamLoadCase(params: {
     maxDeflection_mm,
     Nd_kN,
     reactions_kN,
+    ulsTrace,
     stations,
   };
 }
@@ -1298,6 +1375,8 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     spanCount,
   });
   const effectiveFlangeWidthMm = flangeGeom.beffMm;
+  const flangeTrace = buildBeamFlangeTrace({ geometry: flangeGeom, sectionType,
+    bwMm: bw, manual: flangeWidthMode === 'manual', manualInputMm: flangeWidthMm, maxSpanM });
   const grossAreaMm2 =
     sectionType === 'rectangular'
       ? bw * h
@@ -1321,8 +1400,10 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     selfWeightWebAreaMm2 + selfWeightFlangeAreaMm2;
 
   // Gross moment of inertia Ig (exact for T/L flange or rectangular)
-  const d_mm = Math.max(h - coverMm - linkDia - mainBarDia / 2, 100);
-  const d_prime_mm = coverMm + linkDia + compBarDia / 2;
+  const depthGeometry = resolveBeamDepthGeometry({ depthMm: h, coverMm, linkDia, mainBarDia, compBarDia });
+  const d_mm = depthGeometry.d;
+  const d_prime_mm = depthGeometry.dPrime;
+  const depthTrace = createBeamDepthTrace(depthGeometry);
   const Ec_kNmm2 = concreteElasticModulus(fcu);
 
   let Ig_mm4: number;
@@ -1385,6 +1466,8 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       leftSupport,
       rightSupport,
       gkTotal,
+      selfWeight: selfWeight_kNm,
+      extraPermanent: gkExtra,
       qk,
       tdlShape,
       tdlGkPeak,
@@ -1398,6 +1481,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     })
   );
 
+  unifyBeamUlsStations(loadCaseResults);
   const primaryCase = loadCaseResults[0];
   const resolvedActiveId =
     activeLoadCaseId === 'envelope' || loadCaseResults.some((c) => c.id === activeLoadCaseId)
@@ -1673,6 +1757,10 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   // Collect bilingual engineering warnings
   const warnings: string[] = [];
   const warningsEn: string[] = [];
+  if (!depthGeometry.valid) {
+    warnings.push(depthTrace.note!);
+    warningsEn.push(depthTrace.noteEn!);
+  }
 
   const effectiveWidthNoteEn = sectionType === 'rectangular' ? 'Rectangular section: b_eff = bw.' :
     flangeWidthMode === 'manual'
@@ -1771,6 +1859,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   }
 
   const overallStatus: BeamAnalysisResult['overallStatus'] =
+    !depthGeometry.valid ||
     !flexure.asProvOk ||
     !flexure.asPrimeProvOk ||
     shear.status === 'FAIL_WEB_CRUSHING' ||
@@ -1848,6 +1937,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   const weightSubstitutionLatex = `\\begin{gathered}b_w=${displayNumber(bwM)}\\text{ m},\\ h=${displayNumber(hM)}\\text{ m}\\\\h_f=${displayNumber(hfM)}\\text{ m},\\ b_{sw}=${displayNumber(bswM)}\\text{ m}\\\\b_{eff}=${displayNumber(effectiveFlangeWidthMm / 1000)}\\text{ m}\\\\${weightGeometryLatex}\\\\G_{k,self,calc}=24.5\\times ${areaDisplay}\\\\=${displayNumber(calculatedWeight)}\\text{ kN/m}\\\\I_{sw}=${includeSelfWeight ? 1 : 0}\\quad\\text{${includeSelfWeight ? 'INCLUDED' : 'EXCLUDED'}}\\\\G_{k,self}=${includeSelfWeight ? 1 : 0}\\times(24.5\\times ${areaDisplay})\\\\=${displayNumber(selfWeight_kNm)}\\text{ kN/m}\\end{gathered}`;
 
   const steps: TraceableStep[] = [
+    depthTrace,
     {
       stepId: 'beam.load.uls',
       category: 'LOAD',
@@ -1860,6 +1950,12 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
         `\\begin{gathered}w_d=\\gamma_G(G_{k,self}+G_k)+\\gamma_Q Q_k\\\\G_{k,self}=I_{sw}\\,24.5\\,A_{sw}\\\\${sectionType === 'rectangular' ? 'A_{sw}=b_w h' : 'A_{sw}=b_w(h-h_f)+h_f b_{sw}'}\\end{gathered}`,
       formulaKind: 'geometry-load',
       substitutionLatex: weightSubstitutionLatex,
+      workingGroups: buildBeamUlsWorkingGroups({
+        cases: loadCaseResults, activeId: resolvedActiveId, selfWeight: selfWeight_kNm,
+        extraG: gkExtra, q: qk, tdlG: tdlGkPeak, tdlQ: tdlQkPeak,
+        pointG: pointLoadGk, pointQ: pointLoadQk,
+        simplySupported: spanCount === 1 && leftSupport !== 'fixed' && rightSupport !== 'fixed' && rightSupport !== 'free',
+      }),
       status: (includeSelfWeight && selfWeightWidthAssumed) || selfWeightWidthSource === 'invalid-effective-width-fallback' ? 'WARN' : 'INFO',
       note: `自重${includeSelfWeight ? '包括' : '不包括'}；幾何面積公式並非 Code Eq. 5.1。${weightWidthNoteZh} ${effectiveWidthNoteZh} 支座：${supportDesc}｜跨長：[${spanListText}]（總長 ${totalLengthM.toFixed(2)} m）｜${loadCaseResults.length} 個荷載工況；容重依 DIL Cl. 2.2.1.1 + Appendix A（印刷第 20 頁）；荷載系數依 Concrete Cl. 2.3.2.1, Table 2.1（印刷第 11 頁）。`,
       noteEn: `Self-weight ${includeSelfWeight ? 'INCLUDED' : 'EXCLUDED'}; area formula is geometry, not Code Eq. 5.1. ${weightWidthNoteEn} ${effectiveWidthNoteEn} Supports: ${supportDesc} | Spans: [${spanListText}] | ${loadCaseResults.length} active load case(s). Density: DIL Cl. 2.2.1.1 + Appendix A (printed p. 20); factors: Concrete Cl. 2.3.2.1, Table 2.1 (printed p. 11).`,
@@ -1882,23 +1978,20 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
             symbol: 'b_eff / h_f',
             value: `${effectiveFlangeWidthMm.toFixed(0)} / ${effectiveHf.toFixed(0)}`,
             unit: 'mm',
-            formulaLatex:
-              flangeWidthMode === 'manual'
-                ? 'b_{eff}=\\max(b_w,b_{eff,input})'
-                : 'b_{\\text{eff}} = b_w + \\sum b_{\\text{eff},i}, \\quad b_{\\text{eff},i} = \\min(0.2b_i + 0.1l_{pi},\\, 0.2l_{pi},\\, b_i)',
-            substitutionLatex: flangeWidthMode === 'manual'
-              ? `b_{eff}=${displayNumber(effectiveFlangeWidthMm)}\\text{ mm}\\quad\\text{(manual)}`
-              : `b_w = ${bw},\\; l_{pi} = ${flangeGeom.lpiMm.toFixed(0)}\\text{ mm},\\; b_i = ${Number.isFinite(slabClearDistMm) ? displayNumber(Math.max(0, slabClearDistMm)) : 0}\\text{ mm} \\Rightarrow b_{\\text{eff}} = ${effectiveFlangeWidthMm.toFixed(0)}\\text{ mm}`,
-            status: 'INFO' as const,
-            note: `${effectiveWidthNoteZh} 正彎區取頂翼緣受壓（hf = ${effectiveHf} mm）；負彎支座區頂翼緣受拉、底部肋腹受壓（bw = ${bw} mm），翼緣須配橫向抗剪筋 ≥ 0.15αmin%（Table 9.1）。`,
-            noteEn: `${effectiveWidthNoteEn} ${flangeWidthMode === 'manual' ? 'Manual override is not proof of Eq. 5.1–5.3 compliance or physical allocation. ' : ''}Sagging uses compressed top flange; hogging uses compressed web bw = ${bw} mm.`,
+            formulaLatex: flangeTrace.formulaLatex,
+            formulaKind: flangeWidthMode === 'manual' ? 'numerical' as const : undefined,
+            sourcePages: [37],
+            substitutionLatex: flangeTrace.substitutionLatex,
+            status: flangeTrace.needsReview ? 'WARN' as const : 'INFO' as const,
+            note: `${effectiveWidthNoteZh} ${flangeTrace.note} 正彎區取頂翼緣受壓（hf = ${effectiveHf} mm）；負彎支座區取肋腹受壓（bw = ${bw} mm）。`,
+            noteEn: `${effectiveWidthNoteEn} ${flangeTrace.noteEn} Sagging uses compressed top flange; hogging uses compressed web bw = ${bw} mm.`,
             copSource: makeRef(
               'Section 5: Structural Analysis',
               'Clause 5.2.1.2(a)',
               37,
               flangeWidthMode === 'auto' ? 'Eq. 5.1 – Eq. 5.3' : undefined,
               'Figure 5.1 & Figure 5.2a',
-              '當 beff,i > 0.1 lpi 時，須按 Eq. 5.3a 檢核翼緣與肋腹交界縱向剪應力 vsf 並配置橫向鋼筋。'
+              'Printed p. 37 / PDF p. 51. b_i is available per-side geometry; l_pi uses legacy software approximation. Note 1(a) interface shear / transverse reinforcement is not checked.'
             ),
           },
         ]

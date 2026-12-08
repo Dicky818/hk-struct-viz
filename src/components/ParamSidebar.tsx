@@ -25,6 +25,7 @@ import type {
 } from '../types/structural';
 import {
   barAreaMm2,
+  calcEffectiveFlangeWidthHK2013,
   CONCRETE_GRADES,
   gradeToPrefix,
   HK_BEAM_PRESETS,
@@ -269,6 +270,12 @@ export function ParamSidebar({
   const leftSupport = result.leftSupport;
   const rightSupport = result.rightSupport;
   const loadCases = inputs.loadCases ?? [];
+  const flange = calcEffectiveFlangeWidthHK2013({ sectionType, bwMm: inputs.widthMm,
+    flangeWidthMode: inputs.flangeWidthMode ?? 'auto',
+    manualFlangeWidthMm: inputs.flangeWidthMm ?? Math.max(inputs.widthMm * 3, 1000),
+    slabClearDistMm: inputs.slabClearDistMm ?? 2000,
+    govSpanM: Math.max(...result.spanLengthsM), leftSupport, rightSupport, spanCount: result.spanCount });
+  const flangeNumber = (v: number) => Number(v.toFixed(2)).toString();
 
   const supportOptions: { id: BeamSupportType; label: string }[] = [
     { id: 'simply-supported', label: t.supSimply },
@@ -427,19 +434,23 @@ export function ParamSidebar({
               onChange={(v) => onChange('flangeThicknessMm', v)}
             />
 
-            {(inputs.flangeWidthMode ?? 'auto') === 'auto' ? (
-              <NumericParamField
-                label="鄰梁板淨距 Clear bi"
+            <NumericParamField
+                label="單側可用寬 Available bi"
                 value={inputs.slabClearDistMm ?? 2000}
-                min={300}
+                min={0}
                 max={6000}
                 step={50}
                 unit="mm"
                 onChange={(v) => onChange('slabClearDistMm', v)}
               />
-            ) : (
+            <p className="text-[10px] leading-relaxed text-slate-400">
+              bi ≠ beff,i：bi 為腹板面至分配界線的單側幾何可用寬，beff,i 為有效部分。
+              {' '}Interior bay: bi = ½ clear gap between web faces (Fig. 5.2a); L: absent side = 0; active adjacent-web side also uses ½ gap. Only a real free slab edge uses web-face-to-edge width. Not centre spacing.
+              {' '}T 假設兩側相同；L 另一側為零。舊數值直接作 bi，沒有自動除二。Legacy numeric bi is unchanged, not auto-halved.
+            </p>
+            {inputs.flangeWidthMode === 'manual' && (
               <NumericParamField
-                label="有效翼緣寬 Manual beff"
+                label="手動總有效寬 Total beff"
                 value={inputs.flangeWidthMm ?? Math.max(inputs.widthMm * 3, 1000)}
                 min={inputs.widthMm}
                 max={4000}
@@ -448,6 +459,23 @@ export function ParamSidebar({
                 onChange={(v) => onChange('flangeWidthMm', v)}
               />
             )}
+            <div data-testid="beam-flange-candidates" className="rounded border border-slate-700 bg-slate-950/60 p-2 text-[10px] leading-relaxed text-slate-300 space-y-1 break-words">
+              <div className="font-semibold text-amber-200">{inputs.flangeWidthMode === 'manual' ? '自動比較（不是手動來源）Auto comparison only' : '單側候選值 Per-side candidates'} · mm</div>
+              <div>lpi (l0) ≈ max(500, {flange.lpiFactor} × {flangeNumber(Math.max(...result.spanLengthsM) * 1000)}) = {flangeNumber(flange.lpiMm)}</div>
+              <div>0.2bi + 0.1lpi = 0.2 × {flangeNumber(flange.biMm)} + 0.1 × {flangeNumber(flange.lpiMm)} = {flangeNumber(flange.candidatesMm[0])}</div>
+              <div>0.2lpi = 0.2 × {flangeNumber(flange.lpiMm)} = {flangeNumber(flange.candidatesMm[1])}; bi = {flangeNumber(flange.biMm)}</div>
+              <div className="text-sky-200">beff,i = min({flange.candidatesMm.map(flangeNumber).join(', ')}) = {flangeNumber(flange.beffEachSideMm)} · Governing: {['0.2bi + 0.1lpi', '0.2lpi', 'bi'].filter((_, i) => flange.candidatesMm[i] === flange.beffEachSideMm).join(' / ')}</div>
+              <div>{sectionType === 't-beam' ? `beff,1 = beff,2 = ${flangeNumber(flange.beffEachSideMm)}` : `beff,1 = ${flangeNumber(flange.beffEachSideMm)}; beff,2 = 0`}</div>
+              <div>b = bw + {flange.sideCount}bi = {inputs.widthMm} + {flange.sideCount} × {flangeNumber(flange.biMm)} = {flangeNumber(flange.geometryCapMm)} (implied geometry cap, not printed Eq. 5.1; not self-weight width)</div>
+              <div>beff,auto = min({inputs.widthMm} + {flange.sideCount} × {flangeNumber(flange.beffEachSideMm)}, b) = {flangeNumber(flange.autoBeffMm)}</div>
+              <div className="font-semibold">Used beff = {flangeNumber(result.effectiveFlangeWidthMm)} ({inputs.flangeWidthMode === 'manual' ? 'manual override; not code-verified' : 'automatic'})</div>
+              {inputs.flangeWidthMode === 'manual' && result.effectiveFlangeWidthMm > flange.geometryCapMm && <div className="text-amber-300">Manual beff exceeds modeled b: verify geometry; legacy override is not capped automatically.</div>}
+              <div className="text-amber-300">Note 1(a) {inputs.flangeWidthMode === 'manual' ? '(auto comparison)' : ''}: {flangeNumber(flange.beffEachSideMm)} {flange.beffEachSideMm > 0.1 * flange.lpiMm ? '>' : '≤'} {flangeNumber(0.1 * flange.lpiMm)} (0.1lpi). {flange.beffEachSideMm > 0.1 * flange.lpiMm ? 'Interface shear / transverse reinforcement required, NOT CHECKED.' : 'No additional width trigger; other detailing requirements remain.'} {inputs.flangeWidthMode === 'manual' ? 'Assess actual manual side allocation separately.' : ''}</div>
+            </div>
+            <p className="text-[10px] leading-relaxed text-amber-300/90">
+              lpi 是零彎矩點間距；本程式用最長跨 × 舊支承係數，最少 500 mm，並非由彎矩圖擷取的精確值。
+              {' '}lpi is an app approximation, not exact zero-moment spacing. Fig. 5.1 adjacent-span ratio 2/3–1.5 and cantilever &lt; ½ adjacent span are not validated; isolated-cantilever factor is not the figure expression. See calculation card for factor source / limits.
+            </p>
             <p className="text-[10px] leading-relaxed text-slate-400">
               Cl. 5.2.1.2：自動／自訂 beff 用於設計及 3D；不代表實際自重分配寬。自重寬請於下方荷載欄輸入。
               {' '}Auto / manual beff controls design and 3D only, not actual allocated self-weight width. Enter that separately under Loads.

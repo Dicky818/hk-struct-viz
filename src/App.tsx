@@ -28,6 +28,7 @@ import { SlabParamSidebar } from './components/SlabParamSidebar';
 import { SlabViewport3D } from './components/SlabViewport3D';
 import { SlabAnalysisPanel } from './components/SlabAnalysisPanel';
 import { CopDrawer } from './components/CopDrawer';
+import { ConcretePageLinks, numericalFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { UI_STRINGS } from './i18n/translations';
@@ -396,13 +397,21 @@ export function App() {
             />
           </div>
 
+          {colStore.supportError ? (
+            <section role="alert" className="lg:col-span-2 p-6 text-red-200">
+              <h2 className="font-bold">{lang === 'en' ? 'Column analysis blocked — unsupported end conditions' : '柱分析已封鎖 — 支承條件不適用'}</h2>
+              <p className="mt-2">{colStore.supportError}</p>
+              <p className="mt-2 text-sm">{lang === 'en' ? 'The attempted state was rejected. No capacity, PASS result or calculation sheet is available for it. Previous valid inputs remain in the sidebar; select a valid setting or preset to resume.' : '已拒絕所選／匯入狀態。此狀態不提供承載力、PASS 結果或計算表。側欄保留上次有效輸入；請選擇有效設定或預設以繼續。'}</p>
+            </section>
+          ) : (
+          <>
           {/* Center: Column KPI Strip + 3D Column Viewport + 4-Tab Interaction Diagram Hub */}
           <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
             {/* Column KPI Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  主控雙向使用率 Exact / BD DCR
+                  {colStore.inputs.shape === 'circular' ? '數值模型 / 同方向檢核 DCR' : '數值模型 / BD 簡化 DCR'}
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -538,6 +547,8 @@ export function App() {
               onSelectStep={colStore.setSelectedStepId}
             />
           </div>
+          </>
+          )}
         </main>
       ) : (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
@@ -712,7 +723,14 @@ export function App() {
       )}
 
       {/* Print-Only A4 BD-Style Calculation Sheet (Beam or Column) */}
-      <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
+      {activeElement === 'column' && colStore.supportError && (
+        <section className="hidden print:block p-6 bg-white text-red-900">
+          <h1>Column analysis BLOCKED — no capacity / PASS result</h1>
+          <p>{colStore.supportError}</p>
+          <p>Cl. 6.2.1.1(e), Tables 6.11/6.12, printed p. 77. Correct the end conditions before producing a calculation sheet.</p>
+        </section>
+      )}
+      <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">
@@ -749,6 +767,9 @@ export function App() {
             <div>Status: {activePrintResult.overallStatus}</div>
           </div>
         </div>
+
+        <ProvenanceKey />
+        {activePrintResult.warnings.map((w, i) => <p key={i} className="text-[10px] mb-1"><strong>覆核 · Review:</strong> {w} {activePrintResult.warningsEn[i]}</p>)}
 
         {/* Column Multi-Load-Case Summary Table on Print */}
         {/* Slab Flexural Strips Summary Table on Print */}
@@ -790,8 +811,8 @@ export function App() {
                 <th className="border border-slate-700 p-1 text-right">Mdx (kNm)</th>
                 <th className="border border-slate-700 p-1 text-right">Mdy (kNm)</th>
                 <th className="border border-slate-700 p-1 text-right">N/(Ag·fcu)</th>
-                <th className="border border-slate-700 p-1 text-right">Exact DCR</th>
-                <th className="border border-slate-700 p-1 text-right">BD Simplified</th>
+                <th className="border border-slate-700 p-1 text-right">Section-model DCR</th>
+                <th className="border border-slate-700 p-1 text-right">{colStore.inputs.shape === 'circular' ? 'Same directional model' : 'BD Simplified'}</th>
                 <th className="border border-slate-700 p-1 text-center">Status</th>
               </tr>
             </thead>
@@ -833,6 +854,7 @@ export function App() {
                     {step.title} — [{step.status}]
                   </div>
                   <div>
+                    {step.formulaKind === 'numerical' && <div className="text-[10px] font-semibold">{numericalFormulaTitle}</div>}
                     <MathBlock latex={step.formulaLatex} />
                   </div>
                   <div>
@@ -844,7 +866,8 @@ export function App() {
                   <div className="font-bold">{step.copSource.clause}</div>
                   {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
                   {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
-                  <div>PDF p. {step.copSource.pdfPage}</div>
+                  <div>CoP p. {step.copSource.pdfPage}</div>
+                  <ConcretePageLinks pages={step.sourcePages} />
                 </td>
               </tr>
             ))}

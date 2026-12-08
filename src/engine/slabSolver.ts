@@ -696,6 +696,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
 
   const warnings: string[] = [];
   const warningsEn: string[] = [];
+  warnings.push('抗剪獨立覆核：此構件仍使用舊 Table 6.3 強度上限與深度因子。採用抗剪結果前，請依印刷 p.49 註 2–3 重算 vc。');
+  warningsEn.push('Independent shear review required: this member uses legacy Table 6.3 strength and depth factors. Recalculate vc against printed p.49, Notes 2–3 before relying on a shear result.');
   const strips: SlabStripDesign[] = [];
 
   let maxMomentKNmPerM = 0;

@@ -5,14 +5,26 @@ import type {
   ColumnLoadCase,
   ViewMode3D,
 } from '../types/structural';
-import { HK_COLUMN_PRESETS } from '../engine/columnSolver';
+import { HK_COLUMN_PRESETS, validateColumnEndConditions } from '../engine/columnSolver';
 
 const COL_STORAGE_KEY = 'hkstructviz_column_inputs_v030';
+let initialSupportError: string | null = null;
+
+function supportError(inputs: ColumnInputs): string | null {
+  try {
+    validateColumnEndConditions(inputs);
+    return null;
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
 
 function cloneInputs(src: ColumnInputs): ColumnInputs {
   return {
     ...src,
-    loadCases: src.loadCases.map((c) => ({ ...c })),
+    loadCases: src.loadCases.map((c) => ({ ...c,
+      ...(c.sameSectionShear ? { sameSectionShear: { ...c.sameSectionShear } } : {}),
+    })),
   };
 }
 
@@ -22,7 +34,11 @@ function loadInitialColumnInputs(): ColumnInputs {
       const encoded = window.location.hash.slice('#state='.length);
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
       if (parsed && parsed.element === 'column' && parsed.inputs && typeof parsed.inputs.clearHeightM === 'number') {
-        return { ...cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs), ...parsed.inputs };
+        const next = { ...cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs), ...parsed.inputs };
+        initialSupportError = supportError(next);
+        if (!initialSupportError) return next;
+        // Never reinterpret a stored free end as nominally restrained.
+        return cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs);
       }
     }
   } catch {
@@ -35,7 +51,10 @@ function loadInitialColumnInputs(): ColumnInputs {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed.clearHeightM === 'number' && Array.isArray(parsed.loadCases)) {
-          return { ...cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs), ...parsed };
+          const next = { ...cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs), ...parsed };
+          initialSupportError = supportError(next);
+          if (!initialSupportError) return next;
+          return cloneInputs(HK_COLUMN_PRESETS.residential_rect.inputs);
         }
       }
     }
@@ -56,6 +75,8 @@ function persistColumn(inputs: ColumnInputs) {
 
 interface ColumnStoreState {
   inputs: ColumnInputs;
+  /** Rejected attempted state; results must be hidden until a valid update/preset. */
+  supportError: string | null;
   activePreset: string | null;
   viewMode3D: ViewMode3D;
   diagramTab: ColumnDiagramTab;
@@ -84,6 +105,7 @@ interface ColumnStoreState {
 
 export const useColumnStore = create<ColumnStoreState>((set, get) => ({
   inputs: loadInitialColumnInputs(),
+  supportError: initialSupportError,
   activePreset: 'residential_rect',
   viewMode3D: 'rebar',
   diagramTab: 'nm-2d',
@@ -94,14 +116,22 @@ export const useColumnStore = create<ColumnStoreState>((set, get) => ({
   updateInput: (key, value) =>
     set((state) => {
       const next: ColumnInputs = { ...state.inputs, [key]: value };
+      const error = supportError(next);
+      if (error) return { supportError: error, activePreset: null };
       persistColumn(next);
-      return { inputs: next, activePreset: null };
+      return { inputs: next, supportError: null, activePreset: null };
     }),
 
   setInputs: (rawInputs, presetKey = null) => {
-    const next = cloneInputs({ ...HK_COLUMN_PRESETS.residential_rect.inputs, ...rawInputs });
+    const merged = { ...HK_COLUMN_PRESETS.residential_rect.inputs, ...rawInputs };
+    const error = supportError(merged);
+    if (error) {
+      set({ supportError: error, activePreset: null });
+      return;
+    }
+    const next = cloneInputs(merged);
     persistColumn(next);
-    set({ inputs: next, activePreset: presetKey });
+    set({ inputs: next, supportError: null, activePreset: presetKey });
   },
 
   applyPreset: (presetKey) => {
@@ -109,7 +139,7 @@ export const useColumnStore = create<ColumnStoreState>((set, get) => ({
     if (!preset) return;
     const next = cloneInputs(preset.inputs);
     persistColumn(next);
-    set({ inputs: next, activePreset: presetKey });
+    set({ inputs: next, supportError: null, activePreset: presetKey });
   },
 
   setActiveLoadCase: (id) =>
@@ -124,7 +154,10 @@ export const useColumnStore = create<ColumnStoreState>((set, get) => ({
       const next: ColumnInputs = {
         ...state.inputs,
         loadCases: state.inputs.loadCases.map((c) =>
-          c.id === id ? { ...c, [key]: value } : c
+          c.id === id ? { ...c, [key]: value,
+            ...(key === 'N_kN' && c.sameSectionShear?.reuseCaseN === true
+              ? { sameSectionShear: { ...c.sameSectionShear, verified: false } } : {}),
+          } : c
         ),
       };
       persistColumn(next);

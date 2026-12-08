@@ -1,28 +1,19 @@
 import {
   BookOpen,
-  CheckCircle2,
   AlertTriangle,
-  XCircle,
-  Info,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import type { Language, TraceableResultLike, TraceableStep } from '../types/structural';
+import type { Language, TraceableResultLike } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
+import { ConcretePageLinks, numericalFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
 
 interface CopDrawerProps {
   lang: Language;
   result: TraceableResultLike;
   selectedStepId: string | null;
   onSelectStep: (id: string | null) => void;
-}
-
-function StatusIcon({ status }: { status: TraceableStep['status'] }) {
-  if (status === 'PASS') return <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />;
-  if (status === 'FAIL') return <XCircle className="h-4 w-4 text-red-400 shrink-0" />;
-  if (status === 'WARN') return <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />;
-  return <Info className="h-4 w-4 text-sky-400 shrink-0" />;
 }
 
 export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDrawerProps) {
@@ -74,6 +65,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
 
       {/* Traceable Steps List */}
       <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
+        <ProvenanceKey />
         {result.steps.map((step) => {
           const isOpen = selectedStepId === step.stepId;
           const badgeText = [
@@ -101,13 +93,14 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
             >
               <button
                 type="button"
+                aria-expanded={isOpen}
                 onClick={() => onSelectStep(isOpen ? null : step.stepId)}
                 className="w-full text-left p-2.5 flex flex-col gap-1.5 min-w-0"
               >
                 <div className="flex items-start justify-between gap-2 min-w-0">
                   <div className="flex items-start gap-1.5 min-w-0 flex-1">
                     <div className="mt-0.5">
-                      <StatusIcon status={step.status} />
+                      <StatusMark status={step.status} compact />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-semibold text-slate-100 leading-snug break-words">
@@ -144,7 +137,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">
                   <div className="rounded bg-slate-950/90 p-2 overflow-x-auto border border-slate-800">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
-                      {t.copFormulaTitle}
+                      {step.formulaKind === 'numerical' ? numericalFormulaTitle : t.copFormulaTitle}
                     </div>
                     <MathBlock latex={step.formulaLatex} className="text-slate-100 text-xs" />
                   </div>
@@ -181,6 +174,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                       {step.copSource.tableOrFigure ? ` → ${step.copSource.tableOrFigure}` : ''}
                       {t.copPageFormat(step.copSource.pdfPage)}
                     </div>
+                    <ConcretePageLinks pages={step.sourcePages} />
                     {step.copSource.applicabilityGuard && (
                       <div className="text-amber-200/90 pt-1 border-t border-amber-500/20">
                         <span className="font-semibold">{t.copGuardPrefix}</span>

@@ -403,7 +403,7 @@ function LiveCrossSectionOverlay({
     <div className="absolute bottom-2.5 right-2.5 rounded-lg border border-slate-700/80 bg-slate-950/90 backdrop-blur p-2 shadow-xl pointer-events-none">
       <div className="flex items-center justify-between gap-2 text-[10px] mb-1">
         <span className="font-semibold text-slate-200">
-          {lang === 'en' ? 'Live Section & NA' : '即時截面與中性軸'}
+          {lang === 'en' ? 'Capacity-state Section & NA' : '承載力狀態截面與中性軸'}
         </span>
         <span className="font-mono text-amber-300">
           x={xDepth > 9999 ? '∞' : `${xDepth.toFixed(0)}`}mm
@@ -471,7 +471,7 @@ function LiveCrossSectionOverlay({
           />
         )}
 
-        {/* Rebars colored by real-time strain */}
+        {/* Rebars coloured by limiting capacity-state strain, not demand-state strain. */}
         {result.bars.map((bar, idx) => {
           const eps = ac.barStrains[idx] ?? 0;
           const fill =
@@ -496,6 +496,11 @@ function LiveCrossSectionOverlay({
         <span className="text-sky-300">● {lang === 'en' ? 'Comp' : '受壓'}</span>
         <span className="text-red-400">● {lang === 'en' ? 'Tens' : '受拉'}</span>
         <span className="text-amber-300">-- NA</span>
+      </div>
+      <div className="mt-1 max-w-[210px] text-[9px] text-slate-400">
+        {lang === 'en'
+          ? 'Limiting block-model state at N and demand direction; not strains under applied demand. Circle overlay is schematic.'
+          : '相同軸力及需求方向之應力塊極限狀態，非實際荷載應變；圓形覆圖為示意。'}
       </div>
     </div>
   );

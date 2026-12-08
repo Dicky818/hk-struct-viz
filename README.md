@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.5.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.5.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -14,7 +14,7 @@
 - **滑桿＋直接數字輸入（保留小數後兩位）與原生繁中英對照介面**：所有幾何、荷載與配筋參數皆支援即時滑動與精確數值輸入，全站直接採繁體中文＋英文專業術語對照顯示（無需切換）。
 - **梁（Beam）翼緣截面、獨立支座、不等跨連續梁與多工況包絡（`v0.5.0`）**：支援**矩形／T 形梁／L 形梁**（Cl. 5.2.1.2 Eq. 5.1–5.3 有效翼緣寬度與 Cl. 6.1.2.4(d) Eq. 6.17–6.18）、**左右兩端獨立支座（Fixed / Pinned / Roller / Free）**、**2 至 5 跨等跨／不等跨連續梁（直接剛度法 DSM）**、**多荷載工況包絡（Multi-Load-Case Envelope，含棋盤活載分佈）**、UDL／TDL／可移動集中荷載及香港屋宇署標準混凝土容重 **24.5 kN/m³**（CoP DIL 2011 Appendix A）。
 - **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
-- **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（嚴謹應變協調法 vs Table 6.14 簡化法同框對照）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
+- **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（數值應變相容分析；對稱矩形柱另比較 Table 6.14 簡化法）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
 - **樓板（Slab）四大結構系統與沖切／裂縫全檢核（`v0.4.0`）**：同步支援**單向板（Table 6.4／Cl. 9.4 懸臂）**、**雙向板（Table 6.5–6.7 九大約束工況與角部抗扭）**、**無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Table 6.10 柱／跨中帶、Eq. 6.39 邊柱傳彎與 Eq. 6.40–6.45 多圈沖切抗剪＋Fig. 6.14 MEP 開孔徑向扣減）**及**井字／密肋板（Waffle / Ribbed Cl. 6.1.4、3D 空腔肋格、Solid Head 沖切與 Eq. 6.36 肋剪力）**，並內建統一 SLS 跨高比（Table 7.3–7.5）與 Eq. 7.1–7.2 直接裂縫寬度曲線。
 - **即時 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部 $M(x), V(x), N(x), \delta(x)$。
@@ -25,12 +25,24 @@
 - **內建版本號與歷代更新總結**：網頁頂部固定顯示當前版本徽章，點擊可查閱每次發布的新增、優化、修正與移除項目。
 - **無資料庫本地存取與計算書匯出**：支援 LocalStorage 自動暫存、`.hkstruct.json` 匯出／匯入、URL Hash 參數分享連結及 A4 屋宇署計算紙列印排版。
 
+### 柱驗算：如何核對原文 / Reading a column check
+
+- **自由端 Free end**：按 [Table 6.12（印刷 p.77／PDF 91）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=91)，頂端可平移亦可轉動。無支撐柱頂 4、底 1 才有表列 β = 2.2；不得把破折號當數值。[Eq. 6.47（p.78）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=92) 另限制自由端柱的淨高。
+- **三維應變相容 Strain compatibility**：[Cl. 6.2.1.4(a)、(d)（p.83）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=97) 指向 [Cl. 6.1.2.4(a) 的截面假設（p.46）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=60)。三維曲面與使用率是程式數值結果，不是 p.83 的編號公式。Eq. 6.57–6.58 與 Table 6.14 屬對稱配筋矩形柱的另一種簡化法。
+- **矩形柱抗剪 Rectangular shear**：[Cl. 6.1.2.5(k) Eq. 6.22（p.51）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=65) 的軸力修正以壓為正、拉為負，Vh/M 不得大於 1。受壓矩形柱的免檢條件另見 [Cl. 6.2.1.4(e)(ii)（p.84）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=98)。
+  在活動工況啟用「附加同截面抗剪」並確認同一位置及 ULS 組合的五個作用力，即可查看兩方向的實際代入。未提供配對內力的包絡不取有利軸壓增強；額外截面不能取代包絡。
+- **狀態圖例 Status key**：PASS = 該項符合判據；INFO = 資料，非合格判定；WARN = 需工程師覆核；FAIL = 未通過該項檢核。單項狀態不是整體設計認可。
+
+**本版抗剪驗算範圍**：Table 6.3 的強度上限與深度因子修正只套用於矩形柱。圓柱及樓板的舊共用抗剪函式與 p.49 註 2–3 尚有差異；在另外覆核前，不宜以這些構件的 `PASS` 作抗剪設計依據。
+
+三維截面模型的材料假設、迭代、測試及限制見 [Column interaction model notes](COLUMN_INTERACTION_MODEL_AUDIT.md)。以上數值模型及測試均不代替註冊結構工程師審核。
+
 ## 構件模組開發進度
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
 | **Beam（梁）** | 已上線 (`v0.5.0`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
-| **Column（柱）** | 已上線 (`v0.3.0` / `v0.3.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Column（柱）** | 已更新 (`v0.5.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已上線 (`v0.4.0`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
@@ -38,6 +50,14 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.5.1 (2026-12-08) `CoP 計算變動`
+> 柱端條件與計算溯源修訂 · Column free end, axial shear and numerical-method provenance.
+
+- **新增 (Added)**：柱頂 Condition 4 自由端：Table 6.12 只列無支撐（unbraced）柱頂 4／底 1，β = 2.2；另核對 Eq. 6.47 淨高限制。 Top free-end check with tabulated applicability limits.；溯源抽屜與列印頁加入 PASS、INFO、WARN、FAIL 繁中英圖例；已核對的柱條文提供屋宇署 PDF 原文連結。 Bilingual status key and direct links to verified code pages.；各矩形柱工況可另輸入並確認同截面的 N、Mx、My、Vx、Vy，直接檢核 Eq. 6.22；附加檢核不替代原包絡。 Optional station-specific shear check, in addition to the existing envelope.
+- **優化與更新 (Changed)**：雙向應變相容分析標為數值截面模型，另列對稱矩形柱的規範簡化法。 Distinguish the numerical interaction model from the rectangular simplified check.；數值模型改回傳已達軸力平衡的迭代點；圓柱依實際離散鋼筋方向計算，不再複製另一方向的曲線。 Return the evaluated convergence point; calculate circular bending directions separately.；矩形柱分別檢核兩個方向，按 Table 6.3（p.49）修正混凝土等級與有效深度因子，並獨立檢核剪壓上限。未能確認同截面內力的包絡，不採用有利軸壓修正。 Check both shear planes; never claim favourable axial credit from unpaired envelope actions.；圓柱及樓板保留原有抗剪算值；畫面與列印提示其舊版 Table 6.3 因子須另行覆核。 Legacy circular-column and slab shear results are flagged for review.
+- **錯誤修正 (Fixed)**：矩形柱抗剪顯示 Cl. 6.1.2.5(k) Eq. 6.22（書頁 51）的軸力修正、Vh/M 上限及 Cl. 6.2.1.4(e)(ii)（書頁 84）的受壓豁免條件。 Show signed axial correction, cap and separate exemption.
+- **移除／剷除 (Removed)**：移除「Exact」及書頁 83 直接載有三維使用率公式的誤導標示。 Removed misleading exactness / direct-equation attribution.
+
 ### v0.5.0 (2026-12-08) `CoP 計算變動`
 > 梁（Beam）模組重大結構升級與全站繁中英對照改版：全面支援翼緣梁（T-Beam / L-Beam，Cl. 5.2.1.2 Eq. 5.1–5.3 與 Cl. 6.1.2.4(d) Eq. 6.17–6.18）、多荷載工況包絡（Multi-Load-Case Envelope）、連續梁等跨／不等跨（2–5 Spans）、左右兩端獨立支座（Fixed / Pinned / Roller / Free）、更新鋼筋混凝土容重至香港屋宇署標準 24.5 kN/m³，並修正 K > K' 仍顯示 Singly 與條文徽章出界兩項缺陷。
 
@@ -64,12 +84,6 @@
 
 - **新增 (Added)**：於 columnSolver.test.ts 新增 Benchmark 13：C80 Ø800 圓形螺旋柱專屬基準測試，覆蓋 Fig. 6.1 高強本構（εcu = 0.00323、s = 0.72x）、3D 極限破壞曲面軸對稱精度、Eq. 6.58a–c 圓柱螺旋抗剪及拉力抗剪折減驗算（總測試組數擴充至 28 組）。；於屋宇署 CoP 公式溯源抽屜（col.shear）補充顯示 HKCP-2020 Cl. 6.1.2.5(k) Eq. 6.23 防剪裂參考抗剪強度 vc'，方便高軸壓柱工程師比對參考。
 - **錯誤修正 (Fixed)**：修正柱抗剪檢核（圓形柱與矩形柱）在軸向受拉工況（N < 0）時未依 HKCP-2020 Cl. 6.1.2.5(k) Eq. 6.22（p. 51）代入負值 N 折減混凝土抗剪強度 vc' 之偏不保守邊界問題，現已精確折減並設下限 0 MPa。
-
-### v0.3.0 (2026-12-08) `CoP 計算變動`
-> 正式推出第二構件「Column 柱」完整互動設計模組：涵蓋矩形／正方形柱（支援 nx×ny 配筋與四角加大筋）及圓形柱（含 Eq. 6.58a–c 圓柱抗剪及螺旋／圓形箍筋）、HKCP-2020 雙軌軸壓－雙向彎矩互動圖（2D N–M、定 N 雙向切面、3D 破壞曲面）、多荷載工況包絡（Multi-Load-Case Envelope）及 2024 年 4 月延性構造檢核。
-
-- **新增 (Added)**：新增 Column（柱）互動設計模組並啟用頂部「Beam 梁 / Column 柱」雙構件切換，同步支援矩形／正方形對稱配筋柱與圓形柱（Circular Column）。；新增雙軌 HKCP-2020 軸壓－雙向彎矩計算引擎：同時運行「精確多邊形半平面裁切 3D 應變協調求解器（C30–C100，含 Fig. 6.1 高強混凝土 εcu 與 s=0.90/0.80/0.72x）」及「屋宇署 Table 6.14 / Eq. 6.57–6.58 簡化雙向彎矩法」，同框對比兩種方法之承載力使用率（DCR）。；新增四合一互動圖分析中心：2D N–M 互動曲線（可切 N–Mx / N–My / 斜向剖面 N–Mθ，附 Eq. 6.55 & 6.56 軸力上限及懸停讀數）、定軸力 N 之 Mx–My 雙向切面（實線嚴謹包絡 vs 虛線 Table 6.14 包絡）、Three.js 可旋轉 3D N–Mx–My 極限破壞曲面，以及沿柱高 AFD / BMD（含一階 vs P–Δ 總彎矩）/ SFD 內力圖。；新增多荷載工況包絡（Multi-Load-Case Envelope）管理器：支援新增、刪除、啟用／停用與逐一編輯多個軸力－雙向端彎矩－剪力工況點，於 2D/3D 互動圖上同框顯示並自動標註主控工況（Governing Case ★）。；新增完整長細柱二階效應（Cl. 6.2.1.1–6.2.1.3，Table 6.11/6.12 有／無側向支撐有效長度、最小偏心距 emin、Eq. 6.48–6.53 附加彎矩 Madd 及可選 Eq. 6.49 軸力折減係數 K）。；新增矩形柱 nx×ny 周界配筋與四角加大筋（含 Cl. 9.9.2.1(a) 最小鋼筋 ≥ 2/3 最大鋼筋檢核），以及圓形柱 ≥6 支圓周配筋、螺旋／圓形箍筋與 HKCP-2020 Cl. 6.2.1.4(e)(iii) Eq. 6.58a–6.58c 圓柱抗剪（並嚴格套用 Eq. 6.22 Note 2 Vh/M ≤ 1.0 上限）。；新增 3D 柱體視口（含臨界區 lcr 加密箍筋／3D 連續螺旋箍筋、放大變形模式、應力雲圖）與右下角即時 2D 截面圖（動態顯示斜向中性軸、混凝土受壓應力塊及逐支鋼筋拉壓狀態）。；新增香港柱延性與 2024 年 4 月修訂構造檢核（Cl. 9.5 & Cl. 9.9.2：0.8% 最低含鋼率、4.0% 延性上限、軸壓比 N/(Ag·fcu) 分段臨界區 lcr 與 0.60 警戒、Fig. 9.5(g)–(i) 135° 彎鉤約束）及 A4 列印計算書多工況總表。
-- **優化與更新 (Changed)**：抽取共用香港規範材料庫（src/engine/hkcpMaterials.ts）與雙向兩位小數數值控制元件（src/components/NumericParamField.tsx），統一 Beam 與 Column 兩大構件的規範來源與操作體驗。；將 CopDrawer 泛化支援任意構件之 TraceableResultLike，並擴充 Vitest 基準驗算測試至 27 組（既有 Beam 15 組＋新增 Column 12 組解析與基準驗證，誤差均 < 0.5%）。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

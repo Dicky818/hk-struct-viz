@@ -51,15 +51,40 @@ export function lookupEffectiveLengthBeta(
   top: ColumnEndCondition,
   bot: ColumnEndCondition
 ): number {
-  const botClamped = Math.min(3, Math.max(1, bot)) as 1 | 2 | 3;
-  if (bracing === 'braced') {
-    const topClamped = Math.min(3, Math.max(1, top)) as 1 | 2 | 3;
-    return TABLE_6_11_BRACED[topClamped][botClamped];
+  // Validate runtime values too: JSON/share/localStorage bypass TypeScript types.
+  const source = 'Cl. 6.2.1.1(e), Tables 6.11/6.12';
+  if (bracing !== 'braced' && bracing !== 'unbraced') {
+    throw new Error(`${source}: invalid bracing classification ${String(bracing)}.`);
   }
-  const val = TABLE_6_12_UNBRACED[top][botClamped];
+  if (![1, 2, 3, 4].includes(top) || ![1, 2, 3].includes(bot)) {
+    throw new Error(`${source}: top must be Condition 1–4 and bottom Condition 1–3; received ${String(top)}/${String(bot)}.`);
+  }
+  const bottom = bot as 1 | 2 | 3;
+  if (bracing === 'braced') {
+    if (top === 4) {
+      throw new Error(`${source}: Condition 4 Free End is unrestrained laterally and rotationally; no braced effective-height factor is tabulated.`);
+    }
+    return TABLE_6_11_BRACED[top][bottom];
+  }
+  const val = TABLE_6_12_UNBRACED[top][bottom];
   if (val !== null) return val;
-  // Fallback for invalid unbraced combination (e.g., Condition 4 top with Condition 2/3 bottom -> mechanism)
-  return 2.2;
+  // A dash is an unavailable simplified-table case, NOT a numerical factor.
+  // Do not assert all such cases are mechanisms: Condition 2 has finite restraint.
+  throw new Error(`${source}: unbraced top/bottom ${top}/${bot} is not tabulated (—); capacity analysis is blocked. Condition 4 requires bottom Condition 1 (beta = 2.2).`);
+}
+
+/** Fail before section/capacity calculation; never manufacture a PASS for unsupported restraints. */
+export function validateColumnEndConditions(inputs: ColumnInputs): void {
+  if (!Number.isFinite(inputs.clearHeightM) || inputs.clearHeightM <= 0) {
+    throw new Error('Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres.');
+  }
+  for (const plane of ['X', 'Y'] as const) {
+    try {
+      lookupEffectiveLengthBeta(inputs.bracing, inputs[`endCondTop${plane}`], inputs[`endCondBot${plane}`]);
+    } catch (error) {
+      throw new Error(`${plane}-plane: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
 }
 
 /** HKCP-2020 Table 6.14 (p. 84) — Biaxial bending coefficient beta */
@@ -235,7 +260,7 @@ function polygonAreaCentroid(poly: Pt2[]): { area: number; cx: number; cy: numbe
 }
 
 // ============================================================
-// EXACT STRAIN-COMPATIBILITY SECTION EVALUATION
+// NUMERICAL STRAIN-COMPATIBILITY / RECTANGULAR-BLOCK SECTION MODEL
 // ============================================================
 
 interface SectionContext {
@@ -350,7 +375,8 @@ function evalSectionState(
 
 /**
  * Given compression angle alphaRad and target axial load targetN_kN,
- * find exact neutral axis depth x via bisection so N(alphaRad, x) == targetN_kN.
+ * solve neutral axis depth numerically. Polygon clipping integrates the selected
+ * Fig. 6.1 uniform block; this is not Fig. 3.8 nonlinear concrete fibre integration.
  */
 function solveAtTargetN(
   ctx: SectionContext,
@@ -394,12 +420,15 @@ function solveAtTargetN(
   for (let iter = 0; iter < 36; iter++) {
     const xMid = 0.5 * (xLo + xHi);
     const nMid = evalSectionState(ctx, alphaRad, xMid).N_kN;
+    // Return the evaluated converged state, not the midpoint of the updated bracket.
+    if (Math.abs(nMid - targetN_kN) < 1e-3) {
+      return { xDepth: xMid, state: evalSectionState(ctx, alphaRad, xMid, captureStrains) };
+    }
     if (nMid < targetN_kN) {
       xLo = xMid;
     } else {
       xHi = xMid;
     }
-    if (Math.abs(nMid - targetN_kN) < 1e-3) break;
   }
 
   const xFinal = 0.5 * (xLo + xHi);
@@ -455,8 +484,9 @@ function generateNMInteractionCurve(
 }
 
 /**
- * Compute exact closed Mx-My biaxial contour at targetN_kN, and intersect ray (Mdx, Mdy)
- * to determine exact biaxial moment capacity and exact inclined neutral axis.
+ * Sample a closed Mx-My contour at targetN_kN and refine the compression-normal
+ * angle to align resistance with the demand ray. Capacity is numerical within
+ * the rectangular-block / point-bar model, not an exact continuum solution.
  */
 function solveBiaxialCapacityAtN(
   ctx: SectionContext,
@@ -664,7 +694,15 @@ function generate3DSurface(
 // SHEAR CHECK (RECTANGULAR Cl. 6.2.1.4(e)(ii) & CIRCULAR Eq. 6.58a-c)
 // ============================================================
 
-function checkColumnShear(
+type RectangularShearResult = ColumnShearCheckResult & { rectangularTrace?: TraceableStep[]; rectangularPlanes?: ColumnShearCheckResult[] };
+
+/**
+ * Shear-only checker. Direct callers must supply co-located, factored N/V/M
+ * from one load combination; set suppliedMoments.sameSection=false for
+ * envelope-only data. analyzeColumn sets that flag because its end moments
+ * and shear envelope cannot justify beneficial Eq. 6.22 compression credit.
+ */
+export function checkColumnShear(
   inputs: ColumnInputs,
   N_kN: number,
   Mdx_kNm: number,
@@ -673,9 +711,10 @@ function checkColumnShear(
   Vy_kN: number,
   Ag_mm2: number,
   Asc_mm2: number,
-  fyv: number
-): ColumnShearCheckResult {
-  const vMax = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0); // Cl. 6.1.2.5(b) / 6.2.1.4(e)
+  fyv: number,
+  suppliedMoments?: { Mx_kNm: number; My_kNm: number; sameSection?: boolean }
+): RectangularShearResult {
+  const vMax = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0); // Cl. 6.1.2.5(a), (k) / 6.2.1.4(e)
   const linkArea1 = barAreaMm2(inputs.linkDia);
   const AsvProv = 2 * linkArea1; // 2 legs across shear plane (or 2 cuts for circular/spiral)
   const svProv = Math.min(inputs.linkSpacingCritMm, inputs.linkSpacingGenMm);
@@ -742,57 +781,90 @@ function checkColumnShear(
     };
   }
 
-  // Rectangular column shear: evaluate dominant shear direction (Vy with h, Vx with b)
-  const dH = Math.max(50, inputs.depthMm - inputs.coverMm - inputs.linkDia - inputs.mainBarDia / 2);
-  const dB = Math.max(50, inputs.widthMm - inputs.coverMm - inputs.linkDia - inputs.mainBarDia / 2);
-  const vY = (Math.abs(Vy_kN) * 1000) / (inputs.widthMm * dH);
-  const vX = (Math.abs(Vx_kN) * 1000) / (inputs.depthMm * dB);
-  const useY = vY >= vX;
-  const Vgov = useY ? Math.abs(Vy_kN) : Math.abs(Vx_kN);
-  const Mgov = useY ? Math.abs(Mdx_kNm) : Math.abs(Mdy_kNm);
-  const bGov = useY ? inputs.widthMm : inputs.depthMm;
-  const hGov = useY ? inputs.depthMm : inputs.widthMm;
-  const dGov = useY ? dH : dB;
-  const bvd = bGov * dGov;
-  const v = (Vgov * 1000) / Math.max(bvd, 1);
+  // Official CoP pp. 48–51, 84. Evaluate BOTH shear planes: the largest v
+  // need not govern after the signed axial correction or compression exemption.
+  // Shear is supplied as a load-case envelope, so check the less dense link zone.
+  const svRect = Math.max(inputs.linkSpacingCritMm, inputs.linkSpacingGenMm);
+  const vr = inputs.fcu <= 40 ? 0.4 : 0.4 * Math.pow(Math.min(inputs.fcu, 80) / 40, 2 / 3);
+  const bars = generateColumnBars(inputs);
+  const maxDia = Math.max(...bars.map(bar => bar.dia));
+  const planes = (['Y', 'X'] as const).map(plane => {
+    const isY = plane === 'Y';
+    const Vsigned = isY ? Vy_kN : Vx_kN;
+    const designMoment = isY ? Mdx_kNm : Mdy_kNm;
+    const Msigned = suppliedMoments ? (isY ? suppliedMoments.Mx_kNm : suppliedMoments.My_kNm) : designMoment;
+    const b = isY ? inputs.widthMm : inputs.depthMm;
+    const h = isY ? inputs.depthMm : inputs.widthMm;
+    const d = h - inputs.coverMm - inputs.linkDia - maxDia / 2;
+    const bvd = b * d;
+    const valid = [N_kN, Vsigned, Msigned, designMoment, b, h, d, Ag_mm2, fyv, svRect, inputs.fcu, AsvProv]
+      .every(Number.isFinite) && b > 0 && h > 0 && d > 0 && Ag_mm2 > 0 && fyv > 0 && svRect > 0 && inputs.fcu > 0 && AsvProv > 0;
+    // Table 6.3 As is longitudinal TENSION steel, not half the perimeter steel
+    // (the half-total rule is explicitly for circular columns only). Use the
+    // extreme face; assume continuation/anchorage, which the trace flags.
+    const extreme = Math.max(...bars.map(bar => Math.abs(isY ? bar.y : bar.x)));
+    const As = bars.filter(bar => Math.abs((isY ? bar.y : bar.x) + extreme) < 1e-6)
+      .reduce((sum, bar) => sum + bar.area, 0);
+    const rho = Math.min(3, Math.max(0.15, 100 * As / Math.max(bvd, 1)));
+    const minAsv = vr * b * svRect / (0.87 * fyv);
+    const hasMinimumLinks = AsvProv >= minAsv;
+    // Official Table 6.3 Note 2: size floor 1 WITH minimum links, 0.67
+    // without. Note 3: strength multiplier only above C25, capped at C80.
+    const depthFactor = Math.max(hasMinimumLinks ? 1 : 0.67, Math.pow(400 / Math.max(d, 1), 0.25));
+    const vc = valid ? (0.79 / 1.25) * Math.cbrt(rho) * depthFactor * Math.cbrt(Math.max(25, Math.min(inputs.fcu, 80)) / 25) : 0;
+    const V = Math.abs(Vsigned);
+    const M = Math.abs(Msigned);
+    const v = valid ? V * 1000 / bvd : 0;
+    const eccentricity = N_kN > 0 && Number.isFinite(designMoment) ? Math.abs(designMoment) * 1000 / N_kN : Infinity;
+    const exempt = valid && N_kN > 0 && eccentricity <= 0.6 * h && v <= vMax;
+    const missingMoment = valid && N_kN !== 0 && V > 0 && M === 0 && !exempt;
+    const unverifiedSection = valid && N_kN !== 0 && V > 0 && !exempt && suppliedMoments?.sameSection === false;
+    // Never invent a moment or use Vh/M=1 to claim compression credit.
+    // With absent M: ignore beneficial compression; take the capped ratio 1
+    // for adverse tension, a conservative bound, and explicitly warn.
+    const ratio = exempt || V === 0 || N_kN === 0 ? 0 : unverifiedSection ? (N_kN < 0 ? 1 : 0) : M > 0
+      ? Math.min(1, V * h / (M * 1000)) : N_kN < 0 ? 1 : 0;
+    const rawVc = valid ? vc + 0.6 * N_kN * 1000 / Ag_mm2 * ratio : 0;
+    // Zero concrete resistance when correction is negative. The code's vmax
+    // is a separate DEMAND ceiling, not a cap on the Eq. 6.22 expression.
+    const correctedVc = Math.max(0, rawVc);
+    const AsvReq = exempt || !valid ? 0 : Math.max(minAsv, b * svRect * Math.max(0, v - correctedVc) / (0.87 * fyv));
+    const stressSpacing = v > correctedVc ? AsvProv * 0.87 * fyv / (b * (v - correctedVc)) : Infinity;
+    const svReq = exempt ? Math.min(400, inputs.linkSpacingCritMm) : Math.min(400, 0.75 * d, AsvProv * 0.87 * fyv / (vr * b), stressSpacing);
+    const fails = !valid || v > vMax || (!exempt && (AsvProv < AsvReq || svRect > 0.75 * d));
+    const status: ColumnShearCheckResult['status'] = fails ? 'FAIL' : missingMoment || unverifiedSection ? 'WARN' : 'PASS';
+    const mode = N_kN > 0 ? 'compression (N > 0)' : N_kN < 0 ? 'axial tension (N < 0; no compression exemption)' : 'zero axial force';
+    const guard = !valid ? 'Invalid/non-finite shear inputs: no resistance credit; FAIL.' : exempt
+      ? 'Compression exemption applies in this plane; Eq. 6.22 credit is not needed.'
+      : unverifiedSection ? N_kN < 0
+        ? 'Same-section N,V,M not established by end-moment/shear envelope: conservative tension ratio bound 1, WARN.'
+        : 'Same-section N,V,M not established by end-moment/shear envelope: beneficial compression correction omitted, WARN.'
+      : missingMoment ? N_kN < 0
+        ? 'M = 0: Eq. 6.22 ratio unavailable; conservative tension bound Vh/M = 1, WARN.'
+        : 'M = 0: Eq. 6.22 ratio unavailable; compression credit omitted, WARN.'
+      : 'Eq. 6.22 signed axial-force correction; magnitude Vh/M capped at 1.';
+    const ratioSubstitution = M > 0
+      ? String.raw`q_{raw}=\frac{|(${Vsigned})|(${h})}{|(${Msigned})|1000}=${(V * h / (M * 1000)).toFixed(4)},\ q_{used}=${ratio.toFixed(4)}\le1`
+      : String.raw`q_{raw}=\text{unavailable (M=0)},\ q_{used}=${ratio.toFixed(4)}`;
+    const trace: TraceableStep = {
+      stepId: `col.shear.rect.${plane.toLowerCase()}`, category: 'SHEAR',
+      title: `矩形柱 ${plane} 向抗剪（有號軸力修正）`, titleEn: `Rectangular ${plane}-plane shear: signed axial-force correction`,
+      symbol: "v / v_c'", value: `${v.toFixed(3)} / ${correctedVc.toFixed(3)}`, unit: 'MPa', status,
+      formulaLatex: String.raw`v=\frac{|V|}{b_vd}\le v_{\max}=\min(0.8\sqrt{f_{cu}},7);\quad v_c=\frac{0.79}{1.25}\rho^{1/3}k_d k_f;\quad v_c'=v_c+0.6\frac{N}{A_c}\min(1,\frac{|V|h}{|M|});\quad v_{c,use}'=\max(0,v_c');\quad A_{sv}\ge\frac{b_vs_v}{0.87f_{yv}}\max(v_r,v-v_{c,use}')`,
+      substitutionLatex: String.raw`N=${N_kN}\text{ kN},\ V_${plane}=${Vsigned}\text{ kN},\ M_${isY ? 'x' : 'y'}=${Msigned}\text{ kNm},\ M_{design}=${designMoment}\text{ kNm};\ b_v=${b},\ h=${h},\ d=${d},\ A_c=${Ag_mm2};\ A_s=${As.toFixed(3)},\rho=${rho.toFixed(4)},\ k_d=${depthFactor.toFixed(4)},\ f_{cu,eff}=${Math.max(25, Math.min(inputs.fcu, 80))};\ ${ratioSubstitution};\ v=${v.toFixed(4)}\ ${v <= vMax && valid ? '\\le' : '>'}\ ${vMax.toFixed(4)};\ v_c'=${vc.toFixed(4)}+0.6\frac{(${N_kN})1000}{${Ag_mm2}}(${ratio.toFixed(4)})=${rawVc.toFixed(4)}\to${correctedVc.toFixed(4)};\ \frac{|M_{design}|}{N}=${Number.isFinite(eccentricity) ? eccentricity.toFixed(3) : '\\text{N/A}'}\text{ mm},\ 0.6h=${0.6 * h};\ v_r=${vr.toFixed(4)},\ f_{yv}=${fyv},\ s_v=${svRect},\ A_{sv,prov}=${AsvProv.toFixed(3)},\ A_{sv,req}=${AsvReq.toFixed(3)},\ s_{v,max}=${svReq.toFixed(3)}`,
+      note: `${mode}; ${guard} 正負剪力／彎矩保留於代入值；Vh/M 使用幅值。負抗剪強度取零，vmax 獨立檢核。`,
+      noteEn: `${mode}; ${guard} Signed supplied V and M are shown; their magnitudes enter Vh/M. Negative corrected resistance is floored at zero (design safeguard, not a code equation); vmax is checked independently. Table 6.3 uses extreme-face tension steel assumed continued/anchored >= d, gamma_m=1.25, rho 0.15–3, fcu multiplier capped at 80; size floor 1 only with minimum links, otherwise 0.67. Table 6.2 vr cap C80, steel factor 0.87; non-exempt structural members retain minimum links and spacing <=0.75d. Eq. 6.23 is conditional pre-ULS crack avoidance and is not applied: no crack-control input. The compression exemption uses the signed column design-moment magnitude; Eq. 6.22 uses the supplied load-case dominant end moment, NOT a fabricated minimum-eccentricity or slenderness moment. N, V and supplied M must belong to the SAME section and load combination; an end-moment/shear envelope is not sufficient justification for beneficial compression credit. Check adverse AND beneficial ULS load combinations (Table 2.1); N is already factored.`,
+      copSource: makeCopRef('Section 6 — ULS Columns / Beams', 'Cl. 6.2.1.4(e)(i)–(ii) (p. 84); Cl. 6.1.2.5(a)–(d), (k)', 51, 'Eq. 6.19 (p. 48) & Eq. 6.22 (p. 51)', 'Table 6.2 (p. 48) & Table 6.3 (p. 49)', guard),
+    };
+    Object.assign(trace, { sourcePages: [48, 49, 51, 84] });
+    return { V_design_kN: V, v_MPa: v, v_max_MPa: Number.isFinite(vMax) ? vMax : 0, vc_MPa: vc, vcEnhanced_MPa: correctedVc,
+      exemptRectCheck: exempt, bvd_mm2: bvd, d_eff_mm: d, AsvReq_mm2: AsvReq,
+      AsvProv_mm2: AsvProv, svReq_mm: svReq, status, trace };
+  });
+  const rank = (p: typeof planes[number]) => p.status === 'FAIL' ? 2 : p.status === 'WARN' ? 1 : 0;
+  const governing = [...planes].sort((a, b) => rank(b) - rank(a) || b.AsvReq_mm2 - a.AsvReq_mm2 || b.v_MPa - a.v_MPa)[0];
+  return { ...governing, exemptRectCheck: planes.every(p => p.exemptRectCheck), rectangularTrace: planes.map(p => p.trace), rectangularPlanes: planes };
 
-  // Cl. 6.2.1.4(e)(ii): no check required if N > 0, M/N <= 0.6h, and v <= vMax
-  const mOverN_mm = N_kN > 1e-3 ? (Mgov * 1000) / N_kN : Infinity;
-  const exemptRectCheck = N_kN > 0 && mOverN_mm <= 0.6 * hGov && v <= vMax;
-
-  const vc = calcTable63Vc(inputs.fcu, 0.5 * Asc_mm2, bvd, dGov, true);
-  // Cl. 6.1.2.5(k) Eq. 6.22 (p. 51): axial compression enhances vc', axial tension (N < 0) reduces vc'
-  // HKCP-2020 Eq. 6.22 Note 2: Vh/M shall be taken as not greater than 1.0
-  const vhOverMRect = Mgov > 1e-3 ? Math.min(1.0, (Vgov * hGov) / (Mgov * 1000)) : 1.0;
-  const vcEnhanced = Math.max(
-    0,
-    Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMRect)
-  );
-
-  let AsvReq = 0;
-  let svReq = inputs.linkSpacingCritMm;
-  if (!exemptRectCheck && v > vcEnhanced) {
-    AsvReq = (bGov * svProv * (v - vcEnhanced)) / (0.87 * fyv);
-    svReq = (AsvProv * 0.87 * fyv) / Math.max(1e-6, bGov * (v - vcEnhanced));
-  }
-
-  const status: ColumnShearCheckResult['status'] =
-    v > vMax ? 'FAIL' : !exemptRectCheck && v > vcEnhanced && AsvProv < AsvReq ? 'FAIL' : 'PASS';
-
-  return {
-    V_design_kN: Vgov,
-    v_MPa: v,
-    v_max_MPa: vMax,
-    vc_MPa: vc,
-    vcEnhanced_MPa: vcEnhanced,
-    exemptRectCheck,
-    bvd_mm2: bvd,
-    d_eff_mm: dGov,
-    AsvReq_mm2: AsvReq,
-    AsvProv_mm2: AsvProv,
-    svReq_mm: Math.min(400, svReq),
-    status,
-  };
 }
 
 // ============================================================
@@ -811,6 +883,7 @@ export function calcCriticalZoneMm(axialRatio: number, maxDimMm: number, L0_mm: 
 // ============================================================
 
 export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
+  validateColumnEndConditions(inputs);
   const fy = gradeToFy(inputs.mainSteelGrade);
   const fyv = gradeToFy(inputs.linkSteelGrade);
   const mainPrefix = gradeToPrefix(inputs.mainSteelGrade);
@@ -865,10 +938,8 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
 
   // Generate Uniaxial N-Mx (alpha = 0) and N-My (alpha = pi/2) curves
   const curveNMx = generateNMInteractionCurve(ctx, 0, 64);
-  const curveNMy =
-    inputs.shape === 'circular'
-      ? curveNMx.map((p) => ({ ...p, Mx_kNm: 0, My_kNm: p.Mx_kNm, thetaRad: Math.PI / 2 }))
-      : generateNMInteractionCurve(ctx, Math.PI / 2, 64);
+  // A circular outline does not make a discrete bar layout continuously isotropic.
+  const curveNMy = generateNMInteractionCurve(ctx, Math.PI / 2, 64);
 
   // Extract balanced & pure bending points from curves
   const balXPt = curveNMx.reduce((best, p) => (p.Mx_kNm > best.Mx_kNm ? p : best), curveNMx[0]);
@@ -1017,7 +1088,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
     const Mres = Math.hypot(Mdx, Mdy);
     const momentAngleDeg = (Math.atan2(Mdy, Mdx) * 180) / Math.PI;
 
-    // Exact 3D strain-compatibility check at N
+    // Numerical rectangular-block biaxial section check at N
     const isActiveCase = lc.id === activeId;
     const exactSolved = solveBiaxialCapacityAtN(
       ctx,
@@ -1046,16 +1117,12 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
     let dcrSimplified = 0;
 
     if (inputs.shape === 'circular') {
-      // Circular section is isotropic -> resultant moment checked directly on uniaxial curve
+      // Eq. 6.57/6.58 do not apply to circular sections. Use the directional
+      // numerical capacity, retaining finite-bar anisotropy rather than assuming it away.
       governingAxis = 'x';
       Mprime_kNm = Mres;
-      MuUniCap_kNm = Mux0AtN;
-      dcrSimplified =
-        N > NmaxExact || N < NtExact
-          ? exactSolved.dcrExact
-          : MuUniCap_kNm > 1e-4
-          ? Mprime_kNm / MuUniCap_kNm
-          : 9.99;
+      MuUniCap_kNm = exactSolved.MresCap;
+      dcrSimplified = exactSolved.dcrExact;
     } else {
       const ratioX = Math.abs(Mdx) / hPrime;
       const ratioY = Math.abs(Mdy) / bPrime;
@@ -1095,17 +1162,62 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       lc.Vy_kN,
       Ag,
       Asc,
-      fyv
+      fyv,
+      inputs.shape === 'rectangular' ? {
+        sameSection: false, // End moments and a single shear envelope do not establish co-located Eq. 6.22 inputs.
+        Mx_kNm: Math.abs(lc.MxTop_kNm) >= Math.abs(lc.MxBot_kNm) ? lc.MxTop_kNm : lc.MxBot_kNm,
+        My_kNm: Math.abs(lc.MyTop_kNm) >= Math.abs(lc.MyBot_kNm) ? lc.MyTop_kNm : lc.MyBot_kNm,
+      } : undefined
     );
+
+    // Additive only: never replace the conservative end-moment/shear envelope.
+    let sameSectionShear: ColumnLoadCaseResult['sameSectionShear'];
+    const ss = lc.sameSectionShear;
+    if (inputs.shape === 'rectangular' && ss?.enabled === true) {
+      const sectionN = ss.reuseCaseN === true ? N : ss.N_kN;
+      const complete = [sectionN, ss.Mx_kNm, ss.My_kNm, ss.Vx_kN, ss.Vy_kN]
+        .every(value => typeof value === 'number' && Number.isFinite(value));
+      const validationError = ss.verified !== true
+        ? 'Confirm all actions are factored ULS values from the SAME section and load combination. / 請確認全部作用力為同一截面及同一荷載組合之已分項 ULS 值。'
+        : !complete
+        ? 'All five finite actions are required (explicit zero allowed); enter N or explicitly reuse case N. / 必須填寫五個有限作用力（可明確輸入零）；填寫 N 或明確選用工況 N。'
+        : undefined;
+      if (validationError) {
+        sameSectionShear = { status: 'FAIL', validationError, steps: [{
+          stepId: `col.shear.same-section.${lc.id}.validation`, category: 'SHEAR',
+          title: `附加同截面抗剪輸入不獲接受（${lc.name}）`,
+          titleEn: `Additional Same-Section Shear Inputs Rejected (${lc.name})`,
+          symbol: 'N,M_x,M_y,V_x,V_y', value: 'INCOMPLETE / UNVERIFIED', unit: 'kN / kNm', status: 'FAIL',
+          formulaLatex: String.raw`\text{Require verified, finite }(N,M_x,M_y,V_x,V_y)`,
+          substitutionLatex: String.raw`\text{No resistance calculated; no missing input is treated as zero.}`,
+          note: validationError, noteEn: validationError,
+          sourcePages: [51, 84],
+          copSource: makeCopRef('Section 6 — ULS Columns / Beams', 'Cl. 6.2.1.4(e)(i)–(ii); Cl. 6.1.2.5(k)', 51, 'Eq. 6.22', undefined, validationError),
+        }] };
+      } else {
+        const checked = checkColumnShear(inputs, sectionN!, ss.Mx_kNm!, ss.My_kNm!, ss.Vx_kN!, ss.Vy_kN!, Ag, Asc, fyv,
+          { Mx_kNm: ss.Mx_kNm!, My_kNm: ss.My_kNm!, sameSection: true });
+        sameSectionShear = { status: checked.status, check: checked, steps: checked.rectangularTrace!.map(step => ({
+          ...step, stepId: `col.shear.same-section.${lc.id}.${step.stepId.split('.').at(-1)}`,
+          title: `附加同截面檢核（${lc.name}）— ${step.title}`,
+          titleEn: `Additional Same-Section Check (${lc.name}) — ${step.titleEn}`,
+          note: `使用者確認同一截面及已分項 ULS 組合；${ss.reuseCaseN === true ? '明確選用工況 N' : '獨立輸入 N'}。附加檢核不取代包絡檢核。尺寸 mm、面積 mm²、應力 MPa、鋼筋面積 mm²、間距 mm。${step.note}`,
+          noteEn: `User verifies co-located factored ULS actions; ${ss.reuseCaseN === true ? 'case N explicitly reused' : 'independent N supplied'}. Additional check does NOT replace envelope checks or establish flexural adequacy at this section. Dimensions/spacing: mm; areas: mm²; stresses: MPa. Less dense link zone retained conservatively. ${step.noteEn?.replace('supplied load-case dominant end moment', 'verified same-section moment')}`,
+        })) };
+      }
+    }
 
     let status: 'PASS' | 'WARN' | 'FAIL' = 'PASS';
     if (
       exactSolved.dcrExact > 1.0001 ||
       shear.status === 'FAIL' ||
+      sameSectionShear?.status === 'FAIL' ||
       slendernessOverMax
     ) {
       status = 'FAIL';
     } else if (
+      shear.status === 'WARN' ||
+      sameSectionShear?.status === 'WARN' ||
       dcrSimplified > 1.0001 ||
       (inputs.ductilityMode && axialRatio > 0.6) ||
       exactSolved.dcrExact > 0.9
@@ -1162,6 +1274,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       dcrSimplified,
       lcrMm,
       shear,
+      ...(sameSectionShear ? { sameSectionShear } : {}),
       status,
     });
   }
@@ -1298,6 +1411,10 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
   // Warnings & Overall Status
   const warnings: string[] = [];
   const warningsEn: string[] = [];
+  if (inputs.shape === 'circular') {
+    warnings.push('抗剪獨立覆核：此構件仍使用舊 Table 6.3 強度上限與深度因子。採用抗剪結果前，請依印刷 p.49 註 2–3 重算 vc。');
+    warningsEn.push('Independent shear review required: this member uses legacy Table 6.3 strength and depth factors. Recalculate vc against printed p.49, Notes 2–3 before relying on a shear result.');
+  }
 
   if (slendernessOverMax) {
     warnings.push(
@@ -1341,17 +1458,17 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
   }
   if (governingCaseResult.dcrExact > 1.0001) {
     warnings.push(
-      `主控工況「${governingCaseResult.caseName}」嚴謹雙向承載力超限（DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%）。`
+      `主控工況「${governingCaseResult.caseName}」數值截面模型雙向承載力超限（DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%）。`
     );
     warningsEn.push(
-      `Governing case "${governingCaseResult.caseName}" exceeds exact biaxial capacity (DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%).`
+      `Governing case "${governingCaseResult.caseName}" exceeds numerical section-model biaxial capacity (DCR = ${(governingCaseResult.dcrExact * 100).toFixed(1)}% > 100%).`
     );
   } else if (governingCaseResult.dcrSimplified > 1.0001) {
     warnings.push(
-      `主控工況「${governingCaseResult.caseName}」嚴謹法通過（${(governingCaseResult.dcrExact * 100).toFixed(1)}%），但屋宇署簡化法（Table 6.14）偏保守超限（${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%）。`
+      `主控工況「${governingCaseResult.caseName}」數值模型通過（${(governingCaseResult.dcrExact * 100).toFixed(1)}%），但屋宇署簡化法（Table 6.14）超限（${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%）；兩種方法並非等同。`
     );
     warningsEn.push(
-      `Governing case "${governingCaseResult.caseName}" passes exact strain-compatibility (${(governingCaseResult.dcrExact * 100).toFixed(1)}%) but exceeds conservative BD simplified method (${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%).`
+      `Governing case "${governingCaseResult.caseName}" passes the numerical model (${(governingCaseResult.dcrExact * 100).toFixed(1)}%) but exceeds the BD simplified method (${(governingCaseResult.dcrSimplified * 100).toFixed(1)}%); these are distinct methods.`
     );
   }
   if (governingCaseResult.forcedBiaxial) {
@@ -1382,6 +1499,7 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
   const steps: TraceableStep[] = [
     {
       stepId: 'col.section.stressblock',
+      sourcePages: [79, 46, 83],
       category: 'AXIAL',
       title: '混凝土高強本構與純壓極限 Nuz',
       titleEn: 'Concrete Stress Block (C30–C100) & Pure Compression Nuz',
@@ -1389,21 +1507,22 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       value: Nuz_kN.toFixed(1),
       unit: 'kN',
       formulaLatex: String.raw`N_{uz} = 0.45 f_{cu} A_{nc} + 0.87 f_y A_{sc}, \quad \varepsilon_{cu} = ${inputs.fcu <= 60 ? '0.0035' : String.raw`0.0035 - 0.00006\sqrt{f_{cu}-60}`}`,
-      substitutionLatex: String.raw`N_{uz} = 0.45(${inputs.fcu})(${Anc.toFixed(0)}) + 0.87(${fy})(${Asc.toFixed(0)}) = ${Nuz_kN.toFixed(1)}\text{ kN}, \quad s=${stressBlockFactor.toFixed(2)}x,\; \varepsilon_{cu}=${eps_cu.toFixed(5)}`,
+      substitutionLatex: String.raw`N_{uz} = \big[0.45(${inputs.fcu})(${Anc.toFixed(0)}) + 0.87(${fy})(${Asc.toFixed(0)})\big]/1000 = ${Nuz_kN.toFixed(1)}\text{ kN}, \quad s=${stressBlockFactor.toFixed(2)}x,\; \varepsilon_{cu}=${eps_cu.toFixed(5)}`,
       status: 'INFO',
-      note: `短支撐柱純壓平台：Eq. 6.55 = ${NmaxShort_kN.toFixed(1)} kN；對稱梁支撐 Eq. 6.56 = ${NmaxSym_kN.toFixed(1)} kN；純拉極限 Nt = ${NtExact.toFixed(1)} kN。`,
-      noteEn: `Short column axial caps: Eq. 6.55 = ${NmaxShort_kN.toFixed(1)} kN; symmetrical beams Eq. 6.56 = ${NmaxSym_kN.toFixed(1)} kN; pure tension Nt = ${NtExact.toFixed(1)} kN.`,
+      note: `特定短柱參考值（非三維曲面上限；p.83）：Eq. 6.55 = ${NmaxShort_kN.toFixed(1)} kN；對稱梁支撐 Eq. 6.56 = ${NmaxSym_kN.toFixed(1)} kN；純拉極限 Nt = ${NtExact.toFixed(1)} kN。`,
+      noteEn: `Conditional short-column references (p.83; not caps on the numerical surface): Eq. 6.55 = ${NmaxShort_kN.toFixed(1)} kN; symmetrical beams Eq. 6.56 = ${NmaxSym_kN.toFixed(1)} kN; pure tension Nt = ${NtExact.toFixed(1)} kN.`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
-        'Cl. 6.1.2.4(a) & Cl. 6.2.1.3(a)',
+        'Cl. 6.2.1.3(a); Cl. 6.1.2.4(a)(ii); Cl. 6.2.1.4(b)–(c)',
         79,
-        'Eq. 6.50, 6.55, 6.56',
-        'Fig. 3.8 & Fig. 6.1 (p. 20, 46)',
+        'Eq. 6.50 (p.79); conditional Eq. 6.55–6.56 (p.83)',
+        'Fig. 6.1 (p.46)',
         'Applies up to C100 concrete with reduced eps_cu for fcu > 60 MPa and s = 0.90/0.80/0.72x'
       ),
     },
     {
       stepId: 'col.slenderness',
+      sourcePages: [77, 78],
       category: 'AXIAL',
       title: '有效長度與長細比分類',
       titleEn: 'Effective Length & Slenderness Classification',
@@ -1421,10 +1540,11 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
         : `Short column (< ${slenderLimit} in both axes); no slenderness Madd required, subject to minimum eccentricity emin.`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
-        'Cl. 6.2.1.1(c), (e)–(g)',
+        'Cl. 6.2.1.1(b), (e)–(g)',
         77,
-        'Eq. 6.47',
-        inputs.bracing === 'braced' ? 'Table 6.11 (Braced)' : 'Table 6.12 (Unbraced)'
+        'Eq. 6.46, 6.47 (Eq. 6.47 on p. 78)',
+        inputs.bracing === 'braced' ? 'Table 6.11 (Braced)' : 'Table 6.12 (Unbraced)',
+        'Only tabulated top/bottom combinations; Condition 4 Free End: unbraced, bottom Condition 1, beta=2.2. Eq. 6.47 applies if either plane has a free end.'
       ),
     },
     {
@@ -1451,22 +1571,25 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
     {
       stepId: 'col.exact.biaxial',
       category: 'FLEXURE',
-      title: `嚴謹 3D 應變協調雙向檢核（${ac.caseName}）`,
-      titleEn: `Exact 3D Strain-Compatibility Check (${ac.caseName})`,
-      symbol: 'DCR_{\\text{exact}}',
+      title: `數值應變協調截面模型（矩形應力塊 · ${ac.caseName}）`,
+      titleEn: `Numerical Strain-Compatible Section Model (Rectangular Block · ${ac.caseName})`,
+      formulaKind: 'numerical',
+      sourcePages: [83, 45, 46, 21],
+      symbol: 'DCR_{\\text{model}}',
       value: `${(ac.dcrExact * 100).toFixed(1)}%`,
       unit: ac.dcrExact <= 1 ? 'PASS' : 'FAIL',
-      formulaLatex: String.raw`N_u = \iint_{A_{cc}} \frac{0.67 f_{cu}}{\gamma_m}\,dA + \sum f_{si} A_{si}, \quad \text{DCR}_{\text{exact}} = \frac{\sqrt{M_{dx}^2 + M_{dy}^2}}{\sqrt{M_{ux,\theta}^2 + M_{uy,\theta}^2}}`,
+      formulaLatex: String.raw`N_u = f_{cd}A_{block} + \sum_i [f_{si}-f_{cd}I_i]A_{si},\quad (M_{ux},M_{uy})=f_{cd}A_{block}(\bar y,\bar x)+\sum_i [f_{si}-f_{cd}I_i]A_{si}(y_i,x_i),\quad f_{si}=\operatorname{clip}(E_s\varepsilon_{cu}(1-d_i/x),-f_y/1.15,f_y/1.15),\quad \mathrm{DCR}_{model}=M_{res,d}/M_{res,u}(N_d)`,
       substitutionLatex: String.raw`M_{\text{res}} = ${ac.Mres_kNm.toFixed(1)}\text{ kNm} \;/\; M_{u,\text{res}}(N=${ac.N_kN.toFixed(0)}) = ${ac.MresCapAtN_kNm.toFixed(1)}\text{ kNm} \Rightarrow \text{DCR} = ${(ac.dcrExact * 100).toFixed(1)}\%`,
       status: ac.dcrExact <= 0.9 ? 'PASS' : ac.dcrExact <= 1.0001 ? 'WARN' : 'FAIL',
-      note: `精確斜向中性軸傾角 α = ${((ac.neutralAxisAngleRad * 180) / Math.PI).toFixed(1)}°，中性軸深度 x = ${ac.neutralAxisDepthMm > 9999 ? '∞ (全壓)' : `${ac.neutralAxisDepthMm.toFixed(1)} mm`}。`,
-      noteEn: `Exact inclined neutral axis angle alpha = ${((ac.neutralAxisAngleRad * 180) / Math.PI).toFixed(1)} deg, depth x = ${ac.neutralAxisDepthMm > 9999 ? 'Inf (full comp)' : `${ac.neutralAxisDepthMm.toFixed(1)} mm`}.`,
+      note: `採 Cl. 6.2.1.4(a) 引用之平截面、忽略混凝土拉力及 Fig. 6.1 簡化應力塊；多邊形裁切積分與離散鋼筋、扣除塊內鋼筋置換混凝土（I_i=1）。此為數值平衡式，非 p.83 規範方程，非 Fig. 3.8 非線性纖維積分。α 為受壓法線 ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)}°，x=${ac.neutralAxisDepthMm > 9999 ? '∞' : ac.neutralAxisDepthMm.toFixed(1)} mm。圓形用等面積48邊形；曲線及曲面為有限取樣，鋼筋以中心點判定應力塊，未包含圍束增強或獨立非線性二階分析。`,
+      noteEn: `Cl. 6.2.1.4(a) adopts plane sections, no concrete tension and the optional Fig. 6.1 block. Polygon clipping integrates that uniform block; discrete bars deduct displaced concrete when I_i=1. This is a numerical equilibrium formula, not a code equation on p.83 and not Fig. 3.8 nonlinear fibre integration. Alpha is the compression-normal angle ${((ac.compressionAxisAngleRad * 180) / Math.PI).toFixed(1)} deg; x=${ac.neutralAxisDepthMm > 9999 ? 'Inf' : ac.neutralAxisDepthMm.toFixed(1)} mm. Limitations: equal-area 48-gon for circles, sampled curves/surface, bar-centre block membership, no confinement enhancement or independent nonlinear second-order analysis.`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
-        'Cl. 6.2.1.4(a) → Cl. 6.1.2.4(a)',
+        'Cl. 6.2.1.4(a), (d) → Cl. 6.1.2.4(a)(i)–(iv); Cl. 3.2.4, 3.2.6',
         83,
         undefined,
-        'Fig. 3.8, Fig. 3.9 & Fig. 6.1'
+        'Fig. 6.1 (p. 46); Fig. 3.9 (p. 21)',
+        'Code assumptions at printed pp. 83, 45–46, 21; integration and directional DCR are implementation choices, not a prescribed equation. Alternative to the rectangular simplified option, subject to engineering verification.'
       ),
     },
     {
@@ -1496,18 +1619,21 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       status: ac.dcrSimplified <= 1.0001 ? 'PASS' : 'WARN',
       note:
         inputs.shape === 'circular'
-          ? '圓形柱截面具軸對稱性，直接以合彎矩對照單軸 N–M 曲線。'
-          : `對稱矩形柱簡化法使用率 ${(ac.dcrSimplified * 100).toFixed(1)}%（對比嚴謹應變協調法 ${(ac.dcrExact * 100).toFixed(1)}%）。`,
+          ? '圓形不適用 Eq. 6.57–6.58；此為同一數值模型之需求方向合彎矩檢核，保留離散鋼筋方向性，非獨立屋宇署簡化法。'
+          : `對稱配筋矩形截面之簡化選項（非數值模型方程）：使用率 ${(ac.dcrSimplified * 100).toFixed(1)}%，數值模型 ${(ac.dcrExact * 100).toFixed(1)}%；單軸承載力取自數值應力塊模型。`,
       noteEn:
         inputs.shape === 'circular'
-          ? 'Circular section is axisymmetric; resultant moment is checked directly against uniaxial N-M curve.'
-          : `BD simplified method DCR ${(ac.dcrSimplified * 100).toFixed(1)}% vs exact strain-compatibility ${(ac.dcrExact * 100).toFixed(1)}%.`,
+          ? 'Eq. 6.57–6.58 do not apply to circles. This repeats the directional resultant check of the same numerical model, retaining discrete-bar anisotropy; it is not an independent BD simplified method.'
+          : `Simplified option for symmetrically reinforced rectangles, not the numerical-model equation: DCR ${(ac.dcrSimplified * 100).toFixed(1)}% vs model ${(ac.dcrExact * 100).toFixed(1)}%; uniaxial resistances are supplied by the numerical block model.`,
+      formulaKind: inputs.shape === 'circular' ? 'numerical' : undefined,
+      sourcePages: inputs.shape === 'circular' ? [83, 45, 46, 21] : [83, 84],
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
-        'Cl. 6.2.1.4(d)',
+        inputs.shape === 'circular' ? 'Cl. 6.2.1.4(a) → Cl. 6.1.2.4(a)' : 'Cl. 6.2.1.4(d)',
         83,
-        ac.governingAxis === 'x' ? 'Eq. 6.57' : 'Eq. 6.58',
-        'Table 6.14 & Fig. 6.18 (p. 84)'
+        inputs.shape === 'circular' ? undefined : ac.governingAxis === 'x' ? 'Eq. 6.57' : 'Eq. 6.58',
+        inputs.shape === 'circular' ? 'Fig. 6.1 (p. 46); Fig. 3.9 (p. 21)' : 'Table 6.14 & Fig. 6.18 (p. 84)',
+        inputs.shape === 'circular' ? 'Numerical directional resultant check, not the rectangular simplified option.' : 'Only symmetrically reinforced rectangular sections; alternative in the absence of more rigorous calculations under Cl. 6.1.2.4(a).'
       ),
     },
     {
@@ -1516,11 +1642,11 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       title:
         inputs.shape === 'circular'
           ? `圓形柱抗剪與${inputs.circLinkType === 'spiral' ? '螺旋' : '圓形'}箍筋檢核`
-          : '矩形柱抗剪檢核（含軸壓增強）',
+          : '矩形柱抗剪檢核（有號軸力修正）',
       titleEn:
         inputs.shape === 'circular'
           ? `Circular Column Shear (${inputs.circLinkType === 'spiral' ? 'Spiral Eq. 6.58c' : 'Circular Links Eq. 6.58b'})`
-          : 'Rectangular Column Shear Check (with Axial Enhancement)',
+          : 'Rectangular Column Shear Check (Signed Axial-Force Correction)',
       symbol: 'v / v_c\'',
       value: `${ac.shear.v_MPa.toFixed(2)} / ${ac.shear.vcEnhanced_MPa.toFixed(2)}`,
       unit: 'MPa',
@@ -1537,16 +1663,16 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       status: ac.shear.status,
       note:
         inputs.shape === 'circular'
-          ? `依 Cl. 6.2.1.4(e)(iii)：sin α = 2rs/(πr) → α = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)}°，d = ${ac.shear.d_eff_mm.toFixed(1)} mm，As 取總縱筋一半計算 Table 6.3 vc（fcu 上限 40 MPa）；並按 Cl. 6.1.2.5(k) Eq. 6.22 計入軸力修正（含 N<0 拉力折減與 Vh/M ≤ 1.0 上限，Eq. 6.23 防剪裂參考值 vc' = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa）。`
+          ? `依 Cl. 6.2.1.4(e)(iii)：sin α = 2rs/(πr) → α = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)}°，d = ${ac.shear.d_eff_mm.toFixed(1)} mm，As 取總縱筋一半計算 舊版 vc（程式上限 40 MPa，非 Table 6.3 註 3 上限）；並按 Cl. 6.1.2.5(k) Eq. 6.22 計入軸力修正（含 N<0 拉力折減與 Vh/M ≤ 1.0 上限，Eq. 6.23 防剪裂參考值 vc' = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa）。`
           : ac.shear.exemptRectCheck
           ? '受壓矩形柱滿足 M/N ≤ 0.6h 且 v ≤ vmax，按 Cl. 6.2.1.4(e)(ii) 免額外抗剪配筋檢核。'
-          : `已按 Cl. 6.1.2.5(k) Eq. 6.22 考慮軸力對抗剪強度之增強／拉力折減（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
+          : `Cl. 6.1.2.5(k) Eq. 6.22 有號軸力修正（正壓力／負拉力，須同截面輸入）（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
       noteEn:
         inputs.shape === 'circular'
-          ? `Per Cl. 6.2.1.4(e)(iii): alpha = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)} deg, d = ${ac.shear.d_eff_mm.toFixed(1)} mm, Table 6.3 vc uses 0.5 Asc (fcu capped at 40 MPa); Cl. 6.1.2.5(k) Eq. 6.22 includes both compression enhancement & N<0 tension reduction (Vh/M <= 1.0; Eq. 6.23 crack-control ref = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa).`
+          ? `Per Cl. 6.2.1.4(e)(iii): alpha = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)} deg, d = ${ac.shear.d_eff_mm.toFixed(1)} mm, legacy vc uses 0.5 Asc (software cap 40 MPa, not the Table 6.3 Note 3 cap); Cl. 6.1.2.5(k) Eq. 6.22 includes both compression enhancement & N<0 tension reduction (Vh/M <= 1.0; Eq. 6.23 crack-control ref = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa).`
           : ac.shear.exemptRectCheck
           ? 'Rectangular section in compression satisfies M/N <= 0.6h and v <= vmax; exempt from further shear check per Cl. 6.2.1.4(e)(ii).'
-          : `Cl. 6.1.2.5(k) Eq. 6.22 axial compression enhancement / tension reduction applied (vc = ${ac.shear.vc_MPa.toFixed(2)} -> vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
+          : `Cl. 6.1.2.5(k) Eq. 6.22 signed axial-force correction (positive compression / negative tension; same-section inputs required) (vc = ${ac.shear.vc_MPa.toFixed(2)} -> vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
         inputs.shape === 'circular' ? 'Cl. 6.2.1.4(e)(iii)–(iv)' : 'Cl. 6.2.1.4(e)(i)–(ii) & Cl. 6.1.2.5(k)',
@@ -1586,6 +1712,30 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       ),
     },
   ];
+
+  const shearSummary = steps.find(step => step.stepId === 'col.shear')!;
+  Object.assign(shearSummary, { sourcePages: inputs.shape === 'circular' ? [48, 49, 51, 84, 85] : [48, 49, 51, 84] });
+  const rectangularSteps = (ac.shear as RectangularShearResult).rectangularTrace;
+  if (rectangularSteps) {
+    const governingTrace = rectangularSteps.find(step => step.status === ac.shear.status && step.value === `${ac.shear.v_MPa.toFixed(3)} / ${ac.shear.vcEnhanced_MPa.toFixed(3)}`) ?? rectangularSteps[0];
+    Object.assign(shearSummary, governingTrace, {
+      stepId: 'col.shear', title: '矩形柱雙向抗剪檢核（有號軸力修正）',
+      titleEn: 'Rectangular Column Shear — Both Planes, Signed Axial Correction',
+      noteEn: `${governingTrace.noteEn} Both X and Y planes checked; overall exemption requires both planes to qualify.`,
+    });
+    steps.splice(steps.indexOf(shearSummary) + 1, 0, ...rectangularSteps);
+  }
+
+  // Include every opted-in case, including non-active cases, in drawer/exports.
+  for (const cr of caseResults) {
+    if (cr.sameSectionShear) {
+      steps.push(...cr.sameSectionShear.steps);
+      if (cr.enabled && cr.sameSectionShear.status !== 'PASS') {
+        warnings.push(`工況「${cr.caseName}」附加同截面抗剪：${cr.sameSectionShear.status}。${cr.sameSectionShear.validationError ?? '請檢視附加來源卡。'}`);
+        warningsEn.push(`Case "${cr.caseName}" additional same-section shear: ${cr.sameSectionShear.status}. ${cr.sameSectionShear.validationError ?? 'See additional provenance cards.'}`);
+      }
+    }
+  }
 
   return {
     shape: inputs.shape,

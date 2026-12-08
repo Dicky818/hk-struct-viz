@@ -87,7 +87,7 @@ function NMDiagram2D({
       ? 'Design Moment |Mx| (kNm)'
       : plane === 'my'
       ? 'Design Moment |My| (kNm)'
-      : `Resultant Moment M_res at θ=${result.activeCaseResult.momentAngleDeg.toFixed(0)}° (kNm)`;
+      : `Resultant M_res; fixed compression normal α=${(result.activeCaseResult.compressionAxisAngleRad * 180 / Math.PI).toFixed(0)}° (kNm)`;
 
   return (
     <div className="space-y-2">
@@ -121,7 +121,7 @@ function NMDiagram2D({
             </span>
           ) : (
             <span>
-              Nuz={result.Nuz_kN.toFixed(0)} kN · Mbal=
+              Nuz(Eq.6.50)={result.Nuz_kN.toFixed(0)} kN · Mpeak(sampled)=
               {(plane === 'my' ? result.MbalY_kNm : result.MbalX_kNm).toFixed(0)} kNm
             </span>
           )}
@@ -345,7 +345,7 @@ function BiaxialContourSlice({
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div className="flex items-center gap-3 font-mono">
           <span className="text-sky-300">
-            ━ {lang === 'en' ? 'Exact Fiber DCR' : '嚴謹應變協調法'}: {(ac.dcrExact * 100).toFixed(1)}%
+            ━ {lang === 'en' ? 'Numerical Block-model DCR' : '數值應力塊模型 DCR'}: {(ac.dcrExact * 100).toFixed(1)}%
           </span>
           {inputs.shape === 'rectangular' && (
             <span className="text-amber-300">
@@ -621,7 +621,7 @@ function FailureSurface3D({
       </Canvas>
 
       <div className="absolute top-2 left-2 rounded bg-slate-950/85 border border-slate-800 px-2 py-1 text-[10px] font-mono text-slate-300 pointer-events-none">
-        {lang === 'en' ? '3D N–Mx–My Failure Surface (Drag to Orbit)' : '3D N–Mx–My 極限破壞曲面（拖動旋轉）'}
+        {lang === 'en' ? 'Sampled N–Mx–My Block-model Surface (Drag to Orbit)' : 'N–Mx–My 應力塊模型取樣曲面（拖動旋轉）'}
         <div className="text-[9px] text-slate-400">
           N ∈ [{nMin.toFixed(0)}, {nMax.toFixed(0)}] kN · M_max = {maxM.toFixed(0)} kNm ·{' '}
           <span className="text-yellow-300">━ Active N Slice</span>
@@ -761,7 +761,7 @@ export function InteractionDiagramPanel({
   const tabs: { id: ColumnDiagramTab; label: string }[] = [
     { id: 'nm-2d', label: lang === 'en' ? '2D N–M Curve' : '2D N–M 互動曲線' },
     { id: 'mxmy-slice', label: lang === 'en' ? 'Mx–My Biaxial Slice' : '定 N 雙向切面 Mx–My' },
-    { id: 'surface-3d', label: lang === 'en' ? '3D Failure Surface' : '3D N–Mx–My 曲面' },
+    { id: 'surface-3d', label: lang === 'en' ? '3D Model Surface' : '3D N–Mx–My 模型曲面' },
     { id: 'forces', label: lang === 'en' ? 'AFD / BMD / SFD' : '沿柱高內力圖' },
   ];
 
@@ -797,6 +797,14 @@ export function InteractionDiagramPanel({
           </strong>
         </span>
       </div>
+
+      {activeTab !== 'forces' && (
+        <p className="text-[10px] text-slate-400">
+          {lang === 'en'
+            ? 'Numerical section resistance: Fig. 6.1 uniform block + discrete steel; sampled plots, not nonlinear concrete fibre analysis. Oblique curve holds the compression-normal angle, not a constant moment direction.'
+            : '數值截面承載力：Fig. 6.1 均勻應力塊及離散鋼筋；圖形為有限取樣，非混凝土非線性纖維分析。斜向曲線固定受壓法線角，並非固定合彎矩方向。'}
+        </p>
+      )}
 
       {/* Active Diagram View */}
       {activeTab === 'nm-2d' && (

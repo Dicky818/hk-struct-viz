@@ -69,6 +69,10 @@ export interface TraceableStep {
   value: number | string;
   unit: string;
   formulaLatex: string;
+  /** Derived numerical procedure, not a numbered equation in the cited code. */
+  formulaKind?: 'numerical';
+  /** Verified PRINTED pages in the BD Concrete 2013 (2020 edition) PDF. */
+  sourcePages?: number[];
   substitutionLatex: string;
   status: 'PASS' | 'FAIL' | 'WARN' | 'INFO';
   note?: string;
@@ -268,9 +272,23 @@ export interface BeamAnalysisResult extends TraceableResultLike {
 
 export type ColumnShape = 'rectangular' | 'circular';
 export type ColumnBracing = 'braced' | 'unbraced';
+/** Condition 4 is a free top (no lateral or rotational restraint), Table 6.12 only. */
 export type ColumnEndCondition = 1 | 2 | 3 | 4;
+export type ColumnBottomEndCondition = 1 | 2 | 3;
 export type CircularLinkType = 'circular-links' | 'spiral';
 export type ColumnDiagramTab = 'nm-2d' | 'mxmy-slice' | 'surface-3d' | 'forces';
+
+/** Optional user-verified, co-located factored ULS actions; blanks are never zero. */
+export interface ColumnSameSectionShearInput {
+  enabled: boolean;
+  verified?: boolean;
+  reuseCaseN?: boolean;
+  N_kN?: number | null;
+  Mx_kNm?: number | null;
+  My_kNm?: number | null;
+  Vx_kN?: number | null;
+  Vy_kN?: number | null;
+}
 
 export interface ColumnLoadCase {
   id: string;
@@ -290,6 +308,8 @@ export interface ColumnLoadCase {
   Vy_kN: number;
   /** Applied design ULS shear force in X-plane (parallel to b, associated with My) (kN) */
   Vx_kN: number;
+  /** Absent/disabled in legacy JSON, presets and new cases. Additional check only. */
+  sameSectionShear?: ColumnSameSectionShearInput;
 }
 
 export interface ColumnInputs {
@@ -306,9 +326,9 @@ export interface ColumnInputs {
   coverMm: number;
   bracing: ColumnBracing;
   endCondTopX: ColumnEndCondition;
-  endCondBotX: ColumnEndCondition;
+  endCondBotX: ColumnBottomEndCondition;
   endCondTopY: ColumnEndCondition;
-  endCondBotY: ColumnEndCondition;
+  endCondBotY: ColumnBottomEndCondition;
   fcu: ConcreteGrade;
   mainSteelGrade: SteelGrade;
   linkSteelGrade: SteelGrade;
@@ -438,6 +458,12 @@ export interface ColumnLoadCaseResult {
   // Shear & Critical Zone
   lcrMm: number;
   shear: ColumnShearCheckResult;
+  sameSectionShear?: {
+    status: 'PASS' | 'WARN' | 'FAIL';
+    validationError?: string;
+    check?: ColumnShearCheckResult;
+    steps: TraceableStep[];
+  };
   status: 'PASS' | 'WARN' | 'FAIL';
 }
 

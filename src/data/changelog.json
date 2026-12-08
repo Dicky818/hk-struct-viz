@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.5.1",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",
+    "calculationImpact": true,
+    "summary": "柱端條件與計算溯源修訂 · Column free end, axial shear and numerical-method provenance.",
+    "added": [
+      "柱頂 Condition 4 自由端：Table 6.12 只列無支撐（unbraced）柱頂 4／底 1，β = 2.2；另核對 Eq. 6.47 淨高限制。 Top free-end check with tabulated applicability limits.",
+      "溯源抽屜與列印頁加入 PASS、INFO、WARN、FAIL 繁中英圖例；已核對的柱條文提供屋宇署 PDF 原文連結。 Bilingual status key and direct links to verified code pages.",
+      "各矩形柱工況可另輸入並確認同截面的 N、Mx、My、Vx、Vy，直接檢核 Eq. 6.22；附加檢核不替代原包絡。 Optional station-specific shear check, in addition to the existing envelope."
+    ],
+    "changed": [
+      "雙向應變相容分析標為數值截面模型，另列對稱矩形柱的規範簡化法。 Distinguish the numerical interaction model from the rectangular simplified check.",
+      "數值模型改回傳已達軸力平衡的迭代點；圓柱依實際離散鋼筋方向計算，不再複製另一方向的曲線。 Return the evaluated convergence point; calculate circular bending directions separately.",
+      "矩形柱分別檢核兩個方向，按 Table 6.3（p.49）修正混凝土等級與有效深度因子，並獨立檢核剪壓上限。未能確認同截面內力的包絡，不採用有利軸壓修正。 Check both shear planes; never claim favourable axial credit from unpaired envelope actions.",
+      "圓柱及樓板保留原有抗剪算值；畫面與列印提示其舊版 Table 6.3 因子須另行覆核。 Legacy circular-column and slab shear results are flagged for review."
+    ],
+    "fixed": [
+      "矩形柱抗剪顯示 Cl. 6.1.2.5(k) Eq. 6.22（書頁 51）的軸力修正、Vh/M 上限及 Cl. 6.2.1.4(e)(ii)（書頁 84）的受壓豁免條件。 Show signed axial correction, cap and separate exemption."
+    ],
+    "removed": [
+      "移除「Exact」及書頁 83 直接載有三維使用率公式的誤導標示。 Removed misleading exactness / direct-equation attribution."
+    ]
+  },
+  {
     "version": "0.5.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",

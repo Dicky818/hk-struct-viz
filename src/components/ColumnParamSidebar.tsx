@@ -3,6 +3,7 @@ import type {
   CircularLinkType,
   ColumnAnalysisResult,
   ColumnBracing,
+  ColumnBottomEndCondition,
   ColumnEndCondition,
   ColumnInputs,
   ColumnLoadCase,
@@ -20,8 +21,10 @@ import {
   gradeToPrefix,
   STEEL_GRADES,
 } from '../engine/hkcpMaterials';
-import { HK_COLUMN_PRESETS } from '../engine/columnSolver';
+import { HK_COLUMN_PRESETS, lookupEffectiveLengthBeta } from '../engine/columnSolver';
+import { useColumnStore } from '../store/useColumnStore';
 import { NumericParamField } from './NumericParamField';
+import { ColumnSameSectionShearEditor } from './ColumnSameSectionShearEditor';
 
 interface ColumnParamSidebarProps {
   lang: Language;
@@ -98,12 +101,26 @@ export function ColumnParamSidebar({
   const activeLc =
     inputs.loadCases.find((c) => c.id === inputs.activeLoadCaseId) ?? inputs.loadCases[0];
   const govId = result.governingCaseResult.caseId;
-
-  const endConditions: ColumnEndCondition[] =
-    inputs.bracing === 'braced' ? [1, 2, 3] : [1, 2, 3, 4];
+  const supportError = useColumnStore((state) => state.supportError);
+  const endConditions: ColumnEndCondition[] = [1, 2, 3, 4];
+  const isAvailable = (top: ColumnEndCondition, bottom: ColumnEndCondition) => {
+    try {
+      lookupEffectiveLengthBeta(inputs.bracing, top, bottom);
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   return (
     <aside className="flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4">
+      {supportError && (
+        <div role="alert" className="rounded border border-red-500 bg-red-950/50 p-2 text-xs text-red-200">
+          <strong>{isEn ? 'Column state rejected — results blocked.' : '柱狀態不獲接受 — 計算結果已封鎖。'}</strong>
+          <p>{supportError}</p>
+          <p>{isEn ? 'Previous valid inputs are retained, not silently reinterpreted. Select a valid setting or preset to resume.' : '保留上次有效輸入，並無暗中更改支承。請選擇有效設定或預設以繼續。'}</p>
+        </div>
+      )}
       {/* Presets */}
       <section className="space-y-2">
         <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -221,13 +238,9 @@ export function ColumnParamSidebar({
             <button
               key={val}
               type="button"
-              onClick={() => {
-                onChange('bracing', val);
-                if (val === 'braced') {
-                  if (inputs.endCondTopX === 4) onChange('endCondTopX', 3);
-                  if (inputs.endCondTopY === 4) onChange('endCondTopY', 3);
-                }
-              }}
+              onClick={() => onChange('bracing', val)}
+              disabled={val === 'braced' && (inputs.endCondTopX === 4 || inputs.endCondTopY === 4)}
+              title={isEn ? 'Condition 4 requires unbraced classification. Change the actual end restraint before selecting Braced.' : '條件 4 僅適用於無側向支撐柱。改為有支撐前必須更改實際端部支承。'}
               className={`rounded-md py-1 text-[10.5px] font-semibold border transition-colors ${
                 inputs.bracing === val
                   ? 'bg-violet-600 border-violet-400 text-white'
@@ -246,21 +259,25 @@ export function ColumnParamSidebar({
             </span>
             <div className="grid grid-cols-2 gap-1">
               <select
+                aria-label="X-plane top end condition / X 平面柱頂支承條件"
                 value={inputs.endCondTopX}
                 onChange={(e) => onChange('endCondTopX', Number(e.target.value) as ColumnEndCondition)}
                 className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
               >
                 {endConditions.map((c) => (
-                  <option key={c} value={c}>T:{c}</option>
+                  <option key={c} value={c} disabled={!isAvailable(c, inputs.endCondBotX)}>
+                    {c === 4 ? '4 · 自由端 / Free end' : `T:${c}`}
+                  </option>
                 ))}
               </select>
               <select
+                aria-label="X-plane bottom end condition / X 平面柱底支承條件"
                 value={inputs.endCondBotX}
-                onChange={(e) => onChange('endCondBotX', Number(e.target.value) as ColumnEndCondition)}
+                onChange={(e) => onChange('endCondBotX', Number(e.target.value) as ColumnBottomEndCondition)}
                 className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
               >
                 {[1, 2, 3].map((c) => (
-                  <option key={c} value={c}>B:{c}</option>
+                  <option key={c} value={c} disabled={!isAvailable(inputs.endCondTopX, c as ColumnBottomEndCondition)}>B:{c}</option>
                 ))}
               </select>
             </div>
@@ -271,27 +288,36 @@ export function ColumnParamSidebar({
             </span>
             <div className="grid grid-cols-2 gap-1">
               <select
+                aria-label="Y-plane top end condition / Y 平面柱頂支承條件"
                 value={inputs.endCondTopY}
                 onChange={(e) => onChange('endCondTopY', Number(e.target.value) as ColumnEndCondition)}
                 className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
               >
                 {endConditions.map((c) => (
-                  <option key={c} value={c}>T:{c}</option>
+                  <option key={c} value={c} disabled={!isAvailable(c, inputs.endCondBotY)}>
+                    {c === 4 ? '4 · 自由端 / Free end' : `T:${c}`}
+                  </option>
                 ))}
               </select>
               <select
+                aria-label="Y-plane bottom end condition / Y 平面柱底支承條件"
                 value={inputs.endCondBotY}
-                onChange={(e) => onChange('endCondBotY', Number(e.target.value) as ColumnEndCondition)}
+                onChange={(e) => onChange('endCondBotY', Number(e.target.value) as ColumnBottomEndCondition)}
                 className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
               >
                 {[1, 2, 3].map((c) => (
-                  <option key={c} value={c}>B:{c}</option>
+                  <option key={c} value={c} disabled={!isAvailable(inputs.endCondTopY, c as ColumnBottomEndCondition)}>B:{c}</option>
                 ))}
               </select>
             </div>
           </label>
         </div>
 
+        <p className="text-[10px] leading-relaxed text-slate-400">
+          {isEn
+            ? 'Condition 4 Free End: no lateral or rotational restraint. Table 6.12 permits only Unbraced + bottom Condition 1, β = 2.2. Set the bottom restraint first. L₀ ≤ min(100b²/h, 60b), b/h = smaller/larger dimensions (Cl. 6.2.1.1(e)(ii), (g), Eq. 6.47).'
+            : '條件 4 自由端：無側移及轉動約束。Table 6.12 僅允許無側向支撐＋底部條件 1，β = 2.2。請先設定底部支承。L₀ ≤ min(100b²/h, 60b)，b/h 為較小／較大尺寸（Cl. 6.2.1.1(e)(ii), (g), Eq. 6.47）。'}
+        </p>
         <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
           <input
             type="checkbox"
@@ -458,7 +484,7 @@ export function ColumnParamSidebar({
         )}
 
         {/* Provided Asc,prov & rho Summary Card */}
-        <div
+        {!supportError && <div
           className={`rounded-lg border p-2 text-[11px] font-mono space-y-1 ${
             result.detailing.rhoOk && result.detailing.barSizeRatioOk
               ? 'border-emerald-500/40 bg-emerald-950/20'
@@ -484,7 +510,7 @@ export function ColumnParamSidebar({
               Limit [{result.detailing.rhoMinPct}%, {result.detailing.rhoMaxPct}%]
             </span>
           </div>
-        </div>
+        </div>}
 
         {/* Transverse Links & Ductility */}
         <div className="grid grid-cols-2 gap-2 text-xs">
@@ -603,7 +629,7 @@ export function ColumnParamSidebar({
                   )}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {cr && (
+                  {cr && !supportError && (
                     <span
                       className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                         cr.status === 'FAIL'
@@ -715,6 +741,13 @@ export function ColumnParamSidebar({
                 onChange={(v) => onUpdateLoadCase(activeLc.id, 'Vx_kN', v)}
               />
             </div>
+            {inputs.shape === 'rectangular' && <ColumnSameSectionShearEditor
+              key={activeLc.id}
+              lang={lang}
+              loadCase={activeLc}
+              result={supportError ? undefined : result.caseResults.find(cr => cr.caseId === activeLc.id)?.sameSectionShear}
+              onChange={value => onUpdateLoadCase(activeLc.id, 'sameSectionShear', value)}
+            />}
           </div>
         )}
       </section>

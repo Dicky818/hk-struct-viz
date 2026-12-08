@@ -7,6 +7,7 @@ import {
   Printer,
   GitBranch,
   BookOpen,
+  BookMarked,
   Eye,
   Activity,
   Flame,
@@ -31,6 +32,10 @@ import { SlabAnalysisPanel } from './components/SlabAnalysisPanel';
 import { CopDrawer } from './components/CopDrawer';
 import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
 import { ChangelogModal } from './components/ChangelogModal';
+import { WorkedExamplesModal } from './components/WorkedExamplesModal';
+import { ActiveExampleBanner } from './components/ActiveExampleBanner';
+import { useWorkedExampleStore } from './store/useWorkedExampleStore';
+import { findWorkedExampleById } from './data/workedExamples';
 import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
 import { BeamUlsValueDerivation } from './components/BeamUlsFactors';
@@ -58,7 +63,20 @@ export function App() {
   const wallStore = useWallStore();
   const stairInputs = useStairStore(s => s.inputs);
   const stairError = useStairStore(s => s.error);
+  const workedExampleStore = useWorkedExampleStore();
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = beamStore;
+
+  // Support direct deep-link ?example=BM1..ST5 into the single-source Worked Examples Library.
+  useEffect(() => {
+    if (window.location.hash.startsWith('#state=')) return;
+    const param = new URLSearchParams(window.location.search).get('example');
+    const matched = findWorkedExampleById(param);
+    if (matched) {
+      useWorkedExampleStore.getState().loadExampleById(matched.id);
+      return;
+    }
+    useWorkedExampleStore.getState().markBaselineClean(useBeamStore.getState().activeElement);
+  }, []);
 
   // A worked-example link should open at the specified calculation even on stacked layouts.
   useEffect(() => {
@@ -89,10 +107,12 @@ export function App() {
         : activeElement === 'slab'
         ? slabStore.inputs
         : beamStore.inputs;
+    const activeEx = workedExampleStore.getActiveExample(activeElement);
     const payload = {
       app: 'HKStructViz',
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
+      ...(activeEx ? { exampleMeta: { id: activeEx.id, revision: activeEx.revision, stationHint: activeEx.stationHint } } : {}),
       ...(activeElement === 'staircase' ? stairPayload(useStairStore.getState()) : activeElement === 'wall' ? wallPayload(wallStore) : {element: activeElement, inputs: exportInputs}),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -278,6 +298,15 @@ export function App() {
             <Printer className="h-3.5 w-3.5" /> {t.btnPrint}
           </button>
 
+          <button
+            type="button"
+            data-testid="open-worked-examples"
+            onClick={() => workedExampleStore.setModalOpen(true)}
+            className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 hover:text-sky-100 transition-colors"
+          >
+            <BookMarked className="h-3.5 w-3.5" /> 算例庫 Examples
+          </button>
+
           <a
             href={MANUAL_PDF_URL}
             download={MANUAL_PDF_FILENAME}
@@ -308,6 +337,24 @@ export function App() {
         <a data-testid="audit-open" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={activeElement === 'staircase' ? '?example=stair-flight' : `?example=audit-${activeElement}`}>載入固定算例 / Open example</a>
         <a data-testid="audit-report" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={auditReportUrl(activeElement)} target="_blank" rel="noreferrer">{activeElement === 'staircase' ? '獨立手算 / Worked example ↗' : '手算及修正前後 / Worked comparison ↗'}</a>
       </aside>
+
+      <ActiveExampleBanner
+        activeElement={activeElement}
+        appVersion={LATEST_VERSION}
+        gitSha={GIT_SHA}
+        stateFingerprint={JSON.stringify(
+          activeElement === 'beam'
+            ? [beamStore.inputs, beamStore.hoverX]
+            : activeElement === 'column'
+            ? colStore.inputs
+            : activeElement === 'slab'
+            ? slabStore.inputs
+            : activeElement === 'wall'
+            ? [wallStore.inputs, wallStore.bars, wallStore.stationM]
+            : [stairInputs, useStairStore.getState().stationRatio]
+        )}
+        onOpenLibrary={() => workedExampleStore.setModalOpen(true)}
+      />
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
       {activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
@@ -1006,6 +1053,13 @@ export function App() {
         open={changelogOpen}
         onClose={() => setChangelogOpen(false)}
         gitSha={GIT_SHA}
+      />
+
+      <WorkedExamplesModal
+        open={workedExampleStore.modalOpen}
+        activeElement={activeElement}
+        onClose={() => workedExampleStore.setModalOpen(false)}
+        onExportCurrentCopy={handleExportJson}
       />
     </div>
   );

@@ -1,0 +1,212 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  ALL_WORKED_EXAMPLES,
+  WORKED_EXAMPLES_REVISION,
+  WORKED_EXAMPLES_SCHEMA_VERSION,
+  WORKED_EXAMPLES_SOLVER_VERSION,
+} from '../src/data/workedExamples';
+import { analyzeBeam } from '../src/engine/beamSolver';
+import { analyzeColumn } from '../src/engine/columnSolver';
+import { analyzeSlab } from '../src/engine/slabSolver';
+import { analyzeWall, wallStation } from '../src/engine/wallSolver';
+import { analyzeWallBars } from '../src/engine/wallDetailing';
+import { analyzeStair, stairStation } from '../src/engine/stairSolver';
+
+const r4 = (n: number | null | undefined) =>
+  typeof n === 'number' && Number.isFinite(n) ? Number(n.toFixed(4)) : null;
+
+const computed = ALL_WORKED_EXAMPLES.map((ex) => {
+  if (ex.element === 'beam') {
+    const res = analyzeBeam(ex.payload.inputs);
+    const lc1 = res.loadCaseResults[0];
+    return {
+      ...ex,
+      solverOutputs: {
+        overallStatus: res.overallStatus,
+        d_mm: r4(res.d_mm),
+        effectiveFlangeWidthMm: r4(res.effectiveFlangeWidthMm),
+        selfWeight_kNm: r4(res.selfWeight_kNm),
+        wd_kNm: r4(res.wd_kNm),
+        maxSagging_kNm: r4(res.maxSagging_kNm),
+        maxHogging_kNm: r4(res.maxHogging_kNm),
+        governingMoment_kNm: r4(res.governingMoment_kNm),
+        maxShear_kN: r4(res.maxShear_kN),
+        V_crit_kN: r4(res.shear.V_crit_kN),
+        lc1Reactions_kN: lc1?.reactions_kN.map((v) => r4(v)) ?? [],
+        lc1MaxSagging_kNm: r4(lc1?.maxSagging_kNm),
+        lc1MaxHogging_kNm: r4(lc1?.maxHogging_kNm),
+        lc1MaxShear_kN: r4(lc1?.maxShear_kN),
+        govSagCaseId: res.governingCaseSagging,
+        govHogCaseId: res.governingCaseHogging,
+        govShearCaseId: res.governingCaseShear,
+        K: r4(res.flexure.K),
+        K_prime: r4(res.flexure.K_prime),
+        alpha_z: r4(res.flexure.alpha_z),
+        flexureMode: res.flexure.mode,
+        As_req_mm2: r4(res.flexure.As_req_mm2),
+        As_prov_mm2: r4(res.flexure.As_prov_mm2),
+        As_prime_req_mm2: r4(res.flexure.As_prime_req_mm2),
+        mainBarLabel: res.flexure.mainBarLabel,
+        compBarLabel: res.flexure.compBarLabel,
+        Mu_cap_kNm: r4(res.flexure.Mu_cap_kNm),
+        v_MPa: r4(res.shear.v_MPa),
+        vc_MPa: r4(res.shear.vc_MPa),
+        v_max_MPa: r4(res.shear.v_max_MPa),
+        linkLabel: res.shear.linkLabel,
+        shearStatus: res.shear.status,
+        deflActual: r4(res.deflection.actualRatio),
+        deflAllow: r4(res.deflection.allowableRatio),
+        deflPass: res.deflection.pass,
+      },
+    };
+  }
+  if (ex.element === 'column') {
+    const res = analyzeColumn(ex.payload.inputs);
+    const g = res.governingCaseResult;
+    const lc1 = res.caseResults[0];
+    return {
+      ...ex,
+      solverOutputs: {
+        overallStatus: res.overallStatus,
+        barSummaryLabel: res.barSummaryLabel,
+        Ac_mm2: r4(res.Ag_mm2),
+        Asc_mm2: r4(res.Asc_mm2),
+        rhoPct: r4(res.rhoPct),
+        betaEffX: r4(g.betaEffX),
+        betaEffY: r4(g.betaEffY),
+        lexM: r4(g.lexM),
+        leyM: r4(g.leyM),
+        slenderRatioX: r4(g.slenderRatioX),
+        slenderRatioY: r4(g.slenderRatioY),
+        slenderLimit: g.slenderLimit,
+        isSlender: g.isSlender,
+        MaddX_kNm: r4(g.MaddX_kNm),
+        MaddY_kNm: r4(g.MaddY_kNm),
+        Kx: r4(g.Kx),
+        govCaseId: g.caseId,
+        N_kN: r4(g.N_kN),
+        Mdx_kNm: r4(g.Mdx_kNm),
+        Mdy_kNm: r4(g.Mdy_kNm),
+        dcrExactPct: r4(g.dcrExact * 100),
+        dcrSimplifiedPct: r4(g.dcrSimplified * 100),
+        lc1AxialRatio: lc1 ? r4((lc1.N_kN * 1000) / (ex.payload.inputs.fcu * res.Ag_mm2)) : null,
+        maxAxialRatio: r4(res.detailing.maxAxialRatio),
+        lcrGoverningMm: r4(res.detailing.lcrGoverningMm),
+        shearStatus: g.shear?.status ?? 'N/A',
+      },
+    };
+  }
+  if (ex.element === 'slab') {
+    const res = analyzeSlab(ex.payload.inputs);
+    const resSwOff = analyzeSlab({ ...ex.payload.inputs, includeSelfWeight: false });
+    return {
+      ...ex,
+      solverOutputs: {
+        overallStatus: res.overallStatus,
+        selfWeightKPa: r4(res.selfWeightKPa),
+        nUlsKPa: r4(res.nUlsKPa),
+        nUlsSwOffKPa: r4(resSwOff.nUlsKPa),
+        dxMm: r4(res.dxMm),
+        maxMomentKNmPerM: r4(res.maxMomentKNmPerM),
+        maxMomentSwOffKNmPerM: r4(resSwOff.maxMomentKNmPerM),
+        govStripLabel: res.governingStrip.label,
+        govAsReqMm2PerM: r4(res.governingStrip.AsReqMm2PerM),
+        govAsProvMm2PerM: r4(res.governingStrip.AsProvMm2PerM),
+        govUtilPct: r4(res.governingStrip.utilRatio * 100),
+        slabShearStressMPa: r4(res.slabShearStressMPa),
+        slabVcMPa: r4(res.slabVcMPa),
+        slabShearStatus: res.slabShearStatus,
+        punchApplicable: res.punching.applicable,
+        punchStatus: res.punching.applicable ? res.punching.status : null,
+        deflActual: r4(res.deflection.actualSpanOverD),
+        deflAllow: r4(res.deflection.allowableSpanOverD),
+        deflStatus: res.deflection.status,
+        wkMm: r4(res.cracking.wkMm),
+        crackStatus: res.cracking.status,
+      },
+    };
+  }
+  if (ex.element === 'wall') {
+    const r = analyzeWall(ex.payload.inputs);
+    const st = r.valid ? wallStation(ex.payload.inputs, ex.payload.stationM) : null;
+    const br = analyzeWallBars(ex.payload.inputs, ex.payload.bars);
+    return {
+      ...ex,
+      solverOutputs: {
+        valid: r.valid,
+        lengthThicknessRatio: r4(r.geometryCheck.lengthThicknessRatio),
+        areaM2: r4(r.areaM2),
+        weightKNm: r4(r.weightKNm),
+        wdKNm: ex.payload.inputs.includeSelfWeight ? r4(ex.payload.inputs.gammaG * r.weightKNm) : 0,
+        cutZM: ex.payload.stationM,
+        cutN_kN: st ? r4(st.nKN) : null,
+        cutV_kN: st ? r4(st.vKN) : null,
+        cutM_kNm: st ? r4(st.mKNm) : null,
+        maxAbsMomentKNm: r.momentEnvelope ? r4(r.momentEnvelope.maxAbsMomentKNm) : null,
+        barLocalStatus: br.localStatus,
+        barProvidedMm2PerM: br.providedMm2PerM !== null ? r4(br.providedMm2PerM) : null,
+        barMinimumMm2PerM: br.minimumMm2PerM !== null ? r4(br.minimumMm2PerM) : null,
+        barRhoPct: br.rhoPct !== null ? r4(br.rhoPct) : null,
+        barSpacingLimitMm: br.spacingLimitMm,
+      },
+    };
+  }
+  // staircase
+  const r = analyzeStair(ex.payload.inputs);
+  const st = stairStation(r, r.spanM * ex.payload.stationRatio);
+  const ex15 =
+    ex.id === 'ST1'
+      ? analyzeStair({ ...ex.payload.inputs, finishesKPa: 1.5 })
+      : null;
+  return {
+    ...ex,
+    solverOutputs: {
+      valid: r.valid,
+      runM: r4(r.runM),
+      riseM: r4(r.riseM),
+      slopeDeg: r4((Math.atan2(r.riseM, r.runM) * 180) / Math.PI),
+      spanM: r4(r.spanM),
+      selfWeightPlanKPa: r4(r.selfWeightKPa),
+      wULS_kNm: r4(r.wULS),
+      reactionStrip_kNm: r4(r.reactionKN),
+      reactionFullWidth_kN: r4(r.reactionKN * ex.payload.inputs.widthM),
+      maxMoment_kNmPerM: r4(r.maxMoment),
+      cutXM: r4(st.xM),
+      cutM_kNmPerM: r4(st.mKNm),
+      cutV_kNPerM: r4(st.vKN),
+      cutN_kNPerM: r4(st.nKN),
+      dMm: r4(r.dMm),
+      asReqMm2PerM: r4(r.asReqMm2),
+      asMinMm2PerM: r4(r.asMinMm2),
+      asProvMm2PerM: r4(r.asProvMm2),
+      flexureStatus: r.flexureStatus,
+      ...(ex15
+        ? {
+            exercise15Finishes: {
+              wULS_kNm: r4(ex15.wULS),
+              maxMoment_kNmPerM: r4(ex15.maxMoment),
+              spanM: r4(ex15.spanM),
+            },
+          }
+        : {}),
+    },
+  };
+});
+
+const outPath = path.resolve(process.cwd(), 'src/data/workedExamples.snapshot.json');
+fs.writeFileSync(
+  outPath,
+  JSON.stringify(
+    {
+      schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+      revision: WORKED_EXAMPLES_REVISION,
+      solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+      count: computed.length,
+      examples: computed,
+    },
+    null,
+    2
+  ) + '\n'
+);
+console.log(`Exported ${computed.length} worked examples to ${outPath}`);

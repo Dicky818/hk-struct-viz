@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.8.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.9.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -110,6 +110,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.9.0 (2026-12-08)
+> 階段 A 交付：建立五大構件 25 個單一數據源算例庫（Worked Examples Library）、修正 ST1 說明書面層基準勘誤（1.0 kPa 基準 + 1.5 kPa 單項練習），並以獨立 Python 腳本完成 84 項手算核對（誤差 < 0.5%）。
+
+- **新增 (Added)**：新增單一數據源算例庫（src/data/workedExamples.ts 與頂欄「算例庫 Examples」視窗），完整收錄 5 大構件共 25 個獨立完整輸入快照（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5），載入時不依賴瀏覽器快取或隱式預設補欄。；新增網址深度連結（?example=ST1 等）、未儲存修改保護確認（另存副本 JSON 並載入／直接覆蓋／取消）、即時欄位差異比對橫幅（ActiveExampleBanner）與一鍵「還原此例」按鈕。；新增獨立 Python 第一性原理參考驗算腳本（scripts/verify_worked_examples.py）與單一數據源快照匯出腳本（scripts/export_worked_examples.ts），對全部 25 個算例執行 84 項獨立核對（誤差 < 0.5%）。；JSON 匯出檔與 A4 列印表頭同步加入算例 ID、修訂號、軟件版本與作用位置標記。
+- **優化與更新 (Changed)**：ST1 固定基準算例維持面層 1.0 kPa（自重 7.316 kPa、w_ULS=18.042 kN/m、M_max=29.228 kN·m/m），並明確附註「只改一項」練習（面層改為 1.5 kPa 得 w_ULS=18.742 kN/m、M_max=30.362 kN·m/m）；BM1 改為純均布荷載簡支梁基準。
+- **錯誤修正 (Fixed)**：修正舊手冊 ST1 輸入面層 1.5 kPa 與求解結果 18.042 kN/m（實由 1.0 kPa 算得）不一致的算例勘誤。
+
 ### v0.8.1 (2026-12-08)
 > 將全部 6 個專案自訂 Skills 完整同步至 GitHub 倉庫 `skills/` 目錄並於 README 建立索引。 Synced all 6 project Skills into GitHub `skills/` directory with README index.
 
@@ -135,12 +142,6 @@
 - **新增 (Added)**：四個可匯入／重開的固定算例、條文及手算對照、兩版實際引擎重算工具；牆新增解析控制截面。 Four deep links, hand calculations and side-by-side engine replay.
 - **優化與更新 (Changed)**：先辨識有效鋼筋、最小箍筋及剪力分支，再計抗力；圓柱包絡與已核實截面分列；牆先找控制截面，後檢視任一高度。 Separate demand, resistance, envelope and local checks.
 - **錯誤修正 (Fixed)**：改正梁、單向實心板線抗剪及圓柱使用的 Table 6.3 強度／深度因子；守則註 3 上限 80，不是 40 N/mm²。 Corrected applicable concrete shear branches.；梁另以峰值剪力驗混凝土壓碎，選用最小間距後仍不足則拒用該箍筋組合。圓柱不再以不同位置的作用取得有利軸壓修正；反向側荷載的牆不再漏報內部控制彎矩。 No unsupported compression credit; report interior wall moment extrema.
-
-### v0.6.0 (2026-12-08) `CoP 計算變動`
-> 新增結構牆：單片固定底牆的面內內力與每米牆帶豎筋。 New isolated-wall actions and local vertical-bar detailing.
-
-- **新增 (Added)**：牆的 3D 幾何、同步 BMD／SFD／AFD、帶符號全截面 N/V/M、荷載及自重手算、雙面豎筋面積與間距檢查。 Single-wall worked example, diagrams and equal-face detailing.；房委會網站所載 2013 年 9 月 RC Manual 第 7 章及例 7.1 定位；手冊、CoP 與平衡推導分列。 Official-source links and evidence hierarchy.
-- **優化與更新 (Changed)**：Wall 由規劃中改為可操作，支援 A4 列印、JSON 及分享連結；無新增梁、柱或板的抗力模型。 Wall workspace is now available; existing element solvers are unchanged.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

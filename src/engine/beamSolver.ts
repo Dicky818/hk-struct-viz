@@ -19,6 +19,7 @@ import type {
 import { buildBeamFlangeTrace } from './beamFlangeTrace';
 import { createBeamDepthTrace, resolveBeamDepthGeometry } from './beamDepthTrace';
 import { beamUlsDsmStep, buildBeamUlsWorkingGroups, populateBeamUlsExtrema, unifyBeamUlsStations } from './beamLoadTrace';
+import { createBeamConcreteShearTrace, resolveBeamConcreteShear } from './beamShearTrace';
 
 const COP_CONCRETE_2013 = {
   codeId: 'BD_CoP_SUC_2013_2020Ed',
@@ -73,7 +74,8 @@ function makeRef(
     clause,
     equationNo,
     tableOrFigure,
-    pdfPage,
+    // Existing call-site locators are PRINTED pages; official PDF has 14 front pages.
+    pdfPage: pdfPage + 14,
     applicabilityGuard,
   };
 }
@@ -907,6 +909,13 @@ export function designBeamFlexureHK2013(params: {
  * Pure shear design strictly per HK BD CoP Concrete 2013
  * Cl. 6.1.2.5, Equation 6.19, Table 6.2 & Table 6.3 (pp. 48-49).
  */
+export type BeamShearDesignOutput = ShearDesignOutput & {
+  linkProvisionOk: boolean;
+  requiredLinkRatio: number;
+  providedLinkRatio: number;
+  peakShearStress_MPa: number;
+};
+
 export function designBeamShearHK2013(params: {
   V_kN: number;
   V_max_kN?: number;
@@ -917,7 +926,7 @@ export function designBeamShearHK2013(params: {
   fyv?: number;
   linkPrefix?: 'R' | 'T';
   linkDia?: number;
-}): ShearDesignOutput {
+}): BeamShearDesignOutput {
   const {
     V_kN,
     bv,
@@ -931,16 +940,11 @@ export function designBeamShearHK2013(params: {
   const V_max_kN = params.V_max_kN ?? V_kN;
 
   const v_MPa = (Math.abs(V_kN) * 1e3) / (bv * d);
+  const peakShearStress_MPa = Math.max(Math.abs(V_max_kN), Math.abs(V_kN)) * 1e3 / (bv * d);
   const v_max_MPa = Math.min(0.8 * Math.sqrt(fcu), 7.0);
 
-  const rho = Math.min(Math.max((100 * As_prov) / (bv * d), 0.15), 3.0);
-  const sizeFactor = Math.max(Math.pow(400 / d, 0.25), 1.0);
-  const fcuForVc = Math.min(fcu, 40);
-  const vc_MPa =
-    (0.79 / 1.25) *
-    Math.pow(rho, 1 / 3) *
-    sizeFactor *
-    Math.pow(fcuForVc / 25, 1 / 3);
+  // Resolve Table 6.3 applicability/guards before vc, then classify links.
+  const { vc_MPa } = resolveBeamConcreteShear({ bv, d, As_prov, fcu });
 
   const vr_MPa =
     fcu <= 40 ? 0.4 : 0.4 * Math.pow(Math.min(fcu, 80) / 40, 2 / 3);
@@ -948,10 +952,11 @@ export function designBeamShearHK2013(params: {
   let status: ShearDesignOutput['status'];
   let Asv_over_sv: number | null;
 
-  if (v_MPa > v_max_MPa) {
+  // Cl.6.1.2.5(a): ceiling applies at ANY cross-section, not just reduced V at d.
+  if (peakShearStress_MPa > v_max_MPa) {
     status = 'FAIL_WEB_CRUSHING';
     Asv_over_sv = null;
-  } else if (v_MPa <= 0.5 * vc_MPa) {
+  } else if (v_MPa < 0.5 * vc_MPa) {
     status = 'NOMINAL_OR_NONE';
     Asv_over_sv = 0;
   } else if (v_MPa < vc_MPa + vr_MPa) {
@@ -969,11 +974,15 @@ export function designBeamShearHK2013(params: {
   const maxSpacingCode = Math.min(0.75 * d, 300);
   const rawSpacing = governingRatio > 0 ? Asv_2legs / governingRatio : maxSpacingCode;
   const sv_mm = Math.max(75, Math.floor(Math.min(rawSpacing, maxSpacingCode) / 25) * 25);
+  const providedLinkRatio = Asv_2legs / sv_mm;
+  const linkProvisionOk = status !== 'FAIL_WEB_CRUSHING' &&
+    Number.isFinite(providedLinkRatio) && providedLinkRatio + 1e-12 >= governingRatio &&
+    sv_mm <= maxSpacingCode;
 
   const linkLabel =
     status === 'FAIL_WEB_CRUSHING'
-      ? 'FAIL (v > vmax)'
-      : `${linkPrefix}${linkDia}-${sv_mm} (2L)`;
+      ? 'FAIL (peak v > vmax)'
+      : !linkProvisionOk ? 'FAIL (no feasible link pitch / 箍筋不足)' : `${linkPrefix}${linkDia}-${sv_mm} (2L)`;
 
   return {
     V_max_kN: Math.abs(V_max_kN),
@@ -986,6 +995,10 @@ export function designBeamShearHK2013(params: {
     sv_mm,
     linkLabel,
     status,
+    linkProvisionOk,
+    requiredLinkRatio: governingRatio,
+    providedLinkRatio,
+    peakShearStress_MPa,
   };
 }
 
@@ -1843,11 +1856,15 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   }
   if (shear.status === 'FAIL_WEB_CRUSHING') {
     warnings.push(
-      `設計剪應力 v = ${shear.v_MPa.toFixed(2)} MPa 超出香港屋宇署上限 min(0.8√fcu, 7.0) = ${shear.v_max_MPa.toFixed(2)} MPa（Cl. 6.1.2.5(a) Eq. 6.19）。`
+      `峰值剪應力 v_peak = ${shear.peakShearStress_MPa.toFixed(2)} MPa 超出香港屋宇署上限 min(0.8√fcu, 7.0) = ${shear.v_max_MPa.toFixed(2)} MPa（Cl. 6.1.2.5(a) Eq. 6.19）；不能以距支座d的減低剪力規避上限。`
     );
     warningsEn.push(
-      `Design shear stress v = ${shear.v_MPa.toFixed(2)} MPa exceeds HK BD ceiling min(0.8√fcu, 7.0) = ${shear.v_max_MPa.toFixed(2)} MPa (Cl. 6.1.2.5(a) Eq. 6.19).`
+      `Peak shear stress = ${shear.peakShearStress_MPa.toFixed(2)} MPa exceeds HK BD ceiling ${shear.v_max_MPa.toFixed(2)} MPa (Cl.6.1.2.5(a), Eq.6.19); reduced critical shear cannot bypass this limit.`
     );
+  }
+  if (!shear.linkProvisionOk && shear.status !== 'FAIL_WEB_CRUSHING') {
+    warnings.push(`所選箍筋無可行間距：75mm軟件下限下實配 Asv/s=${shear.providedLinkRatio.toFixed(4)} < 所需${shear.requiredLinkRatio.toFixed(4)} mm²/mm，或超出0.75d；須增大箍筋／箍腳或修正截面。不得採用此箍筋方案。`);
+    warningsEn.push(`No feasible selected link pitch: provision ${shear.providedLinkRatio.toFixed(4)} versus required ${shear.requiredLinkRatio.toFixed(4)} mm²/mm, or pitch exceeds 0.75d. Increase link size/legs or revise section; do not use this cage.`);
   }
   if (!deflection.pass) {
     warnings.push(
@@ -1871,6 +1888,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     !flexure.asProvOk ||
     !flexure.asPrimeProvOk ||
     shear.status === 'FAIL_WEB_CRUSHING' ||
+    !shear.linkProvisionOk ||
     !deflection.pass ||
     !axialIgnoredOk
       ? 'FAIL'
@@ -1945,7 +1963,6 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   const weightSubstitutionLatex = `\\begin{gathered}b_w=${displayNumber(bwM)}\\text{ m},\\ h=${displayNumber(hM)}\\text{ m}\\\\h_f=${displayNumber(hfM)}\\text{ m},\\ b_{sw}=${displayNumber(bswM)}\\text{ m}\\\\b_{eff}=${displayNumber(effectiveFlangeWidthMm / 1000)}\\text{ m}\\\\${weightGeometryLatex}\\\\G_{k,self,calc}=24.5\\times ${areaDisplay}\\\\=${displayNumber(calculatedWeight)}\\text{ kN/m}\\\\I_{sw}=${includeSelfWeight ? 1 : 0}\\quad\\text{${includeSelfWeight ? 'INCLUDED' : 'EXCLUDED'}}\\\\G_{k,self}=${includeSelfWeight ? 1 : 0}\\times(24.5\\times ${areaDisplay})\\\\=${displayNumber(selfWeight_kNm)}\\text{ kN/m}\\end{gathered}`;
 
   const steps: TraceableStep[] = [
-    depthTrace,
     {
       stepId: 'beam.load.uls',
       category: 'LOAD',
@@ -1975,6 +1992,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
         'DIL Cl. 2.2.1.1 uses known/design dimensions and density. Weight area is geometry, not Eq. 5.1; b_eff fallback is unconfirmed. Pattern loading: Concrete Cl. 5.2.5.'
       ),
     },
+    depthTrace,
     ...(sectionType !== 'rectangular'
       ? [
           {
@@ -2113,16 +2131,16 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     {
       stepId: 'beam.shear.stress',
       category: 'SHEAR',
-      title: '臨界截面剪應力與上限 Critical Shear Stress (v vs vmax)',
-      titleEn: 'Critical Section Shear Stress vs HK Ceiling (v vs vmax)',
-      symbol: 'v',
-      value: `${shear.v_MPa.toFixed(3)} / ${shear.v_max_MPa.toFixed(2)}`,
+      title: '峰值剪應力上限與臨界剪應力 Peak Ceiling & Critical Shear',
+      titleEn: 'Peak Shear Ceiling & Critical Section Shear',
+      symbol: 'v_peak / v_max',
+      value: `${shear.peakShearStress_MPa.toFixed(3)} / ${shear.v_max_MPa.toFixed(2)}`,
       unit: 'N/mm²',
-      formulaLatex: 'v = \\frac{V_d}{b_v d} \\le \\min\\left(0.8\\sqrt{f_{cu}},\\, 7.0\\text{ N/mm}^2\\right)',
-      substitutionLatex: `v = \\frac{${shear.V_crit_kN.toFixed(2)}\\times 10^3}{${bw}\\times ${d_mm.toFixed(2)}} = ${shear.v_MPa.toFixed(3)}\\text{ N/mm}^2 ${shear.v_MPa <= shear.v_max_MPa ? '\\le' : '>'} ${shear.v_max_MPa.toFixed(2)}\\text{ N/mm}^2`,
+      formulaLatex: 'v_{peak} = \\frac{V_{max}}{b_v d} \\le \\min\\left(0.8\\sqrt{f_{cu}},\\, 7.0\\text{ N/mm}^2\\right)',
+      substitutionLatex: `v_{peak}=\\frac{${displayNumber(shear.V_max_kN)}\\times10^3}{${bw}(${displayNumber(d_mm)})}=${displayNumber(shear.peakShearStress_MPa)} ${shear.peakShearStress_MPa <= shear.v_max_MPa ? '\\le' : '>'} ${displayNumber(shear.v_max_MPa)}\\mathrm{N/mm^2}\\\\v_{crit}=\\frac{${displayNumber(shear.V_crit_kN)}\\times10^3}{${bw}(${displayNumber(d_mm)})}=${displayNumber(shear.v_MPa)}\\mathrm{N/mm^2}`,
       status: shear.status === 'FAIL_WEB_CRUSHING' ? 'FAIL' : 'PASS',
-      note: `包絡主控工況：${governingCaseShear}｜取支座面起算距離 d = ${d_mm.toFixed(1)} mm 處（Vmax = ${shear.V_max_kN.toFixed(1)} kN → Vd = ${shear.V_crit_kN.toFixed(1)} kN）；翼緣梁抗剪寬度取肋寬 bv = bw = ${bw} mm。`,
-      noteEn: `Governing case: ${governingCaseShear} | Critical d = ${d_mm.toFixed(1)} mm (Vmax = ${shear.V_max_kN.toFixed(1)} kN -> Vd = ${shear.V_crit_kN.toFixed(1)} kN); bv = bw = ${bw} mm.`,
+      note: `峰值包絡主控工況：${governingCaseShear}；上限以Vmax檢核。箍筋需求取距支座座標≥d的網格剪力（Vmax=${shear.V_max_kN.toFixed(1)} → Vcrit=${shear.V_crit_kN.toFixed(1)} kN）；此座標不是已輸入的實際支座面，未處理有限支座寬或離網格d位置，臨界工況亦未單獨識別。bv=bw=${bw} mm。`,
+      noteEn: `Peak governing case: ${governingCaseShear}; ceiling uses Vmax. Links use sampled shear at distance ≥d from support coordinates (Vmax=${shear.V_max_kN.toFixed(1)} -> Vcrit=${shear.V_crit_kN.toFixed(1)} kN). Coordinates are not verified support faces; finite support width, off-grid d locations and separate critical-case identity are not resolved. bv=bw=${bw} mm.`,
       copSource: makeRef(
         'Section 6: Ultimate Limit States',
         'Clause 6.1.2.5(a)',
@@ -2132,6 +2150,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
         '香港混凝土守則 2013 上限為 7.0 N/mm²（區別於 BS 8110 之 5.0 N/mm²），翼緣梁 bv 取肋寬 bw。'
       ),
     },
+    createBeamConcreteShearTrace({ bv: bw, d: d_mm, As_prov: flexure.As_prov_mm2, fcu }),
     {
       stepId: 'beam.shear.links',
       category: 'SHEAR',
@@ -2145,16 +2164,36 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
           ? '\\frac{A_{sv}}{s_v} \\ge \\frac{b_v (v - v_c)}{0.87 f_{yv}}, \\quad s_v \\le 0.75d'
           : '\\frac{A_{sv}}{s_v} \\ge \\frac{v_r b_v}{0.87 f_{yv}}, \\quad v_r = 0.4\\left(\\frac{\\min(f_{cu},80)}{40}\\right)^{2/3}',
       substitutionLatex: `f_{yv} = ${fyv}\\text{ MPa},\\; v_c = ${shear.vc_MPa.toFixed(3)},\\; v_r = ${shear.vr_MPa.toFixed(3)}\\text{ MPa} \\Rightarrow \\frac{A_{sv}}{s_v} = ${(shear.Asv_over_sv ?? 0).toFixed(3)} \\Rightarrow ${shear.linkLabel}`,
-      status: shear.status === 'FAIL_WEB_CRUSHING' ? 'FAIL' : 'PASS',
-      note: `狀態：${shear.status}；採用實配 As,prov = ${flexure.As_prov_mm2.toFixed(1)} mm² 計算 vc；延性箍筋兼顧 2023 年 6 月修訂 Cl. 9.9.1.3(b) Fig. 9.6a。`,
-      noteEn: `Status: ${shear.status}; vc computed with As,prov = ${flexure.As_prov_mm2.toFixed(1)} mm².`,
+      sourcePages: [48, 49],
+      workingGroups: [{
+        id: 'beam.shear.links.decision', title: '① 實際抗剪判別 Actual shear classification',
+        lines: [
+          `v=${displayNumber(shear.v_MPa)},\\quad 0.5v_c=${displayNumber(0.5 * shear.vc_MPa)}`,
+          `v_c+v_r=${displayNumber(shear.vc_MPa)}+${displayNumber(shear.vr_MPa)}=${displayNumber(shear.vc_MPa + shear.vr_MPa)}\\;\\mathrm{N/mm^2}`,
+          `v_{max}=${displayNumber(shear.v_max_MPa)}\\;\\mathrm{N/mm^2},\\quad\\text{${shear.status.replaceAll('_', ' ')}}`,
+          `r_{min}=v_rb_v/(0.87f_{yv})=${displayNumber(shear.vr_MPa)}(${bw})/(0.87(${fyv}))=${displayNumber(shear.vr_MPa * bw / (0.87 * fyv))}\\;\\mathrm{mm^2/mm}`,
+          `r_{design}=${shear.Asv_over_sv === null ? '\\text{INVALID}' : displayNumber(shear.Asv_over_sv)}\\;\\mathrm{mm^2/mm}`,
+        ],
+      }, {
+        id: 'beam.shear.links.spacing', title: '② 箍筋面積與間距 Link area & spacing',
+        note: '0.75d is the code spanwise limit. 300 mm cap, 25 mm rounding and 75 mm floor are software conventions, not CoP equations; floor may be inadequate for very high demand. Transverse leg spacing/ductility/anchorage not checked. 300mm上限、25mm取整及75mm下限屬軟件慣例，高需求時下限未必足夠；未核實橫向箍腳、延性及錨固。',
+        lines: [
+          `A_{sv}=2\\pi(${linkDia})^2/4=${displayNumber(2 * barAreaMm2(linkDia))}\\;\\mathrm{mm^2}`,
+          `s_{code}=0.75(${displayNumber(d_mm)})=${displayNumber(0.75 * d_mm)}\\;\\mathrm{mm}`,
+          `s_{provided}=${shear.sv_mm}\\;\\mathrm{mm},\\quad r_{provided}=${displayNumber(2 * barAreaMm2(linkDia) / shear.sv_mm)}\\;\\mathrm{mm^2/mm}`,
+          `r_{required}=${displayNumber(shear.requiredLinkRatio)}\\;\\mathrm{mm^2/mm},\\quad\\text{${shear.linkProvisionOk ? 'PROVISION OK' : 'FAIL: NO FEASIBLE PITCH'}}`,
+        ],
+      }],
+      status: !shear.linkProvisionOk ? 'FAIL' : 'PASS',
+      note: `狀態：${shear.status}；vc 守衛及代入見前一步。實配 As,prov = ${flexure.As_prov_mm2.toFixed(1)} mm² 須滿足延伸及錨固。2023 年 6 月修訂 Cl. 9.9.1.3(b) Fig. 9.6a 延性箍筋細節未由此間距計算核實。`,
+      noteEn: `Status: ${shear.status}; vc guards are shown in the preceding step. As,prov = ${flexure.As_prov_mm2.toFixed(1)} mm² requires continuity/anchorage. Jun 2023 Cl.9.9.1.3(b) Fig.9.6a ductility detailing is not verified by this spacing calculation.`,
       copSource: makeRef(
         'Section 3 & Section 6',
         'Cl. 3.2.3 & Cl. 6.1.2.5(b)-(d)',
         48,
         undefined,
         'Table 3.3, Table 6.2 & Table 6.3',
-        'Table 6.3 計算 vc 時 fcu 上限為 40 N/mm²；Table 6.2 Note 2 計算 vr 時 fcu > 40 須放大（上限 80）。'
+        'Table 6.3 Note 3 計算 vc 強度乘數時 fcu 上限為 80 N/mm²（印刷p.49/PDF p.63）；Table 6.2 Note 2 計算 vr 時 fcu > 40 須放大（上限80）。'
       ),
     },
     {

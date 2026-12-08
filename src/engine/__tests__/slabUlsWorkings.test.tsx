@@ -89,7 +89,7 @@ describe('Slab ULS refinement: live area loads and analytical 1.0 m strip', () =
     expect(step.value).toBe(result.nUlsKPa);
     expect(step.unit).toBe('kN/m² (kPa)');
     expect(step.copSource.clause).toBe('Cl. 2.3.2.1');
-    expect(step.copSource.pdfPage).toBe(11); // app convention: printed page, link adds 14
+    expect(step.copSource.pdfPage).toBe(25); // Official PDF page; sourcePages separately retains printed p.11.
     expect(step.sourcePages).toEqual([11]);
     expect(step.copSource.tableOrFigure).toContain('Table 2.1');
     expect(step.note).toContain('DIL 2011');
@@ -103,7 +103,7 @@ describe('Slab ULS refinement: live area loads and analytical 1.0 m strip', () =
     expect(step.titleEn).not.toContain('Table 6.4');
     expect(step.copSource.tableOrFigure).toBeUndefined();
     expect(step.copSource.clause).toContain('6.1.3.2(a)');
-    expect(step.copSource.pdfPage).toBe(52);
+    expect(step.copSource.pdfPage).toBe(66); // Printed p.52, verified official PDF p.66.
     expect(step.status).toBe('INFO');
     expect(step.substitutionLatex).toContain(oneWaySupport === 'cantilever' ? '-104.704' : '26.176');
     expect(step.substitutionLatex).toContain(oneWaySupport === 'cantilever' ? '52.352' : '26.176');

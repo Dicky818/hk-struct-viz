@@ -102,9 +102,11 @@ export function stressBlockStressMPa(fcu: number): number {
   return (0.67 * fcu) / 1.5;
 }
 
-/**
- * HK BD CoP Concrete 2013 Cl. 6.1.2.5(c), Table 6.3 (p. 50):
- * Design concrete shear stress vc (N/mm2) with fcu capped at 40 MPa, 100As/(bvd) <= 3.0, 400/d >= 1.0 (or >=0.67 if links provided).
+/** @deprecated Retained only for unaudited slab branches (two-way, flat/punching and waffle).
+ * This legacy approximation caps fcu at 40 and uses the old depth-floor selection.
+ * It does NOT reproduce BD Concrete 2013 (2020 Ed.) Table 6.3 Notes 2–3,
+ * printed p.49 / PDF p.63. Do not use for any newly verified design check.
+ * Preserve legacy outputs here until each branch verifies its own effective steel/section.
  */
 export function calcTable63Vc(
   fcu: number,

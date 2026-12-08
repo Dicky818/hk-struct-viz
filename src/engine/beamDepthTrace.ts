@@ -45,7 +45,7 @@ export function createBeamDepthTrace(g: ReturnType<typeof resolveBeamDepthGeomet
       amendmentStatus: 'Incl. Amendments Feb 2022, Jun 2023 & Apr 2024',
       section: 'Section 1: General / Section 4: Durability',
       clause: 'Cl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover)',
-      pdfPage: 4,
+      pdfPage: 18,
       applicabilityGuard: 'Derived single-layer geometry only; d and d\u2032 measured from compression face. No numbered cover-to-depth equation; numerical floor is software-only.',
     },
   };

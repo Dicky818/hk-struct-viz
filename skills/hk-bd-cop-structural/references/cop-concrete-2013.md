@@ -59,9 +59,9 @@ Use official Hong Kong Buildings Department publications as the primary source. 
 - **Shear Design (Cl. 6.1.2.5, Eq. 6.19, Table 6.2 & Table 6.3, pp. 48–49)**:
   - Eq. 6.19: `v = V / (b_v d) <= min(0.8 * sqrt(f_cu), 7.0 N/mm²)`
   - Table 6.3 formula for `v_c`: `v_c = (0.79 / 1.25) * (100 A_s / (b_v d))^(1/3) * (400 / d)^(1/4) * (f_cu / 25)^(1/3)` where:
-    - `0.15 <= 100 A_s / (b_v d) <= 3.0`
-    - `(400 / d)^(1/4) >= 1.0` for members with shear links (or `>= 0.67` without links; check `d` in mm)
-    - `f_cu` capped at `40 N/mm²` in `(f_cu / 25)^(1/3)`
+    - Note 1: `gamma_m = 1.25`. Note 2 limits `100 A_s / (b_v d)` to at most 3.0. The first tabulated row is labelled `≤ 0.15`; distinguish using this row from evaluating the expression. Use longitudinal tension steel continuing at least `d` beyond the section, subject to the support anchorage provisions of Cl. 6.1.2.5(c).
+    - Note 2: `(400 / d)^(1/4)` (d in mm) is at least 0.67 without shear reinforcement; use a floor of 1.0 only with minimum links in accordance with Table 6.2 Note 2. Verify the provision before crediting it.
+    - Note 3: above 25 N/mm² the table values may be multiplied by `(min(f_cu,80) / 25)^(1/3)`. Otherwise use the base table (no high-strength increase). The cap is **80**, not 40 N/mm². [BD original, printed p.49 / PDF p.63](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=63).
   - Table 6.2 shear links (`v_r = 0.4` for `f_cu <= 40`; `v_r = 0.4 * (min(f_cu, 80) / 40)^(2/3)` for `f_cu > 40`):
     - `v < 0.5 v_c`: nominal links may be omitted in minor members (provide min links in structural beams)
     - `0.5 v_c <= v < v_c + v_r`: minimum links `A_sv / s_v >= v_r b_v / (0.87 f_yv)`

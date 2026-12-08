@@ -9,7 +9,7 @@ import type {
   Language,
   ViewMode3D,
 } from '../types/structural';
-import { tdlIntensityAt } from '../engine/beamSolver';
+import { tdlIntensityAt, type BeamShearDesignOutput } from '../engine/beamSolver';
 import { sampleBeamStations } from '../engine/beamStationSampling';
 import { UI_STRINGS } from '../i18n/translations';
 
@@ -323,7 +323,8 @@ function RebarCage({
   const bottomColor = isHoggingOnly ? '#3B82F6' : '#EF4444';
   const topColor = hasHogging ? '#EF4444' : '#3B82F6';
 
-  if (viewMode === 'heatmap') return null;
+  // Never draw a plausible cage from a rejected 75 mm software-floor pitch.
+  if (viewMode === 'heatmap' || (result.shear as BeamShearDesignOutput).linkProvisionOk === false) return null;
 
   return (
     <group>
@@ -713,6 +714,9 @@ export function BeamViewport3D({
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> {t.legendShearLink} (
               {result.shear.linkLabel})
             </span>
+            {(result.shear as BeamShearDesignOutput).linkProvisionOk === false && (
+              <span className="text-red-300">配筋籠已隱藏：箍筋方案不成立 / Cage hidden: rejected shear-link design</span>
+            )}
             {result.sectionType !== 'rectangular' && (
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> 有效翼緣筋 Effective-Flange Bars

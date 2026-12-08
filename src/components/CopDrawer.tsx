@@ -1,3 +1,4 @@
+import { copPageLabel } from '../data/copPageLabel';
 import type { ReactNode } from 'react';
 import {
   BookOpen,
@@ -87,7 +88,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
             step.copSource.clause,
             step.copSource.equationNo,
             step.copSource.tableOrFigure ? step.copSource.tableOrFigure.split(' (')[0] : null,
-            `p.${step.copSource.pdfPage}`,
+            copPageLabel(step),
           ]
             .filter(Boolean)
             .join(' · ');
@@ -224,7 +225,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
                       {step.copSource.section} → <strong>{step.copSource.clause}</strong>
                       {step.copSource.equationNo ? ` → ${step.copSource.equationNo}` : ''}
                       {step.copSource.tableOrFigure ? ` → ${step.copSource.tableOrFigure}` : ''}
-                      {t.copPageFormat(step.copSource.pdfPage)}
+                      {copPageLabel(step)}
                     </div>
                     {step.stepId === 'beam.geometry.depth' ? <BeamDepthSources /> : <ConcretePageLinks pages={step.sourcePages} />}
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}

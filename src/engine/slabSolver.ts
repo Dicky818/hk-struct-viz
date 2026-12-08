@@ -20,6 +20,7 @@ import {
   TABLE_6_6_AND_6_7,
 } from './slabTables';
 import type { TraceableStep } from '../types/structural';
+import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';
 import type {
   FlatSlabStripSummary,
   PunchingCheckResult,
@@ -723,8 +724,13 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
 
   const warnings: string[] = [];
   const warningsEn: string[] = [];
-  warnings.push('抗剪獨立覆核：此構件仍使用舊 Table 6.3 強度上限與深度因子。採用抗剪結果前，請依印刷 p.49 註 2–3 重算 vc。');
-  warningsEn.push('Independent shear review required: this member uses legacy Table 6.3 strength and depth factors. Recalculate vc against printed p.49, Notes 2–3 before relying on a shear result.');
+  if (inputs.slabType !== 'one-way') {
+    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');
+    warningsEn.push('Independent shear review required: two-way directional/support reinforcement pairing, flat-slab punching and waffle shear remain unaudited and use the legacy Table 6.3 helper. A PASS is not a verified shear design.');
+  } else {
+    warnings.push('本輪僅覆核固定單向實心板荷載→抗彎→線剪力鏈；最大彎矩／集中荷載區較嚴間距（Cl. 9.3.1.1(b)(iii)–(iv)）、端支承頂筋詳圖及既有 SLS／參考撓度模型未完成本輪獨立驗證。線剪力 PASS 不代表整板規範驗證完成。');
+    warningsEn.push('This audit covers the fixed one-way solid-slab load→flexure→linear-shear chain only. Stricter maximum-moment/concentrated-load spacing (Cl. 9.3.1.1(b)(iii)–(iv)), end-support top detailing and existing SLS/reference-deflection models remain outside this independent audit. A linear-shear PASS is not whole-slab verification.');
+  }
   const strips: SlabStripDesign[] = [];
 
   let maxMomentKNmPerM = 0;
@@ -1434,10 +1440,45 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   // SOLID SLAB LINEAR SHEAR CHECK (Cl. 6.1.3.5 Eq. 6.35 & Table 6.8)
   // ------------------------------------------------------------
   const slabVmaxMPa = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);
-  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;
-  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);
-  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);
+  // At the governing one-way support use tension steel AND depth from that section:
+  // cantilever / continuous: top steel; simply supported: anchored bottom steel.
+  // Do not use flexural utilization governor or As required to manufacture capacity.
+  const shearStrip = inputs.slabType === 'one-way'
+    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!
+    : strips[0];
+  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;
+  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;
+  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);
+  let solidSlabShear: SlabAnalysisResult['solidSlabShear'];
+  if (inputs.slabType === 'one-way') {
+    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });
+    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });
+    const vrMPa = calcHkVr(inputs.fcu);
+    const classified = classifySolidSlabShear({ v: slabShearStressMPa, vcNoLinks: noLinks.vcMPa, vcWithLinks: withLinks.vcMPa, vr: vrMPa, vmax: slabVmaxMPa, hMm: inputs.thicknessMm, anchorageConfirmed: inputs.slabShearAnchorageConfirmed === true });
+    solidSlabShear = {
+      ...noLinks, stripId: shearStrip.id, dMm: shearD, AsEffectiveMm2PerM: AsShearRefPerM,
+      anchorageConfirmed: inputs.slabShearAnchorageConfirmed === true,
+      vcWithMinimumLinksMPa: withLinks.vcMPa, vrMPa,
+      // A design aid only; no links have been provided or verified by this input model.
+      linkDesignAsvPerS: slabShearStressMPa >= noLinks.vcMPa ? 1000 * Math.max(vrMPa, slabShearStressMPa - withLinks.vcMPa) / (0.87 * fyv) : 0,
+      regime: classified.regime, boundaryReview: classified.boundaryReview,
+    };
+    if (classified.boundaryReview) {
+      warnings.push('Table 6.8 等號邊界覆核：v=vc 不給無剪力筋 PASS；v=vc,links+vr 採較嚴設計箍筋分支。所有比較採未取整數值。');
+      warningsEn.push('Table 6.8 strict-boundary review: v=vc does not earn no-links PASS; v=vc,links+vr uses the conservative designed-links branch. Unrounded comparisons only.');
+    }
+    if (!solidSlabShear.anchorageConfirmed) {
+      warnings.push('單向板 vc 為條件值：必須確認實配受拉筋越過檢核截面至少 d，或於支承符合截斷及錨固要求（Cl. 6.1.2.5(c)、Sections 8–9）。未確認時不作抗剪 PASS。');
+      warningsEn.push('One-way vc is conditional: confirm provided tension steel continues >= d beyond the section, or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c), Sections 8–9). No verified shear PASS without confirmation.');
+    }
+    if (slabShearStressMPa > noLinks.vcMPa && inputs.thicknessMm >= 200 && slabShearStressMPa <= slabVmaxMPa) {
+      warnings.push('無剪力筋實心板 v > vc：須設計及核實 Table 6.8 剪力筋；有最小箍筋的 vc 只作假設設計參考，不計作現有承載力。');
+      warningsEn.push('Unlinked solid slab v > vc: design and verify Table 6.8 links. Linked vc is hypothetical only, not credited to the existing slab.');
+    }
+  }
+  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);
   const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' =
+    solidSlabShear ? classifySolidSlabShear({ v: slabShearStressMPa, vcNoLinks: solidSlabShear.vcMPa, vcWithLinks: solidSlabShear.vcWithMinimumLinksMPa, vr: solidSlabShear.vrMPa, vmax: slabVmaxMPa, hMm: inputs.thicknessMm, anchorageConfirmed: solidSlabShear.anchorageConfirmed }).status :
     slabShearStressMPa > slabVmaxMPa || (slabShearStressMPa > slabVcMPa && inputs.thicknessMm < 200)
       ? 'FAIL'
       : slabShearStressMPa > slabVcMPa
@@ -1748,7 +1789,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       copSource: makeCopRef(
         'Section 2 — Design Load Combinations',
         'Cl. 2.3.2.1',
-        11,
+        25,
         undefined,
         'Table 2.1 (printed p.11; PDF p.25)',
         'Combination 1, adverse dead and imposed gravity UDL only; not all ULS combinations or a signed/beneficial-load envelope.'
@@ -1824,7 +1865,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           : inputs.slabType === 'waffle'
           ? 'Cl. 6.1.4.2–6.1.4.3'
           : classicalOneWay ? 'Cl. 6.1.3.2(a) — elastic analysis basis only' : 'Cl. 6.1.3.2(d)',
-        inputs.slabType === 'two-way' ? 54 : inputs.slabType === 'flat-slab' ? 67 : inputs.slabType === 'waffle' ? 61 : classicalOneWay ? 52 : 53,
+        inputs.slabType === 'two-way' ? 54 : inputs.slabType === 'flat-slab' ? 67 : inputs.slabType === 'waffle' ? 61 : classicalOneWay ? 66 : 67,
         inputs.slabType === 'two-way' ? 'Eq. 6.24 – 6.34' : inputs.slabType === 'flat-slab' ? 'Eq. 6.37 – 6.39' : undefined,
         inputs.slabType === 'two-way'
           ? 'Table 6.5, Table 6.6 & Table 6.7'
@@ -1843,6 +1884,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       symbol: 'A_{s,\\text{req}} / A_{s,\\text{prov}}',
       value: `${Math.max(governingStrip.AsReqMm2PerM, governingStrip.AsMinMm2PerM).toFixed(0)} / ${governingStrip.AsProvMm2PerM.toFixed(0)}`,
       unit: 'mm²/m',
+      sourcePages: solidSlabShear ? [47, 58, 136, 139] : undefined,
       formulaLatex: String.raw`A_{s,\text{req}} = \frac{M}{0.87 f_y z},\quad A_{s,\min} = ${rhoBasePct}\%\cdot \alpha_{\min} b h,\quad \alpha_{\min} = \max\!\left(\frac{40 f_{cu}^{2/3}}{f_y}, 1.0\right)`,
       substitutionLatex: String.raw`\alpha_{\min} = ${alphaMin.toFixed(3)} \Rightarrow \rho_{\min} = ${rhoMinPct.toFixed(3)}\%,\; A_{s,\text{req}} = ${governingStrip.AsReqMm2PerM.toFixed(0)},\; A_{s,\text{prov}} (${governingStrip.barLabel}) = ${governingStrip.AsProvMm2PerM.toFixed(0)}\text{ mm}^2/\text{m}`,
       status: governingStrip.status,
@@ -1851,14 +1893,38 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       copSource: makeCopRef(
         'Section 6 & 9 — Flexure & Min Steel',
         'Cl. 6.1.3.4 & Cl. 9.3.1.1(a)',
-        138,
+        inputs.slabType === 'one-way' ? 153 : 138,
         undefined,
-        'Table 9.1 Note 2 (alpha_min)'
+        inputs.slabType === 'one-way' ? 'Cl.9.3.1.1(a) (printed p.139 / PDF p.153); Table 9.1 Note 2 (printed p.136 / PDF p.150)' : 'Table 9.1 Note 2 (alpha_min)'
       ),
     },
   ];
 
   // Waffle geometry & Eq. 6.36 rib shear step
+  if (solidSlabShear) {
+    steps.splice(1, 0, {
+      stepId: 'slab.geometry.depth', category: 'FLEXURE',
+      title: '單向板截面與有效深度（先幾何後抗彎）', titleEn: 'One-Way Section & Effective Depth',
+      symbol: 'd', value: shearD, unit: 'mm', formulaKind: 'geometry-load', sourcePages: [58],
+      formulaLatex: String.raw`d=h-c-\phi/2`,
+      substitutionLatex: String.raw`d=${inputs.thicknessMm}-${inputs.coverMm}-${(inputs.oneWaySupport === 'simply-supported' ? inputs.barDiaX : inputs.topBarDia)}/2=${shearD}\,\mathrm{mm},\quad b=1000\,\mathrm{mm}`,
+      status: 'INFO', note: '幾何推導；採對應支承受拉鋼筋層。簡支底筋、連續／懸臂頂筋。',
+      noteEn: 'Geometric derivation using the support tension layer: bottom for simple support, top for continuous/cantilever.',
+      copSource: makeCopRef('Section 6 — Solid Slab Section', 'Cl. 6.1.3.4 — beam flexural methods; geometry is derived', 72),
+    });
+    steps.splice(3, 0, {
+      stepId: 'slab.flexure.primary', category: 'FLEXURE',
+      title: `主向抗彎數值鏈（${shearStrip.label}）`, titleEn: `Primary Direction Flexural Chain (${shearStrip.labelEn})`,
+      symbol: 'A_s', value: shearStrip.AsReqMm2PerM, unit: 'mm²/m', sourcePages: [47, 58, 139],
+      formulaLatex: String.raw`K=M/(bd^2f_{cu}),\quad K_d=\min(K,K'),\quad z=\min(0.95d,d(0.5+\sqrt{0.25-K_d/0.9})),\quad A_s=M/(0.87f_yz),\quad \text{valid singly reinforced only if }K\le K'`,
+      substitutionLatex: String.raw`M=${shearStrip.momentKNmPerM.toFixed(6)}\,\mathrm{kNm/m},\quad d=${shearD},\quad K=${shearStrip.K.toFixed(8)},\quad K'=${shearStrip.Kprime},\quad z=${shearStrip.zMm.toFixed(6)},\quad x=${shearStrip.xMm.toFixed(6)},\quad A_{s,req}=${shearStrip.AsReqMm2PerM.toFixed(6)},\quad A_{s,min}=${shearStrip.AsMinMm2PerM.toFixed(6)},\quad A_{s,prov}=${AsShearRefPerM.toFixed(6)}`,
+      status: shearStrip.status,
+      note: `先檢 K≤K'；本鏈為 ${shearStrip.id}，其後全板帶控制摘要可能由分佈筋控制，不能用控制利用率板帶替代剪力截面鋼筋。K>K' 為 FAIL，本引擎未完成雙筋板設計。`,
+      noteEn: `Check K<=K' first. This chain is ${shearStrip.id}; the following overall strip-utilization summary can be governed by distribution steel, not the shear-section steel. K>K' fails; doubly reinforced slab design is not completed.`,
+      copSource: makeCopRef('Section 6 — Solid Slab Flexure', 'Cl. 6.1.3.4 referring to Cl. 6.1.2.4(c)', 61, 'Eq. 6.7–6.12', 'Solid slab printed p.58 / PDF p.72; minimum steel Cl.9.3.1.1(a), printed p.139 / PDF p.153'),
+    });
+  }
+
   if (waffleResult.applicable) {
     steps.push({
       stepId: 'slab.waffle.geom',
@@ -1920,17 +1986,26 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       symbol: 'v / v_c',
       value: `${slabShearStressMPa.toFixed(2)} / ${slabVcMPa.toFixed(2)}`,
       unit: 'MPa',
-      formulaLatex: String.raw`v = \frac{V}{b d} \le v_c \text{ (Table 6.3, } f_{cu} \le 40\text{ MPa)}, \quad v \le \min(0.8\sqrt{f_{cu}}, 7.0)`,
-      substitutionLatex: String.raw`v = \frac{${(maxShearKNPerM * 1000).toFixed(0)}}{1000 \times ${dxMm.toFixed(1)}} = ${slabShearStressMPa.toFixed(3)}\text{ MPa} \le v_c = ${slabVcMPa.toFixed(3)}\text{ MPa}`,
+      sourcePages: solidSlabShear ? [48, 49, 60, 140] : undefined,
+      formulaLatex: solidSlabShear
+        ? String.raw`v=V/(bd),\quad v_c=\frac{0.79}{1.25}\rho^{1/3}k_d k_f,\quad \rho=\min(3,\max(0.15,100A_{s,eff}/bd)),\quad k_d=\max(0.67,(400/d)^{1/4}),\quad k_f=\begin{cases}1&f_{cu}\le25\\(\min(f_{cu},80)/25)^{1/3}&f_{cu}>25\end{cases}`
+        : String.raw`v = \frac{V}{b d},\quad v_c=\text{legacy Table 6.3 helper (unaudited)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
+      substitutionLatex: String.raw`v = \frac{${(maxShearKNPerM * 1000).toFixed(3)}}{1000 \times ${shearD.toFixed(1)}} = ${slabShearStressMPa.toFixed(6)}\text{ MPa},\quad v_c = ${slabVcMPa.toFixed(6)}\text{ MPa}`,
       status: slabShearStatus,
-      note: '依 Cl. 9.3.2，厚度小於 200 mm 之樓板不得依賴抗剪箍筋，必須滿足 v ≤ vc。',
-      noteEn: 'Per Cl. 9.3.2, slabs thinner than 200 mm must satisfy v <= vc without shear links.',
+      workingGroups: solidSlabShear ? [
+        { id: 'effective-steel', title: '① 同截面實配受拉筋 / Effective provided tension steel', note: `${solidSlabShear.stripId}; ${solidSlabShear.anchorageConfirmed ? '已確認延伸／錨固假設；非幾何驗證' : '延伸／錨固未確認，vc 僅為條件值'}`, lines: [String.raw`A_{s,eff}=${AsShearRefPerM.toFixed(6)}\,\mathrm{mm^2/m},\quad d=${shearD.toFixed(3)}\,\mathrm{mm}`, String.raw`\rho=\min(3,\max(0.15,${solidSlabShear.rhoRawPct.toFixed(6)}))=${solidSlabShear.rhoPct.toFixed(6)}`] },
+        { id: 'table63-guards', title: '② Table 6.3 Notes 1–3（無剪力筋）', lines: [String.raw`k_d=\max(0.67,${solidSlabShear.depthRaw.toFixed(6)})=${solidSlabShear.depthFactor.toFixed(6)}`, String.raw`f_{cu,s}=\min(${inputs.fcu},80)=${solidSlabShear.fcuShear},\quad k_f=${solidSlabShear.strengthFactor.toFixed(6)},\quad \gamma_m=1.25`, String.raw`v_c=(0.79/1.25)(${solidSlabShear.rhoPct.toFixed(6)})^{1/3}(${solidSlabShear.depthFactor.toFixed(6)})(${solidSlabShear.strengthFactor.toFixed(6)})=${slabVcMPa.toFixed(6)}\,\mathrm{MPa}`] },
+        { id: 'demand-regime', title: '③ 需求／上限／剪力筋設計參考', note: `${solidSlabShear.regime}; 未提供已驗證剪力筋，不自動換用有箍筋承載力。`, lines: [String.raw`v=${slabShearStressMPa.toFixed(6)},\quad v_c=${slabVcMPa.toFixed(6)},\quad v_{max}=\min(0.8\sqrt{${inputs.fcu}},7)=${slabVmaxMPa.toFixed(6)}\,\mathrm{MPa}`, String.raw`v_{c,links}=${solidSlabShear.vcWithMinimumLinksMPa.toFixed(6)},\quad v_r=${solidSlabShear.vrMPa.toFixed(6)}\,\mathrm{MPa},\quad (A_{sv}/s)_{design\ aid}=${solidSlabShear.linkDesignAsvPerS.toFixed(6)}\,\mathrm{mm^2/mm}`] },
+      ] : undefined,
+      note: solidSlabShear ? '無剪力筋分支；實配受拉筋不是所需 As。Table 6.8 及 Cl. 9.3.2：厚度 <200 mm 不應採剪力筋。未減去支承近區荷載、未作近支承 vc 增強；取支承反力為保守全剪力。假設有最小箍筋時 kd 下限為 1，必須另核實箍筋實配／錨固／間距。' : '本類板線剪力仍未核對 Table 6.3／方向配對；不作規範已驗證聲明。',
+      noteEn: solidSlabShear ? 'No-links branch; effective PROVIDED tension steel, not required As. Table 6.8 / Cl. 9.3.2 advise against links for h<200 mm. Full support reaction used without near-support reduction/enhancement. Hypothetical minimum-link branch has kd>=1; actual links, anchorage and spacing need separate verification.' : 'Legacy unaudited Table 6.3 / directional pairing; not a verified code check.',
       copSource: makeCopRef(
         'Section 6 — Solid Slab Shear',
         'Cl. 6.1.3.5(a)–(b) & Cl. 9.3.2',
-        59,
+        74,
         'Eq. 6.35',
-        'Table 6.3 & Table 6.8'
+        'Table 6.3 Notes 1–3 (printed p.49 / PDF p.63); Table 6.8 (printed p.60 / PDF p.74); Cl.9.3.2 (printed p.140 / PDF p.154)',
+        'Audited one-way solid slab only; provided tension steel effective/anchored, no links credited, full support reaction without enhancement.'
       ),
     });
   }
@@ -1950,12 +2025,12 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     note: `控制跨度：${governingSpanLabel}（${governingSpanM.toFixed(2)} m）；估算長期參考撓度 ≈ ${estDeflectionMm.toFixed(1)} mm（L/250 = ${limitL250Mm.toFixed(1)} mm）。${inputs.slabType === 'flat-slab' && flatSlabDropFactor < 1 ? '已依香港工程慣例對無有效托板（< l/3）之無梁樓蓋套用 0.9 折減。' : ''}`,
     noteEn: `Governing span: ${governingSpanLabel} (${governingSpanM.toFixed(2)} m); ref deflection ~ ${estDeflectionMm.toFixed(1)} mm (L/250 = ${limitL250Mm.toFixed(1)} mm).`,
     copSource: makeCopRef(
-      'Section 7 — SLS Deflection',
-      'Cl. 7.3.4.2 – Cl. 7.3.4.5',
-      107,
-      undefined,
-      'Table 7.3, Table 7.4 & Table 7.5'
-    ),
+        'Section 7 — SLS Deflection',
+        'Cl. 7.3.4.2 – Cl. 7.3.4.5',
+        inputs.slabType === 'one-way' ? 121 : 107,
+        undefined,
+        'Table 7.3, Table 7.4 & Table 7.5'
+      ),
   });
 
   // SLS Crack Width & HK Spacing Step
@@ -1973,12 +2048,12 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     note: `香港 Cl. 9.3.1.1(b) 主筋最大間距限值 ${maxAllowSpacingMainMm} mm（實配 ${actualSpacingMainMm.toFixed(0)} mm），較 BS 8110 的 750 mm 嚴格；次筋限值 ${maxAllowSpacingSecMm} mm。`,
     noteEn: `HKCP-2020 Cl. 9.3.1.1(b) max spacing: main <= ${maxAllowSpacingMainMm} mm (prov ${actualSpacingMainMm.toFixed(0)} mm), sec <= ${maxAllowSpacingSecMm} mm.`,
     copSource: makeCopRef(
-      'Section 7 & 9 — Crack Control',
-      'Cl. 7.2.2 – Cl. 7.2.3 & Cl. 9.3.1.1(b)',
-      103,
-      'Eq. 7.1 & Eq. 7.2',
-      'Cl. 9.3.1.1 (p. 138)'
-    ),
+        'Section 7 & 9 — Crack Control',
+        'Cl. 7.2.2 – Cl. 7.2.3 & Cl. 9.3.1.1(b)',
+        inputs.slabType === 'one-way' ? 117 : 103,
+        'Eq. 7.1 & Eq. 7.2',
+        'Cl. 9.3.1.1 (printed p.139 / PDF p.153)'
+      ),
   });
 
   const mainRebarLabelX =
@@ -2008,6 +2083,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     slabVcMPa,
     slabVmaxMPa,
     slabShearStatus,
+    solidSlabShear,
     twoWay: twoWaySummary,
     flatSlab: flatSlabSummary,
     punching,

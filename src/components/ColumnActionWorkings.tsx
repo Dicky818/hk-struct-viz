@@ -34,7 +34,7 @@ export function ColumnActionWorkings({ inputs, result, print = false }: { inputs
     </div>
     <p>引擎輸出 / Actual engine outputs: Mi,x/y={number(cr.MiX_kNm)} / {number(cr.MiY_kNm)} kNm; Madd,x/y={number(cr.MaddX_kNm)} / {number(cr.MaddY_kNm)} kNm; emin,x/y={number(cr.eminX_mm)} / {number(cr.eminY_mm)} mm。</p>
     <p>模型容量 / Model resistance at case N and design-demand ray: Mux={signed(cr.MuxCapAtN_kNm)}, Muy={signed(cr.MuyCapAtN_kNm)} kNm; |Md|={number(cr.Mres_kNm)}, |Mu|={number(cr.MresCapAtN_kNm)} kNm; numerical DCR={number(cr.dcrExact)}。</p>
-    <p>附加同截面抗剪 / Additional same-section shear: {inputs.shape !== 'rectangular' ? 'NOT IMPLEMENTED for circular optional inputs / 圓形附加抗剪未支援' : cr.sameSectionShear ? `${cr.sameSectionShear.status}: ${cr.sameSectionShear.validationError ?? 'Shear only; envelope checks retained / 只屬抗剪，包絡檢核保留'}` : 'NOT REQUESTED / 未啟用'}。</p>
+    <p>附加同截面抗剪 / Additional same-section shear: {cr.sameSectionShear ? `${cr.sameSectionShear.status}: ${cr.sameSectionShear.validationError ?? 'Shear only; envelope checks retained / 只屬抗剪，包絡檢核保留'}` : 'NOT REQUESTED / 未啟用'}。</p>
   </div>;
   return <section data-testid="column-action-workings" data-step-id="col.exact.biaxial" aria-label="Column signed action workings / 柱帶符號作用驗算" className="min-w-0 space-y-4 rounded-xl border border-sky-500/30 bg-slate-950/40 p-3 text-xs leading-relaxed text-slate-200 print:bg-white print:text-black">
     <header>
@@ -61,7 +61,7 @@ export function ColumnActionWorkings({ inputs, result, print = false }: { inputs
       <p>局部軸 / Local axes: x ↔ b={inputs.shape === 'rectangular' ? inputs.widthMm : inputs.diameterMm} mm; y ↔ h={inputs.shape === 'rectangular' ? inputs.depthMm : inputs.diameterMm} mm。N：正壓／負拉 / + compression, − tension; Mx=ΣFy，My=ΣFx（截面合力約定，不是所有外部軟件的約定 / section-force convention, not universal）。Mx ↔ Vy；My ↔ Vx。</p>
       <p>工況／截面身份、尺寸、配筋、材料級別與帶符號作用均為工程師輸入，不是 CoP 容量式。作用已分項，不再次乘荷載係數。kN → N ×1000；kNm → Nmm ×10⁶；mm → m ÷1000。/ Engineer inputs, already-factored ULS actions; no repeated load factor.</p>
       <p>TOP/BOTTOM 是固定物理端部 ID；N 假設均勻。端部配對不證明全域極值匯入的同時性。真實截面請在工況編輯器填寫持久截面 ID、N/Mx/My 並確認來源。/ Fixed end station IDs and uniform N are model assumptions, not evidence of coincident imported global extrema. Attest a durable identified real section separately.</p>
-      <p>完整已確認的 N/Mx/My 是需求紀錄；Vx/Vy 可以留白，但附加抗剪須五個有限作用值，空白不作零。圓形可記錄同截面需求，附加抗剪只支援矩形。/ A verified triple is demand evidence only; incomplete shear inputs cannot produce shear PASS. Circular demand records are supported, optional shear is rectangular-only.</p>
+      <p>完整已確認的 N/Mx/My 是需求紀錄；Vx/Vy 可以留白，但附加抗剪須五個有限作用值，空白不作零。矩形與圓形使用各自抗剪條文；圓形非共線 V/M 增益未核實，不取受壓增益。/ A verified triple is demand evidence only; incomplete shear inputs cannot produce shear PASS. Shape-specific shear is used; nonparallel circular V/M compression enhancement is not verified and is omitted.</p>
     </details>
     <details open={print || undefined}>
       <summary className="cursor-pointer font-semibold">獨立教學合力算例 / Independent teaching example</summary>

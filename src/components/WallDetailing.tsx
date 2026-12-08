@@ -32,8 +32,8 @@ export function WallDetailing({ wall, bars, onChange, print = false }: WallDetai
     {result.steps.map(step => <section key={step.stepId} className="border-t border-slate-800 pt-2 print:border-slate-300" data-testid={step.stepId}>
       <h5 className="font-semibold">{step.title} / {step.titleEn}</h5>
       <MathBlock latex={step.formulaLatex} className="block max-w-full overflow-x-auto py-1" />
-      <MathBlock latex={step.substitutionLatex} className="block max-w-full overflow-x-auto py-1" />
       <p className="font-mono text-xs">{fmt(typeof step.value === 'number' ? step.value : null, 6)} {step.unit}</p>
+      <MathBlock latex={step.substitutionLatex} className="block max-w-full overflow-x-auto py-1" />
       <p className="text-xs text-slate-400 print:text-black">{step.noteEn} {step.copSource.clause}; printed p.{step.sourcePages?.[0]} / PDF p.{step.copSource.pdfPage}. {step.formulaKind ? '幾何推導 / Derived geometry' : '規範規則 / Code rule'}</p>
     </section>)}
     {!result.available && <p className="text-xs">輸入／幾何不適用，不輸出配筋數值或局部判定。/ Invalid or unavailable input: no reinforcement values or local verdicts.</p>}

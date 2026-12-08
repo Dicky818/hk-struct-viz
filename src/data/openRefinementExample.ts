@@ -1,14 +1,39 @@
-import { makeWallExample, useWallStore } from '../store/useWallStore';
+import { makeWallExample, parseWallProject, useWallStore } from '../store/useWallStore';
 import { makeColumnActionsExample } from './columnActionsExample';
 import { makeSlabUlsExample } from './slabUlsExample';
-import { readRefinementExample } from './refinementRoute';
+import { auditSteps, readRefinementExample } from './refinementRoute';
 import { useBeamStore } from '../store/useBeamStore';
 import { useSlabStore } from '../store/useSlabStore';
 import { useColumnStore } from '../store/useColumnStore';
+import type { BeamInputs, ColumnInputs } from '../types/structural';
+import type { SlabInputs } from '../types/slab';
+import beam from './audit061/beam.json';
+import slab from './audit061/slab.json';
+import column from './audit061/column.json';
+import wall from './audit061/wall.json';
 
 /** Initialize the example before React renders. Merely opening it must not save over a user's project. */
 export function openRefinementExample(search: string, hash: string) {
-  switch (readRefinementExample(search, hash)) {
+  const example = readRefinementExample(search, hash);
+  switch (example) {
+    case 'audit-beam':
+      useBeamStore.setState({ inputs: structuredClone(beam.inputs) as BeamInputs, activeElement: 'beam', activePreset: null, selectedStepId: auditSteps[example], hoverX: null });
+      break;
+    case 'audit-slab':
+      useSlabStore.setState({ inputs: structuredClone(slab.inputs) as SlabInputs, activePresetId: null, selectedStepId: auditSteps[example], hoverPosX: null });
+      useBeamStore.setState({ activeElement: 'slab' });
+      break;
+    case 'audit-column':
+      useColumnStore.setState({ inputs: structuredClone(column.inputs) as ColumnInputs, activePreset: null, selectedStepId: auditSteps[example], supportError: null });
+      useBeamStore.setState({ activeElement: 'column' });
+      break;
+    case 'audit-wall': {
+      const snapshot = parseWallProject(wall);
+      if (!snapshot) throw new Error('Invalid bundled wall audit example');
+      useWallStore.setState({ ...snapshot, error: null });
+      useBeamStore.setState({ activeElement: 'wall' });
+      break;
+    }
     case 'wall-cantilever':
       useWallStore.setState({ ...makeWallExample(), error: null });
       useBeamStore.setState({ activeElement: 'wall' });

@@ -1,0 +1,18 @@
+{
+  "element": "wall",
+  "inputs": {
+    "heightM": 6,
+    "lengthM": 3,
+    "thicknessMm": 250,
+    "topHkN": -30,
+    "udlKNm": 10,
+    "topNkN": 600,
+    "includeSelfWeight": true,
+    "gammaG": 1.4
+  },
+  "bars": {
+    "verticalDiaMm": 12,
+    "verticalSpacingMm": 200
+  },
+  "stationM": 3
+}

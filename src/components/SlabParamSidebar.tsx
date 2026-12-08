@@ -716,6 +716,16 @@ export function SlabParamSidebar({
           />
         </label>
 
+        {inputs.slabType === 'one-way' && (
+          <label className="flex items-start justify-between gap-2 text-xs cursor-pointer rounded border border-amber-800/60 p-2">
+            <span className="text-amber-200">
+              {isEn ? 'Confirm full provided support tension steel is effective: extends ≥d or satisfies curtailment/anchorage (Cl.6.1.2.5(c)). User assumption, not automatic detailing verification.' : '確認支承全數實配受拉筋有效：延伸 ≥d 或符合截斷／錨固（Cl.6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。'}
+            </span>
+            <input type="checkbox" data-testid="slab-shear-anchorage-confirmed" checked={inputs.slabShearAnchorageConfirmed === true}
+              onChange={(e) => onChange('slabShearAnchorageConfirmed', e.target.checked)} className="accent-sky-500 h-4 w-4 shrink-0" />
+          </label>
+        )}
+
         <NumericParamField
           label={isEn ? 'SDL Finishes / Partitions Gk' : '飾面及間牆恆載 SDL'}
           value={inputs.gkFinishesKPa}

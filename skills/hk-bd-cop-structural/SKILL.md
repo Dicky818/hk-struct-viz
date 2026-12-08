@@ -59,7 +59,7 @@ Always enforce and surface UI warnings/errors for these HK-specific rules:
 - **Beam small axial thrust threshold**: Ignore axial force in pure flexural beam check only if `N <= 0.1 f_cu A_c` (Cl. 6.1.2.4(a)).
 - **Shear stress ceiling**: `v = V / (b_v d) <= min(0.8 * sqrt(f_cu), 7.0 N/mm²)` (Cl. 6.1.2.5(a), Eq. 6.19).
 - **Minimum shear links resistance `v_r`**: `0.4 N/mm²` for `f_cu <= 40`; `0.4 * (min(f_cu, 80) / 40)^(2/3)` for `f_cu > 40` (Table 6.2 Note 2).
-- **Concrete design shear stress `v_c`**: Cap `f_cu` at `40 N/mm²` in `(f_cu / 25)^(1/3)` (Table 6.3).
+- **Concrete design shear stress `v_c`**: For `f_cu > 25 N/mm²`, Table 6.3 Note 3 permits `(min(f_cu,80) / 25)^(1/3)`. Note 2: the depth factor floor is `0.67` without shear reinforcement, `1.0` with qualifying minimum links per Table 6.2 Note 2. Do not confuse this with the 40 MPa threshold for `v_r`. [Printed p.49 / PDF p.63](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=63).
 - **Minimum reinforcement factor `alpha_min`**: `alpha_min = max(40 * f_cu^(2/3) / f_y, 1.0)` (Table 9.1 Note 2).
 - **2023 & 2024 Amendments**: Flag strut-and-tie applicability per Cl. 6.9 (Apr 2024 Amend.), alternative beam ductility links per Cl. 9.9.1.3(b) Fig. 9.6a (Jun 2023 Amend.), and column transverse details per Fig. 9.5(g)-(i) (Apr 2024 Amend.).
 

@@ -120,10 +120,12 @@ describe('Optional rectangular column same-section shear integration', () => {
     }
   });
 
-  it('does not run rectangular optional data on circular shapes', () => {
+  it('uses the circular-specific branch and rejects incomplete optional circular inputs', () => {
     const data = { ...HK_COLUMN_PRESETS.circular_pier.inputs };
     data.loadCases = data.loadCases.map(lc => ({ ...lc, sameSectionShear: { enabled: true } }));
     const r = analyzeColumn(data);
-    expect(r.caseResults.every(cr => cr.sameSectionShear === undefined)).toBe(true);
+    expect(r.caseResults.every(cr => cr.sameSectionShear?.status === 'FAIL')).toBe(true);
+    expect(r.caseResults.every(cr => cr.sameSectionShear?.check === undefined)).toBe(true);
+    expect(r.overallStatus).toBe('FAIL');
   });
 });

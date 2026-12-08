@@ -1,0 +1,67 @@
+{
+  "engineVersion": "0.6.0",
+  "fixtureVersion": "0.6.1",
+  "beam": {
+    "wd_kNm": 182.78110999999998,
+    "d_mm": 600,
+    "maxSagging_kNm": 365.56221999999997,
+    "maxShear_kN": 365.56221999999997,
+    "shear": {
+      "V_max_kN": 365.56221999999997,
+      "V_crit_kN": 255.893554,
+      "v_MPa": 1.4216308555555557,
+      "v_max_MPa": 6.196773353931867,
+      "vc_MPa": 0.71198828638035,
+      "vr_MPa": 0.5241482788417793,
+      "Asv_over_sv": 0.48940866839669356,
+      "sv_mm": 200,
+      "linkLabel": "T8-200 (2L)",
+      "status": "DESIGN_LINKS"
+    }
+  },
+  "slab": {
+    "nUlsKPa": 42.58,
+    "dxMm": 565,
+    "maxMomentKNmPerM": 191.60999999999999,
+    "maxShearKNPerM": 127.74,
+    "slabShearStressMPa": 0.22608849557522123,
+    "slabVcMPa": 0.530999111556921,
+    "slabShearStatus": "PASS",
+    "regime": null
+  },
+  "column": {
+    "caseId": "COL-C60-S1",
+    "envelope": {
+      "bvd_mm2": 228087.9531979477,
+      "d_eff_mm": 451.1971959373006,
+      "v_MPa": 3.0689915455223544,
+      "vc_MPa": 0.7810642125219821,
+      "vcEnhanced_MPa": 2.4787169388355323,
+      "AsvReq_mm2": 81.41718712921683,
+      "AsvProv_mm2": 157.07963267948966,
+      "shearStatus": "PASS"
+    },
+    "verifiedStation": null
+  },
+  "wall": {
+    "base": {
+      "zM": 0,
+      "nKN": 754.35,
+      "vKN": 30,
+      "mKNm": 0
+    },
+    "selected": {
+      "zM": 3,
+      "nKN": 677.175,
+      "vKN": 0,
+      "mKNm": -45
+    },
+    "top": {
+      "zM": 6,
+      "nKN": 600,
+      "vKN": -30,
+      "mKNm": 0
+    },
+    "governing": null
+  }
+}

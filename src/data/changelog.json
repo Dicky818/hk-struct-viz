@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.6.1",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012 | Secondary: HKHA-hosted RC Manual (Sept 2013), §7",
+    "calculationImpact": true,
+    "summary": "四組固定算例覆核梁、板、柱及牆；圓柱剪力包絡消除誤判通過。 Four reproducible audits; circular shear envelope false pass corrected.",
+    "added": [
+      "四個可匯入／重開的固定算例、條文及手算對照、兩版實際引擎重算工具；牆新增解析控制截面。 Four deep links, hand calculations and side-by-side engine replay."
+    ],
+    "changed": [
+      "先辨識有效鋼筋、最小箍筋及剪力分支，再計抗力；圓柱包絡與已核實截面分列；牆先找控制截面，後檢視任一高度。 Separate demand, resistance, envelope and local checks."
+    ],
+    "fixed": [
+      "改正梁、單向實心板線抗剪及圓柱使用的 Table 6.3 強度／深度因子；守則註 3 上限 80，不是 40 N/mm²。 Corrected applicable concrete shear branches.",
+      "梁另以峰值剪力驗混凝土壓碎，選用最小間距後仍不足則拒用該箍筋組合。圓柱不再以不同位置的作用取得有利軸壓修正；反向側荷載的牆不再漏報內部控制彎矩。 No unsupported compression credit; report interior wall moment extrema."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.6.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012 | Secondary: HKHA-hosted RC Manual (Sept 2013), §7",

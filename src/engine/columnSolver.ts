@@ -15,7 +15,6 @@ import type {
 } from '../types/structural';
 import {
   barAreaMm2,
-  calcTable63Vc,
   concreteElasticModulus,
   concreteUltimateStrain,
   gradeToFy,
@@ -26,6 +25,7 @@ import {
 } from './hkcpMaterials';
 
 import { snapshotColumnActions } from './columnActions';
+import { checkCircularColumnShear, type CircularShearResult } from './columnCircularShear';
 
 const ES_MPA = 200000; // HKCP-2020 Cl. 3.2.4: Es = 200 kN/mm2
 
@@ -696,7 +696,7 @@ function generate3DSurface(
 // SHEAR CHECK (RECTANGULAR Cl. 6.2.1.4(e)(ii) & CIRCULAR Eq. 6.58a-c)
 // ============================================================
 
-type RectangularShearResult = ColumnShearCheckResult & { rectangularTrace?: TraceableStep[]; rectangularPlanes?: ColumnShearCheckResult[] };
+type RectangularShearResult = ColumnShearCheckResult & { rectangularTrace?: TraceableStep[]; rectangularPlanes?: ColumnShearCheckResult[]; circularTrace?: TraceableStep[] };
 
 /**
  * Shear-only checker. Direct callers must supply co-located, factored N/V/M
@@ -716,72 +716,12 @@ export function checkColumnShear(
   fyv: number,
   suppliedMoments?: { Mx_kNm: number; My_kNm: number; sameSection?: boolean }
 ): RectangularShearResult {
-  const vMax = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0); // Cl. 6.1.2.5(a), (k) / 6.2.1.4(e)
-  const linkArea1 = barAreaMm2(inputs.linkDia);
-  const AsvProv = 2 * linkArea1; // 2 legs across shear plane (or 2 cuts for circular/spiral)
-  const svProv = Math.min(inputs.linkSpacingCritMm, inputs.linkSpacingGenMm);
-
   if (inputs.shape === 'circular') {
-    // HKCP-2020 Cl. 6.2.1.4(e)(iii) Eq. 6.58a, 6.58b, 6.58c (p. 84-85)
-    const r = inputs.diameterMm / 2;
-    const rs = Math.max(15, r - inputs.coverMm - inputs.linkDia - inputs.circBarDia / 2);
-    const sinAlpha = Math.min(0.999, (2 * rs) / (Math.PI * r));
-    const alpha = Math.asin(sinAlpha);
-    const dEff = r * (1 + sinAlpha);
-    const bvd = r * r * (Math.PI / 2 + alpha + sinAlpha * Math.cos(alpha));
-
-    const Vres = Math.hypot(Vx_kN, Vy_kN);
-    const v = (Vres * 1000) / Math.max(bvd, 1);
-    // Cl. 6.2.1.4(e)(iii)(3): As = half the total longitudinal steel area
-    const vc = calcTable63Vc(inputs.fcu, 0.5 * Asc_mm2, bvd, dEff, true);
-    const Mres = Math.hypot(Mdx_kNm, Mdy_kNm);
-    // Cl. 6.1.2.5(k) Eq. 6.22 (p. 51): axial compression enhances vc', axial tension (N < 0) reduces vc'
-    // HKCP-2020 Eq. 6.22 Note 2: Vh/M shall be taken as not greater than 1.0
-    const vhOverMCirc = Mres > 1e-3 ? Math.min(1.0, (Vres * inputs.diameterMm) / (Mres * 1000)) : 1.0;
-    const vcEnhanced = Math.max(
-      0,
-      Math.min(vMax, vc + 0.6 * ((N_kN * 1000) / Ag_mm2) * vhOverMCirc)
-    );
-
-    let AsvReq = 0;
-    let svReq = inputs.linkSpacingCritMm;
-    if (v > vcEnhanced) {
-      if (inputs.circLinkType === 'spiral') {
-        // Eq. 6.58c: Asv >= r * sv * (v - vc) / [0.87 * fyv * (1 - 0.225 * sv / r)]
-        const denom = Math.max(0.1, 1 - (0.225 * svProv) / r);
-        AsvReq = (r * svProv * (v - vcEnhanced)) / (0.87 * fyv * denom);
-        // Solve for max allowable sv given AsvProv:
-        // AsvProv * 0.87 * fyv * (1 - 0.225*sv/r) >= r * sv * (v - vc)
-        // sv * [r*(v-vc) + AsvProv*0.87*fyv*0.225/r] <= AsvProv * 0.87 * fyv
-        svReq =
-          (AsvProv * 0.87 * fyv) /
-          Math.max(1e-6, r * (v - vcEnhanced) + (AsvProv * 0.87 * fyv * 0.225) / r);
-      } else {
-        // Eq. 6.58b: Asv >= 2 * r * sv * (v - vc) / (0.87 * fyv)
-        AsvReq = (2 * r * svProv * (v - vcEnhanced)) / (0.87 * fyv);
-        svReq = (AsvProv * 0.87 * fyv) / Math.max(1e-6, 2 * r * (v - vcEnhanced));
-      }
-    }
-
-    const status: ColumnShearCheckResult['status'] =
-      v > vMax ? 'FAIL' : v > vcEnhanced && AsvProv < AsvReq ? 'FAIL' : v > 0.5 * vcEnhanced ? 'PASS' : 'PASS';
-
-    return {
-      V_design_kN: Vres,
-      v_MPa: v,
-      v_max_MPa: vMax,
-      vc_MPa: vc,
-      vcEnhanced_MPa: vcEnhanced,
-      exemptRectCheck: false,
-      bvd_mm2: bvd,
-      d_eff_mm: dEff,
-      alphaRad: alpha,
-      AsvReq_mm2: AsvReq,
-      AsvProv_mm2: AsvProv,
-      svReq_mm: Math.min(400, svReq),
-      status,
-    };
+    return checkCircularColumnShear(inputs, N_kN, Mdx_kNm, Mdy_kNm, Vx_kN, Vy_kN, Ag_mm2, Asc_mm2, fyv, suppliedMoments);
   }
+
+  const vMax = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0); // Cl. 6.1.2.5(a), (k)
+  const AsvProv = 2 * barAreaMm2(inputs.linkDia); // two rectangular link legs
 
   // Official CoP pp. 48–51, 84. Evaluate BOTH shear planes: the largest v
   // need not govern after the signed axial correction or compression exemption.
@@ -1165,17 +1105,17 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       Ag,
       Asc,
       fyv,
-      inputs.shape === 'rectangular' ? {
+      {
         sameSection: false, // End moments and a single shear envelope do not establish co-located Eq. 6.22 inputs.
         Mx_kNm: Math.abs(lc.MxTop_kNm) >= Math.abs(lc.MxBot_kNm) ? lc.MxTop_kNm : lc.MxBot_kNm,
         My_kNm: Math.abs(lc.MyTop_kNm) >= Math.abs(lc.MyBot_kNm) ? lc.MyTop_kNm : lc.MyBot_kNm,
-      } : undefined
+      }
     );
 
     // Additive only: never replace the conservative end-moment/shear envelope.
     let sameSectionShear: ColumnLoadCaseResult['sameSectionShear'];
     const ss = lc.sameSectionShear;
-    if (inputs.shape === 'rectangular' && ss?.enabled === true) {
+    if (ss?.enabled === true) {
       const sectionN = ss.reuseCaseN === true ? N : ss.N_kN;
       const complete = [sectionN, ss.Mx_kNm, ss.My_kNm, ss.Vx_kN, ss.Vy_kN]
         .every(value => typeof value === 'number' && Number.isFinite(value));
@@ -1199,12 +1139,12 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
       } else {
         const checked = checkColumnShear(inputs, sectionN!, ss.Mx_kNm!, ss.My_kNm!, ss.Vx_kN!, ss.Vy_kN!, Ag, Asc, fyv,
           { Mx_kNm: ss.Mx_kNm!, My_kNm: ss.My_kNm!, sameSection: true });
-        sameSectionShear = { status: checked.status, check: checked, steps: checked.rectangularTrace!.map(step => ({
+        sameSectionShear = { status: checked.status, check: checked, steps: (checked.circularTrace ?? checked.rectangularTrace)!.map(step => ({
           ...step, stepId: `col.shear.same-section.${lc.id}.${step.stepId.split('.').at(-1)}`,
           title: `附加同截面檢核（${lc.name}）— ${step.title}`,
           titleEn: `Additional Same-Section Check (${lc.name}) — ${step.titleEn}`,
-          note: `使用者確認同一截面及已分項 ULS 組合；${ss.reuseCaseN === true ? '明確選用工況 N' : '獨立輸入 N'}。附加檢核不取代包絡檢核。尺寸 mm、面積 mm²、應力 MPa、鋼筋面積 mm²、間距 mm。${step.note}`,
-          noteEn: `User verifies co-located factored ULS actions; ${ss.reuseCaseN === true ? 'case N explicitly reused' : 'independent N supplied'}. Additional check does NOT replace envelope checks or establish flexural adequacy at this section. Dimensions/spacing: mm; areas: mm²; stresses: MPa. Less dense link zone retained conservatively. ${step.noteEn?.replace('supplied load-case dominant end moment', 'verified same-section moment')}`,
+          note: `截面 ${ss.sectionId ?? 'UNIDENTIFIED'}（${ss.sectionLabel ?? ''}）；使用者確認同一截面及已分項 ULS 組合；${ss.reuseCaseN === true ? '明確選用工況 N' : '獨立輸入 N'}。附加檢核不取代包絡檢核。尺寸 mm、面積 mm²、應力 MPa、鋼筋面積 mm²、間距 mm。${step.note}`,
+          noteEn: `User verifies co-located factored ULS actions at ${ss.sectionId ?? 'UNIDENTIFIED'} (${ss.sectionLabel ?? ''}); ${ss.reuseCaseN === true ? 'case N explicitly reused' : 'independent N supplied'}. Additional check does NOT replace envelope checks or establish flexural adequacy at this section. Dimensions/spacing: mm; areas: mm²; stresses: MPa. Less dense link zone retained conservatively. ${step.noteEn?.replace('supplied load-case dominant end moment', 'verified same-section moment')}`,
         })) };
       }
     }
@@ -1415,8 +1355,10 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
   const warnings: string[] = [];
   const warningsEn: string[] = [];
   if (inputs.shape === 'circular') {
-    warnings.push('抗剪獨立覆核：此構件仍使用舊 Table 6.3 強度上限與深度因子。採用抗剪結果前，請依印刷 p.49 註 2–3 重算 vc。');
-    warningsEn.push('Independent shear review required: this member uses legacy Table 6.3 strength and depth factors. Recalculate vc against printed p.49, Notes 2–3 before relying on a shear result.');
+    for (const cr of caseResults.filter(c => c.enabled && c.shear.status !== 'PASS')) {
+      warnings.push(`工況「${cr.caseName}」圓柱抗剪：${cr.shear.status}；包絡不取未核實同截面受壓增益，按較疏箍筋區檢核。請查看 col.shear 及圓柱來源步驟。`);
+      warningsEn.push(`Case "${cr.caseName}" circular shear: ${cr.shear.status}; no unverified same-section compression credit; less dense link zone checked. See col.shear and circular provenance steps.`);
+    }
   }
 
   if (slendernessOverMax) {
@@ -1664,18 +1606,12 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
           ? String.raw`b_v d = ${ac.shear.bvd_mm2.toFixed(0)}\text{ mm}^2,\; v=${ac.shear.v_MPa.toFixed(2)}\text{ MPa},\; v_c'=${ac.shear.vcEnhanced_MPa.toFixed(2)}\text{ MPa},\; A_{sv,\text{prov}}=${ac.shear.AsvProv_mm2.toFixed(0)}\text{ mm}^2 \ge ${ac.shear.AsvReq_mm2.toFixed(0)}\text{ mm}^2`
           : String.raw`v=${ac.shear.v_MPa.toFixed(2)}\text{ MPa} \le v_{\max}=${ac.shear.v_max_MPa.toFixed(2)}\text{ MPa},\; v_c'=${ac.shear.vcEnhanced_MPa.toFixed(2)}\text{ MPa}${ac.shear.exemptRectCheck ? String.raw`\text{ (M/N }\le 0.6h\text{ 豁免)}` : ''}`,
       status: ac.shear.status,
-      note:
-        inputs.shape === 'circular'
-          ? `依 Cl. 6.2.1.4(e)(iii)：sin α = 2rs/(πr) → α = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)}°，d = ${ac.shear.d_eff_mm.toFixed(1)} mm，As 取總縱筋一半計算 舊版 vc（程式上限 40 MPa，非 Table 6.3 註 3 上限）；並按 Cl. 6.1.2.5(k) Eq. 6.22 計入軸力修正（含 N<0 拉力折減與 Vh/M ≤ 1.0 上限，Eq. 6.23 防剪裂參考值 vc' = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa）。`
-          : ac.shear.exemptRectCheck
-          ? '受壓矩形柱滿足 M/N ≤ 0.6h 且 v ≤ vmax，按 Cl. 6.2.1.4(e)(ii) 免額外抗剪配筋檢核。'
-          : `Cl. 6.1.2.5(k) Eq. 6.22 有號軸力修正（正壓力／負拉力，須同截面輸入）（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
-      noteEn:
-        inputs.shape === 'circular'
-          ? `Per Cl. 6.2.1.4(e)(iii): alpha = ${(((ac.shear.alphaRad ?? 0) * 180) / Math.PI).toFixed(1)} deg, d = ${ac.shear.d_eff_mm.toFixed(1)} mm, legacy vc uses 0.5 Asc (software cap 40 MPa, not the Table 6.3 Note 3 cap); Cl. 6.1.2.5(k) Eq. 6.22 includes both compression enhancement & N<0 tension reduction (Vh/M <= 1.0; Eq. 6.23 crack-control ref = ${(ac.shear.vc_MPa * Math.sqrt(Math.max(0, 1 + ((ac.N_kN * 1000) / Ag) / Math.max(ac.shear.vc_MPa, 0.01)))).toFixed(2)} MPa).`
-          : ac.shear.exemptRectCheck
-          ? 'Rectangular section in compression satisfies M/N <= 0.6h and v <= vmax; exempt from further shear check per Cl. 6.2.1.4(e)(ii).'
-          : `Cl. 6.1.2.5(k) Eq. 6.22 signed axial-force correction (positive compression / negative tension; same-section inputs required) (vc = ${ac.shear.vc_MPa.toFixed(2)} -> vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
+      note: inputs.shape === 'circular' ? '圓柱完整計算見下方同一引擎逐步來源。' : ac.shear.exemptRectCheck
+        ? '受壓矩形柱滿足 M/N ≤ 0.6h 且 v ≤ vmax，按 Cl. 6.2.1.4(e)(ii) 免額外抗剪配筋檢核。'
+        : `Cl. 6.1.2.5(k) Eq. 6.22 有號軸力修正（vc = ${ac.shear.vc_MPa.toFixed(2)} → vc' = ${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa）。`,
+      noteEn: inputs.shape === 'circular' ? 'Complete circular calculation follows from the same engine result.' : ac.shear.exemptRectCheck
+        ? 'Rectangular compression exemption per Cl. 6.2.1.4(e)(ii).'
+        : `Cl. 6.1.2.5(k) Eq. 6.22 signed axial-force correction (vc=${ac.shear.vc_MPa.toFixed(2)} -> vc'=${ac.shear.vcEnhanced_MPa.toFixed(2)} MPa).`,
       copSource: makeCopRef(
         'Section 6 — ULS Columns',
         inputs.shape === 'circular' ? 'Cl. 6.2.1.4(e)(iii)–(iv)' : 'Cl. 6.2.1.4(e)(i)–(ii) & Cl. 6.1.2.5(k)',
@@ -1722,6 +1658,14 @@ export function analyzeColumn(inputs: ColumnInputs): ColumnAnalysisResult {
 
   const shearSummary = steps.find(step => step.stepId === 'col.shear')!;
   Object.assign(shearSummary, { sourcePages: inputs.shape === 'circular' ? [48, 49, 51, 84, 85] : [48, 49, 51, 84] });
+  const circularSteps = (ac.shear as CircularShearResult).circularTrace;
+  if (circularSteps) {
+    Object.assign(shearSummary, circularSteps[circularSteps.length - 1], {
+      stepId: 'col.shear', title: '圓柱抗剪（包絡與適用性守衛）',
+      titleEn: 'Circular column shear — envelope and applicability guard',
+    });
+    steps.splice(steps.indexOf(shearSummary) + 1, 0, ...circularSteps);
+  }
   const rectangularSteps = (ac.shear as RectangularShearResult).rectangularTrace;
   if (rectangularSteps) {
     const governingTrace = rectangularSteps.find(step => step.status === ac.shear.status && step.value === `${ac.shear.v_MPa.toFixed(3)} / ${ac.shear.vcEnhanced_MPa.toFixed(3)}`) ?? rectangularSteps[0];

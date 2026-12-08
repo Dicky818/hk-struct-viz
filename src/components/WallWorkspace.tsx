@@ -23,8 +23,8 @@ function Field({k,value,change}:{k:WallField;value:number;change:(n:number)=>voi
     else if(commit && Number.isFinite(n)) change(Math.min(max,Math.max(min,n)));
   };
   return <div className="wall-param"><label htmlFor={'wall-'+k}>{label} <small>{unit}</small></label>
-    <input id={'wall-'+k} data-testid={'wall-input-'+k} type="text" inputMode="decimal" value={draft ?? value.toFixed(2)} onFocus={e=>{setDraft(value.toFixed(2));e.currentTarget.select();}} onChange={e=>{setDraft(e.target.value);apply(e.target.value);}} onBlur={()=>{if(draft!==null)apply(draft,true);setDraft(null);}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}} />
-    <input type="range" aria-label={label+' — 滑桿 Slider'} min={min} max={max} step={step} value={value} onChange={e=>change(e.currentTarget.valueAsNumber)} /></div>;
+    <input id={'wall-'+k} data-testid={'wall-input-'+k} type="text" inputMode="decimal" value={draft ?? (Number.isFinite(value) ? value.toFixed(2) : '')} onFocus={e=>{setDraft(Number.isFinite(value) ? value.toFixed(2) : '');e.currentTarget.select();}} onChange={e=>{setDraft(e.target.value);apply(e.target.value);}} onBlur={()=>{if(draft!==null)apply(draft,true);setDraft(null);}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur();}} />
+    <input type="range" aria-label={label+' — 滑桿 Slider'} min={min} max={max} step={step} value={Number.isFinite(value) ? value : min} disabled={!Number.isFinite(value)} onChange={e=>change(e.currentTarget.valueAsNumber)} /></div>;
 }
 
 function Sources() { return <section className="wall-card wall-sources" aria-label="Wall sources">
@@ -55,6 +55,27 @@ export function WallWorkings({i,r,s}:{i:WallInputs;r:WallResult;s:WallStation}) 
   </section>;
 }
 
+/** The same engine candidate rows are visible on screen and in the public print report. */
+export function WallCheckStations({r,onStation}:{r:WallResult;onStation:(z:number)=>void}) {
+  const envelope=r.momentEnvelope;
+  if(!r.valid || !envelope) return null;
+  const name={BASE:'底 Base',TOP:'頂下 Top⁻',INTERIOR_V_ZERO:'內部 V=0 / Interior'};
+  return <section className="wall-card wall-example" data-testid="wall-moment-candidates">
+    <h3>覆核點及控制彎矩 / Candidates and governing moment</h3>
+    <div className="wall-method">dM/dz = −V；z* = H + P/q (q ≠ 0, 0 &lt; z* &lt; H)<br/>|M|max = max(|Mbase|, |Mtop|, |Minterior|)</div>
+    <p>LC-1：比較底、頂下及有效內部 V=0 截面；並非跨工況包絡或承載力檢查。Analytic candidates, not merely endpoint or plot-grid maxima. Each row uses coexistent full-section N/V/M.</p>
+    <div className="max-w-full overflow-x-auto"><table><thead><tr><th>工況／截面 / Case &amp; cut</th><th>N (kN)</th><th>V (kN)</th><th>M (kN·m)</th><th>|M| (kN·m)</th></tr></thead><tbody>{envelope.candidates.map(c=>{
+      const v=c.station, governs=envelope.governing.includes(c);
+      return <tr key={c.kind} data-testid={'wall-candidate-'+c.kind} data-z-m={v.zM} data-governing={governs}>
+        <th>{c.caseId} · {name[c.kind]} · {f(v.zM,6)} m {governs && <b> · {envelope.allHeights?'代表 / Representative':'控制 / Governing'}</b>}<br/><button type="button" className="wall-link print:hidden" onClick={()=>onStation(v.zM)}>查看同截面 / Select cut</button></th>
+        <td>{signed(v.nKN)}</td><td>{signed(v.vKN)}</td><td>{signed(v.mKNm)}</td><td>{f(Math.abs(v.mKNm),6)}</td>
+      </tr>;
+    })}</tbody></table></div>
+    <p data-testid="wall-governing-summary"><b>|M|max = {f(envelope.maxAbsMomentKNm,6)} kN·m</b> · LC-1 · {envelope.allHeights?'P=q=0：所有高度 M=0，並無唯一控制截面。/ All heights have M=0; no unique governing cut.':envelope.governing.map(c=>`${name[c.kind]} z=${f(c.station.zM,6)} m; signed M=${signed(c.station.mKNm)} kN·m`).join('；')}{!envelope.allHeights && envelope.governing.length>1 && ' · 並列控制 / Tied governing cuts'}</p>
+    <p className="wall-caption">先用幾何及同工況荷載求作用，再比較未取整候選。並列僅容許浮點捨入誤差（32ε × |M|max），不按顯示小數判定。自重只改 N，不改 V/M 或控制高度。/ Derived equilibrium under Cl. 6.2.2.2(d), not a numbered CoP equation; no whole-wall PASS.</p>
+  </section>;
+}
+
 export function WallWorkspace({store,version,sha}:{store:ReturnType<typeof useWallStore.getState>;version:string;sha:string}) {
   const i=store.inputs;
   const r=useMemo(()=>analyzeWall(i),[i]);
@@ -77,12 +98,12 @@ export function WallWorkspace({store,version,sha}:{store:ReturnType<typeof useWa
         <div className="wall-print-geometry hidden print:block">LC-1 · H={i.heightM} m · L={i.lengthM} m · t={i.thicknessMm} mm · P={i.topHkN} kN · q={i.udlKNm} kN/m · Nₜ={i.topNkN} kN · self-weight {i.includeSelfWeight?'ON':'OFF'} · γG={i.gammaG}</div>
         <WallVisuals inputs={i} result={r} station={s} onStation={store.setStation} />
         <WallWorkings i={i} r={r} s={s}/>
-        <div id="wall-bars" className="wall-card"><SectionTitle num="03">每米牆帶 / Unit strip</SectionTitle><WallDetailing wall={i} bars={store.bars} onChange={store.setBars}/></div>
-        <section className="wall-card wall-example"><h3>覆核點 / Check stations</h3><p>以下是目前同一工況的兩個邊界截面，不是最大值包絡。Boundary sections of the current case, not an envelope.</p>
-          <table><thead><tr><th>截面 / Cut</th><th>N (kN)</th><th>V (kN)</th><th>M (kN·m)</th></tr></thead><tbody>{([['底 Base',r.base],['頂下 Top⁻',r.top]] as const).map(([name,v])=><tr key={name}><th>{name} · {f(v.zM)} m</th><td>{signed(v.nKN)}</td><td>{signed(v.vKN)}</td><td>{signed(v.mKNm)}</td></tr>)}</tbody></table>
-          <p><b>獨立手算 / Fixed benchmark.</b> 在連結的 6 m 原始例中，牆底 M = 120 × 6 + 10 × 6²/2 = 900 kN·m，V = 180 kN；自重開啟時 N = 754.35 kN，關閉後 N = 600 kN。V、M 及幾何不變。These are reference values, not a check on edited inputs.</p>
-        </section>
+        <WallCheckStations r={r} onStation={store.setStation}/>
       </>}
+      <div id="wall-bars" className="wall-card"><SectionTitle num="03">每米牆帶 / Unit strip</SectionTitle>
+        {!r.valid && <p data-testid="wall-independent-detailing">分析不可用不等於局部配筋不可用；以下獨立採用 Cl.9.6.1 的 L/t ≥ 4 門檻及有效配筋輸入，不引用失效或凍結的 N/V/M／承載力。/ Local detailing has its own input and scope gate, not the action-analysis gate.</p>}
+        <WallDetailing wall={i} bars={store.bars} onChange={store.setBars}/>
+      </div>
       <Sources/>
     </div></div>
   </main>;

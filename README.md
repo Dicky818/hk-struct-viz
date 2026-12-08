@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.6.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.6.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -51,7 +51,11 @@
   在活動工況啟用「附加同截面抗剪」並確認同一位置及 ULS 組合的五個作用力，即可查看兩方向的實際代入。未提供配對內力的包絡不取有利軸壓增強；額外截面不能取代包絡。
 - **狀態圖例 Status key**：PASS = 該項符合判據；INFO = 資料，非合格判定；WARN = 需工程師覆核；FAIL = 未通過該項檢核。單項狀態不是整體設計認可。
 
-**本版抗剪驗算範圍**：Table 6.3 的強度上限與深度因子修正只套用於矩形柱。圓柱及樓板的舊共用抗剪函式與 p.49 註 2–3 尚有差異；在另外覆核前，不宜以這些構件的 `PASS` 作抗剪設計依據。
+**v0.6.1 抗剪驗算範圍**：本輪另以固定算例覆核梁、單向實心板線抗剪及圓柱；矩形柱保留原有覆核。不可外推至雙向板、平板沖切或密肋板等舊分支，亦不構成完整梁、板、柱或牆的設計簽證。
+
+### 梁・板・柱・牆：四組固定輸入的實測差異（v0.6.1）
+
+[四案比較表、逐步手算、JSON 及舊新引擎重算命令](docs/audits/v0.6.1/README.md)。直接開啟：[梁](https://dicky818.github.io/hk-struct-viz/?example=audit-beam) · [板](https://dicky818.github.io/hk-struct-viz/?example=audit-slab) · [柱](https://dicky818.github.io/hk-struct-viz/?example=audit-column) · [牆](https://dicky818.github.io/hk-struct-viz/?example=audit-wall)。特別注意：Ø600 C60 圓柱的剪力包絡由 `PASS` 改為 `FAIL`，不能以另行核實截面的局部 `PASS` 代替；6 m 牆的中段負彎矩原已算對，修正的是控制位置的辨認。
 
 三維截面模型的材料假設、迭代、測試及限制見 [Column interaction model notes](COLUMN_INTERACTION_MODEL_AUDIT.md)。以上數值模型及測試均不代替註冊結構工程師審核。
 
@@ -73,15 +77,22 @@
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
-| **Beam（梁）** | 已更新 (`v0.5.5`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
-| **Column（柱）** | 已更新 (`v0.5.6`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
-| **Slab（樓板）** | 已更新 (`v0.5.6`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
-| **Wall（結構牆／剪力牆）** | 已實作：單牆內力及局部豎筋 (`v0.6.0`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
+| **Beam（梁）** | 已更新 (`v0.6.1`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
+| **Column（柱）** | 已更新 (`v0.6.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Slab（樓板）** | 已更新 (`v0.6.1`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
+| **Wall（結構牆／剪力牆）** | 已更新：單牆內力、控制截面及局部豎筋 (`v0.6.1`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.6.1 (2026-12-08) `CoP 計算變動`
+> 四組固定算例覆核梁、板、柱及牆；圓柱剪力包絡消除誤判通過。 Four reproducible audits; circular shear envelope false pass corrected.
+
+- **新增 (Added)**：四個可匯入／重開的固定算例、條文及手算對照、兩版實際引擎重算工具；牆新增解析控制截面。 Four deep links, hand calculations and side-by-side engine replay.
+- **優化與更新 (Changed)**：先辨識有效鋼筋、最小箍筋及剪力分支，再計抗力；圓柱包絡與已核實截面分列；牆先找控制截面，後檢視任一高度。 Separate demand, resistance, envelope and local checks.
+- **錯誤修正 (Fixed)**：改正梁、單向實心板線抗剪及圓柱使用的 Table 6.3 強度／深度因子；守則註 3 上限 80，不是 40 N/mm²。 Corrected applicable concrete shear branches.；梁另以峰值剪力驗混凝土壓碎，選用最小間距後仍不足則拒用該箍筋組合。圓柱不再以不同位置的作用取得有利軸壓修正；反向側荷載的牆不再漏報內部控制彎矩。 No unsupported compression credit; report interior wall moment extrema.
+
 ### v0.6.0 (2026-12-08) `CoP 計算變動`
 > 新增結構牆：單片固定底牆的面內內力與每米牆帶豎筋。 New isolated-wall actions and local vertical-bar detailing.
 
@@ -109,13 +120,6 @@
 - **新增 (Added)**：畫面及列印共用逐工況、逐跨數值表。Displayed quantities: factored UDL w_d (kN/m), applied γ_Q and γ_G (dimensionless), and characteristic imposed UDL Q_k (kN/m).
 - **優化與更新 (Changed)**：選取單一工況只顯示該工況；包絡列出全部啟用工況，不虛構單一包絡均布荷載。Pattern-unloaded spans keep the input Q_k and show the actually applied γ_Q = 0.
 - **錯誤修正 (Fixed)**：總 UDL 示意公式包括已分項附加均布荷載，不會對其再套分項系數；分析結果不變。The trace names the already-factored extra UDL explicitly; solver actions are unchanged.
-
-### v0.5.3 (2026-12-08) `CoP 計算變動`
-> 梁的逐步驗算：有效深度、逐跨 ULS 均布荷載、控制彎矩及剪力、單側與總有效翼緣寬。 Worked beam depth, ULS actions and effective flange widths.
-
-- **新增 (Added)**：有效深度卡顯示保護層、箍筋與主筋形心的逐項尺寸。 Effective depth is traced from the compression face to the assumed tension steel centroid.；ULS 卡及列印頁按啟用工況顯示均布荷載和控制內力；集中及三角形荷載不當作均布荷載。 Factored uniform, triangular and point actions are distinguished.；新增 9 m 簡支 T 梁可重現算例，能直接開啟三項算式。 A linked nine-metre worked example with independent self-weight dimensions.
-- **優化與更新 (Changed)**：翼緣卡區分可用幾何寬 bᵢ、單側有效寬 b_eff,i 與總寬 b_eff，列出三項數值限制及所用零彎矩點間距。 Show all three side-width limits and distinguish automatic from manual design width.；無效或觸發內部下限的有效深度明示為 FAIL；多跨及額外臨界站的 3D 插值依實際 x 位置。 Guarded depth is not accepted as physical geometry; 3D interpolation follows actual station coordinates.
-- **錯誤修正 (Fixed)**：澄清舊版 bᵢ 欄位不是計算所得有效寬。 Existing side-width input is not itself a calculated effective width.；彎矩及剪力包絡檢查跨內臨界點，以及支座與集中力兩側，不再只靠固定取樣點。Reported extrema include interior critical points and the two sides of action discontinuities; some previous peaks may change.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

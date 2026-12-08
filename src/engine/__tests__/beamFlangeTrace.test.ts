@@ -57,7 +57,7 @@ describe('Effective flange trace: official printed p.37 / PDF p.51, Eq.5.1–5.3
   it('shows all actual substitutions, sum, geometry cap, and numeric shear trigger', () => {
     const step = stepFor();
     expect(step.sourcePages).toEqual([37]);
-    expect(step.copSource.pdfPage).toBe(37); // app stores PRINTED page numbers
+    expect(step.copSource.pdfPage).toBe(51); // actual official PDF index; sourcePages keeps printed p.37
     expect(step.copSource.tableOrFigure).toContain('Figure 5.2a');
     expect(step.substitutionLatex).toContain('\\min(1200,1800,1500)=1200');
     expect(step.substitutionLatex).toContain('b_{eff,1}=b_{eff,2}=1200');

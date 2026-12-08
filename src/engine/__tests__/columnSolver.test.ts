@@ -380,14 +380,17 @@ describe('HKCP-2020 Column Solver — Benchmarks & Exact Mechanics QA', () => {
     const lc3 = c80Spiral.caseResults[0];
     expect(lc3.shear.v_max_MPa).toBe(7.0); // min(0.8*sqrt(80)=7.155, 7.0)
     expect(lc3.shear.bvd_mm2).toBeCloseTo(412177.75, 0);
-    expect(lc3.shear.vc_MPa).toBeCloseTo(0.771, 2); // Table 6.3 fcu capped at 40 MPa
-    expect(lc3.shear.vcEnhanced_MPa).toBeCloseTo(2.015, 2);
-    expect(lc3.shear.AsvReq_mm2).toBeCloseTo(108.15, 1);
+    // Independent Python: Table6.3 C80 cap, size floor 1 with qualifying links;
+    // end-moment/shear envelope is NOT co-located, so no compression credit.
+    expect(lc3.shear.vc_MPa).toBeCloseTo(1.080352538232, 8);
+    expect(lc3.shear.vcEnhanced_MPa).toBeCloseTo(1.080352538232, 8);
+    expect(lc3.shear.AsvReq_mm2).toBeCloseTo(423.656048807492, 6);
 
     // 4. Cl. 6.1.2.5(k) Eq. 6.22 axial tension (N = -850 kN) MUST reduce vc' below vc
     const lc4 = c80Spiral.caseResults[1];
     expect(lc4.shear.vcEnhanced_MPa).toBeLessThan(lc4.shear.vc_MPa);
-    expect(lc4.shear.vcEnhanced_MPa).toBeCloseTo(0.321, 2);
-    expect(lc4.shear.AsvReq_mm2).toBeCloseTo(115.6, 0);
+    // Conservative q=1 tension bound because co-located section was not supplied.
+    expect(lc4.shear.vcEnhanced_MPa).toBeCloseTo(0.065739776021, 8);
+    expect(lc4.shear.AsvReq_mm2).toBeCloseTo(298.727354405308, 6);
   });
 });

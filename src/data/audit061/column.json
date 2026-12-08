@@ -1,0 +1,23 @@
+{
+  "element": "column",
+  "inputs": {
+    "shape": "circular", "widthMm": 600, "depthMm": 600, "diameterMm": 600,
+    "clearHeightM": 3, "coverMm": 40, "bracing": "braced",
+    "endCondTopX": 1, "endCondBotX": 1, "endCondTopY": 1, "endCondBotY": 1,
+    "fcu": 60, "mainSteelGrade": "500B", "linkSteelGrade": "500B",
+    "nx": 3, "ny": 3, "mainBarDia": 25, "useEnlargedCorners": false, "cornerBarDia": 25,
+    "circBarCount": 12, "circBarDia": 25, "circLinkType": "circular-links",
+    "linkDia": 10, "linkSpacingCritMm": 100, "linkSpacingGenMm": 200,
+    "ductilityMode": false, "iterateKFactor": false,
+    "activeLoadCaseId": "COL-C60-S1",
+    "loadCases": [{
+      "id": "COL-C60-S1", "name": "C60 signed ULS / S1 z=3.000 m", "enabled": true,
+      "N_kN": 800, "MxTop_kNm": -300, "MxBot_kNm": 100,
+      "MyTop_kNm": 0, "MyBot_kNm": 0, "Vx_kN": 0, "Vy_kN": -700,
+      "sameSectionShear": {
+        "enabled": true, "verified": true, "sectionId": "S1", "sectionLabel": "柱頂 z=3.000 m / Top station",
+        "reuseCaseN": false, "N_kN": 800, "Mx_kNm": -300, "My_kNm": 0, "Vx_kN": 0, "Vy_kN": -700
+      }
+    }]
+  }
+}

@@ -33,7 +33,7 @@ export function ColumnSameSectionShearEditor({ loadCase, result, onChange }: Pro
               className="w-full rounded bg-slate-900 border border-slate-700 px-1.5 py-1 text-slate-200" />
           </label>)}
         </div>
-        <p>完整及已確認的 N、Mx、My 可作需求紀錄；Vx/Vy 留白不作零，附加抗剪將拒絕不完整五元組。圓形可記錄需求，但此附加抗剪只支援矩形。 / A complete attested triple is demand evidence only; blank shear inputs cannot produce shear PASS. Circular demand records are supported; optional shear is rectangular-only.</p>
+        <p>完整及已確認的 N、Mx、My 可作需求紀錄；Vx/Vy 留白不作零，附加抗剪將拒絕不完整五元組。矩形及圓形各用其專用抗剪分支；圓形非共線 V/M 不取受壓增益。 / A complete attested triple is demand evidence only; blank shear inputs cannot produce shear PASS. Rectangular and circular shapes use their own shear branches; circular nonparallel V/M receives no compression credit.</p>
         <p className="text-slate-400 leading-relaxed">輸入此荷載組合於同一截面之已分項 ULS 作用力，不可使用包絡／端部數值。N：正受壓、負受拉。M/V 可有正負號；Vh/M 使用幅值。Mx ↔ Vy（h/Y 平面），My ↔ Vx（b/X 平面）。空白不作零值。包絡檢核仍保留。</p>
         <p className="text-slate-400 leading-relaxed">Enter verified factored ULS actions at ONE section in this load combination, not envelope/end values. N: + compression, − tension. Signed M/V accepted; magnitudes enter Vh/M. Mx ↔ Vy (h/Y plane), My ↔ Vx (b/X plane). No missing value is zero. Envelope checks remain mandatory.</p>
         <label className="flex items-start gap-2 cursor-pointer">
@@ -58,7 +58,7 @@ export function ColumnSameSectionShearEditor({ loadCase, result, onChange }: Pro
         </label>
         {result && <div role={result.status === 'FAIL' ? 'alert' : 'status'} className={`rounded border p-2 ${result.status === 'FAIL' ? 'border-red-500/50 text-red-300' : result.status === 'WARN' ? 'border-amber-500/50 text-amber-300' : 'border-emerald-500/40 text-emerald-300'}`}>
           <strong>附加檢核 / Additional check: {result.status}</strong>
-          <p className="mt-1 break-words">{result.validationError ?? '請查看雙向附加來源卡；本檢核不能覆蓋包絡不合格結果。 / See both-plane additional provenance cards. This cannot override envelope failure.'}</p>
+          <p className="mt-1 break-words">{result.validationError ?? '請查看構件專用附加來源卡；本檢核不能覆蓋包絡不合格結果。 / See shape-specific additional provenance cards. This cannot override envelope failure.'}</p>
         </div>}
       </>}
     </section>

@@ -38,7 +38,8 @@ import { WallWorkspace } from './components/WallWorkspace';
 import { useWallStore, parseWallProject, wallPayload, wallShareUrl } from './store/useWallStore';
 import { SlabUlsWorkings } from './components/SlabUlsWorkings';
 import { ColumnActionWorkings } from './components/ColumnActionWorkings';
-import { readRefinementExample } from './data/refinementRoute';
+import { copPageLabel } from './data/copPageLabel';
+import { auditReportUrl, readRefinementExample, refinementStep } from './data/refinementRoute';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
@@ -57,9 +58,8 @@ export function App() {
     if (window.location.hash.startsWith('#state=')) return;
     const example = readRefinementExample(window.location.search, window.location.hash);
     if (!example && new URLSearchParams(window.location.search).get('example') !== 'beam-workings') return;
-    if (example === 'wall-cantilever') return;
     const frame = requestAnimationFrame(() => {
-      const id = example === 'slab-uls' ? 'slab.load' : example === 'column-actions' ? 'col.exact.biaxial' : useBeamStore.getState().selectedStepId;
+      const id = refinementStep(example, useBeamStore.getState().selectedStepId);
       if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
     });
     return () => cancelAnimationFrame(frame);
@@ -278,6 +278,12 @@ export function App() {
           </button>
         </div>
       </header>
+
+      <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs">
+        <span className="text-slate-400">{elementTabs.find(tab => tab.id === activeElement)?.label} · v0.6.1 驗算 / Audit</span>
+        <a data-testid="audit-open" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={`?example=audit-${activeElement}`}>載入固定算例 / Open example</a>
+        <a data-testid="audit-report" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={auditReportUrl(activeElement)} target="_blank" rel="noreferrer">手算及修正前後 / Worked comparison ↗</a>
+      </aside>
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
       {activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
@@ -938,7 +944,7 @@ export function App() {
                   <div className="font-bold">{step.copSource.clause}</div>
                   {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
                   {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
-                  <div>CoP p. {step.copSource.pdfPage}</div>
+                  <div>{copPageLabel(step)}</div>
                   {step.stepId === 'beam.geometry.depth' ? <BeamDepthSources /> : <ConcretePageLinks pages={step.sourcePages} />}
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                 </td>}

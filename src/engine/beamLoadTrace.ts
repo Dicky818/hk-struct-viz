@@ -5,7 +5,7 @@ const ref = {
   codeId: 'BD_CoP_SUC_2013_2020Ed',
   codeTitle: 'Code of Practice for Structural Use of Concrete 2013 (2020 Edition)',
   amendmentStatus: 'Incl. Amendments Feb 2022, Jun 2023 & Apr 2024',
-  section: 'Section 5: Structural Analysis', clause: 'Cl. 5.2.5.2 / 5.2.5.4; Cl. 5.2.9.1', pdfPage: 41,
+  section: 'Section 5: Structural Analysis', clause: 'Cl. 5.2.5.2 / 5.2.5.4; Cl. 5.2.9.1', pdfPage: 55,
   applicabilityGuard: 'Software direct stiffness / static equilibrium, not a numbered code equation. Uniform EI, no settlement. Only enabled/synthesized cases are considered; not a completeness check of loading arrangements.',
 };
 type Group = { id: string; title: string; note?: string; lines: string[] };

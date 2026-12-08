@@ -90,6 +90,9 @@ export interface SlabInputs {
   gkFinishesKPa: number;   // Finishes, screed, ceiling, MEP & partitions (kN/m2)
   qkImposedKPa: number;    // Imposed live load (kN/m2)
 
+  /** User confirmation only; solver does not model curtailment / anchorage geometry. */
+  slabShearAnchorageConfirmed?: boolean;
+
   // Serviceability Crack Limit
   crackLimitMm: 0.3 | 0.2 | 0.1;
 }
@@ -311,6 +314,27 @@ export interface SlabAnalysisResult extends TraceableResultLike {
   slabVcMPa: number;
   slabVmaxMPa: number;
   slabShearStatus: 'PASS' | 'WARN' | 'FAIL';
+  /** Audited one-way solid strip only; other slab types retain explicit legacy warning. */
+  solidSlabShear?: {
+    stripId: string;
+    dMm: number;
+    AsEffectiveMm2PerM: number;
+    anchorageConfirmed: boolean;
+    rhoRawPct: number;
+    rhoPct: number;
+    depthRaw: number;
+    depthFloor: number;
+    depthFactor: number;
+    fcuShear: number;
+    strengthFactor: number;
+    vcMPa: number;
+    /** Hypothetical capacity with qualifying minimum links, not credited to actual slab. */
+    vcWithMinimumLinksMPa: number;
+    vrMPa: number;
+    linkDesignAsvPerS: number;
+    regime: 'NO_LINKS' | 'MINIMUM_LINKS_REQUIRED' | 'DESIGNED_LINKS_REQUIRED' | 'CRUSHING';
+    boundaryReview: boolean;
+  };
   // Specialized modules
   twoWay?: TwoWaySummary;
   flatSlab?: FlatSlabStripSummary;

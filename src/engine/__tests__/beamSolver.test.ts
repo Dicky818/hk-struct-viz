@@ -121,7 +121,9 @@ describe('HK BD CoP Concrete 2013 Beam Benchmarks (structural-qa-benchmark)', ()
     });
     expect(res.status).toBe('MIN_LINKS');
     expectWithinRel(res.v_MPa, 1.0592);
-    expectWithinRel(res.vc_MPa, 0.7259);
+    // Independent arithmetic: Table 6.3 Note 3, printed p.49 / PDF p.63,
+    // uses C60 directly (official upper cap 80, not legacy solver cap 40).
+    expectWithinRel(res.vc_MPa, 0.8309540507111064);
     expectWithinRel(res.vr_MPa, 0.5241);
     expectWithinRel(res.Asv_over_sv!, 0.3615);
   });

@@ -28,7 +28,7 @@ import { SlabParamSidebar } from './components/SlabParamSidebar';
 import { SlabViewport3D } from './components/SlabViewport3D';
 import { SlabAnalysisPanel } from './components/SlabAnalysisPanel';
 import { CopDrawer } from './components/CopDrawer';
-import { ConcretePageLinks, numericalFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
+import { BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey } from './components/ProvenanceKey';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { UI_STRINGS } from './i18n/translations';
@@ -760,6 +760,16 @@ export function App() {
                 Section: {beamResult.sectionType.toUpperCase()} bw={beamStore.inputs.widthMm}×h={beamStore.inputs.depthMm} mm{beamResult.sectionType !== 'rectangular' ? ` (beff=${beamResult.effectiveFlangeWidthMm.toFixed(0)}×hf=${beamResult.flangeThicknessMm} mm)` : ''} | Supports: {beamResult.leftSupport.toUpperCase()}–{beamResult.rightSupport.toUpperCase()} | Spans: [{beamResult.spanLengthsM.map((s) => `${s.toFixed(2)}m`).join(' + ')}] | C{beamStore.inputs.fcu} | Main: Grade {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}) | Links: Grade {beamStore.inputs.linkSteelGrade} ({beamResult.shear.linkLabel})
               </p>
             )}
+            {activeElement === 'beam' && beamResult.sectionType !== 'rectangular' && <p data-testid="beam-self-weight-print-summary" className="text-[10px] text-slate-600 mt-1">
+              設計有效翼緣 Design beff = {beamResult.effectiveFlangeWidthMm.toFixed(0)} mm (design / 3D only).
+              {' '}自重採用總寬 Self-weight total width incl. web = {beamResult.selfWeightFlangeWidthMm.toFixed(0)} mm;
+              {' '}A_sw = {beamResult.selfWeightAreaMm2.toFixed(0)} mm²; sw = {beamResult.selfWeight_kNm.toFixed(2)} kN/m
+              {' '}({beamStore.inputs.includeSelfWeight ? '已加入 Gk / included' : '未加入 / disabled'}).
+              {' '}{beamResult.selfWeightWidthAssumed
+                ? '實際寬未提供／無效：暫用 beff，非實際幾何。Actual width missing / invalid: provisional legacy beff fallback, not actual geometry.'
+                : '自重寬獨立輸入；採用值見上。Self-weight width separately entered; engine-used value shown above.'}
+              {' '}勿重複計入 Gk／TDL 已包含的板自重。Do not duplicate slab self-weight already included in Gk / TDL.
+            </p>}
           </div>
           <div className="text-right font-mono text-[11px]">
             <div>Version: v{LATEST_VERSION} ({GIT_SHA})</div>
@@ -854,7 +864,7 @@ export function App() {
                     {step.title} — [{step.status}]
                   </div>
                   <div>
-                    {step.formulaKind === 'numerical' && <div className="text-[10px] font-semibold">{numericalFormulaTitle}</div>}
+                    {step.formulaKind && <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>}
                     <MathBlock latex={step.formulaLatex} />
                   </div>
                   <div>
@@ -868,6 +878,7 @@ export function App() {
                   {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
                   <div>CoP p. {step.copSource.pdfPage}</div>
                   <ConcretePageLinks pages={step.sourcePages} />
+                    {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                 </td>
               </tr>
             ))}

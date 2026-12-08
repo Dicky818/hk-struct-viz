@@ -156,6 +156,97 @@ function NumericParamField({
   );
 }
 
+/** Loading width is independent of the effective design flange and clear slab distance. */
+function SelfWeightWidthEditor({ inputs, result, onChange }: Pick<ParamSidebarProps, 'inputs' | 'result' | 'onChange'>) {
+  const value = inputs.selfWeightFlangeWidthMm;
+  const [editing, setEditing] = useState(value !== undefined);
+  const [draft, setDraft] = useState(value === undefined ? '' : String(value));
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    setDraft(value === undefined ? '' : String(value));
+    setEditing(value !== undefined);
+    setError('');
+  }, [value]);
+
+  const reset = () => {
+    onChange('selfWeightFlangeWidthMm', undefined);
+    setDraft('');
+    setEditing(false);
+    setError('');
+  };
+  const commit = () => {
+    if (draft.trim() === '') {
+      reset();
+      return;
+    }
+    const parsed = Number(draft);
+    const finiteArea = Number.isFinite(inputs.widthMm * (inputs.depthMm - result.flangeThicknessMm) + result.flangeThicknessMm * parsed);
+    if (!Number.isFinite(parsed) || parsed < inputs.widthMm || !finiteArea) {
+      setError(`未套用：須為有限數值、面積有限且 ≥ bw (${inputs.widthMm} mm)。Not applied: enter a finite width ≥ bw with finite area; previous / provisional value retained.`);
+      setDraft(value === undefined ? '' : String(value));
+      return;
+    }
+    onChange('selfWeightFlangeWidthMm', parsed);
+    setDraft(String(parsed));
+    setError('');
+  };
+
+  return (
+    <div data-testid="beam-self-weight-width-controls" className="rounded-lg border border-slate-700 bg-slate-950/60 p-2 space-y-2">
+      <div className="text-[11px] font-semibold text-amber-300">自重翼緣寬 Self-weight flange width</div>
+      <div className="grid grid-cols-2 gap-1 text-[10px]">
+        <button type="button" data-testid="beam-self-weight-width-legacy" aria-pressed={!editing}
+          onClick={reset}
+          className={`rounded border px-1.5 py-1 font-semibold ${!editing ? 'border-amber-400 bg-amber-600 text-white' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`}>
+          暫用 beff / Reset legacy
+        </button>
+        <button type="button" data-testid="beam-self-weight-width-explicit" aria-pressed={editing}
+          onClick={() => { setEditing(true); setError(''); }}
+          className={`rounded border px-1.5 py-1 font-semibold ${editing ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`}>
+          輸入實際寬 Explicit width
+        </button>
+      </div>
+      {editing && (
+        <label className="block space-y-1 text-[11px] text-slate-300">
+          <span>實際／分配翼緣總寬（含腹板）Total actual / allocated width incl. web</span>
+          <div className="flex items-center gap-2">
+            <input type="text" inputMode="decimal" data-testid="beam-self-weight-flange-width"
+              aria-label="自重翼緣總寬 Self-weight total flange width (mm)" aria-describedby="beam-self-weight-width-hint" aria-invalid={!!error}
+              value={draft} placeholder={`beff assumed: ${result.effectiveFlangeWidthMm.toFixed(0)}`}
+              onFocus={(e) => e.currentTarget.select()} onChange={(e) => { setDraft(e.target.value); setError(''); }}
+              onBlur={commit}
+              onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+              className="min-w-0 flex-1 rounded bg-slate-950 border border-slate-700 px-2 py-1 text-right font-mono text-sky-300 focus:border-sky-400 focus:outline-none" />
+            <span className="font-mono text-slate-400">mm</span>
+          </div>
+        </label>
+      )}
+      {error && <p role="alert" className="text-[10px] text-red-300">{error}</p>}
+      <p id="beam-self-weight-width-hint" className="text-[10px] leading-relaxed text-slate-400">
+        總寬含 bw；不是板淨距 bi，也不是單側外伸。與設計 beff 獨立，輸入後按 Enter／離開欄位套用；清空則回復暫定值。
+        {' '}Includes bw, not clear bi or overhang. Independent of design beff; Enter / blur applies. Clear resets to provisional.
+      </p>
+      {value === undefined && <p className="text-[10px] leading-relaxed text-amber-200">
+        尚未提供實際寬：暫以設計有效寬 beff 計自重（舊項目假設，非實際幾何）。請核實並輸入。
+        {' '}No actual width supplied: design effective beff is a provisional legacy self-weight assumption, not actual geometry. Verify and enter the allocated width.
+      </p>}
+      {result.selfWeightWidthSource === 'invalid-effective-width-fallback' && <p role="alert" className="text-[10px] text-amber-200">
+        匯入寬度無效；以下顯示引擎回退採用寬度。請修正或重設。Imported width invalid; engine fallback width is shown below. Correct or reset.
+      </p>}
+      <div data-testid="beam-self-weight-summary" className="text-[10px] font-mono text-slate-200 space-y-1">
+        <div>採用自重寬 Width used = {result.selfWeightFlangeWidthMm.toFixed(0)} mm</div>
+        <div>A_sw = {result.selfWeightAreaMm2.toFixed(0)} mm² · sw = {result.selfWeight_kNm.toFixed(2)} kN/m</div>
+        <div className="text-slate-400">{inputs.includeSelfWeight ? '已加入 Added to Gk' : '未加入 Disabled; sw = 0'} · A = bw(h − hf) + b_sw hf</div>
+      </div>
+      <p className="text-[10px] leading-relaxed text-amber-200">
+        勿重複計入 Gk／TDL 已包含的板自重；本自重包含上述分配翼緣。覆核荷載分配。
+        {' '}Do not duplicate slab self-weight already included in Gk / TDL; this self-weight includes the allocated flange above. Review load allocation.
+      </p>
+    </div>
+  );
+}
+
 export function ParamSidebar({
   lang,
   inputs,
@@ -298,7 +389,7 @@ export function ParamSidebar({
           <div className="rounded-lg border border-amber-500/35 bg-amber-950/15 p-2 space-y-2.5">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-semibold text-amber-300">
-                翼緣參數 Flange (Cl. 5.2.1.2)
+                設計有效翼緣 Design beff
               </span>
               <div className="inline-flex rounded border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
                 <button
@@ -357,6 +448,10 @@ export function ParamSidebar({
                 onChange={(v) => onChange('flangeWidthMm', v)}
               />
             )}
+            <p className="text-[10px] leading-relaxed text-slate-400">
+              Cl. 5.2.1.2：自動／自訂 beff 用於設計及 3D；不代表實際自重分配寬。自重寬請於下方荷載欄輸入。
+              {' '}Auto / manual beff controls design and 3D only, not actual allocated self-weight width. Enter that separately under Loads.
+            </p>
           </div>
         )}
 
@@ -767,6 +862,8 @@ export function ParamSidebar({
             {t.chkSelfWeight}
           </label>
         </div>
+
+        {sectionType !== 'rectangular' && <SelfWeightWidthEditor inputs={inputs} result={result} onChange={onChange} />}
 
         {/* UDL Group */}
         <div className="rounded-lg border border-amber-500/25 bg-amber-950/10 p-2 space-y-2.5">

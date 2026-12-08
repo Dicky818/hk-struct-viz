@@ -69,8 +69,8 @@ export interface TraceableStep {
   value: number | string;
   unit: string;
   formulaLatex: string;
-  /** Derived numerical procedure, not a numbered equation in the cited code. */
-  formulaKind?: 'numerical';
+  /** Distinguish software models and geometry from numbered code equations. */
+  formulaKind?: 'numerical' | 'geometry-load';
   /** Verified PRINTED pages in the BD Concrete 2013 (2020 edition) PDF. */
   sourcePages?: number[];
   substitutionLatex: string;
@@ -103,6 +103,10 @@ export interface BeamInputs {
   flangeWidthMode?: 'auto' | 'manual';         // Auto Cl. 5.2.1.2 Eq. 5.1-5.3 or manual beff
   flangeWidthMm?: number;                      // Manual effective flange width bf (mm)
   flangeThicknessMm?: number;                  // Flange thickness hf (mm)
+  /** TOTAL physical/allocated flange strip width INCLUDING web, for self-weight only.
+   * Undefined retains legacy b_eff as an explicit, unconfirmed provisional assumption.
+   * Must be finite and >= widthMm; invalid imports also use the warned fallback. */
+  selfWeightFlangeWidthMm?: number;
   slabClearDistMm?: number;                    // Clear distance bi to adjacent beam/rib (mm)
   widthMm: number;             // Web breadth bw (or b for rectangular) (mm)
   depthMm: number;             // h (mm)
@@ -230,7 +234,14 @@ export interface BeamAnalysisResult extends TraceableResultLike {
   sectionType: BeamSectionType;
   effectiveFlangeWidthMm: number;
   flangeThicknessMm: number;
+  /** Existing effective DESIGN area for axial threshold/stiffness; not weight area. */
   grossAreaMm2: number;
+  /** Resolved TOTAL width used for weight geometry (bw for rectangular). */
+  selfWeightFlangeWidthMm: number;
+  /** Resolved weight geometry area, retained even when self-weight is excluded. */
+  selfWeightAreaMm2: number;
+  selfWeightWidthAssumed: boolean;
+  selfWeightWidthSource: 'rectangular' | 'explicit' | 'legacy-effective-width' | 'invalid-effective-width-fallback';
   totalLengthM: number;
   supportPositionsM: number[];
   pointLoadPosClampedM: number;

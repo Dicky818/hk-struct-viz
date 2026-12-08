@@ -29,6 +29,14 @@ function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
   const base = { ...HK_BEAM_PRESETS.residential.inputs };
   const merged = { ...base, ...raw } as Record<string, unknown>;
 
+  // Missing / null means a provisional legacy assumption, never preset geometry.
+  // Preserve explicit numeric values (including invalid geometry) for engine fallback + UI warning.
+  if (typeof raw.selfWeightFlangeWidthMm === 'number') {
+    merged.selfWeightFlangeWidthMm = raw.selfWeightFlangeWidthMm;
+  } else {
+    delete merged.selfWeightFlangeWidthMm;
+  }
+
   if (merged.supportType === 'two-span-continuous') {
     merged.supportType = 'continuous';
     merged.spanCount = 2;
@@ -78,7 +86,21 @@ function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
   return merged as unknown as BeamInputs;
 }
 
+// An explicit worked-example URL starts a fresh in-memory illustration. It
+// neither overwrites saved inputs on open nor takes precedence over a shared project.
+function isBeamAreaExample(): boolean {
+  return typeof window !== 'undefined' && !window.location.hash.startsWith('#state=') &&
+    new URLSearchParams(window.location.search).get('example') === 'beam-area';
+}
+
 function loadInitialInputs(): BeamInputs {
+  if (isBeamAreaExample()) return {
+    ...HK_BEAM_PRESETS.residential.inputs, sectionType: 't-beam', widthMm: 300, depthMm: 750,
+    flangeThicknessMm: 160, flangeWidthMode: 'manual', flangeWidthMm: 2700,
+    selfWeightFlangeWidthMm: 3300, includeSelfWeight: true,
+    gkExtra: 0, qk: 0, tdlGkPeak: 0, tdlQkPeak: 0, pointLoadGk: 0, pointLoadQk: 0,
+    loadCases: [createDefaultBeamLoadCases(false)[0]], activeLoadCaseId: 'envelope',
+  };
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
@@ -112,6 +134,7 @@ function loadInitialInputs(): BeamInputs {
 }
 
 function loadInitialActiveElement(): ActiveElement {
+  if (isBeamAreaExample()) return 'beam';
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
@@ -172,12 +195,12 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   lang: 'zh-HK',
   activeElement: loadInitialActiveElement(),
   inputs: loadInitialInputs(),
-  activePreset: 'residential',
+  activePreset: isBeamAreaExample() ? null : 'residential',
   viewMode3D: 'rebar',
   showNeutralAxis: false,
   showLoadArrows: true,
   hoverX: null,
-  selectedStepId: 'beam.flexure.k_factor',
+  selectedStepId: isBeamAreaExample() ? 'beam.load.uls' : 'beam.flexure.k_factor',
   changelogOpen: false,
 
   setActiveElement: (activeElement) => {

@@ -7,7 +7,7 @@ import {
 import type { Language, TraceableResultLike } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
-import { ConcretePageLinks, numericalFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
+import { BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
 
 interface CopDrawerProps {
   lang: Language;
@@ -137,7 +137,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">
                   <div className="rounded bg-slate-950/90 p-2 overflow-x-auto border border-slate-800">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
-                      {step.formulaKind === 'numerical' ? numericalFormulaTitle : t.copFormulaTitle}
+                      {derivedFormulaTitle(step.formulaKind) ?? t.copFormulaTitle}
                     </div>
                     <MathBlock latex={step.formulaLatex} className="text-slate-100 text-xs" />
                   </div>
@@ -175,6 +175,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                       {t.copPageFormat(step.copSource.pdfPage)}
                     </div>
                     <ConcretePageLinks pages={step.sourcePages} />
+                    {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                     {step.copSource.applicabilityGuard && (
                       <div className="text-amber-200/90 pt-1 border-t border-amber-500/20">
                         <span className="font-semibold">{t.copGuardPrefix}</span>

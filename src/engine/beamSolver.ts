@@ -130,14 +130,16 @@ export function calcEffectiveFlangeWidthHK2013(params: {
   }
 
   const lpiMm = Math.max(500, govSpanM * 1000 * lpiFactor);
-  const bi = Math.max(0, slabClearDistMm);
+  const bi = Number.isFinite(slabClearDistMm) ? Math.max(0, slabClearDistMm) : 0;
   // Eq. 5.2 & Eq. 5.3: beff,i = min(0.2*bi + 0.1*lpi, 0.2*lpi, bi)
   const beffEachSideMm = Math.min(0.2 * bi + 0.1 * lpiMm, 0.2 * lpiMm, bi);
   const autoBeff =
     sectionType === 't-beam' ? bwMm + 2 * beffEachSideMm : bwMm + beffEachSideMm;
 
   const beffMm =
-    flangeWidthMode === 'manual' ? Math.max(bwMm, manualFlangeWidthMm) : Math.max(bwMm, autoBeff);
+    flangeWidthMode === 'manual'
+      ? (Number.isFinite(manualFlangeWidthMm) ? Math.max(bwMm, manualFlangeWidthMm) : bwMm)
+      : Math.max(bwMm, autoBeff);
 
   return { beffMm, lpiMm, beffEachSideMm };
 }
@@ -1282,7 +1284,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   const mainPrefix = gradeToPrefix(mainSteelGrade);
   const linkPrefix = gradeToPrefix(linkSteelGrade);
 
-  // Flanged section geometry per Cl. 5.2.1.2(a) Eq. 5.1–5.3
+  // Effective DESIGN width per Cl. 5.2.1.2(a) Eq. 5.1–5.3; not physical weight width.
   const effectiveHf = sectionType === 'rectangular' ? 0 : Math.min(flangeThicknessMm, h - 50);
   const flangeGeom = calcEffectiveFlangeWidthHK2013({
     sectionType,
@@ -1300,6 +1302,23 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     sectionType === 'rectangular'
       ? bw * h
       : bw * h + Math.max(0, effectiveFlangeWidthMm - bw) * effectiveHf;
+
+  // DIL Cl. 2.2.1.1: use known/design concrete dimensions, never infer allocation from bi.
+  // Preserve grossAreaMm2's legacy effective DESIGN semantics for axial/stiffness checks.
+  const suppliedWeightWidth = inputs.selfWeightFlangeWidthMm;
+  const weightWidthValid = typeof suppliedWeightWidth === 'number' &&
+    Number.isFinite(suppliedWeightWidth) && suppliedWeightWidth >= bw &&
+    Number.isFinite(bw * (h - effectiveHf) + effectiveHf * suppliedWeightWidth);
+  const selfWeightWidthSource: BeamAnalysisResult['selfWeightWidthSource'] =
+    sectionType === 'rectangular' ? 'rectangular' : weightWidthValid ? 'explicit' :
+    suppliedWeightWidth === undefined ? 'legacy-effective-width' : 'invalid-effective-width-fallback';
+  const selfWeightWidthAssumed = sectionType !== 'rectangular' && !weightWidthValid;
+  const selfWeightFlangeWidthMm = sectionType === 'rectangular' ? bw :
+    weightWidthValid ? suppliedWeightWidth! : effectiveFlangeWidthMm;
+  const selfWeightWebAreaMm2 = bw * (h - effectiveHf);
+  const selfWeightFlangeAreaMm2 = effectiveHf * selfWeightFlangeWidthMm;
+  const selfWeightAreaMm2 = sectionType === 'rectangular' ? bw * h :
+    selfWeightWebAreaMm2 + selfWeightFlangeAreaMm2;
 
   // Gross moment of inertia Ig (exact for T/L flange or rectangular)
   const d_mm = Math.max(h - coverMm - linkDia - mainBarDia / 2, 100);
@@ -1323,9 +1342,9 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   }
   const EI_kNm2 = Ec_kNmm2 * 1e6 * (0.5 * Ig_mm4 * 1e-12);
 
-  // Self-weight strictly per HK CoP DIL 2011 (2021 Ed.) Appendix A (p. 20): 24.5 kN/m³
+  // DIL Cl. 2.2.1.1 + Appendix A (printed p. 20): 24.5 kN/m³ times weight area.
   const selfWeight_kNm = includeSelfWeight
-    ? CONCRETE_UNIT_WEIGHT_KN_M3 * (grossAreaMm2 / 1e6)
+    ? CONCRETE_UNIT_WEIGHT_KN_M3 * (selfWeightAreaMm2 / 1e6)
     : 0;
   const gkTotal = selfWeight_kNm + gkExtra;
   const wd_kNm = 1.4 * gkTotal + 1.6 * qk;
@@ -1579,7 +1598,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     s.utilShear = shear.v_max_MPa > 0 ? localV / shear.v_max_MPa : 0;
   }
 
-  // Axial thrust check per Cl. 6.1.2.4(a) using exact gross area Ac
+  // Axial threshold retains effective DESIGN area A_c,eff, not physical/allocated weight area.
   const axialIgnoreLimit_kN = (0.1 * fcu * grossAreaMm2) / 1e3;
   const axialIgnoredOk = maxAbsNd_kN <= axialIgnoreLimit_kN;
 
@@ -1655,6 +1674,29 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   const warnings: string[] = [];
   const warningsEn: string[] = [];
 
+  const effectiveWidthNoteEn = sectionType === 'rectangular' ? 'Rectangular section: b_eff = bw.' :
+    flangeWidthMode === 'manual'
+      ? `b_eff = ${effectiveFlangeWidthMm} mm is the manual effective DESIGN width (not physical weight width).`
+      : `b_eff = ${effectiveFlangeWidthMm} mm is the auto-calculated effective DESIGN width per Concrete Cl. 5.2.1.2(a), Eq. 5.1–5.3 (not physical weight width).`;
+  const effectiveWidthNoteZh = sectionType === 'rectangular' ? '矩形截面：b_eff = bw。' :
+    flangeWidthMode === 'manual'
+      ? `b_eff = ${effectiveFlangeWidthMm} mm 為手動有效設計寬度，並非實體自重寬度。`
+      : `b_eff = ${effectiveFlangeWidthMm} mm 為依 Concrete Cl. 5.2.1.2(a), Eq. 5.1–5.3 自動計算之有效設計寬度，並非實體自重寬度。`;
+  const weightWidthNoteEn = selfWeightWidthSource === 'rectangular'
+    ? 'Rectangular weight geometry uses bw × h; any flange weight width input is ignored.'
+    : selfWeightWidthSource === 'explicit'
+    ? `Explicit user-supplied TOTAL physical/allocated strip width b_sw = ${selfWeightFlangeWidthMm} mm includes the web; allocation must be checked against drawings and slab loads to avoid double counting.`
+    : `${selfWeightWidthSource === 'invalid-effective-width-fallback' ? 'Invalid self-weight width rejected (must be finite, >= bw and give finite area). ' : 'Self-weight strip width is unspecified. '}UNCONFIRMED PROVISIONAL FALLBACK: b_sw = b_eff = ${selfWeightFlangeWidthMm} mm; effective width is NOT proven physical/allocated width. No physical width is inferred from bi.`;
+  const weightWidthNoteZh = selfWeightWidthSource === 'rectangular'
+    ? '矩形自重幾何採用 bw × h；任何翼緣自重寬度輸入均不採用。'
+    : selfWeightWidthSource === 'explicit'
+    ? `明確輸入之實體／分配混凝土條帶總寬 b_sw = ${selfWeightFlangeWidthMm} mm 包括肋腹；須按圖則及樓板荷載核實分配以免重複計算。`
+    : `${selfWeightWidthSource === 'invalid-effective-width-fallback' ? '無效自重寬度已拒用（須為有限數值、≥ bw 且面積有限）。' : '未指定自重條帶寬度。'}未確認臨時回退假設：b_sw = b_eff = ${selfWeightFlangeWidthMm} mm；有效寬度並非已證實之實體／分配寬度，不會從 bi 推定。`;
+  if ((includeSelfWeight && selfWeightWidthAssumed) || selfWeightWidthSource === 'invalid-effective-width-fallback') {
+    warnings.push(weightWidthNoteZh);
+    warningsEn.push(weightWidthNoteEn);
+  }
+
   if (leftSupport === 'roller' && rightSupport === 'roller') {
     warnings.push(
       '左右兩端同時設為滾軸支座 (Roller–Roller) 欠缺水平約束，實務上至少一端須為鉸支座 (Pinned) 或固定端 (Fixed)。'
@@ -1689,10 +1731,10 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   }
   if (!axialIgnoredOk) {
     warnings.push(
-      `設計軸力 |Nd| = ${maxAbsNd_kN.toFixed(2)} kN 超過 0.1·fcu·Ac = ${axialIgnoreLimit_kN.toFixed(2)} kN（Cl. 6.1.2.4(a)），不可按純受彎梁忽略軸力影響。`
+      `設計軸力 |Nd| = ${maxAbsNd_kN.toFixed(2)} kN 超過 0.1·fcu·A_c,eff = ${axialIgnoreLimit_kN.toFixed(2)} kN（Cl. 6.1.2.4(a)），不可按純受彎梁忽略軸力影響。`
     );
     warningsEn.push(
-      `Design axial force |Nd| = ${maxAbsNd_kN.toFixed(2)} kN exceeds 0.1·fcu·Ac = ${axialIgnoreLimit_kN.toFixed(2)} kN (Cl. 6.1.2.4(a)).`
+      `Design axial force |Nd| = ${maxAbsNd_kN.toFixed(2)} kN exceeds 0.1·fcu·A_c,eff = ${axialIgnoreLimit_kN.toFixed(2)} kN (Cl. 6.1.2.4(a)).`
     );
   }
   if (!flexure.compSteelYieldOk) {
@@ -1788,6 +1830,23 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
   const supportDesc = `${leftSupport.toUpperCase()} – ${rightSupport.toUpperCase()}`;
   const spanListText = spanLengthsM.map((l) => `${l.toFixed(2)}m`).join(' + ');
 
+  // Geometry is elementary dimensional arithmetic, NOT Concrete Eq. 5.1.
+  // Display 12 significant digits to suppress FP tails; solver values remain unrounded.
+  const displayNumber = (value: number) => Number(value.toPrecision(12)).toString();
+  const bwM = bw / 1000;
+  const hM = h / 1000;
+  const hfM = effectiveHf / 1000;
+  const bswM = selfWeightFlangeWidthMm / 1000;
+  const weightAreaM2 = selfWeightAreaMm2 / 1e6;
+  const calculatedWeight = CONCRETE_UNIT_WEIGHT_KN_M3 * weightAreaM2;
+  const webAreaDisplay = displayNumber(selfWeightWebAreaMm2 / 1e6);
+  const flangeAreaDisplay = displayNumber(selfWeightFlangeAreaMm2 / 1e6);
+  const areaDisplay = displayNumber(weightAreaM2);
+  const weightGeometryLatex = sectionType === 'rectangular'
+    ? `A_{sw}=${displayNumber(bwM)}\\times ${displayNumber(hM)}=${areaDisplay}\\text{ m}^2`
+    : `A_{web}=b_w(h-h_f)\\\\=${displayNumber(bwM)}\\times(${displayNumber(hM)}-${displayNumber(hfM)})\\\\=${webAreaDisplay}\\text{ m}^2\\\\A_{flange}=h_f b_{sw}\\\\=${displayNumber(hfM)}\\times ${displayNumber(bswM)}=${flangeAreaDisplay}\\text{ m}^2\\\\A_{sw}=${webAreaDisplay}+${flangeAreaDisplay}\\\\=${areaDisplay}\\text{ m}^2`;
+  const weightSubstitutionLatex = `\\begin{gathered}b_w=${displayNumber(bwM)}\\text{ m},\\ h=${displayNumber(hM)}\\text{ m}\\\\h_f=${displayNumber(hfM)}\\text{ m},\\ b_{sw}=${displayNumber(bswM)}\\text{ m}\\\\b_{eff}=${displayNumber(effectiveFlangeWidthMm / 1000)}\\text{ m}\\\\${weightGeometryLatex}\\\\G_{k,self,calc}=24.5\\times ${areaDisplay}\\\\=${displayNumber(calculatedWeight)}\\text{ kN/m}\\\\I_{sw}=${includeSelfWeight ? 1 : 0}\\quad\\text{${includeSelfWeight ? 'INCLUDED' : 'EXCLUDED'}}\\\\G_{k,self}=${includeSelfWeight ? 1 : 0}\\times(24.5\\times ${areaDisplay})\\\\=${displayNumber(selfWeight_kNm)}\\text{ kN/m}\\end{gathered}`;
+
   const steps: TraceableStep[] = [
     {
       stepId: 'beam.load.uls',
@@ -1798,18 +1857,19 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       value: `+${maxSagging_kNm.toFixed(1)} / ${maxHogging_kNm.toFixed(1)} kNm · ${maxShear_kN.toFixed(1)} kN`,
       unit: '-',
       formulaLatex:
-        'w_d = \\gamma_G(G_{k,\\text{self}}+G_k)+\\gamma_Q Q_k, \\quad G_{k,\\text{self}} = 24.5\\,A_c',
-      substitutionLatex: `A_c = ${(grossAreaMm2 / 1e6).toFixed(3)}\\text{ m}^2 \\Rightarrow G_{\\text{self}} = ${selfWeight_kNm.toFixed(2)}\\text{ kN/m},\\; \\text{Cases}=${loadCaseResults.length}\\; (\\text{Gov: }${governingCaseSagging}/${governingCaseHogging})`,
-      status: 'INFO',
-      note: `支座：${supportDesc}｜跨長：[${spanListText}]（總長 ${totalLengthM.toFixed(2)} m）｜已啟用 ${loadCaseResults.length} 個荷載工況包絡；混凝土容重 24.5 kN/m³（CoP DIL 2011 Appendix A, p. 20）。`,
-      noteEn: `Supports: ${supportDesc} | Spans: [${spanListText}] | ${loadCaseResults.length} active load case(s); RC density = 24.5 kN/m3 (CoP DIL 2011 Appendix A, p. 20).`,
+        `\\begin{gathered}w_d=\\gamma_G(G_{k,self}+G_k)+\\gamma_Q Q_k\\\\G_{k,self}=I_{sw}\\,24.5\\,A_{sw}\\\\${sectionType === 'rectangular' ? 'A_{sw}=b_w h' : 'A_{sw}=b_w(h-h_f)+h_f b_{sw}'}\\end{gathered}`,
+      formulaKind: 'geometry-load',
+      substitutionLatex: weightSubstitutionLatex,
+      status: (includeSelfWeight && selfWeightWidthAssumed) || selfWeightWidthSource === 'invalid-effective-width-fallback' ? 'WARN' : 'INFO',
+      note: `自重${includeSelfWeight ? '包括' : '不包括'}；幾何面積公式並非 Code Eq. 5.1。${weightWidthNoteZh} ${effectiveWidthNoteZh} 支座：${supportDesc}｜跨長：[${spanListText}]（總長 ${totalLengthM.toFixed(2)} m）｜${loadCaseResults.length} 個荷載工況；容重依 DIL Cl. 2.2.1.1 + Appendix A（印刷第 20 頁）；荷載系數依 Concrete Cl. 2.3.2.1, Table 2.1（印刷第 11 頁）。`,
+      noteEn: `Self-weight ${includeSelfWeight ? 'INCLUDED' : 'EXCLUDED'}; area formula is geometry, not Code Eq. 5.1. ${weightWidthNoteEn} ${effectiveWidthNoteEn} Supports: ${supportDesc} | Spans: [${spanListText}] | ${loadCaseResults.length} active load case(s). Density: DIL Cl. 2.2.1.1 + Appendix A (printed p. 20); factors: Concrete Cl. 2.3.2.1, Table 2.1 (printed p. 11).`,
       copSource: makeRef(
         'Section 2: Basis of Design & CoP DIL 2011',
-        'Cl. 2.3.2.1 & DIL App. A',
+        'Concrete Cl. 2.3.2.1 & DIL Cl. 2.2.1.1 + Appendix A (printed p. 20)',
         11,
         undefined,
-        'Table 2.1 (γG=1.4/1.0, γQ=1.6) & DIL App. A (24.5 kN/m³)',
-        '香港《恆載及外加荷載作業守則 2011》Appendix A（p. 20）規定鋼筋混凝土容重為 24.5 kN/m³；連續梁活載棋盤分佈見 Cl. 5.2.5。'
+        'Concrete Table 2.1 (printed p. 11); DIL Appendix A (24.5 kN/m³, printed p. 20)',
+        'DIL Cl. 2.2.1.1 uses known/design dimensions and density. Weight area is geometry, not Eq. 5.1; b_eff fallback is unconfirmed. Pattern loading: Concrete Cl. 5.2.5.'
       ),
     },
     ...(sectionType !== 'rectangular'
@@ -1823,16 +1883,20 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
             value: `${effectiveFlangeWidthMm.toFixed(0)} / ${effectiveHf.toFixed(0)}`,
             unit: 'mm',
             formulaLatex:
-              'b_{\\text{eff}} = b_w + \\sum b_{\\text{eff},i}, \\quad b_{\\text{eff},i} = \\min(0.2b_i + 0.1l_{pi},\\, 0.2l_{pi},\\, b_i)',
-            substitutionLatex: `b_w = ${bw},\\; l_{pi} = ${flangeGeom.lpiMm.toFixed(0)}\\text{ mm},\\; b_i = ${slabClearDistMm}\\text{ mm} \\Rightarrow b_{\\text{eff}} = ${effectiveFlangeWidthMm.toFixed(0)}\\text{ mm}`,
+              flangeWidthMode === 'manual'
+                ? 'b_{eff}=\\max(b_w,b_{eff,input})'
+                : 'b_{\\text{eff}} = b_w + \\sum b_{\\text{eff},i}, \\quad b_{\\text{eff},i} = \\min(0.2b_i + 0.1l_{pi},\\, 0.2l_{pi},\\, b_i)',
+            substitutionLatex: flangeWidthMode === 'manual'
+              ? `b_{eff}=${displayNumber(effectiveFlangeWidthMm)}\\text{ mm}\\quad\\text{(manual)}`
+              : `b_w = ${bw},\\; l_{pi} = ${flangeGeom.lpiMm.toFixed(0)}\\text{ mm},\\; b_i = ${Number.isFinite(slabClearDistMm) ? displayNumber(Math.max(0, slabClearDistMm)) : 0}\\text{ mm} \\Rightarrow b_{\\text{eff}} = ${effectiveFlangeWidthMm.toFixed(0)}\\text{ mm}`,
             status: 'INFO' as const,
-            note: `正彎區取頂翼緣受壓（b_eff = ${effectiveFlangeWidthMm.toFixed(0)} mm, hf = ${effectiveHf} mm）；負彎支座區頂翼緣受拉、底部肋腹受壓（bw = ${bw} mm），翼緣須配橫向抗剪筋 ≥ 0.15αmin%（Table 9.1）。`,
-            noteEn: `Sagging uses compressed top flange beff = ${effectiveFlangeWidthMm.toFixed(0)} mm; hogging uses compressed web bw = ${bw} mm.`,
+            note: `${effectiveWidthNoteZh} 正彎區取頂翼緣受壓（hf = ${effectiveHf} mm）；負彎支座區頂翼緣受拉、底部肋腹受壓（bw = ${bw} mm），翼緣須配橫向抗剪筋 ≥ 0.15αmin%（Table 9.1）。`,
+            noteEn: `${effectiveWidthNoteEn} ${flangeWidthMode === 'manual' ? 'Manual override is not proof of Eq. 5.1–5.3 compliance or physical allocation. ' : ''}Sagging uses compressed top flange; hogging uses compressed web bw = ${bw} mm.`,
             copSource: makeRef(
               'Section 5: Structural Analysis',
               'Clause 5.2.1.2(a)',
               37,
-              'Eq. 5.1 – Eq. 5.3',
+              flangeWidthMode === 'auto' ? 'Eq. 5.1 – Eq. 5.3' : undefined,
               'Figure 5.1 & Figure 5.2a',
               '當 beff,i > 0.1 lpi 時，須按 Eq. 5.3a 檢核翼緣與肋腹交界縱向剪應力 vsf 並配置橫向鋼筋。'
             ),
@@ -1847,9 +1911,11 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       symbol: '|N_d|',
       value: `${maxAbsNd_kN.toFixed(2)} / ${axialIgnoreLimit_kN.toFixed(2)}`,
       unit: 'kN',
-      formulaLatex: '|N_d| \\le 0.1 f_{cu} A_c',
-      substitutionLatex: `${maxAbsNd_kN.toFixed(2)} \\le 0.1 \\times ${fcu} \\times ${(grossAreaMm2 / 1e3).toFixed(1)}\\times 10^3 \\times 10^{-3} = ${axialIgnoreLimit_kN.toFixed(2)}\\text{ kN}`,
+      formulaLatex: '|N_d| \\le 0.1 f_{cu} A_{c,eff}',
+      substitutionLatex: `A_{c,eff}=${grossAreaMm2}\\text{ mm}^2,\\quad ${maxAbsNd_kN.toFixed(2)} ${axialIgnoredOk ? '\\le' : '>'} 0.1 \\times ${fcu} \\times ${grossAreaMm2} \\times 10^{-3} = ${axialIgnoreLimit_kN.toFixed(2)}\\text{ kN}`,
       status: axialIgnoredOk ? 'PASS' : 'FAIL',
+      note: 'A_c,eff 保留原有效設計截面面積；自重條帶寬度不會增加軸力門檻、剛度或截面抗力。',
+      noteEn: 'A_c,eff retains the legacy effective DESIGN section area; weight strip width does not increase the axial threshold, stiffness or section resistance.',
       copSource: makeRef(
         'Section 6: Ultimate Limit States',
         'Clause 6.1.2.4(a)',
@@ -2025,6 +2091,10 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     effectiveFlangeWidthMm,
     flangeThicknessMm: effectiveHf,
     grossAreaMm2,
+    selfWeightFlangeWidthMm,
+    selfWeightAreaMm2,
+    selfWeightWidthAssumed,
+    selfWeightWidthSource,
     totalLengthM,
     supportPositionsM,
     pointLoadPosClampedM,

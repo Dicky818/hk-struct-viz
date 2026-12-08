@@ -41,4 +41,23 @@ export function ConcretePageLinks({ pages }: { pages?: number[] }) {
   </div>;
 }
 
+/** Split the two publications: DIL has 4 preliminary pages; Concrete has 14. */
+export function BeamWeightSources() {
+  const docs = 'https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/';
+  const refs = [
+    ['荷載尺寸 · DIL 2.2.1.1 (p.2)', 'DIL2011e.pdf#page=6'],
+    ['容重 · DIL App. A (p.20)', 'DIL2011e.pdf#page=24'],
+    ['有效翼緣 · Concrete 5.2.1.2(a) (p.37)', 'CoP_SUC2013e.pdf#page=51'],
+    ['荷載分項 · Concrete Table 2.1 (p.11)', 'CoP_SUC2013e.pdf#page=25'],
+  ];
+  return <nav aria-label="Beam self-weight sources" className="mt-1 flex flex-col items-start gap-1 text-[10.5px]">
+    {refs.map(([name, url]) => <a key={url} href={docs + url} target="_blank" rel="noreferrer" className="underline text-sky-300 print:text-black">{name}</a>)}
+  </nav>;
+}
+
 export const numericalFormulaTitle = '數值模型（非規範原式） · Numerical model, not a code equation';
+
+export function derivedFormulaTitle(kind: TraceableStep['formulaKind']) {
+  if (kind === 'geometry-load') return '截面幾何與荷載組合 · Section geometry & load combination';
+  return kind === 'numerical' ? numericalFormulaTitle : undefined;
+}

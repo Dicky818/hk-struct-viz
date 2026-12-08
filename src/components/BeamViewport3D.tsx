@@ -679,11 +679,11 @@ export function BeamViewport3D({
       </Canvas>
 
       {/* Top-Left Section & Supports HUD Badge */}
-      <div className="pointer-events-none absolute top-2.5 left-3 flex flex-wrap items-center gap-2 rounded-lg bg-slate-900/85 px-2.5 py-1 text-[11px] font-mono text-slate-200 backdrop-blur border border-slate-800">
+      <div data-testid="beam-design-section-hud" className="pointer-events-none absolute top-2.5 left-3 right-3 flex flex-wrap items-center gap-2 rounded-lg bg-slate-900/85 px-2.5 py-1 text-[11px] font-mono text-slate-200 backdrop-blur border border-slate-800">
         <span className="font-bold text-amber-300">
           {result.sectionType === 'rectangular'
-            ? `RECT ${inputs.widthMm}×${inputs.depthMm}`
-            : `${result.sectionType.toUpperCase()} beff=${result.effectiveFlangeWidthMm.toFixed(0)} × hf=${result.flangeThicknessMm} / bw=${inputs.widthMm}×h=${inputs.depthMm}`}
+            ? `RECT ${inputs.widthMm}×${inputs.depthMm} mm`
+            : `${result.sectionType.toUpperCase()} 設計有效寬 Design beff=${result.effectiveFlangeWidthMm.toFixed(0)} × hf=${result.flangeThicknessMm} / bw=${inputs.widthMm}×h=${inputs.depthMm} mm`}
         </span>
         <span className="text-slate-500">|</span>
         <span className="text-sky-300">
@@ -693,6 +693,11 @@ export function BeamViewport3D({
         <span className="text-emerald-300">
           {result.loadCaseResults.length} Case{result.loadCaseResults.length > 1 ? 's' : ''} Env
         </span>
+        {result.sectionType !== 'rectangular' && <span data-testid="beam-self-weight-hud" className="basis-full text-[10px] text-slate-300">
+          自重寬 SW width={result.selfWeightFlangeWidthMm.toFixed(0)} mm · A_sw={result.selfWeightAreaMm2.toFixed(0)} mm² · sw={result.selfWeight_kNm.toFixed(2)} kN/m
+          {' '}({result.selfWeightWidthAssumed ? '暫用 beff / provisional fallback' : '獨立輸入 / separate input'})
+          <span className="block text-slate-400">3D 僅示設計有效翼緣；分配荷載板帶非配筋模型。3D shows effective design flange only; allocated loading strip is not rendered as rebar.</span>
+        </span>}
       </div>
 
       {/* Bottom Legend Overlay */}
@@ -725,7 +730,7 @@ export function BeamViewport3D({
             </span>
             {result.sectionType !== 'rectangular' && (
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> 翼緣筋 Flange Bars
+                <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> 有效翼緣筋 Effective-Flange Bars
               </span>
             )}
             {result.tdlPeakWd_kNm > 0.1 && (

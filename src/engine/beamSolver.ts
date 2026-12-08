@@ -1237,7 +1237,7 @@ function solveSingleBeamLoadCase(params: {
       const totalVerticalLoad_kN = wUdlPerSpan[sp] * L + wTdlPerSpan[sp] * L / 2 + point_kN;
       const reactionLeft_kN = (endMomentsRight[sp] - endMomentsLeft[sp] + wUdlPerSpan[sp] * L * L / 2 + wTdlPerSpan[sp] * L / 2 * (L - tdlCentroid) + point_kN * (L - (pointLocalXM ?? 0))) / L;
       return {
-        spanIndex: sp, startXM, lengthM: L, patternLoaded: loaded, gammaG, gammaQ,
+        spanIndex: sp, startXM, lengthM: L, patternLoaded: loaded, gammaG, gammaQ, characteristicQk_kNm: qk,
         appliedSelfWeight_kNm: gammaG * params.selfWeight,
         extraPermanent_kNm: gammaG * params.extraPermanent,
         imposed_kNm: gammaQ * qk, extraFactoredUdl_kNm: lc.extraUdl_kNm,
@@ -1947,7 +1947,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       value: `+${maxSagging_kNm.toFixed(1)} / ${maxHogging_kNm.toFixed(1)} kNm · ${maxShear_kN.toFixed(1)} kN`,
       unit: '-',
       formulaLatex:
-        `\\begin{gathered}w_d=\\gamma_G(G_{k,self}+G_k)+\\gamma_Q Q_k\\\\G_{k,self}=I_{sw}\\,24.5\\,A_{sw}\\\\${sectionType === 'rectangular' ? 'A_{sw}=b_w h' : 'A_{sw}=b_w(h-h_f)+h_f b_{sw}'}\\end{gathered}`,
+        `\\begin{gathered}w_d=\\gamma_G(G_{k,self}+G_{k,extra})\\\\{}+\\gamma_Q Q_k+w_{extra,d}\\\\G_{k,self}=I_{sw}\\,24.5\\,A_{sw}\\\\${sectionType === 'rectangular' ? 'A_{sw}=b_w h' : 'A_{sw}=b_w(h-h_f)+h_f b_{sw}'}\\end{gathered}`,
       formulaKind: 'geometry-load',
       substitutionLatex: weightSubstitutionLatex,
       workingGroups: buildBeamUlsWorkingGroups({

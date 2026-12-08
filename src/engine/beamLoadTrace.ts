@@ -169,6 +169,8 @@ export function buildBeamUlsWorkingGroups(params: {
       const centroid = s.tdlShape === 'ascending' ? 2 * L / 3 : s.tdlShape === 'descending' ? L / 3 : L / 2;
       groups.push({ id: `uls.${c.id}.span.${s.spanIndex}.loads`, title: `${c.name} · 跨 Span ${s.spanIndex + 1} · 荷載 Loads`,
         note: `${s.patternLoaded ? '不利滿載 Adverse/loaded' : '最小恆載 Minimum dead/no imposed'}; TDL ${s.tdlShape}; UDL extra already factored 額外均布已分項`, lines: [
+          `\\gamma_G=${n(s.gammaG)},\\quad\\gamma_Q=${n(s.gammaQ)}\\quad\\text{(applied)}`,
+          `w_{extra,d}=${n(s.extraFactoredUdl_kNm)}\\;\\mathrm{kN/m}`,
           `G_{k,self}=${n(selfWeight)},\\quad G_{k,extra}=${n(extraG)},\\quad Q_k=${n(q)}\\;\\mathrm{kN/m}`,
           `w_d=${n(s.gammaG)}(${n(selfWeight)}+${n(extraG)})`,
           `\\phantom{w_d={}}+${n(s.gammaQ)}(${n(q)})+(${n(s.extraFactoredUdl_kNm)})`,

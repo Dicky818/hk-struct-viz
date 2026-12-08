@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.5.4",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",
+    "calculationImpact": false,
+    "summary": "梁 ULS 卡直接顯示 w_d、γ_Q、γ_G、Q_k 的工況／跨數值。 Four applied-load values are visible without opening the detailed workings.",
+    "added": [
+      "畫面及列印共用逐工況、逐跨數值表。Displayed quantities: factored UDL w_d (kN/m), applied γ_Q and γ_G (dimensionless), and characteristic imposed UDL Q_k (kN/m)."
+    ],
+    "changed": [
+      "選取單一工況只顯示該工況；包絡列出全部啟用工況，不虛構單一包絡均布荷載。Pattern-unloaded spans keep the input Q_k and show the actually applied γ_Q = 0."
+    ],
+    "fixed": [
+      "總 UDL 示意公式包括已分項附加均布荷載，不會對其再套分項系數；分析結果不變。The trace names the already-factored extra UDL explicitly; solver actions are unchanged."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.5.3",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",

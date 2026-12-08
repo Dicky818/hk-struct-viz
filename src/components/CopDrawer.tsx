@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { Language, TraceableResultLike } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
@@ -20,11 +21,12 @@ function jumpToWorking(root: HTMLElement, groupId: string) {
 interface CopDrawerProps {
   lang: Language;
   result: TraceableResultLike;
+  ulsFactorSummary?: ReactNode;
   selectedStepId: string | null;
   onSelectStep: (id: string | null) => void;
 }
 
-export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDrawerProps) {
+export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFactorSummary }: CopDrawerProps) {
   const t = UI_STRINGS[lang];
   const warningsZh = result.warnings ?? [];
   const warningsEn = result.warningsEn ?? [];
@@ -142,6 +144,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep }: CopDra
                   </div>
                 </div>
               </button>
+              {step.stepId === 'beam.load.uls' && ulsFactorSummary && <div className="px-2.5 pb-2.5">{ulsFactorSummary}</div>}
 
               {isOpen && (
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">

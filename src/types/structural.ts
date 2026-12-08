@@ -179,6 +179,8 @@ export interface BeamUlsSpanTrace {
   patternLoaded: boolean;
   gammaG: number;
   gammaQ: number;
+  /** Unfactored imposed UDL input, retained even when its applied factor is zero. */
+  characteristicQk_kNm: number;
   appliedSelfWeight_kNm: number;
   extraPermanent_kNm: number;
   imposed_kNm: number;

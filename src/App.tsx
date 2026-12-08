@@ -32,6 +32,7 @@ import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaT
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
+import { BeamUlsFactors } from './components/BeamUlsFactors';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
@@ -404,6 +405,7 @@ export function App() {
             <CopDrawer
               lang={lang}
               result={beamResult}
+              ulsFactorSummary={<BeamUlsFactors result={beamResult} />}
               selectedStepId={beamStore.selectedStepId}
               onSelectStep={beamStore.setSelectedStepId}
             />
@@ -888,7 +890,11 @@ export function App() {
           </thead>
           <tbody>
             {activePrintResult.steps.map((step) => (
-              <Fragment key={step.stepId}><tr data-print-step={step.stepId}>
+              <Fragment key={step.stepId}>
+              {activeElement === 'beam' && step.stepId === 'beam.load.uls' && <tr data-print-uls-factors>
+                <td colSpan={2} className="border border-slate-700 p-2"><BeamUlsFactors result={beamResult} /></td>
+              </tr>}
+              <tr data-print-step={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">
                     {step.title} — [{step.status}]

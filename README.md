@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.5.3-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.5.4-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -39,6 +39,8 @@
 - **均布荷載（每米）**：本例無三角形荷載或集中力；`Gk,self = 0.705 × 24.5 = 17.2725 kN/m`、額外 `Gk = 5 kN/m`、`Qk = 3 kN/m`。LC1 的 `wd = 1.4(17.2725 + 5) + 1.6(3) = 35.9815 kN/m`。只對此兩端簡支、全跨均布載重例，跨中 `M+ = wd L²/8 = +364.31 kN·m`，支座內側 `V(0+) = +161.92 kN`、`V(9−) = −161.92 kN`，`M− = 0`。數值作顯示時才四捨五入；連續梁、固定端及非均布載重不套這兩條簡支式。
 - **設計翼緣寬度**：對稱內梁的肋外側各有 `bᵢ = 1500 mm` 可用，簡支例的零彎矩點間距 `lπ = 9000 mm`。單側 `b_eff,i = min(0.2×1500 + 0.1×9000, 0.2×9000, 1500) = min(1200,1800,1500) = 1200 mm`，設計總寬 `b_eff = 300 + 1200 + 1200 = 2700 mm`，自重仍按分配總寬 3300 mm。若只把 `bᵢ` 改為 2000 mm，單側即為 1300 mm，而非 1200 mm。見 [Concrete Cl. 5.2.1.2(a)，Figs. 5.1、5.2a，Eqs. 5.1–5.3，書 p.37](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=51)。非本例的多跨、固定端及懸臂模型仍沿用最長跨乘軟件係數來估算 `lπ`，並非自動從彎矩圖找零點。須按工程實際零彎矩區段覆核。本例 `1200 > 0.1lπ = 900 mm`；依 Note 1(a) 須另核翼緣與肋交界剪力和橫向配筋，寬度結果不是該項驗算的合格證明。
 
+[ULS 卡的四個數值 · Values by case and span](https://dicky818.github.io/hk-struct-viz/?example=beam-workings&step=uls)：以 9 m 算例 LC1／第 1 跨為例，`w_d = 35.9815 kN/m`、`γ_Q = 1.6`、`γ_G = 1.4`、`Q_k = 3 kN/m`。`Q_k` 是未分項均布活載；未佈活載的跨保留該輸入，採用 `γ_Q = 0`。`w_d = γ_G(G_k,self + G_k,extra) + γ_Q Q_k + w_extra,d`，最後一項已分項，只加入一次。包絡檢視分開列出所有啟用工況，選取單一工況則只列該工況；此表亦載於列印計算書。
+
 工況卡分開列出各跨的 UDL（kN/m）和跨內合力（kN）。設計正彎矩、負彎矩及剪力包絡分別尋找所有啟用工況的控制位置，三者不一定來自同一工況。支座和集中力處保留左右剪力，跨內亦檢查極值；因此舊版固定取樣可能遺漏的峰值會更新。
 
 ### 柱驗算：如何核對原文 / Reading a column check
@@ -57,7 +59,7 @@
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
-| **Beam（梁）** | 已更新 (`v0.5.3`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
+| **Beam（梁）** | 已更新 (`v0.5.4`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
 | **Column（柱）** | 已更新 (`v0.5.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已上線 (`v0.4.0`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
@@ -66,6 +68,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.5.4 (2026-12-08)
+> 梁 ULS 卡直接顯示 w_d、γ_Q、γ_G、Q_k 的工況／跨數值。 Four applied-load values are visible without opening the detailed workings.
+
+- **新增 (Added)**：畫面及列印共用逐工況、逐跨數值表。Displayed quantities: factored UDL w_d (kN/m), applied γ_Q and γ_G (dimensionless), and characteristic imposed UDL Q_k (kN/m).
+- **優化與更新 (Changed)**：選取單一工況只顯示該工況；包絡列出全部啟用工況，不虛構單一包絡均布荷載。Pattern-unloaded spans keep the input Q_k and show the actually applied γ_Q = 0.
+- **錯誤修正 (Fixed)**：總 UDL 示意公式包括已分項附加均布荷載，不會對其再套分項系數；分析結果不變。The trace names the already-factored extra UDL explicitly; solver actions are unchanged.
+
 ### v0.5.3 (2026-12-08) `CoP 計算變動`
 > 梁的逐步驗算：有效深度、逐跨 ULS 均布荷載、控制彎矩及剪力、單側與總有效翼緣寬。 Worked beam depth, ULS actions and effective flange widths.
 
@@ -95,13 +104,6 @@
 - **優化與更新 (Changed)**：將梁模組鋼筋混凝土容重由 24.0 kN/m³ 更新為香港屋宇署《恆載及外加荷載作業守則 2011（2021 年版）》Appendix A（官方書頁 p. 20）規定之 24.5 kN/m³，與樓板模組完全統一。；全站介面由單語切換改為直接顯示「繁體中文＋英文對照（Bilingual Side-by-Side）」，涵蓋頂部導覽、參數側欄、KPI、內力圖表與屋宇署 CoP 公式溯源抽屜。；於中性軸換算步驟（beam.flexure.lever_arm）明確標註 0.45 / 0.40 / 0.36 之官方出處：CoP Concrete 2013 Cl. 6.1.2.4(c) Eq. 6.11 & Eq. 6.14（p. 47），源自 Fig. 6.1（p. 46）簡化應力塊深度 s = 0.9x / 0.8x / 0.72x 之形心 s/2。；同步更新 4 組梁工程預設，涵蓋矩形單跨、不等跨 3 跨連續 T 形梁連 4 工況包絡、懸臂 L 形邊梁及 C80 固端重載雙筋梁。
 - **錯誤修正 (Fixed)**：修正 beamSolver.ts 中受彎係數步驟（beam.flexure.k_factor）公式字串寫死 K <= K' => Singly 的錯誤；現當 K > K'（如 C35 時 K > 0.156 或 C80 時 K > 0.094）動態顯示 Doubly Reinforced (Eq. 6.13–6.16) 公式與雙筋代入式。；修正 CopDrawer.tsx 內琥珀色條文徽章（Clause box）因 shrink-0 與單行 flex 擠壓導致向右溢出卡片邊界（出界）的排版缺陷；現改為獨立自動換行徽章列並鎖定卡片邊界不溢出。
 - **移除／剷除 (Removed)**：移除頂部列之「繁體中文 / EN」語言切換按鈕（Language Switch），全站改採直接繁中英對照顯示。
-
-### v0.4.1 (2026-12-08)
-> 優化樓板 3D 視口尺寸標註顯示：將原本容易在近距視角放大的 3D Html 漂浮尺寸標籤移至左上角 HUD 狀態列，保持無梁樓蓋鋼筋網與井字密肋空腔 100% 清晰無遮擋。
-
-- **優化與更新 (Changed)**：將樓板跨度與板厚（含托板加厚）尺寸標註整合至 SlabViewport3D 左上角 HUD 徽章列，風格與 ColumnViewport3D 保持一致。
-- **錯誤修正 (Fixed)**：修正 SlabViewport3D 內 <Html distanceFactor={14}> 在大跨樓板（8.0m–9.6m）視角下文字過大並遮擋左下角 3D 結構模型的問題。
-- **移除／剷除 (Removed)**：移除 SlabViewport3D 3D 場景內冗餘的 <Html> 漂浮尺寸標籤元件。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

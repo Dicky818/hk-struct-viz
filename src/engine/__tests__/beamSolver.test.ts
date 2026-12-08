@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   analyzeBeam,
+  calcEffectiveFlangeWidthHK2013,
+  CONCRETE_UNIT_WEIGHT_KN_M3,
+  createDefaultBeamLoadCases,
   designBeamFlexureHK2013,
   designBeamShearHK2013,
   HK_BEAM_PRESETS,
@@ -149,7 +152,7 @@ describe('v0.2.0 Upgrades: 2-5 Spans DSM, UDL+TDL, Movable Point Load, HKCP-2020
       const res = analyzeBeam(preset.inputs);
       const sumReactions = res.reactions_kN.reduce((a, b) => a + b, 0);
       const totalUdl = res.wd_kNm * res.totalLengthM;
-      const totalTdl = 0.5 * res.tdlPeakWd_kNm * preset.inputs.spanM * res.spanCount;
+      const totalTdl = 0.5 * res.tdlPeakWd_kNm * res.totalLengthM;
       const totalLoad = totalUdl + totalTdl + res.Pd_kN;
       expect(Math.abs(sumReactions - totalLoad)).toBeLessThan(1e-3);
       expect(res.steps.length).toBeGreaterThanOrEqual(8);
@@ -164,7 +167,10 @@ describe('v0.2.0 Upgrades: 2-5 Spans DSM, UDL+TDL, Movable Point Load, HKCP-2020
           ...HK_BEAM_PRESETS.officeContinuous.inputs,
           supportType: 'continuous',
           spanCount: sc,
+          spanMode: 'equal',
           spanM: 6.0,
+          leftSupport: 'pinned',
+          rightSupport: 'roller',
           tdlShape: sh,
           tdlGkPeak: 12,
           tdlQkPeak: 8,
@@ -192,7 +198,11 @@ describe('v0.2.0 Upgrades: 2-5 Spans DSM, UDL+TDL, Movable Point Load, HKCP-2020
       ...HK_BEAM_PRESETS.officeContinuous.inputs,
       supportType: 'continuous',
       spanCount: 3,
+      spanMode: 'equal',
       spanM: 6.0,
+      leftSupport: 'pinned',
+      rightSupport: 'roller',
+      loadCases: undefined,
       includeSelfWeight: false,
       gkExtra: 10,
       qk: 0,
@@ -304,5 +314,258 @@ describe('v0.2.0 Upgrades: 2-5 Spans DSM, UDL+TDL, Movable Point Load, HKCP-2020
     });
     expect(res.axialIgnoredOk).toBe(false);
     expect(res.overallStatus).toBe('FAIL');
+  });
+});
+
+describe('v0.5.0 Beam Major Upgrade: Flanged T/L Beams, End Supports, Unequal Spans, Multi-Load-Case Envelope, 24.5 kN/m3 & K > K\' Fix', () => {
+  it('uses official HK BD CoP DIL 2011 Appendix A (p. 20) reinforced concrete unit weight = 24.5 kN/m3', () => {
+    expect(CONCRETE_UNIT_WEIGHT_KN_M3).toBe(24.5);
+    // Rectangular 300 x 600 mm -> Ac = 0.18 m2 -> sw = 24.5 * 0.18 = 4.41 kN/m
+    const rect = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      sectionType: 'rectangular',
+      widthMm: 300,
+      depthMm: 600,
+      includeSelfWeight: true,
+    });
+    expectWithinRel(rect.selfWeight_kNm, 4.41, 1e-4);
+
+    // T-Beam bw=300, h=600, manual beff=1200, hf=150 -> Ac = 0.18 + 0.9*0.15 = 0.315 m2 -> sw = 7.7175 kN/m
+    const tbeam = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      sectionType: 't-beam',
+      flangeWidthMode: 'manual',
+      flangeWidthMm: 1200,
+      flangeThicknessMm: 150,
+      widthMm: 300,
+      depthMm: 600,
+      includeSelfWeight: true,
+    });
+    expectWithinRel(tbeam.selfWeight_kNm, 7.7175, 1e-4);
+  });
+
+  it('computes effective flange width b_eff strictly per HK CoP Concrete 2013 Cl. 5.2.1.2(a) Eq. 5.1-5.3', () => {
+    // Simply-supported T-beam: L=8.0m -> lpi=8000mm, bw=350, bi=2400
+    // beff,i = min(0.2*2400 + 0.1*8000 = 1280, 0.2*8000 = 1600, 2400) = 1280 mm
+    // T-beam beff = 350 + 2*1280 = 2910 mm; L-beam beff = 350 + 1280 = 1630 mm
+    const tRes = calcEffectiveFlangeWidthHK2013({
+      sectionType: 't-beam',
+      bwMm: 350,
+      flangeWidthMode: 'auto',
+      manualFlangeWidthMm: 1000,
+      slabClearDistMm: 2400,
+      govSpanM: 8.0,
+      leftSupport: 'pinned',
+      rightSupport: 'roller',
+      spanCount: 1,
+    });
+    expectWithinRel(tRes.beffMm, 2910, 1e-4);
+
+    const lRes = calcEffectiveFlangeWidthHK2013({
+      sectionType: 'l-beam',
+      bwMm: 350,
+      flangeWidthMode: 'auto',
+      manualFlangeWidthMm: 1000,
+      slabClearDistMm: 2400,
+      govSpanM: 8.0,
+      leftSupport: 'pinned',
+      rightSupport: 'roller',
+      spanCount: 1,
+    });
+    expectWithinRel(lRes.beffMm, 1630, 1e-4);
+  });
+
+  it('designs Flanged T-beam across all regimes: NA in flange, NA in web Eq. 6.17-6.18, Doubly flanged & Hogging flange-in-tension', () => {
+    // Case 1: NA in flange (small sagging moment) -> behaves as rectangular with b = beff
+    const inFlange = designBeamFlexureHK2013({
+      M_kNm: 250,
+      b: 300,
+      d: 530,
+      d_prime: 50,
+      h: 600,
+      fcu: 40,
+      fy: 500,
+      sectionType: 't-beam',
+      beff: 1200,
+      hf: 150,
+      momentSign: 'sagging',
+    });
+    expect(inFlange.flangeCondition).toBe('na-in-flange');
+    expect(inFlange.mode).toBe('singly_reinforced');
+    expect(inFlange.bComp_mm).toBe(1200);
+
+    // Case 2: NA in web, singly reinforced -> exact HKCP-2020 Cl. 6.1.2.4(d) Eq. 6.17 & Eq. 6.18
+    // bw=300, beff=900, hf=100, d=530, fcu=40, M=850 kNm
+    // beta_f = 0.45*(100/530)*(1 - 300/900)*(1 - 100/1060) + 0.156*(300/900) = 0.051265 + 0.052 = 0.103265
+    // Mf_lim = 0.103265 * 40 * 900 * 530^2 / 1e6 = 1044.27 kNm >= 850 kNm
+    // Eq. 6.17: As = (850e6 + 0.10*40*300*530*(0.45*530 - 100)) / (0.87*500*(530 - 50))
+    //              = (850e6 + 88.1496e6) / 208800 = 4493.05 mm2
+    const inWebSingly = designBeamFlexureHK2013({
+      M_kNm: 850,
+      b: 300,
+      d: 530,
+      d_prime: 50,
+      h: 600,
+      fcu: 40,
+      fy: 500,
+      sectionType: 't-beam',
+      beff: 900,
+      hf: 100,
+      momentSign: 'sagging',
+    });
+    expect(inWebSingly.flangeCondition).toBe('na-in-web-singly');
+    expect(inWebSingly.mode).toBe('singly_reinforced');
+    expectWithinRel(inWebSingly.beta_f!, 0.103265, 1e-3);
+    expectWithinRel(inWebSingly.As_req_mm2, 4493.05, 1e-3);
+
+    // Case 3: M > beta_f * fcu * beff * d^2 -> Doubly reinforced flanged beam (As' > 0)
+    const inWebDoubly = designBeamFlexureHK2013({
+      M_kNm: 1200,
+      b: 300,
+      d: 530,
+      d_prime: 50,
+      h: 600,
+      fcu: 40,
+      fy: 500,
+      sectionType: 't-beam',
+      beff: 900,
+      hf: 100,
+      momentSign: 'sagging',
+    });
+    expect(inWebDoubly.flangeCondition).toBe('na-in-web-doubly');
+    expect(inWebDoubly.mode).toBe('doubly_reinforced');
+    expect(inWebDoubly.As_prime_req_mm2).toBeGreaterThan(500);
+
+    // Case 4: Hogging zone -> top flange in tension, web bw in compression & Table 9.1(ii) 0.26% min steel
+    const hog = designBeamFlexureHK2013({
+      M_kNm: 250,
+      b: 300,
+      d: 530,
+      d_prime: 50,
+      h: 600,
+      fcu: 40,
+      fy: 500,
+      sectionType: 't-beam',
+      beff: 1200,
+      hf: 150,
+      momentSign: 'hogging',
+    });
+    expect(hog.flangeCondition).toBe('flange-in-tension');
+    expect(hog.bComp_mm).toBe(300);
+    // Table 9.1(ii) T-beam fy=500 -> 0.26% * alpha_min * bw * h
+    const alphaMin40 = Math.max((40 * Math.pow(40, 2 / 3)) / 500, 1.0);
+    expectWithinRel(hog.As_min_mm2, 0.0026 * alphaMin40 * 300 * 600, 1e-3);
+  });
+
+  it('matches exact analytical solutions for independent Fixed-Fixed and Fixed-Pinned end supports', () => {
+    // Fixed-Fixed single span L=6m under pure UDL wd=14 kN/m:
+    // Exact M_end = -wL^2/12 = -42.0 kNm, M_mid = +wL^2/24 = +21.0 kNm
+    const ff = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      supportType: 'simply-supported',
+      leftSupport: 'fixed',
+      rightSupport: 'fixed',
+      spanM: 6.0,
+      includeSelfWeight: false,
+      gkExtra: 10,
+      qk: 0,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+      loadCases: undefined,
+    });
+    expectWithinRel(Math.abs(ff.maxHogging_kNm), 42.0);
+    expectWithinRel(ff.maxSagging_kNm, 21.0);
+
+    // Fixed-Pinned (propped cantilever) L=8m under pure UDL wd=14 kN/m:
+    // Exact M_fixed = -wL^2/8 = -112.0 kNm, R_left = 5wL/8 = 70 kN, R_right = 3wL/8 = 42 kN
+    const fp = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      supportType: 'simply-supported',
+      leftSupport: 'fixed',
+      rightSupport: 'pinned',
+      spanM: 8.0,
+      includeSelfWeight: false,
+      gkExtra: 10,
+      qk: 0,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+      loadCases: undefined,
+    });
+    expectWithinRel(Math.abs(fp.maxHogging_kNm), 112.0);
+    expectWithinRel(fp.reactions_kN[0], 70.0);
+    expectWithinRel(fp.reactions_kN[1], 42.0);
+  });
+
+  it('matches exact Three-Moment Equation for unequal continuous spans (4m + 8m)', () => {
+    // 2-span unequal continuous beam: L1 = 4m, L2 = 8m, pinned-roller outer supports, pure UDL wd = 14 kN/m
+    // Three-moment equation: 2*M_B*(L1+L2) = -w*(L1^3 + L2^3)/4
+    // M_B = -14 * (64 + 512) / (8 * 12) = -84.0 kNm
+    const unequal = analyzeBeam({
+      ...HK_BEAM_PRESETS.officeContinuous.inputs,
+      supportType: 'continuous',
+      spanCount: 2,
+      spanMode: 'unequal',
+      spanLengthsM: [4.0, 8.0],
+      leftSupport: 'pinned',
+      rightSupport: 'roller',
+      includeSelfWeight: false,
+      gkExtra: 10,
+      qk: 0,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+      redistributionPct: 0,
+      loadCases: undefined,
+    });
+    expect(unequal.totalLengthM).toBe(12.0);
+    expectWithinRel(Math.abs(unequal.maxHogging_kNm), 84.0);
+    const sumR = unequal.reactions_kN.reduce((a, b) => a + b, 0);
+    expectWithinRel(sumR, 14 * 12, 1e-4);
+  });
+
+  it('computes Multi-Load-Case Pattern Envelope strictly bounding every enabled load case', () => {
+    const res = analyzeBeam({
+      ...HK_BEAM_PRESETS.officeContinuous.inputs,
+      loadCases: createDefaultBeamLoadCases(true),
+      activeLoadCaseId: 'envelope',
+    });
+    expect(res.loadCaseResults.length).toBe(4);
+    const lc1 = res.loadCaseResults.find((c) => c.id === 'LC1')!;
+    const lc2 = res.loadCaseResults.find((c) => c.id === 'LC2')!;
+    // Pattern loading (LC2 odd spans loaded) must amplify sagging moment beyond uniform LC1
+    expect(res.maxSagging_kNm).toBeGreaterThanOrEqual(lc1.maxSagging_kNm);
+    expect(res.maxSagging_kNm).toBeGreaterThanOrEqual(lc2.maxSagging_kNm);
+    // Every station envelope must strictly contain every individual case
+    for (let i = 0; i < res.stations.length; i++) {
+      const st = res.stations[i];
+      for (const lcr of res.loadCaseResults) {
+        expect(st.M_envMax).toBeGreaterThanOrEqual(lcr.stations[i].M - 1e-6);
+        expect(st.M_envMin).toBeLessThanOrEqual(lcr.stations[i].M + 1e-6);
+      }
+    }
+  });
+
+  it('FIX: displays Doubly Reinforced formula (not Singly) when K > K\' (e.g. K > 0.156)', () => {
+    const heavyDoubly = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      sectionType: 'rectangular',
+      widthMm: 300,
+      depthMm: 500,
+      fcu: 35,
+      gkExtra: 45,
+      qk: 45,
+      loadCases: undefined,
+    });
+    expect(heavyDoubly.flexure.K).toBeGreaterThan(0.156);
+    expect(heavyDoubly.flexure.mode).toBe('doubly_reinforced');
+    const kStep = heavyDoubly.steps.find((s) => s.stepId === 'beam.flexure.k_factor')!;
+    expect(kStep.formulaLatex).toContain('Doubly Reinforced');
+    expect(kStep.formulaLatex).not.toContain('Singly');
+    expect(kStep.substitutionLatex).toContain('Doubly');
   });
 });

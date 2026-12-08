@@ -1,12 +1,28 @@
 import { create } from 'zustand';
-import type { ActiveElement, BeamInputs, Language, ViewMode3D } from '../types/structural';
-import { HK_BEAM_PRESETS } from '../engine/beamSolver';
+import type {
+  ActiveElement,
+  BeamInputs,
+  BeamLoadCase,
+  Language,
+  ViewMode3D,
+} from '../types/structural';
+import {
+  createDefaultBeamLoadCases,
+  HK_BEAM_PRESETS,
+} from '../engine/beamSolver';
 
-const STORAGE_KEY = 'hkstructviz_beam_inputs_v020';
-const LANG_STORAGE_KEY = 'hkstructviz_lang';
+const STORAGE_KEY = 'hkstructviz_beam_inputs_v050';
 
 function round2(val: number): number {
   return Math.round(val * 100) / 100;
+}
+
+function getEffectiveTotalLength(inputs: BeamInputs): number {
+  if (inputs.supportType !== 'continuous') return inputs.spanM;
+  if (inputs.spanMode === 'unequal' && inputs.spanLengthsM && inputs.spanLengthsM.length >= inputs.spanCount) {
+    return inputs.spanLengthsM.slice(0, inputs.spanCount).reduce((a, b) => a + b, 0);
+  }
+  return inputs.spanM * inputs.spanCount;
 }
 
 function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
@@ -24,11 +40,45 @@ function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
     merged.linkSteelGrade = raw.fyv === 250 ? '250' : '500B';
   }
 
+  const supportType = merged.supportType as BeamInputs['supportType'];
+  const spanCount = Number(merged.spanCount ?? 2) as BeamInputs['spanCount'];
+  const spanM = Number(merged.spanM ?? 6.0);
+
+  if (!merged.leftSupport) {
+    merged.leftSupport = supportType === 'cantilever' ? 'fixed' : 'pinned';
+  }
+  if (!merged.rightSupport) {
+    merged.rightSupport = supportType === 'cantilever' ? 'free' : 'roller';
+  }
+  if (!merged.sectionType) {
+    merged.sectionType = 'rectangular';
+  }
+  if (!merged.flangeWidthMode) {
+    merged.flangeWidthMode = 'auto';
+  }
+  if (!merged.flangeThicknessMm) {
+    merged.flangeThicknessMm = 150;
+  }
+  if (!merged.slabClearDistMm) {
+    merged.slabClearDistMm = 2000;
+  }
+  if (!merged.spanMode) {
+    merged.spanMode = 'equal';
+  }
+  if (!Array.isArray(merged.spanLengthsM) || merged.spanLengthsM.length < spanCount) {
+    merged.spanLengthsM = Array.from({ length: spanCount }, () => spanM);
+  }
+  if (!Array.isArray(merged.loadCases) || merged.loadCases.length === 0) {
+    merged.loadCases = createDefaultBeamLoadCases(supportType === 'continuous');
+  }
+  if (!merged.activeLoadCaseId) {
+    merged.activeLoadCaseId = 'envelope';
+  }
+
   return merged as unknown as BeamInputs;
 }
 
 function loadInitialInputs(): BeamInputs {
-  // 1. Try URL hash #state=<base64>
   try {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
@@ -41,11 +91,11 @@ function loadInitialInputs(): BeamInputs {
     // Fallback silently
   }
 
-  // 2. Try LocalStorage
   try {
     if (typeof window !== 'undefined') {
       const saved =
         window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem('hkstructviz_beam_inputs_v020') ??
         window.localStorage.getItem('hkstructviz_beam_inputs_v010');
       if (saved) {
         const parsed = JSON.parse(saved);
@@ -59,18 +109,6 @@ function loadInitialInputs(): BeamInputs {
   }
 
   return HK_BEAM_PRESETS.residential.inputs;
-}
-
-function loadInitialLang(): Language {
-  try {
-    if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === 'en' || saved === 'zh-HK') return saved;
-    }
-  } catch {
-    // ignore
-  }
-  return 'zh-HK';
 }
 
 function loadInitialActiveElement(): ActiveElement {
@@ -91,6 +129,14 @@ function loadInitialActiveElement(): ActiveElement {
   return 'beam';
 }
 
+function persistInputs(next: BeamInputs) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 interface BeamStoreState {
   lang: Language;
   activeElement: ActiveElement;
@@ -103,9 +149,13 @@ interface BeamStoreState {
   selectedStepId: string | null;
   changelogOpen: boolean;
 
-  setLang: (lang: Language) => void;
   setActiveElement: (el: ActiveElement) => void;
   updateInput: <K extends keyof BeamInputs>(key: K, value: BeamInputs[K]) => void;
+  updateSpanLength: (index: number, lengthM: number) => void;
+  setActiveLoadCaseId: (id: 'envelope' | string) => void;
+  updateLoadCase: (id: string, patch: Partial<BeamLoadCase>) => void;
+  addLoadCase: () => void;
+  removeLoadCase: (id: string) => void;
   setInputs: (inputs: BeamInputs, presetKey?: string | null) => void;
   applyPreset: (presetKey: string) => void;
   setViewMode3D: (mode: ViewMode3D) => void;
@@ -118,7 +168,8 @@ interface BeamStoreState {
 }
 
 export const useBeamStore = create<BeamStoreState>((set, get) => ({
-  lang: loadInitialLang(),
+  // Fixed bilingual mode (Traditional Chinese + English side-by-side, no switcher)
+  lang: 'zh-HK',
   activeElement: loadInitialActiveElement(),
   inputs: loadInitialInputs(),
   activePreset: 'residential',
@@ -126,17 +177,8 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   showNeutralAxis: false,
   showLoadArrows: true,
   hoverX: null,
-  selectedStepId: 'beam.flexure.steel',
+  selectedStepId: 'beam.flexure.k_factor',
   changelogOpen: false,
-
-  setLang: (lang) => {
-    try {
-      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {
-      // ignore
-    }
-    set({ lang });
-  },
 
   setActiveElement: (activeElement) => {
     try {
@@ -149,50 +191,183 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
 
   updateInput: (key, value) =>
     set((state) => {
-      const next: BeamInputs = { ...state.inputs, [key]: value };
-      const totalL =
-        next.supportType === 'continuous' ? next.spanM * next.spanCount : next.spanM;
+      const prev = state.inputs;
+      const next: BeamInputs = { ...prev, [key]: value };
 
       if (key === 'supportType') {
         if (value === 'cantilever') {
+          next.leftSupport = 'fixed';
+          next.rightSupport = 'free';
           next.spanM = round2(Math.min(next.spanM, 6.0));
           next.pointLoadPosM = next.spanM;
-        } else {
-          const nextTotal =
-            value === 'continuous' ? next.spanM * next.spanCount : next.spanM;
-          next.pointLoadPosM = round2(nextTotal / 2);
+          if (prev.supportType === 'continuous') {
+            next.loadCases = createDefaultBeamLoadCases(false);
+            next.activeLoadCaseId = 'envelope';
+          }
+        } else if (value === 'simply-supported') {
+          if (next.rightSupport === 'free') {
+            next.leftSupport = 'pinned';
+            next.rightSupport = 'roller';
+          }
+          next.pointLoadPosM = round2(next.spanM / 2);
+          if (prev.supportType === 'continuous') {
+            next.loadCases = createDefaultBeamLoadCases(false);
+            next.activeLoadCaseId = 'envelope';
+          }
+        } else if (value === 'continuous') {
+          if (next.rightSupport === 'free') {
+            next.rightSupport = 'roller';
+          }
+          const existing = next.spanLengthsM ?? [];
+          next.spanLengthsM = Array.from(
+            { length: next.spanCount },
+            (_, i) => existing[i] ?? next.spanM
+          );
+          if (prev.supportType !== 'continuous') {
+            next.loadCases = createDefaultBeamLoadCases(true);
+            next.activeLoadCaseId = 'envelope';
+          }
+          next.pointLoadPosM = round2(getEffectiveTotalLength(next) / 2);
         }
-      } else if (key === 'spanM' || key === 'spanCount') {
+      } else if (key === 'spanCount') {
+        const cnt = Number(value);
+        const existing = next.spanLengthsM ?? [];
+        next.spanLengthsM = Array.from({ length: cnt }, (_, i) => existing[i] ?? next.spanM);
+        const totalL = getEffectiveTotalLength(next);
         next.pointLoadPosM = round2(Math.min(Math.max(next.pointLoadPosM, 0), totalL));
+      } else if (key === 'spanMode') {
+        if (value === 'unequal') {
+          const existing = next.spanLengthsM ?? [];
+          next.spanLengthsM = Array.from(
+            { length: next.spanCount },
+            (_, i) => existing[i] ?? next.spanM
+          );
+        }
+        const totalL = getEffectiveTotalLength(next);
+        next.pointLoadPosM = round2(Math.min(Math.max(next.pointLoadPosM, 0), totalL));
+      } else if (key === 'spanM') {
+        if (next.spanMode !== 'unequal') {
+          next.spanLengthsM = Array.from({ length: next.spanCount }, () => Number(value));
+        }
+        const totalL = getEffectiveTotalLength(next);
+        next.pointLoadPosM = round2(Math.min(Math.max(next.pointLoadPosM, 0), totalL));
+      } else if (key === 'rightSupport') {
+        if (value === 'free' && next.supportType !== 'continuous') {
+          next.supportType = 'cantilever';
+          next.leftSupport = 'fixed';
+        } else if (value !== 'free' && next.supportType === 'cantilever') {
+          next.supportType = 'simply-supported';
+        }
+      } else if (key === 'leftSupport') {
+        if (next.supportType === 'cantilever' && value !== 'fixed') {
+          next.supportType = 'simply-supported';
+          next.rightSupport = 'roller';
+        }
       }
 
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore storage quota errors
+      persistInputs(next);
+      return { inputs: next, activePreset: null };
+    }),
+
+  updateSpanLength: (index, lengthM) =>
+    set((state) => {
+      const cnt = state.inputs.spanCount;
+      const arr = Array.from(
+        { length: cnt },
+        (_, i) => state.inputs.spanLengthsM?.[i] ?? state.inputs.spanM
+      );
+      arr[index] = round2(Math.max(1.0, Math.min(18.0, lengthM)));
+      const next: BeamInputs = {
+        ...state.inputs,
+        spanMode: 'unequal',
+        spanLengthsM: arr,
+      };
+      const totalL = getEffectiveTotalLength(next);
+      next.pointLoadPosM = round2(Math.min(Math.max(next.pointLoadPosM, 0), totalL));
+      persistInputs(next);
+      return { inputs: next, activePreset: null };
+    }),
+
+  setActiveLoadCaseId: (id) =>
+    set((state) => {
+      const next: BeamInputs = { ...state.inputs, activeLoadCaseId: id };
+      persistInputs(next);
+      return { inputs: next };
+    }),
+
+  updateLoadCase: (id, patch) =>
+    set((state) => {
+      const current = state.inputs.loadCases ?? createDefaultBeamLoadCases(state.inputs.supportType === 'continuous');
+      const nextCases = current.map((lc) => (lc.id === id ? { ...lc, ...patch } : lc));
+      // Guarantee at least one load case remains enabled
+      if (!nextCases.some((c) => c.enabled)) {
+        const idx = nextCases.findIndex((c) => c.id === id);
+        if (idx >= 0) nextCases[idx] = { ...nextCases[idx], enabled: true };
       }
+      const next: BeamInputs = { ...state.inputs, loadCases: nextCases };
+      persistInputs(next);
+      return { inputs: next, activePreset: null };
+    }),
+
+  addLoadCase: () =>
+    set((state) => {
+      const current = state.inputs.loadCases ?? createDefaultBeamLoadCases(state.inputs.supportType === 'continuous');
+      const nextIdx = current.length + 1;
+      const newCase: BeamLoadCase = {
+        id: `LC${nextIdx}`,
+        name: `LC${nextIdx}: 自訂組合 Custom (1.2G+1.2Q+Wind)`,
+        enabled: true,
+        gammaG: 1.2,
+        gammaGMin: 1.0,
+        gammaQ: 1.2,
+        patternMode: 'all-spans',
+        extraUdl_kNm: 10,
+        extraPoint_kN: 0,
+        axialScale: 1.2,
+      };
+      const next: BeamInputs = {
+        ...state.inputs,
+        loadCases: [...current, newCase],
+      };
+      persistInputs(next);
+      return { inputs: next, activePreset: null };
+    }),
+
+  removeLoadCase: (id) =>
+    set((state) => {
+      const current = state.inputs.loadCases ?? [];
+      if (current.length <= 1) return state;
+      const nextCases = current.filter((c) => c.id !== id);
+      if (!nextCases.some((c) => c.enabled) && nextCases.length > 0) {
+        nextCases[0] = { ...nextCases[0], enabled: true };
+      }
+      const nextActive =
+        state.inputs.activeLoadCaseId === id ? 'envelope' : state.inputs.activeLoadCaseId;
+      const next: BeamInputs = {
+        ...state.inputs,
+        loadCases: nextCases,
+        activeLoadCaseId: nextActive,
+      };
+      persistInputs(next);
       return { inputs: next, activePreset: null };
     }),
 
   setInputs: (rawInputs, presetKey = null) => {
     const migrated = migrateLegacyInputs(rawInputs as unknown as Record<string, unknown>);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
-    } catch {
-      // ignore
-    }
+    persistInputs(migrated);
     set({ inputs: migrated, activePreset: presetKey });
   },
 
   applyPreset: (presetKey) => {
     const preset = HK_BEAM_PRESETS[presetKey];
     if (!preset) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preset.inputs));
-    } catch {
-      // ignore
-    }
-    set({ inputs: { ...preset.inputs }, activePreset: presetKey, hoverX: null });
+    const cloned: BeamInputs = {
+      ...preset.inputs,
+      spanLengthsM: preset.inputs.spanLengthsM ? [...preset.inputs.spanLengthsM] : undefined,
+      loadCases: preset.inputs.loadCases ? preset.inputs.loadCases.map((c) => ({ ...c })) : undefined,
+    };
+    persistInputs(cloned);
+    set({ inputs: cloned, activePreset: presetKey, hoverX: null });
   },
 
   setViewMode3D: (mode) => set({ viewMode3D: mode }),

@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.5.0",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",
+    "calculationImpact": true,
+    "summary": "梁（Beam）模組重大結構升級與全站繁中英對照改版：全面支援翼緣梁（T-Beam / L-Beam，Cl. 5.2.1.2 Eq. 5.1–5.3 與 Cl. 6.1.2.4(d) Eq. 6.17–6.18）、多荷載工況包絡（Multi-Load-Case Envelope）、連續梁等跨／不等跨（2–5 Spans）、左右兩端獨立支座（Fixed / Pinned / Roller / Free）、更新鋼筋混凝土容重至香港屋宇署標準 24.5 kN/m³，並修正 K > K' 仍顯示 Singly 與條文徽章出界兩項缺陷。",
+    "added": [
+      "新增翼緣梁截面（T-Beam / L-Beam）與矩形梁（Rectangular）即時切換：支援 Cl. 5.2.1.2(a) Eq. 5.1–5.3 自動或自訂有效翼緣寬度 beff、Cl. 6.1.2.4(d) Eq. 6.17–6.18 肋腹內中性軸單／雙筋配筋設計、負彎區頂翼緣受拉與 Table 9.1(i)/(ii) 最小配筋、Table 7.3 翼緣跨高比線性內插，以及 3D T/L 翼緣實體與橫向翼緣筋渲染。",
+      "新增梁多荷載工況包絡系統（Multi-Load-Case Envelope）：內建 HKCP 連續梁棋盤活載分佈（LC1 全跨、LC2 奇跨、LC3 偶跨、LC4 鄰跨 1–2 最大負彎）及可自訂增減工況（γG / γQ / +UDL / Pattern），於 BMD / SFD / AFD 同步繪製包絡帶（Envelope Band）與單一工況曲線疊加，自動標註正彎／負彎／剪力主控工況。",
+      "新增連續梁等跨（Equal）與不等跨（Unequal）模式：2–5 跨各跨跨長 L1–Ln 可獨立滑動或輸入（1.50–15.00 m），直接剛度法（DSM）與 3D 支座／TDL 荷載箭頭精確對應各跨實際跨長。",
+      "新增左右兩端獨立支座設定（Fixed 固定 / Pinned 鉸支 / Roller 滾軸，單跨右端另支援 Free 自由懸臂），同步呈現 3D 固定端牆柱塊、鉸支三角座與雙滾輪滾軸支座，以及 SVG 內力圖專屬支座符號。",
+      "於 beamSolver.test.ts 新增 6 組 v0.5.0 工程基準驗算（24.5 kN/m³ 自重、T/L 翼緣 Eq. 5.1–5.3 與 Eq. 6.17–6.18、Fixed–Fixed / Fixed–Pinned 解析閉合解、不等跨三彎矩定理、多工況包絡單調性、K > K' 雙筋公式動態檢驗），全站回歸測試擴充至 50 組（50/50 通過）。"
+    ],
+    "changed": [
+      "將梁模組鋼筋混凝土容重由 24.0 kN/m³ 更新為香港屋宇署《恆載及外加荷載作業守則 2011（2021 年版）》Appendix A（官方書頁 p. 20）規定之 24.5 kN/m³，與樓板模組完全統一。",
+      "全站介面由單語切換改為直接顯示「繁體中文＋英文對照（Bilingual Side-by-Side）」，涵蓋頂部導覽、參數側欄、KPI、內力圖表與屋宇署 CoP 公式溯源抽屜。",
+      "於中性軸換算步驟（beam.flexure.lever_arm）明確標註 0.45 / 0.40 / 0.36 之官方出處：CoP Concrete 2013 Cl. 6.1.2.4(c) Eq. 6.11 & Eq. 6.14（p. 47），源自 Fig. 6.1（p. 46）簡化應力塊深度 s = 0.9x / 0.8x / 0.72x 之形心 s/2。",
+      "同步更新 4 組梁工程預設，涵蓋矩形單跨、不等跨 3 跨連續 T 形梁連 4 工況包絡、懸臂 L 形邊梁及 C80 固端重載雙筋梁。"
+    ],
+    "fixed": [
+      "修正 beamSolver.ts 中受彎係數步驟（beam.flexure.k_factor）公式字串寫死 K <= K' => Singly 的錯誤；現當 K > K'（如 C35 時 K > 0.156 或 C80 時 K > 0.094）動態顯示 Doubly Reinforced (Eq. 6.13–6.16) 公式與雙筋代入式。",
+      "修正 CopDrawer.tsx 內琥珀色條文徽章（Clause box）因 shrink-0 與單行 flex 擠壓導致向右溢出卡片邊界（出界）的排版缺陷；現改為獨立自動換行徽章列並鎖定卡片邊界不溢出。"
+    ],
+    "removed": [
+      "移除頂部列之「繁體中文 / EN」語言切換按鈕（Language Switch），全站改採直接繁中英對照顯示。"
+    ]
+  },
+  {
     "version": "0.4.1",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) | CS2:2012",

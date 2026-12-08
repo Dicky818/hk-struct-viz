@@ -10,7 +10,6 @@ import {
   Activity,
   Flame,
   Check,
-  Languages,
 } from 'lucide-react';
 import changelogData from './data/changelog.json';
 import { analyzeBeam } from './engine/beamSolver';
@@ -41,11 +40,9 @@ export function App() {
   const beamStore = useBeamStore();
   const colStore = useColumnStore();
   const slabStore = useSlabStore();
-  const { lang, activeElement, changelogOpen, setLang, setActiveElement, setChangelogOpen } =
-    beamStore;
+  const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = beamStore;
 
   const t = UI_STRINGS[lang];
-  const isEn = lang === 'en';
   const [copiedUrl, setCopiedUrl] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -190,33 +187,6 @@ export function App() {
 
         {/* Right Actions, Language Toggle & Version Badge */}
         <div className="flex flex-wrap items-center gap-1.5">
-          {/* Traditional Chinese / English Switcher */}
-          <div className="inline-flex items-center rounded-md border border-slate-700 bg-slate-900 p-0.5 text-[11px] font-semibold">
-            <Languages className="h-3.5 w-3.5 text-sky-400 mx-1.5" />
-            <button
-              type="button"
-              onClick={() => setLang('zh-HK')}
-              className={`rounded px-2 py-0.5 transition-colors ${
-                lang === 'zh-HK'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              繁體中文
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`rounded px-2 py-0.5 transition-colors ${
-                lang === 'en'
-                  ? 'bg-sky-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
-              }`}
-            >
-              EN
-            </button>
-          </div>
-
           <input
             ref={fileInputRef}
             type="file"
@@ -284,6 +254,11 @@ export function App() {
               result={beamResult}
               activePreset={beamStore.activePreset}
               onChange={beamStore.updateInput}
+              onUpdateSpanLength={beamStore.updateSpanLength}
+              onSelectLoadCase={beamStore.setActiveLoadCaseId}
+              onUpdateLoadCase={beamStore.updateLoadCase}
+              onAddLoadCase={beamStore.addLoadCase}
+              onRemoveLoadCase={beamStore.removeLoadCase}
               onApplyPreset={beamStore.applyPreset}
             />
           </div>
@@ -390,6 +365,7 @@ export function App() {
               result={beamResult}
               hoverX={beamStore.hoverX}
               onHoverX={beamStore.setHoverX}
+              onSelectLoadCase={beamStore.setActiveLoadCaseId}
             />
           </section>
 
@@ -426,7 +402,7 @@ export function App() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Exact / BD DCR (Gov)' : '主控雙向使用率 (嚴謹 / BD)'}
+                  主控雙向使用率 Exact / BD DCR
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -443,7 +419,7 @@ export function App() {
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Axial Ratio N/(Ag·fcu)' : '最高軸壓比 N/(Ag·fcu)'}
+                  最高軸壓比 Axial Ratio N/(Ag·fcu)
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -455,7 +431,7 @@ export function App() {
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Slenderness le/h · le/b' : '長細比 le/h · le/b'}
+                  長細比 Slenderness le/h · le/b
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -473,7 +449,7 @@ export function App() {
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Rebar & Links (HKCP-2020)' : '配筋率 ρ 與箍筋配置'}
+                  配筋率與箍筋 Rebar ρ & Links
                 </div>
                 <div
                   className={`font-mono text-xs sm:text-sm font-bold ${
@@ -516,7 +492,7 @@ export function App() {
                     onChange={colStore.toggleSectionOverlay}
                     className="accent-amber-500"
                   />
-                  {isEn ? 'Live Section & NA' : '即時截面與中性軸'}
+                  即時截面與中性軸 Section & NA
                 </label>
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
@@ -583,7 +559,7 @@ export function App() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Gov. Flexure (M / Util)' : '主控板帶彎矩 / 配筋率'}
+                  主控板帶彎矩 Gov. Flexure (M / Util)
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -600,12 +576,8 @@ export function App() {
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
                   {slabResult.punching.applicable
-                    ? isEn
-                      ? 'Punching v₁ / vc (Eq. 6.43)'
-                      : '沖切剪應力 v₁ / vc (1.5d)'
-                    : isEn
-                    ? 'Linear Shear v / vc (Eq. 6.35)'
-                    : '樓板線抗剪 v / vc (Eq. 6.35)'}
+                    ? '沖切剪應力 Punching v₁ / vc (1.5d)'
+                    : '樓板線抗剪 Linear Shear v / vc (Eq. 6.35)'}
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -627,7 +599,7 @@ export function App() {
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'SLS Deflection l/d (T7.3–7.4)' : 'SLS 撓度跨高比 l/d'}
+                  撓度跨高比 SLS Deflection l/d
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -643,7 +615,7 @@ export function App() {
               </div>
               <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                 <div className="text-[10px] text-slate-400">
-                  {isEn ? 'Crack Width wk (Eq. 7.1)' : '設計裂縫寬度 wk (Eq. 7.1)'}
+                  設計裂縫寬度 Crack Width wk (Eq. 7.1)
                 </div>
                 <div
                   className={`font-mono text-sm font-bold ${
@@ -689,7 +661,7 @@ export function App() {
                       onChange={(e) => slabStore.setShowPunchingCones(e.target.checked)}
                       className="accent-emerald-500"
                     />
-                    {isEn ? 'Punching Cones & Links' : '3D 沖切錐體與箍筋'}
+                    3D 沖切錐體與箍筋 Punching Cones & Links
                   </label>
                 )}
                 <label className="flex items-center gap-1.5 cursor-pointer">
@@ -767,7 +739,7 @@ export function App() {
               </p>
             ) : (
               <p className="text-[10px] text-slate-600 mt-1 font-mono">
-                Section: {beamStore.inputs.widthMm}×{beamStore.inputs.depthMm} mm | C{beamStore.inputs.fcu} | Main: Grade {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}, As,prov={beamResult.flexure.As_prov_mm2.toFixed(2)} mm²) | Links: Grade {beamStore.inputs.linkSteelGrade} ({beamResult.shear.linkLabel})
+                Section: {beamResult.sectionType.toUpperCase()} bw={beamStore.inputs.widthMm}×h={beamStore.inputs.depthMm} mm{beamResult.sectionType !== 'rectangular' ? ` (beff=${beamResult.effectiveFlangeWidthMm.toFixed(0)}×hf=${beamResult.flangeThicknessMm} mm)` : ''} | Supports: {beamResult.leftSupport.toUpperCase()}–{beamResult.rightSupport.toUpperCase()} | Spans: [{beamResult.spanLengthsM.map((s) => `${s.toFixed(2)}m`).join(' + ')}] | C{beamStore.inputs.fcu} | Main: Grade {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}) | Links: Grade {beamStore.inputs.linkSteelGrade} ({beamResult.shear.linkLabel})
               </p>
             )}
           </div>
@@ -858,7 +830,7 @@ export function App() {
               <tr key={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">
-                    {lang === 'en' ? step.titleEn : step.title} — [{step.status}]
+                    {step.title} — [{step.status}]
                   </div>
                   <div>
                     <MathBlock latex={step.formulaLatex} />
@@ -866,11 +838,7 @@ export function App() {
                   <div>
                     <MathBlock latex={step.substitutionLatex} />
                   </div>
-                  {(lang === 'en' ? step.noteEn ?? step.note : step.note) && (
-                    <div className="text-slate-600">
-                      {lang === 'en' ? step.noteEn ?? step.note : step.note}
-                    </div>
-                  )}
+                  {step.note && <div className="text-slate-600">{step.note}</div>}
                 </td>
                 <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
                   <div className="font-bold">{step.copSource.clause}</div>

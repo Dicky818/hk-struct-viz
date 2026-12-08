@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Sliders, Layers, CheckCircle2, XCircle } from 'lucide-react';
+import {
+  Sliders,
+  Layers,
+  CheckCircle2,
+  XCircle,
+  Plus,
+  Trash2,
+  ListChecks,
+} from 'lucide-react';
 import type {
   BeamAnalysisResult,
+  BeamEndSupport,
   BeamInputs,
+  BeamLoadCase,
+  BeamLoadPattern,
+  BeamSectionType,
   BeamSupportType,
   ConcreteGrade,
   HkBarDia,
@@ -27,6 +39,11 @@ interface ParamSidebarProps {
   result: BeamAnalysisResult;
   activePreset: string | null;
   onChange: <K extends keyof BeamInputs>(key: K, value: BeamInputs[K]) => void;
+  onUpdateSpanLength: (index: number, lengthM: number) => void;
+  onSelectLoadCase: (id: 'envelope' | string) => void;
+  onUpdateLoadCase: (id: string, patch: Partial<BeamLoadCase>) => void;
+  onAddLoadCase: () => void;
+  onRemoveLoadCase: (id: string) => void;
   onApplyPreset: (key: string) => void;
 }
 
@@ -36,7 +53,6 @@ function round2(n: number): number {
 
 /**
  * Dual Slider + Direct Numeric Input (rounded to up to 2 decimal places).
- * Allows smooth typing (e.g. "6.25", "-40.50") while clamping on blur / Enter.
  */
 function NumericParamField({
   label,
@@ -95,8 +111,13 @@ function NumericParamField({
             onChange={(e) => {
               const txt = e.target.value;
               setDraft(txt);
-              // Live update if valid finite number inside bounds & max 2 decimals
-              if (/^-?\d*\.?\d{0,2}$/.test(txt) && txt !== '' && txt !== '-' && txt !== '.' && !txt.endsWith('.')) {
+              if (
+                /^-?\d*\.?\d{0,2}$/.test(txt) &&
+                txt !== '' &&
+                txt !== '-' &&
+                txt !== '.' &&
+                !txt.endsWith('.')
+              ) {
                 const parsed = Number(txt);
                 if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
                   onChange(integerOnly ? Math.round(parsed) : round2(parsed));
@@ -114,7 +135,7 @@ function NumericParamField({
               }
             }}
             aria-label={label}
-            className="w-[74px] rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-right font-mono text-xs font-semibold text-sky-300 focus:border-sky-400 focus:outline-none"
+            className="w-[72px] rounded bg-slate-950 border border-slate-700 px-1.5 py-0.5 text-right font-mono text-xs font-semibold text-sky-300 focus:border-sky-400 focus:outline-none"
           />
           {unit && <span className="text-[10px] font-mono text-slate-400 min-w-[26px]">{unit}</span>}
         </div>
@@ -141,17 +162,54 @@ export function ParamSidebar({
   result,
   activePreset,
   onChange,
+  onUpdateSpanLength,
+  onSelectLoadCase,
+  onUpdateLoadCase,
+  onAddLoadCase,
+  onRemoveLoadCase,
   onApplyPreset,
 }: ParamSidebarProps) {
   const t = UI_STRINGS[lang];
   const mainPrefix = gradeToPrefix(inputs.mainSteelGrade);
   const linkPrefix = gradeToPrefix(inputs.linkSteelGrade);
 
+  const sectionType: BeamSectionType = inputs.sectionType ?? 'rectangular';
+  const spanMode = inputs.spanMode ?? 'equal';
+  const leftSupport = result.leftSupport;
+  const rightSupport = result.rightSupport;
+  const loadCases = inputs.loadCases ?? [];
+
   const supportOptions: { id: BeamSupportType; label: string }[] = [
     { id: 'simply-supported', label: t.supSimply },
     { id: 'cantilever', label: t.supCantilever },
     { id: 'continuous', label: t.supContinuous },
   ];
+
+  const sectionOptions: { id: BeamSectionType; label: string }[] = [
+    { id: 'rectangular', label: '矩形 Rect' },
+    { id: 't-beam', label: 'T 形梁 T-Beam' },
+    { id: 'l-beam', label: 'L 形梁 L-Beam' },
+  ];
+
+  const leftEndOptions: { id: 'fixed' | 'pinned' | 'roller'; label: string }[] = [
+    { id: 'fixed', label: '固定 Fixed' },
+    { id: 'pinned', label: '鉸支 Pinned' },
+    { id: 'roller', label: '滾軸 Roller' },
+  ];
+
+  const rightEndOptions: { id: BeamEndSupport; label: string }[] =
+    inputs.supportType === 'continuous'
+      ? [
+          { id: 'fixed', label: '固定 Fixed' },
+          { id: 'pinned', label: '鉸支 Pinned' },
+          { id: 'roller', label: '滾軸 Roller' },
+        ]
+      : [
+          { id: 'fixed', label: '固定 Fixed' },
+          { id: 'pinned', label: '鉸支 Pinned' },
+          { id: 'roller', label: '滾軸 Roller' },
+          { id: 'free', label: '自由 Free' },
+        ];
 
   const spanCounts: SpanCount[] = [2, 3, 4, 5];
 
@@ -161,10 +219,16 @@ export function ParamSidebar({
     { id: 'descending', label: t.tdlDescending },
   ];
 
-  const activePointSpanIdx = Math.min(
-    result.spanCount,
-    Math.floor(result.pointLoadPosClampedM / Math.max(inputs.spanM, 0.1)) + 1
-  );
+  // Determine which span the point load currently sits on (handles unequal spans!)
+  let activePointSpanIdx = result.spanCount;
+  let accumX = 0;
+  for (let i = 0; i < result.spanLengthsM.length; i++) {
+    accumX += result.spanLengthsM[i];
+    if (result.pointLoadPosClampedM <= accumX + 1e-6) {
+      activePointSpanIdx = i + 1;
+      break;
+    }
+  }
 
   return (
     <aside className="flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4">
@@ -187,19 +251,116 @@ export function ParamSidebar({
                     : 'border-slate-800 bg-slate-900/80 text-slate-300 hover:border-slate-700'
                 }`}
               >
-                <div className="text-xs font-semibold">{pText?.label ?? key}</div>
-                <div className="text-[10px] text-slate-400 line-clamp-1">{pText?.desc ?? ''}</div>
+                <div className="text-xs font-semibold leading-snug">{pText?.label ?? key}</div>
+                <div className="text-[10px] text-slate-400 line-clamp-2">{pText?.desc ?? ''}</div>
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* 2. Support System & Geometry */}
+      {/* 2. Section Type (Rect / T / L), Independent Supports & Equal/Unequal Spans */}
       <section className="space-y-2.5 pt-2 border-t border-slate-800">
         <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200 uppercase tracking-wider">
           <Sliders className="h-3.5 w-3.5 text-sky-400" /> {t.secSupportGeom}
         </div>
+
+        {/* Section Type: Rectangular / T-Beam / L-Beam */}
+        <div className="space-y-1">
+          <div className="flex items-center justify-between text-[11px] text-slate-400">
+            <span>截面形狀 Section Type</span>
+            <span className="font-mono text-sky-300">
+              {sectionType === 'rectangular'
+                ? `${inputs.widthMm}×${inputs.depthMm}mm`
+                : `beff=${result.effectiveFlangeWidthMm.toFixed(0)} × hf=${result.flangeThicknessMm}mm`}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {sectionOptions.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChange('sectionType', opt.id)}
+                className={`rounded-md py-1.5 text-[11px] font-semibold border transition-colors ${
+                  sectionType === opt.id
+                    ? 'bg-amber-600 border-amber-400 text-white'
+                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Flange Geometry Controls (T-Beam / L-Beam) */}
+        {sectionType !== 'rectangular' && (
+          <div className="rounded-lg border border-amber-500/35 bg-amber-950/15 p-2 space-y-2.5">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-semibold text-amber-300">
+                翼緣參數 Flange (Cl. 5.2.1.2)
+              </span>
+              <div className="inline-flex rounded border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => onChange('flangeWidthMode', 'auto')}
+                  className={`rounded px-1.5 py-0.5 font-semibold ${
+                    (inputs.flangeWidthMode ?? 'auto') === 'auto'
+                      ? 'bg-amber-600 text-white'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  自動 Auto
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChange('flangeWidthMode', 'manual')}
+                  className={`rounded px-1.5 py-0.5 font-semibold ${
+                    inputs.flangeWidthMode === 'manual'
+                      ? 'bg-amber-600 text-white'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  自訂 Manual
+                </button>
+              </div>
+            </div>
+
+            <NumericParamField
+              label="翼緣厚 Flange hf"
+              value={inputs.flangeThicknessMm ?? 150}
+              min={80}
+              max={Math.max(100, inputs.depthMm - 100)}
+              step={10}
+              unit="mm"
+              onChange={(v) => onChange('flangeThicknessMm', v)}
+            />
+
+            {(inputs.flangeWidthMode ?? 'auto') === 'auto' ? (
+              <NumericParamField
+                label="鄰梁板淨距 Clear bi"
+                value={inputs.slabClearDistMm ?? 2000}
+                min={300}
+                max={6000}
+                step={50}
+                unit="mm"
+                onChange={(v) => onChange('slabClearDistMm', v)}
+              />
+            ) : (
+              <NumericParamField
+                label="有效翼緣寬 Manual beff"
+                value={inputs.flangeWidthMm ?? Math.max(inputs.widthMm * 3, 1000)}
+                min={inputs.widthMm}
+                max={4000}
+                step={25}
+                unit="mm"
+                onChange={(v) => onChange('flangeWidthMm', v)}
+              />
+            )}
+          </div>
+        )}
+
+        {/* Structural System Mode */}
         <div className="grid grid-cols-3 gap-1">
           {supportOptions.map((opt) => (
             <button
@@ -217,9 +378,48 @@ export function ParamSidebar({
           ))}
         </div>
 
-        {/* Continuous Span Count Selector (2 to 5 spans) */}
+        {/* Independent Left & Right End Support Selectors */}
+        <div className="rounded-lg border border-slate-700/80 bg-slate-950/60 p-2 space-y-2">
+          <div className="text-[11px] font-semibold text-slate-300">
+            兩端獨立支座 End Supports (Left / Right)
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <label className="space-y-1">
+              <span className="text-[10.5px] text-slate-400">左端 Left End</span>
+              <select
+                value={leftSupport}
+                onChange={(e) =>
+                  onChange('leftSupport', e.target.value as 'fixed' | 'pinned' | 'roller')
+                }
+                className="w-full rounded-md bg-slate-900 border border-slate-700 px-1.5 py-1 text-slate-100 font-mono text-[11px]"
+              >
+                {leftEndOptions.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="space-y-1">
+              <span className="text-[10.5px] text-slate-400">右端 Right End</span>
+              <select
+                value={rightSupport}
+                onChange={(e) => onChange('rightSupport', e.target.value as BeamEndSupport)}
+                className="w-full rounded-md bg-slate-900 border border-slate-700 px-1.5 py-1 text-slate-100 font-mono text-[11px]"
+              >
+                {rightEndOptions.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
+
+        {/* Continuous Span Count (2-5) & Equal / Unequal Mode */}
         {inputs.supportType === 'continuous' && (
-          <div className="rounded-lg border border-sky-500/30 bg-sky-950/20 p-2 space-y-1.5">
+          <div className="rounded-lg border border-sky-500/30 bg-sky-950/20 p-2 space-y-2">
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-sky-200 font-semibold">{t.spanCountLabel}</span>
               <span className="font-mono text-sky-300">
@@ -238,23 +438,66 @@ export function ParamSidebar({
                       : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
                   }`}
                 >
-                  {cnt}{t.spanSuffix}
+                  {cnt}
+                  {t.spanSuffix}
                 </button>
               ))}
+            </div>
+            <div className="grid grid-cols-2 gap-1 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onChange('spanMode', 'equal')}
+                className={`rounded py-1 text-[11px] font-semibold border transition-colors ${
+                  spanMode === 'equal'
+                    ? 'bg-sky-600 border-sky-400 text-white'
+                    : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                等跨 Equal Spans
+              </button>
+              <button
+                type="button"
+                onClick={() => onChange('spanMode', 'unequal')}
+                className={`rounded py-1 text-[11px] font-semibold border transition-colors ${
+                  spanMode === 'unequal'
+                    ? 'bg-violet-600 border-violet-400 text-white'
+                    : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                不等跨 Unequal Spans
+              </button>
             </div>
           </div>
         )}
 
         <div className="space-y-3 pt-1">
-          <NumericParamField
-            label={inputs.supportType === 'continuous' ? t.lblSpanEach : t.lblSpanSingle}
-            value={inputs.spanM}
-            min={inputs.supportType === 'cantilever' ? 0.5 : 1.5}
-            max={inputs.supportType === 'cantilever' ? 6.0 : 15.0}
-            step={0.05}
-            unit="m"
-            onChange={(v) => onChange('spanM', v)}
-          />
+          {inputs.supportType === 'continuous' && spanMode === 'unequal' ? (
+            <div className="space-y-2.5 rounded-lg border border-violet-500/30 bg-violet-950/15 p-2">
+              {result.spanLengthsM.map((len, idx) => (
+                <NumericParamField
+                  key={`span-${idx}`}
+                  label={`第 ${idx + 1} 跨 Span L${idx + 1}`}
+                  value={len}
+                  min={1.5}
+                  max={15.0}
+                  step={0.05}
+                  unit="m"
+                  onChange={(v) => onUpdateSpanLength(idx, v)}
+                />
+              ))}
+            </div>
+          ) : (
+            <NumericParamField
+              label={inputs.supportType === 'continuous' ? t.lblSpanEach : t.lblSpanSingle}
+              value={inputs.spanM}
+              min={inputs.supportType === 'cantilever' ? 0.5 : 1.5}
+              max={inputs.supportType === 'cantilever' ? 6.0 : 15.0}
+              step={0.05}
+              unit="m"
+              onChange={(v) => onChange('spanM', v)}
+            />
+          )}
+
           <NumericParamField
             label={t.lblWidth}
             value={inputs.widthMm}
@@ -338,7 +581,6 @@ export function ParamSidebar({
             </label>
           </div>
 
-          {/* All 10 HKCP-2020 / CS2:2012 nominal bar diameters */}
           <label className="space-y-1">
             <span className="text-slate-400">{t.lblMainBarDia}</span>
             <select
@@ -348,7 +590,8 @@ export function ParamSidebar({
             >
               {HKCP_BAR_SIZES.map((d) => (
                 <option key={d} value={d}>
-                  {mainPrefix}{d} ({d} mm · {barAreaMm2(d).toFixed(2)} mm²)
+                  {mainPrefix}
+                  {d} ({d} mm · {barAreaMm2(d).toFixed(2)} mm²)
                 </option>
               ))}
             </select>
@@ -364,7 +607,8 @@ export function ParamSidebar({
               >
                 {HKCP_BAR_SIZES.map((d) => (
                   <option key={d} value={d}>
-                    {mainPrefix}{d} ({barAreaMm2(d).toFixed(1)})
+                    {mainPrefix}
+                    {d} ({barAreaMm2(d).toFixed(1)})
                   </option>
                 ))}
               </select>
@@ -379,7 +623,8 @@ export function ParamSidebar({
               >
                 {HKCP_BAR_SIZES.map((d) => (
                   <option key={d} value={d}>
-                    {linkPrefix}{d} ({barAreaMm2(d).toFixed(1)})
+                    {linkPrefix}
+                    {d} ({barAreaMm2(d).toFixed(1)})
                   </option>
                 ))}
               </select>
@@ -467,38 +712,52 @@ export function ParamSidebar({
           </div>
         )}
 
-        {/* Live As,req vs As,prov Summary Card */}
+        {/* Live As,req vs As,prov Summary Card (including Sagging & Hogging demands) */}
         <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-2 text-[11px] font-mono space-y-1">
           <div className="flex justify-between">
-            <span className="text-slate-400">{t.lblAsReq} / {t.lblAsMin}:</span>
+            <span className="text-slate-400">
+              {t.lblAsReq} / {t.lblAsMin}:
+            </span>
             <span className="text-slate-200">
-              {result.flexure.As_req_mm2.toFixed(2)} / {result.flexure.As_min_mm2.toFixed(2)} mm²
+              {result.flexure.As_req_mm2.toFixed(1)} / {result.flexure.As_min_mm2.toFixed(1)} mm²
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-sky-300 font-semibold">{t.lblAsProv} ({result.flexure.mainBarLabel}):</span>
+            <span className="text-sky-300 font-semibold">
+              {t.lblAsProv} ({result.flexure.mainBarLabel}):
+            </span>
             <span
               className={`font-bold ${
                 result.flexure.asProvOk ? 'text-emerald-300' : 'text-red-400'
               }`}
             >
-              {result.flexure.As_prov_mm2.toFixed(2)} mm² ({(result.flexure.asProvRatio * 100).toFixed(0)}%)
+              {result.flexure.As_prov_mm2.toFixed(1)} mm² (
+              {(result.flexure.asProvRatio * 100).toFixed(0)}%)
             </span>
           </div>
           <div className="flex justify-between text-[10px]">
-            <span className="text-slate-400">{t.lblAsPrime} ({result.flexure.compBarLabel}):</span>
-            <span className="text-slate-300">{result.flexure.As_prime_prov_mm2.toFixed(2)} mm²</span>
+            <span className="text-slate-400">
+              {t.lblAsPrime} ({result.flexure.compBarLabel}):
+            </span>
+            <span className="text-slate-300">
+              {result.flexure.As_prime_prov_mm2.toFixed(1)} mm² (req{' '}
+              {result.flexure.As_prime_req_mm2.toFixed(1)})
+            </span>
+          </div>
+          <div className="flex justify-between text-[10px] pt-1 border-t border-slate-800 text-slate-400">
+            <span>正彎 M+ As,req: {result.saggingFlexure.As_req_mm2.toFixed(0)}</span>
+            <span>負彎 M- As,req: {result.hoggingFlexure.As_req_mm2.toFixed(0)}</span>
           </div>
         </div>
       </section>
 
-      {/* 5. Loads (UDL + TDL + Movable Point Load + Axial/Redist) */}
+      {/* 5. Loads (UDL + TDL + Point Load + Axial/Redist) */}
       <section className="space-y-3 pt-2 border-t border-slate-800">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-1">
           <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
             {t.secLoads}
           </span>
-          <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+          <label className="flex items-center gap-1 text-[10.5px] text-slate-300 cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={inputs.includeSelfWeight}
@@ -511,7 +770,12 @@ export function ParamSidebar({
 
         {/* UDL Group */}
         <div className="rounded-lg border border-amber-500/25 bg-amber-950/10 p-2 space-y-2.5">
-          <div className="text-[11px] font-semibold text-amber-300">{t.subUdl}</div>
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-semibold text-amber-300">{t.subUdl}</span>
+            <span className="font-mono text-[10px] text-amber-200/80">
+              sw={result.selfWeight_kNm.toFixed(2)} kN/m
+            </span>
+          </div>
           <NumericParamField
             label={t.lblUdlGk}
             value={inputs.gkExtra}
@@ -620,7 +884,9 @@ export function ParamSidebar({
             unit="kN"
             onChange={(v) => onChange('axialNk', v)}
           />
-          {inputs.supportType === 'continuous' && (
+          {(inputs.supportType === 'continuous' ||
+            leftSupport === 'fixed' ||
+            rightSupport === 'fixed') && (
             <NumericParamField
               label={t.lblRedist}
               value={inputs.redistributionPct}
@@ -631,6 +897,133 @@ export function ParamSidebar({
               onChange={(v) => onChange('redistributionPct', v)}
             />
           )}
+        </div>
+      </section>
+
+      {/* 6. Multi-Load-Case Envelope Editor */}
+      <section className="space-y-2.5 pt-2 border-t border-slate-800">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-1.5 text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <ListChecks className="h-3.5 w-3.5 text-emerald-400" /> 多工況包絡 Load Cases
+          </span>
+          <button
+            type="button"
+            onClick={onAddLoadCase}
+            className="inline-flex items-center gap-1 rounded bg-emerald-600/20 border border-emerald-500/40 px-2 py-0.5 text-[10.5px] font-semibold text-emerald-300 hover:bg-emerald-600/35"
+          >
+            <Plus className="h-3 w-3" /> 新增 Add
+          </button>
+        </div>
+
+        <div className="space-y-1.5">
+          {loadCases.map((lc) => {
+            const summary = result.loadCaseResults.find((r) => r.id === lc.id);
+            const isSelected = result.activeLoadCaseId === lc.id;
+            return (
+              <div
+                key={lc.id}
+                className={`rounded-lg border p-2 space-y-1.5 transition-colors ${
+                  isSelected
+                    ? 'border-sky-500 bg-sky-950/25'
+                    : 'border-slate-800 bg-slate-950/60'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <label className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 min-w-0 flex-1 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={lc.enabled}
+                      onChange={(e) => onUpdateLoadCase(lc.id, { enabled: e.target.checked })}
+                      className="accent-emerald-500 shrink-0"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => onSelectLoadCase(isSelected ? 'envelope' : lc.id)}
+                      className="text-left truncate hover:text-sky-300"
+                      title={lc.name}
+                    >
+                      {lc.name}
+                    </button>
+                  </label>
+                  {loadCases.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => onRemoveLoadCase(lc.id)}
+                      className="text-slate-500 hover:text-red-400 p-0.5"
+                      title="Delete Load Case"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+
+                {/* Compact Inline Factors */}
+                <div className="grid grid-cols-4 gap-1 text-[10px] font-mono">
+                  <label className="flex flex-col gap-0.5">
+                    <span className="text-slate-500">γG</span>
+                    <input
+                      type="number"
+                      step={0.1}
+                      value={lc.gammaG}
+                      onChange={(e) =>
+                        onUpdateLoadCase(lc.id, { gammaG: Number(e.target.value) || 0 })
+                      }
+                      className="w-full rounded bg-slate-900 border border-slate-700 px-1 py-0.5 text-sky-300"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-0.5">
+                    <span className="text-slate-500">γQ</span>
+                    <input
+                      type="number"
+                      step={0.1}
+                      value={lc.gammaQ}
+                      onChange={(e) =>
+                        onUpdateLoadCase(lc.id, { gammaQ: Number(e.target.value) || 0 })
+                      }
+                      className="w-full rounded bg-slate-900 border border-slate-700 px-1 py-0.5 text-sky-300"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-0.5">
+                    <span className="text-slate-500">+UDL</span>
+                    <input
+                      type="number"
+                      step={5}
+                      value={lc.extraUdl_kNm}
+                      onChange={(e) =>
+                        onUpdateLoadCase(lc.id, { extraUdl_kNm: Number(e.target.value) || 0 })
+                      }
+                      className="w-full rounded bg-slate-900 border border-slate-700 px-1 py-0.5 text-amber-300"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-0.5">
+                    <span className="text-slate-500">Pattern</span>
+                    <select
+                      value={lc.patternMode}
+                      onChange={(e) =>
+                        onUpdateLoadCase(lc.id, {
+                          patternMode: e.target.value as BeamLoadPattern,
+                        })
+                      }
+                      className="w-full rounded bg-slate-900 border border-slate-700 px-0.5 py-0.5 text-slate-200"
+                    >
+                      <option value="all-spans">All</option>
+                      <option value="odd-spans">Odd</option>
+                      <option value="even-spans">Even</option>
+                      <option value="adj-pair-12">1-2</option>
+                    </select>
+                  </label>
+                </div>
+
+                {summary && (
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-0.5">
+                    <span>M+: {summary.maxSagging_kNm.toFixed(1)}</span>
+                    <span>M-: {summary.maxHogging_kNm.toFixed(1)}</span>
+                    <span>V: {summary.maxShear_kN.toFixed(1)}</span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
     </aside>

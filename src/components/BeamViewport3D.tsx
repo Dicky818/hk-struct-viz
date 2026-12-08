@@ -2,7 +2,13 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Grid, Html } from '@react-three/drei';
 import * as THREE from 'three';
-import type { BeamAnalysisResult, BeamInputs, Language, ViewMode3D } from '../types/structural';
+import type {
+  BeamAnalysisResult,
+  BeamEndSupport,
+  BeamInputs,
+  Language,
+  ViewMode3D,
+} from '../types/structural';
 import { tdlIntensityAt } from '../engine/beamSolver';
 import { UI_STRINGS } from '../i18n/translations';
 
@@ -56,6 +62,48 @@ function interpolateUtil(result: BeamAnalysisResult, x: number): number {
   return u0 * (1 - t) + u1 * t;
 }
 
+function buildDeformedColoredBox(
+  L: number,
+  hBox: number,
+  bBox: number,
+  yOffset: number,
+  zOffset: number,
+  segX: number,
+  result: BeamAnalysisResult,
+  viewMode: ViewMode3D,
+  maxSpanM: number
+) {
+  const geom = new THREE.BoxGeometry(L, hBox, bBox, segX, 3, 2);
+  geom.translate(0, yOffset, zOffset);
+  const pos = geom.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+
+  const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
+  const targetVisualDrop = viewMode === 'deformed' ? Math.min(maxSpanM * 0.09, 0.55) : 0;
+  const scale = targetVisualDrop / maxDelta;
+
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i);
+    const vy = pos.getY(i);
+    const xStation = vx + L / 2;
+    const deltaMm = interpolateDelta(result, xStation);
+
+    if (viewMode === 'deformed') {
+      pos.setY(i, vy - deltaMm * scale);
+    }
+
+    const u = interpolateUtil(result, xStation);
+    const col = viewMode === 'heatmap' ? utilToColor(u) : new THREE.Color('#94A3B8');
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
+  }
+
+  geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geom.computeVertexNormals();
+  return geom;
+}
+
 function ConcreteBody({
   inputs,
   result,
@@ -67,49 +115,56 @@ function ConcreteBody({
 }) {
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
-  const b = inputs.widthMm / 1000;
+  const bw = inputs.widthMm / 1000;
+  const beff = result.effectiveFlangeWidthMm / 1000;
+  const hf = result.flangeThicknessMm / 1000;
+  const isFlanged = result.sectionType !== 'rectangular' && beff > bw + 0.01 && hf > 0.01;
+  const maxSpanM = Math.max(...result.spanLengthsM);
 
-  const geometry = useMemo(() => {
+  const { webGeom, flangeGeom } = useMemo(() => {
     const segX = Math.min(180, Math.max(64, result.spanCount * 36));
-    const geom = new THREE.BoxGeometry(L, h, b, segX, 4, 2);
-    const pos = geom.attributes.position;
-    const colors = new Float32Array(pos.count * 3);
-
-    const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
-    const targetVisualDrop = viewMode === 'deformed' ? Math.min(inputs.spanM * 0.09, 0.55) : 0;
-    const scale = targetVisualDrop / maxDelta;
-
-    for (let i = 0; i < pos.count; i++) {
-      const vx = pos.getX(i);
-      const vy = pos.getY(i);
-      const xStation = vx + L / 2;
-      const deltaMm = interpolateDelta(result, xStation);
-
-      if (viewMode === 'deformed') {
-        pos.setY(i, vy - deltaMm * scale);
-      }
-
-      const u = interpolateUtil(result, xStation);
-      const col = viewMode === 'heatmap' ? utilToColor(u) : new THREE.Color('#94A3B8');
-      colors[i * 3] = col.r;
-      colors[i * 3 + 1] = col.g;
-      colors[i * 3 + 2] = col.b;
+    if (!isFlanged) {
+      return {
+        webGeom: buildDeformedColoredBox(L, h, bw, 0, 0, segX, result, viewMode, maxSpanM),
+        flangeGeom: null,
+      };
     }
 
-    geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    geom.computeVertexNormals();
-    return geom;
-  }, [L, h, b, inputs.spanM, result, viewMode]);
+    // Stem below flange (so zero overlapping translucent Z-fighting!)
+    const stemH = Math.max(0.05, h - hf);
+    const stemY = -h / 2 + stemH / 2;
+    const flangeY = h / 2 - hf / 2;
+    // T-Beam centered at z=0; L-Beam extends on +Z side (from -bw/2 to -bw/2 + beff)
+    const flangeZ = result.sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
+
+    return {
+      webGeom: buildDeformedColoredBox(L, stemH, bw, stemY, 0, segX, result, viewMode, maxSpanM),
+      flangeGeom: buildDeformedColoredBox(
+        L,
+        hf,
+        beff,
+        flangeY,
+        flangeZ,
+        segX,
+        result,
+        viewMode,
+        maxSpanM
+      ),
+    };
+  }, [L, h, bw, beff, hf, isFlanged, result, viewMode, maxSpanM]);
 
   useEffect(() => {
-    return () => geometry.dispose();
-  }, [geometry]);
+    return () => {
+      webGeom.dispose();
+      flangeGeom?.dispose();
+    };
+  }, [webGeom, flangeGeom]);
 
-  const opacity = viewMode === 'rebar' ? 0.26 : viewMode === 'deformed' ? 0.45 : 0.86;
+  const opacity = viewMode === 'rebar' ? 0.25 : viewMode === 'deformed' ? 0.45 : 0.86;
 
   return (
     <group>
-      <mesh geometry={geometry}>
+      <mesh geometry={webGeom}>
         <meshStandardMaterial
           vertexColors
           transparent={viewMode !== 'heatmap'}
@@ -119,14 +174,37 @@ function ConcreteBody({
           depthWrite={viewMode === 'heatmap'}
         />
       </mesh>
-      <mesh geometry={geometry}>
+      <mesh geometry={webGeom}>
         <meshBasicMaterial
           color={viewMode === 'heatmap' ? '#1E293B' : '#CBD5E1'}
           wireframe
           transparent
-          opacity={viewMode === 'heatmap' ? 0.12 : 0.22}
+          opacity={viewMode === 'heatmap' ? 0.12 : 0.2}
         />
       </mesh>
+
+      {flangeGeom && (
+        <>
+          <mesh geometry={flangeGeom}>
+            <meshStandardMaterial
+              vertexColors
+              transparent={viewMode !== 'heatmap'}
+              opacity={opacity}
+              roughness={0.55}
+              metalness={0.08}
+              depthWrite={viewMode === 'heatmap'}
+            />
+          </mesh>
+          <mesh geometry={flangeGeom}>
+            <meshBasicMaterial
+              color={viewMode === 'heatmap' ? '#1E293B' : '#FDE68A'}
+              wireframe
+              transparent
+              opacity={viewMode === 'heatmap' ? 0.12 : 0.24}
+            />
+          </mesh>
+        </>
+      )}
     </group>
   );
 }
@@ -142,21 +220,24 @@ function RebarCage({
 }) {
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
-  const b = inputs.widthMm / 1000;
+  const bw = inputs.widthMm / 1000;
+  const beff = result.effectiveFlangeWidthMm / 1000;
+  const hf = result.flangeThicknessMm / 1000;
+  const isFlanged = result.sectionType !== 'rectangular' && beff > bw + 0.01 && hf > 0.01;
   const cover = inputs.coverMm / 1000;
   const mainBarR = Math.max((inputs.mainBarDia / 1000) * 0.65, 0.009);
   const compBarR = Math.max((inputs.compBarDia / 1000) * 0.65, 0.008);
   const linkR = Math.max((inputs.linkDia / 1000) * 0.55, 0.005);
 
   const linkH = Math.max(h - 2 * cover, 0.08);
-  const linkW = Math.max(b - 2 * cover, 0.08);
+  const linkW = Math.max(bw - 2 * cover, 0.08);
   const svM = Math.max(result.shear.sv_mm / 1000, 0.075);
+  const maxSpanM = Math.max(...result.spanLengthsM);
 
   const linkPositionsX = useMemo(() => {
     const start = -L / 2 + 0.08;
     const end = L / 2 - 0.08;
-    // Cap total rendered instanced stirrups at 280 for 60 FPS even on 5-span 60m beam
-    const step = Math.max(svM, (end - start) / 280);
+    const step = Math.max(svM, (end - start) / 260);
     const arr: number[] = [];
     for (let x = start; x <= end + 1e-6; x += step) {
       arr.push(x);
@@ -164,15 +245,26 @@ function RebarCage({
     return arr;
   }, [L, svM]);
 
+  const flangeBarPositionsX = useMemo(() => {
+    if (!isFlanged) return [];
+    const start = -L / 2 + 0.12;
+    const end = L / 2 - 0.12;
+    const step = Math.max(0.25, (end - start) / 90);
+    const arr: number[] = [];
+    for (let x = start; x <= end + 1e-6; x += step) arr.push(x);
+    return arr;
+  }, [L, isFlanged]);
+
   const topRef = useRef<THREE.InstancedMesh>(null);
   const botRef = useRef<THREE.InstancedMesh>(null);
   const leftRef = useRef<THREE.InstancedMesh>(null);
   const rightRef = useRef<THREE.InstancedMesh>(null);
+  const flangeBarRef = useRef<THREE.InstancedMesh>(null);
 
   useEffect(() => {
     const dummy = new THREE.Object3D();
     const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
-    const scale = viewMode === 'deformed' ? Math.min(inputs.spanM * 0.09, 0.55) / maxDelta : 0;
+    const scale = viewMode === 'deformed' ? Math.min(maxSpanM * 0.09, 0.55) / maxDelta : 0;
 
     linkPositionsX.forEach((x, idx) => {
       const yShift = viewMode === 'deformed' ? -interpolateDelta(result, x + L / 2) * scale : 0;
@@ -196,10 +288,37 @@ function RebarCage({
       rightRef.current?.setMatrixAt(idx, dummy.matrix);
     });
 
+    if (isFlanged && flangeBarRef.current) {
+      const flangeZCenter = result.sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
+      const flangeBarY = h / 2 - cover - 0.012;
+      flangeBarPositionsX.forEach((x, idx) => {
+        const yShift = viewMode === 'deformed' ? -interpolateDelta(result, x + L / 2) * scale : 0;
+        dummy.position.set(x, flangeBarY + yShift, flangeZCenter);
+        dummy.rotation.set(Math.PI / 2, 0, 0);
+        dummy.updateMatrix();
+        flangeBarRef.current?.setMatrixAt(idx, dummy.matrix);
+      });
+      flangeBarRef.current.instanceMatrix.needsUpdate = true;
+    }
+
     [topRef, botRef, leftRef, rightRef].forEach((r) => {
       if (r.current) r.current.instanceMatrix.needsUpdate = true;
     });
-  }, [linkPositionsX, linkH, linkW, result, viewMode, L, inputs.spanM]);
+  }, [
+    linkPositionsX,
+    flangeBarPositionsX,
+    linkH,
+    linkW,
+    result,
+    viewMode,
+    L,
+    maxSpanM,
+    isFlanged,
+    beff,
+    bw,
+    h,
+    cover,
+  ]);
 
   const bottomCount = Math.min(result.flexure.barCount, 12);
   const topCount = Math.min(Math.max(result.flexure.compBarCount, 2), 10);
@@ -210,10 +329,14 @@ function RebarCage({
     return Array.from({ length: count }, (_, i) => -innerW / 2 + (innerW * i) / (count - 1));
   };
 
-  const isHoggingGoverning = inputs.supportType === 'cantilever';
-  const bottomColor = isHoggingGoverning ? '#3B82F6' : '#EF4444';
-  const topColor =
-    isHoggingGoverning || inputs.supportType === 'continuous' ? '#EF4444' : '#3B82F6';
+  const isHoggingOnly = result.rightSupport === 'free';
+  const hasHogging =
+    isHoggingOnly ||
+    result.spanCount > 1 ||
+    result.leftSupport === 'fixed' ||
+    result.rightSupport === 'fixed';
+  const bottomColor = isHoggingOnly ? '#3B82F6' : '#EF4444';
+  const topColor = hasHogging ? '#EF4444' : '#3B82F6';
 
   if (viewMode === 'heatmap') return null;
 
@@ -242,6 +365,18 @@ function RebarCage({
           <meshStandardMaterial color={topColor} metalness={0.6} roughness={0.3} />
         </mesh>
       ))}
+
+      {/* Transverse Flange Reinforcement (Cl. 5.2.1.2 / Table 9.1) */}
+      {isFlanged && flangeBarPositionsX.length > 0 && (
+        <instancedMesh
+          ref={flangeBarRef}
+          args={[undefined, undefined, flangeBarPositionsX.length]}
+          key={`flb-${flangeBarPositionsX.length}-${beff.toFixed(2)}`}
+        >
+          <cylinderGeometry args={[0.0055, 0.0055, Math.max(beff - 2 * cover, 0.1), 6]} />
+          <meshStandardMaterial color="#38BDF8" metalness={0.55} roughness={0.35} />
+        </instancedMesh>
+      )}
 
       {/* InstancedMesh closed shear links (#10B981) */}
       <instancedMesh
@@ -280,29 +415,103 @@ function RebarCage({
   );
 }
 
+function SupportNode3D({
+  xPos,
+  h,
+  b,
+  kind,
+  side,
+}: {
+  xPos: number;
+  h: number;
+  b: number;
+  kind: BeamEndSupport;
+  side: 'left' | 'right' | 'interior';
+}) {
+  if (kind === 'free') return null;
+
+  if (kind === 'fixed') {
+    const dir = side === 'left' ? -1 : 1;
+    return (
+      <group position={[xPos + dir * 0.19, 0, 0]}>
+        <mesh>
+          <boxGeometry args={[0.38, h * 1.85, Math.max(b * 1.65, 0.5)]} />
+          <meshStandardMaterial color="#334155" roughness={0.8} metalness={0.15} />
+        </mesh>
+        <mesh position={[-dir * 0.195, 0, 0]}>
+          <boxGeometry args={[0.02, h * 1.9, Math.max(b * 1.7, 0.52)]} />
+          <meshStandardMaterial color="#F59E0B" roughness={0.6} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (kind === 'roller') {
+    return (
+      <group position={[xPos, -h / 2, 0]}>
+        <mesh position={[0, -0.17, 0]}>
+          <coneGeometry args={[0.2, 0.34, 4]} />
+          <meshStandardMaterial color="#64748B" roughness={0.65} />
+        </mesh>
+        <mesh position={[-0.1, -0.39, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.055, 0.055, Math.max(b * 0.9, 0.25), 12]} />
+          <meshStandardMaterial color="#38BDF8" metalness={0.7} roughness={0.25} />
+        </mesh>
+        <mesh position={[0.1, -0.39, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.055, 0.055, Math.max(b * 0.9, 0.25), 12]} />
+          <meshStandardMaterial color="#38BDF8" metalness={0.7} roughness={0.25} />
+        </mesh>
+        <mesh position={[0, -0.46, 0]}>
+          <boxGeometry args={[0.48, 0.04, Math.max(b * 1.1, 0.32)]} />
+          <meshStandardMaterial color="#334155" roughness={0.85} />
+        </mesh>
+      </group>
+    );
+  }
+
+  // Pinned support
+  return (
+    <group position={[xPos, -h / 2, 0]}>
+      <mesh position={[0, -0.21, 0]}>
+        <coneGeometry args={[0.23, 0.42, 4]} />
+        <meshStandardMaterial color="#475569" roughness={0.7} />
+      </mesh>
+      <mesh position={[0, -0.44, 0]}>
+        <boxGeometry args={[0.5, 0.05, Math.max(b * 1.1, 0.32)]} />
+        <meshStandardMaterial color="#1E293B" roughness={0.85} />
+      </mesh>
+    </group>
+  );
+}
+
 function Supports({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysisResult }) {
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
   const b = inputs.widthMm / 1000;
 
-  if (inputs.supportType === 'cantilever') {
-    return (
-      <mesh position={[-L / 2 - 0.18, 0, 0]}>
-        <boxGeometry args={[0.36, h * 1.9, b * 1.6]} />
-        <meshStandardMaterial color="#334155" roughness={0.8} />
-      </mesh>
-    );
-  }
-
   return (
     <group>
       {result.supportPositionsM.map((sxM, idx) => {
-        const clampedX = Math.max(0.08, Math.min(L - 0.08, sxM)) - L / 2;
+        const isLeft = idx === 0;
+        const isRight = idx === result.supportPositionsM.length - 1 && result.rightSupport !== 'free';
+        const kind: BeamEndSupport = isLeft
+          ? result.leftSupport
+          : isRight
+          ? result.rightSupport
+          : 'pinned';
+        const xPos =
+          kind === 'fixed'
+            ? sxM - L / 2
+            : Math.max(0.08, Math.min(L - 0.08, sxM)) - L / 2;
         return (
-          <mesh key={idx} position={[clampedX, -h / 2 - 0.22, 0]}>
-            <coneGeometry args={[0.24, 0.44, 4]} />
-            <meshStandardMaterial color="#475569" roughness={0.7} />
-          </mesh>
+          <SupportNode3D
+            key={idx}
+            xPos={xPos}
+            h={h}
+            b={b}
+            kind={kind}
+            side={isLeft ? 'left' : isRight ? 'right' : 'interior'}
+          />
         );
       })}
     </group>
@@ -312,40 +521,39 @@ function Supports({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysis
 function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalysisResult }) {
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
-  const spanL = inputs.spanM;
 
-  // UDL arrows (amber)
   const udlCount = Math.max(7, Math.min(35, Math.round(L * 1.4)));
   const udlXs = Array.from({ length: udlCount }, (_, i) => -L / 2 + (L * i) / (udlCount - 1));
   const udlLen = result.wd_kNm > 0.1 ? Math.min(0.62, Math.max(0.24, result.wd_kNm / 160)) : 0;
 
-  // TDL arrows (purple, triangular envelope per span!)
+  // TDL arrows respecting exact unequal span lengths
   const tdlArrows: { x: number; len: number }[] = [];
   if (result.tdlPeakWd_kNm > 0.1) {
     const perSpanPts = 9;
     const maxTdlLen = Math.min(0.7, Math.max(0.26, result.tdlPeakWd_kNm / 140));
-    for (let sp = 0; sp < result.spanCount; sp++) {
+    let xOffset = 0;
+    for (let sp = 0; sp < result.spanLengthsM.length; sp++) {
+      const spanL = result.spanLengthsM[sp];
       for (let j = 0; j < perSpanPts; j++) {
         const xi = (spanL * j) / (perSpanPts - 1);
         const q = tdlIntensityAt(xi, spanL, result.tdlPeakWd_kNm, inputs.tdlShape);
         const frac = q / result.tdlPeakWd_kNm;
         if (frac > 0.06) {
           tdlArrows.push({
-            x: sp * spanL + xi - L / 2,
+            x: xOffset + xi - L / 2,
             len: maxTdlLen * frac,
           });
         }
       }
+      xOffset += spanL;
     }
   }
 
-  // Movable Point Load arrow (crimson) at exact pointLoadPosClampedM
   const hasPoint = result.Pd_kN > 0.1;
   const ptX = result.pointLoadPosClampedM - L / 2;
 
   return (
     <group>
-      {/* UDL arrows */}
       {udlLen > 0 &&
         udlXs.map((x, i) => (
           <group key={`udl-${i}`} position={[x, h / 2 + udlLen / 2 + 0.06, 0]}>
@@ -360,7 +568,6 @@ function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalys
           </group>
         ))}
 
-      {/* TDL triangular arrows (offset slightly in +Z so both UDL & TDL stay distinct) */}
       {tdlArrows.map((a, i) => (
         <group key={`tdl-${i}`} position={[a.x, h / 2 + udlLen + a.len / 2 + 0.14, 0.06]}>
           <mesh>
@@ -374,7 +581,6 @@ function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalys
         </group>
       ))}
 
-      {/* Movable Point Load arrow */}
       {hasPoint && (
         <group position={[ptX, h / 2 + udlLen + 0.55, -0.04]}>
           <mesh>
@@ -403,10 +609,11 @@ export function BeamViewport3D({
   const t = UI_STRINGS[lang];
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
-  const b = inputs.widthMm / 1000;
-  const naFromTopM = result.flexure.x_mm / 1000;
+  const bw = inputs.widthMm / 1000;
+  const beff = result.effectiveFlangeWidthMm / 1000;
+  const naFromCompM = result.flexure.x_mm / 1000;
   const naY =
-    inputs.supportType === 'cantilever' ? -h / 2 + naFromTopM : h / 2 - naFromTopM;
+    result.governingFlexureZone === 'hogging' ? -h / 2 + naFromCompM : h / 2 - naFromCompM;
 
   const camDist = Math.max(L * 0.85, 5.2);
 
@@ -429,7 +636,7 @@ export function BeamViewport3D({
         {/* Neutral axis plane (amber #F59E0B) */}
         {showNeutralAxis && (
           <mesh position={[0, naY, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[L, b * 1.15]} />
+            <planeGeometry args={[L, Math.max(bw, beff) * 1.1]} />
             <meshBasicMaterial
               color="#F59E0B"
               transparent
@@ -443,7 +650,7 @@ export function BeamViewport3D({
         {hoverX !== null && (
           <group position={[hoverX - L / 2, 0, 0]}>
             <mesh rotation={[0, Math.PI / 2, 0]}>
-              <planeGeometry args={[b * 1.7, h * 1.7]} />
+              <planeGeometry args={[Math.max(bw, beff) * 1.4, h * 1.6]} />
               <meshBasicMaterial
                 color="#38BDF8"
                 transparent
@@ -460,7 +667,7 @@ export function BeamViewport3D({
         )}
 
         <Grid
-          position={[0, -h / 2 - 0.45, 0]}
+          position={[0, -h / 2 - 0.5, 0]}
           args={[Math.max(30, L * 1.8), Math.max(30, L * 1.8)]}
           cellSize={0.5}
           cellColor="#1E293B"
@@ -471,7 +678,24 @@ export function BeamViewport3D({
         <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
       </Canvas>
 
-      {/* Legend Overlay */}
+      {/* Top-Left Section & Supports HUD Badge */}
+      <div className="pointer-events-none absolute top-2.5 left-3 flex flex-wrap items-center gap-2 rounded-lg bg-slate-900/85 px-2.5 py-1 text-[11px] font-mono text-slate-200 backdrop-blur border border-slate-800">
+        <span className="font-bold text-amber-300">
+          {result.sectionType === 'rectangular'
+            ? `RECT ${inputs.widthMm}×${inputs.depthMm}`
+            : `${result.sectionType.toUpperCase()} beff=${result.effectiveFlangeWidthMm.toFixed(0)} × hf=${result.flangeThicknessMm} / bw=${inputs.widthMm}×h=${inputs.depthMm}`}
+        </span>
+        <span className="text-slate-500">|</span>
+        <span className="text-sky-300">
+          {result.leftSupport.toUpperCase()}–{result.rightSupport.toUpperCase()}
+        </span>
+        <span className="text-slate-500">|</span>
+        <span className="text-emerald-300">
+          {result.loadCaseResults.length} Case{result.loadCaseResults.length > 1 ? 's' : ''} Env
+        </span>
+      </div>
+
+      {/* Bottom Legend Overlay */}
       <div className="pointer-events-none absolute bottom-2.5 left-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-900/85 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur border border-slate-800">
         {viewMode === 'heatmap' ? (
           <>
@@ -488,14 +712,22 @@ export function BeamViewport3D({
         ) : (
           <>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> {t.legendTensionBar} ({result.flexure.mainBarLabel})
+              <span className="h-2.5 w-2.5 rounded-full bg-red-500" /> {t.legendTensionBar} (
+              {result.flexure.mainBarLabel})
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> {t.legendCompBar} ({result.flexure.compBarLabel})
+              <span className="h-2.5 w-2.5 rounded-full bg-blue-500" /> {t.legendCompBar} (
+              {result.flexure.compBarLabel})
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> {t.legendShearLink} ({result.shear.linkLabel})
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> {t.legendShearLink} (
+              {result.shear.linkLabel})
             </span>
+            {result.sectionType !== 'rectangular' && (
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> 翼緣筋 Flange Bars
+              </span>
+            )}
             {result.tdlPeakWd_kNm > 0.1 && (
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-purple-500" /> {t.legendTdl}
@@ -503,7 +735,8 @@ export function BeamViewport3D({
             )}
             {result.Pd_kN > 0.1 && (
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" /> {t.legendPointLoad} @{result.pointLoadPosClampedM.toFixed(2)}m
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500" /> {t.legendPointLoad} @
+                {result.pointLoadPosClampedM.toFixed(2)}m
               </span>
             )}
           </>

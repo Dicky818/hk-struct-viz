@@ -1,5 +1,10 @@
 import type { MouseEvent } from 'react';
-import type { BeamAnalysisResult, BeamInputs, Language } from '../types/structural';
+import type {
+  BeamAnalysisResult,
+  BeamEndSupport,
+  BeamInputs,
+  Language,
+} from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 
 interface ForceDiagramsProps {
@@ -8,14 +13,15 @@ interface ForceDiagramsProps {
   result: BeamAnalysisResult;
   hoverX: number | null;
   onHoverX: (x: number | null) => void;
+  onSelectLoadCase: (id: 'envelope' | string) => void;
 }
 
 const W = 520;
-const H = 142;
+const H = 148;
 const PAD_L = 50;
 const PAD_R = 16;
 const PAD_T = 18;
-const PAD_B = 24;
+const PAD_B = 26;
 
 function getStationAtX(result: BeamAnalysisResult, x: number) {
   const s = result.stations;
@@ -32,12 +38,22 @@ function getStationAtX(result: BeamAnalysisResult, x: number) {
   return best;
 }
 
-export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceDiagramsProps) {
+export function ForceDiagrams({
+  lang,
+  inputs,
+  result,
+  hoverX,
+  onHoverX,
+  onSelectLoadCase,
+}: ForceDiagramsProps) {
   const t = UI_STRINGS[lang];
   const L = result.totalLengthM;
   const plotW = W - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
   const midY = PAD_T + plotH / 2;
+
+  const hasMultipleCases = result.loadCaseResults.length > 1;
+  const isEnvelopeMode = result.activeLoadCaseId === 'envelope';
 
   const xToPx = (x: number) => PAD_L + (L > 0 ? (x / L) * plotW : 0);
 
@@ -69,6 +85,20 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
   const buildArea = (fn: (s: (typeof result.stations)[number]) => number) =>
     `${buildPath(fn)} L ${xToPx(L).toFixed(1)} ${midY.toFixed(1)} L ${xToPx(0).toFixed(1)} ${midY.toFixed(1)} Z`;
 
+  const buildBandPolygon = (
+    topFn: (s: (typeof result.stations)[number]) => number,
+    botFn: (s: (typeof result.stations)[number]) => number
+  ) => {
+    const fwd = result.stations
+      .map((s, i) => `${i === 0 ? 'M' : 'L'} ${xToPx(s.x).toFixed(1)} ${topFn(s).toFixed(1)}`)
+      .join(' ');
+    const rev = [...result.stations]
+      .reverse()
+      .map((s) => `L ${xToPx(s.x).toFixed(1)} ${botFn(s).toFixed(1)}`)
+      .join(' ');
+    return `${fwd} ${rev} Z`;
+  };
+
   const hovered = hoverX !== null ? getStationAtX(result, hoverX) : null;
   const d_m = result.d_mm / 1000;
   const V_vc_kN = (result.shear.vc_MPa * inputs.widthMm * result.d_mm) / 1e3;
@@ -76,23 +106,57 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
     ((result.shear.vc_MPa + result.shear.vr_MPa) * inputs.widthMm * result.d_mm) / 1e3;
 
   const renderSupportTicks = () =>
-    result.supportPositionsM.map((sx, idx) => (
-      <g key={`sup-${idx}`}>
-        <line
-          x1={xToPx(sx)}
-          y1={PAD_T}
-          x2={xToPx(sx)}
-          y2={H - PAD_B}
-          stroke="#334155"
-          strokeWidth={1}
-          strokeDasharray="2 2"
-        />
-        <polygon
-          points={`${xToPx(sx)},${H - PAD_B} ${xToPx(sx) - 3.5},${H - PAD_B + 6} ${xToPx(sx) + 3.5},${H - PAD_B + 6}`}
-          fill="#64748B"
-        />
-      </g>
-    ));
+    result.supportPositionsM.map((sx, idx) => {
+      const px = xToPx(sx);
+      const isLeft = idx === 0;
+      const isRight = idx === result.supportPositionsM.length - 1 && result.rightSupport !== 'free';
+      const kind: BeamEndSupport = isLeft
+        ? result.leftSupport
+        : isRight
+        ? result.rightSupport
+        : 'pinned';
+      const baseY = H - PAD_B;
+
+      return (
+        <g key={`sup-${idx}`}>
+          <line
+            x1={px}
+            y1={PAD_T}
+            x2={px}
+            y2={baseY}
+            stroke="#334155"
+            strokeWidth={1}
+            strokeDasharray="2 2"
+          />
+          {kind === 'fixed' ? (
+            <g>
+              <rect
+                x={isLeft ? px - 4 : px}
+                y={baseY - 7}
+                width={4}
+                height={14}
+                fill="#F59E0B"
+                fillOpacity={0.85}
+              />
+            </g>
+          ) : kind === 'roller' ? (
+            <g>
+              <polygon
+                points={`${px},${baseY} ${px - 3.5},${baseY + 5} ${px + 3.5},${baseY + 5}`}
+                fill="#64748B"
+              />
+              <circle cx={px - 2} cy={baseY + 7.2} r={1.6} fill="#38BDF8" />
+              <circle cx={px + 2} cy={baseY + 7.2} r={1.6} fill="#38BDF8" />
+            </g>
+          ) : (
+            <polygon
+              points={`${px},${baseY} ${px - 4},${baseY + 7} ${px + 4},${baseY + 7}`}
+              fill="#64748B"
+            />
+          )}
+        </g>
+      );
+    });
 
   const renderPointLoadMarker = () =>
     result.Pd_kN > 0.1 ? (
@@ -110,31 +174,63 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Live Synchronized Readout Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-1.5 text-xs font-mono">
-        <span className="text-slate-400">
+      {/* Multi-Load-Case Envelope Selector Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onSelectLoadCase('envelope')}
+            className={`rounded px-2 py-0.5 text-[11px] font-semibold border transition-colors ${
+              isEnvelopeMode
+                ? 'bg-rose-600 border-rose-400 text-white'
+                : 'bg-slate-950 border-slate-700 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            包絡 Envelope ({result.loadCaseResults.length})
+          </button>
+          {result.loadCaseResults.map((lc) => (
+            <button
+              key={lc.id}
+              type="button"
+              onClick={() => onSelectLoadCase(lc.id)}
+              className={`rounded px-2 py-0.5 text-[11px] font-mono font-semibold border transition-colors ${
+                result.activeLoadCaseId === lc.id
+                  ? 'bg-sky-600 border-sky-400 text-white'
+                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+              }`}
+              title={lc.name}
+            >
+              {lc.id}
+            </button>
+          ))}
+        </div>
+
+        <div className="font-mono text-[11px] text-slate-300 flex flex-wrap items-center gap-2.5">
           {hovered ? (
             <>
-              {t.hoverSectionPos} <strong className="text-sky-400">x = {hovered.x.toFixed(2)} m</strong>
+              <span className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m</span>
+              <span className="text-rose-400">
+                M=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}]
+              </span>
+              <span className="text-emerald-400">
+                V=[{hovered.V_envMin.toFixed(1)}, {hovered.V_envMax.toFixed(1)}]
+              </span>
+              <span className="text-sky-300">δ={hovered.deltaMm.toFixed(2)}mm</span>
             </>
           ) : (
-            t.hoverPrompt
+            <>
+              <span className="text-rose-300">
+                M+={result.maxSagging_kNm.toFixed(1)} ({result.governingCaseSagging})
+              </span>
+              <span className="text-rose-400">
+                M-={result.maxHogging_kNm.toFixed(1)} ({result.governingCaseHogging})
+              </span>
+              <span className="text-emerald-300">
+                Vmax={result.maxShear_kN.toFixed(1)} ({result.governingCaseShear})
+              </span>
+            </>
           )}
-        </span>
-        {hovered ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-rose-400">M = {hovered.M.toFixed(2)} kNm</span>
-            <span className="text-emerald-400">V = {hovered.V.toFixed(2)} kN</span>
-            <span className="text-amber-400">N = {hovered.N.toFixed(2)} kN</span>
-            <span className="text-sky-300">δ ≈ {hovered.deltaMm.toFixed(2)} mm</span>
-          </div>
-        ) : (
-          <div className="flex flex-wrap items-center gap-3 text-slate-300">
-            <span>M+ = {result.maxSagging_kNm.toFixed(2)} kNm</span>
-            <span>M- = {result.maxHogging_kNm.toFixed(2)} kNm</span>
-            <span>Vmax = {result.maxShear_kN.toFixed(2)} kN</span>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* 3 Diagrams Grid */}
@@ -163,7 +259,7 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
                   y2={mToPx(result.flexure.Mu_cap_kNm)}
                   stroke="#FB7185"
                   strokeDasharray="4 3"
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.55}
                 />
                 <line
                   x1={PAD_L}
@@ -172,20 +268,75 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
                   y2={mToPx(-result.flexure.Mu_cap_kNm)}
                   stroke="#FB7185"
                   strokeDasharray="4 3"
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.55}
                 />
               </>
             )}
-            <path d={buildArea((s) => mToPx(s.M))} fill="#F43F5E" fillOpacity={0.22} />
-            <path d={buildPath((s) => mToPx(s.M))} fill="none" stroke="#F43F5E" strokeWidth={2} />
-            {hoverX !== null && (
-              <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
+
+            {hasMultipleCases ? (
+              <>
+                {/* Shaded Envelope Band */}
+                <path
+                  d={buildBandPolygon((s) => mToPx(s.M_envMin), (s) => mToPx(s.M_envMax))}
+                  fill="#F43F5E"
+                  fillOpacity={0.22}
+                />
+                <path
+                  d={buildPath((s) => mToPx(s.M_envMax))}
+                  fill="none"
+                  stroke="#F43F5E"
+                  strokeWidth={isEnvelopeMode ? 2 : 1.2}
+                  strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
+                />
+                <path
+                  d={buildPath((s) => mToPx(s.M_envMin))}
+                  fill="none"
+                  stroke="#FB7185"
+                  strokeWidth={isEnvelopeMode ? 2 : 1.2}
+                  strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
+                />
+                {!isEnvelopeMode && (
+                  <path
+                    d={buildPath((s) => mToPx(s.M))}
+                    fill="none"
+                    stroke="#38BDF8"
+                    strokeWidth={2.2}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <path d={buildArea((s) => mToPx(s.M))} fill="#F43F5E" fillOpacity={0.22} />
+                <path d={buildPath((s) => mToPx(s.M))} fill="none" stroke="#F43F5E" strokeWidth={2} />
+              </>
             )}
-            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxM.toFixed(0)}</text>
-            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxM.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">0.00m</text>
-            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
+
+            {hoverX !== null && (
+              <line
+                x1={xToPx(hoverX)}
+                y1={PAD_T}
+                x2={xToPx(hoverX)}
+                y2={H - PAD_B}
+                stroke="#38BDF8"
+                strokeWidth={1.5}
+                strokeDasharray="3 2"
+              />
+            )}
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              -{maxM.toFixed(0)}
+            </text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              0
+            </text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              +{maxM.toFixed(0)}
+            </text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              0.00m
+            </text>
+            <text x={W - PAD_R - 34} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              {L.toFixed(2)}m
+            </text>
           </svg>
         </div>
 
@@ -193,7 +344,9 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
           <div className="mb-1 flex items-center justify-between text-[11px]">
             <span className="font-semibold text-emerald-400">{t.sfdTitle}</span>
-            <span className="font-mono text-slate-400">Vd = {result.shear.V_crit_kN.toFixed(1)} kN</span>
+            <span className="font-mono text-slate-400">
+              Vd = {result.shear.V_crit_kN.toFixed(1)} kN
+            </span>
           </div>
           <svg
             viewBox={`0 0 ${W} ${H}`}
@@ -213,21 +366,91 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
             />
             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
             {V_vc_kN < maxV && (
-              <line x1={PAD_L} y1={vToPx(V_vc_kN)} x2={W - PAD_R} y2={vToPx(V_vc_kN)} stroke="#10B981" strokeDasharray="3 3" strokeOpacity={0.5} />
+              <line
+                x1={PAD_L}
+                y1={vToPx(V_vc_kN)}
+                x2={W - PAD_R}
+                y2={vToPx(V_vc_kN)}
+                stroke="#10B981"
+                strokeDasharray="3 3"
+                strokeOpacity={0.5}
+              />
             )}
             {V_vcvr_kN < maxV && (
-              <line x1={PAD_L} y1={vToPx(V_vcvr_kN)} x2={W - PAD_R} y2={vToPx(V_vcvr_kN)} stroke="#F59E0B" strokeDasharray="3 3" strokeOpacity={0.55} />
+              <line
+                x1={PAD_L}
+                y1={vToPx(V_vcvr_kN)}
+                x2={W - PAD_R}
+                y2={vToPx(V_vcvr_kN)}
+                stroke="#F59E0B"
+                strokeDasharray="3 3"
+                strokeOpacity={0.55}
+              />
             )}
-            <path d={buildArea((s) => vToPx(s.V))} fill="#10B981" fillOpacity={0.22} />
-            <path d={buildPath((s) => vToPx(s.V))} fill="none" stroke="#10B981" strokeWidth={2} />
+
+            {hasMultipleCases ? (
+              <>
+                <path
+                  d={buildBandPolygon((s) => vToPx(s.V_envMax), (s) => vToPx(s.V_envMin))}
+                  fill="#10B981"
+                  fillOpacity={0.22}
+                />
+                <path
+                  d={buildPath((s) => vToPx(s.V_envMax))}
+                  fill="none"
+                  stroke="#10B981"
+                  strokeWidth={isEnvelopeMode ? 2 : 1.2}
+                  strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
+                />
+                <path
+                  d={buildPath((s) => vToPx(s.V_envMin))}
+                  fill="none"
+                  stroke="#34D399"
+                  strokeWidth={isEnvelopeMode ? 2 : 1.2}
+                  strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
+                />
+                {!isEnvelopeMode && (
+                  <path
+                    d={buildPath((s) => vToPx(s.V))}
+                    fill="none"
+                    stroke="#38BDF8"
+                    strokeWidth={2.2}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <path d={buildArea((s) => vToPx(s.V))} fill="#10B981" fillOpacity={0.22} />
+                <path d={buildPath((s) => vToPx(s.V))} fill="none" stroke="#10B981" strokeWidth={2} />
+              </>
+            )}
+
             {hoverX !== null && (
-              <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
+              <line
+                x1={xToPx(hoverX)}
+                y1={PAD_T}
+                x2={xToPx(hoverX)}
+                y2={H - PAD_B}
+                stroke="#38BDF8"
+                strokeWidth={1.5}
+                strokeDasharray="3 2"
+              />
             )}
-            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxV.toFixed(0)}</text>
-            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxV.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">0m (d={d_m.toFixed(2)}m)</text>
-            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              +{maxV.toFixed(0)}
+            </text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              0
+            </text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              -{maxV.toFixed(0)}
+            </text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              0m (d={d_m.toFixed(2)}m)
+            </text>
+            <text x={W - PAD_R - 34} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              {L.toFixed(2)}m
+            </text>
           </svg>
         </div>
 
@@ -235,7 +458,9 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
           <div className="mb-1 flex items-center justify-between text-[11px]">
             <span className="font-semibold text-amber-400">{t.afdTitle}</span>
-            <span className="font-mono text-slate-400">0.1fcuAc = {result.axialIgnoreLimit_kN.toFixed(0)}</span>
+            <span className="font-mono text-slate-400">
+              0.1fcuAc = {result.axialIgnoreLimit_kN.toFixed(0)}
+            </span>
           </div>
           <svg
             viewBox={`0 0 ${W} ${H}`}
@@ -256,16 +481,52 @@ export function ForceDiagrams({ lang, inputs, result, hoverX, onHoverX }: ForceD
                 strokeOpacity={0.75}
               />
             )}
-            <path d={buildArea((s) => nToPx(s.N))} fill="#F59E0B" fillOpacity={0.25} />
-            <path d={buildPath((s) => nToPx(s.N))} fill="none" stroke="#F59E0B" strokeWidth={2} />
-            {hoverX !== null && (
-              <line x1={xToPx(hoverX)} y1={PAD_T} x2={xToPx(hoverX)} y2={H - PAD_B} stroke="#38BDF8" strokeWidth={1.5} strokeDasharray="3 2" />
+            {hasMultipleCases ? (
+              <>
+                <path
+                  d={buildBandPolygon((s) => nToPx(s.N_envMax), (s) => nToPx(s.N_envMin))}
+                  fill="#F59E0B"
+                  fillOpacity={0.22}
+                />
+                <path
+                  d={buildPath((s) => nToPx(s.N))}
+                  fill="none"
+                  stroke="#F59E0B"
+                  strokeWidth={2}
+                />
+              </>
+            ) : (
+              <>
+                <path d={buildArea((s) => nToPx(s.N))} fill="#F59E0B" fillOpacity={0.25} />
+                <path d={buildPath((s) => nToPx(s.N))} fill="none" stroke="#F59E0B" strokeWidth={2} />
+              </>
             )}
-            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">+{maxN.toFixed(0)}</text>
-            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">0</text>
-            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">-{maxN.toFixed(0)}</text>
-            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">Nd = {result.Nd_kN.toFixed(2)} kN</text>
-            <text x={W - PAD_R - 32} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">{L.toFixed(2)}m</text>
+            {hoverX !== null && (
+              <line
+                x1={xToPx(hoverX)}
+                y1={PAD_T}
+                x2={xToPx(hoverX)}
+                y2={H - PAD_B}
+                stroke="#38BDF8"
+                strokeWidth={1.5}
+                strokeDasharray="3 2"
+              />
+            )}
+            <text x={4} y={PAD_T + 8} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              +{maxN.toFixed(0)}
+            </text>
+            <text x={4} y={midY + 3} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              0
+            </text>
+            <text x={4} y={H - PAD_B} fill="#94A3B8" fontSize={10} fontFamily="monospace">
+              -{maxN.toFixed(0)}
+            </text>
+            <text x={PAD_L} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              Nd = {result.Nd_kN.toFixed(2)} kN
+            </text>
+            <text x={W - PAD_R - 34} y={H - 4} fill="#64748B" fontSize={9} fontFamily="monospace">
+              {L.toFixed(2)}m
+            </text>
           </svg>
         </div>
       </div>

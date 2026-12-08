@@ -6,6 +6,34 @@ export type BeamSupportType = 'simply-supported' | 'cantilever' | 'continuous';
 
 export type SpanCount = 2 | 3 | 4 | 5;
 
+export type BeamSectionType = 'rectangular' | 't-beam' | 'l-beam';
+
+export type BeamEndSupport = 'fixed' | 'pinned' | 'roller' | 'free';
+
+export type BeamSpanMode = 'equal' | 'unequal';
+
+export type BeamLoadPattern = 'all-spans' | 'odd-spans' | 'even-spans' | 'adj-pair-12';
+
+export interface BeamLoadCase {
+  id: string;
+  name: string;
+  enabled: boolean;
+  /** Adverse dead load factor (e.g. 1.4 or 1.2) */
+  gammaG: number;
+  /** Beneficial dead load factor for unloaded spans in pattern loading (e.g. 1.0) */
+  gammaGMin: number;
+  /** Adverse imposed live load factor (e.g. 1.6, 1.2, or 0) */
+  gammaQ: number;
+  /** Multi-span live load pattern (Cl. 5.2.5 / Table 2.1) */
+  patternMode: BeamLoadPattern;
+  /** Case-specific extra factored UDL (kN/m, e.g. wind/accidental, +downward / -uplift) */
+  extraUdl_kNm: number;
+  /** Case-specific extra factored point load at x_P (kN) */
+  extraPoint_kN: number;
+  /** Axial load multiplier applied to axialNk (e.g. 1.4, 1.2, -1.4) */
+  axialScale: number;
+}
+
 export type ViewMode3D = 'rebar' | 'deformed' | 'heatmap';
 
 export type ConcreteGrade = 30 | 35 | 40 | 45 | 50 | 60 | 70 | 80 | 90 | 100;
@@ -63,7 +91,16 @@ export interface BeamInputs {
   supportType: BeamSupportType;
   spanCount: SpanCount;        // Active when supportType === 'continuous' (2 to 5 spans)
   spanM: number;               // Length per span (m)
-  widthMm: number;             // b (mm)
+  spanMode?: BeamSpanMode;     // Equal or Unequal spans for continuous beams
+  spanLengthsM?: number[];     // Individual span lengths [L1, L2, ...] when spanMode === 'unequal'
+  leftSupport?: 'fixed' | 'pinned' | 'roller'; // Independent left end support
+  rightSupport?: BeamEndSupport;               // Independent right end support (incl. 'free' for cantilever)
+  sectionType?: BeamSectionType;               // Rectangular / T-Beam / L-Beam
+  flangeWidthMode?: 'auto' | 'manual';         // Auto Cl. 5.2.1.2 Eq. 5.1-5.3 or manual beff
+  flangeWidthMm?: number;                      // Manual effective flange width bf (mm)
+  flangeThicknessMm?: number;                  // Flange thickness hf (mm)
+  slabClearDistMm?: number;                    // Clear distance bi to adjacent beam/rib (mm)
+  widthMm: number;             // Web breadth bw (or b for rectangular) (mm)
   depthMm: number;             // h (mm)
   coverMm: number;             // Nominal cover (mm)
   fcu: ConcreteGrade;          // Concrete grade (N/mm2)
@@ -90,6 +127,9 @@ export interface BeamInputs {
   // Axial & Redistribution
   axialNk: number;             // Service axial load (+ compression, - tension) (kN)
   redistributionPct: number;   // Moment redistribution % (0 - 30)
+  // Multi-Load-Case Envelope
+  loadCases?: BeamLoadCase[];
+  activeLoadCaseId?: 'envelope' | string;
 }
 
 export interface StationResult {
@@ -97,9 +137,27 @@ export interface StationResult {
   M: number;                   // Design ULS bending moment (kNm), + sagging, - hogging
   V: number;                   // Design ULS shear force (kN)
   N: number;                   // Design ULS axial force (kN)
+  M_envMax: number;            // Envelope max sagging (+kNm) across all enabled cases
+  M_envMin: number;            // Envelope max hogging (-kNm) across all enabled cases
+  V_envMax: number;            // Envelope max positive shear (+kN)
+  V_envMin: number;            // Envelope min negative shear (-kN)
+  N_envMax: number;            // Envelope max axial force (kN)
+  N_envMin: number;            // Envelope min axial force (kN)
   deltaMm: number;             // Estimated SLS elastic deflection (mm), + downward
   utilFlexure: number;         // |M| / Mu
   utilShear: number;           // v / v_max
+}
+
+export interface BeamLoadCaseSummary {
+  id: string;
+  name: string;
+  maxSagging_kNm: number;
+  maxHogging_kNm: number;
+  maxShear_kN: number;
+  maxDeflection_mm: number;
+  Nd_kN: number;
+  reactions_kN: number[];
+  stations: { x: number; M: number; V: number; N: number; deltaMm: number }[];
 }
 
 export interface FlexureDesignOutput {
@@ -107,9 +165,18 @@ export interface FlexureDesignOutput {
   K: number;
   K_prime: number;
   beta_b: number;
+  alpha_z: number;             // 0.45 / 0.40 / 0.36 (Eq. 6.11 & 6.14, Fig. 6.1)
+  stressBlockFactor: number;   // 0.90 / 0.80 / 0.72 (Fig. 6.1)
   z_mm: number;
   x_mm: number;
   x_over_d: number;
+  sectionType: BeamSectionType;
+  bComp_mm: number;            // Effective compression width used (beff or bw)
+  bw_mm: number;
+  hf_mm: number;
+  flangeCondition: 'rectangular' | 'na-in-flange' | 'na-in-web-singly' | 'na-in-web-doubly' | 'flange-in-tension';
+  beta_f: number | null;       // Eq. 6.18 flanged capacity factor
+  Mf_lim_kNm: number | null;   // beta_f * fcu * beff * d^2 (kNm)
   As_req_mm2: number;
   As_prime_req_mm2: number;
   As_min_mm2: number;
@@ -153,6 +220,13 @@ export interface DeflectionCheckOutput {
 
 export interface BeamAnalysisResult extends TraceableResultLike {
   spanCount: number;
+  spanLengthsM: number[];
+  leftSupport: 'fixed' | 'pinned' | 'roller';
+  rightSupport: BeamEndSupport;
+  sectionType: BeamSectionType;
+  effectiveFlangeWidthMm: number;
+  flangeThicknessMm: number;
+  grossAreaMm2: number;
   totalLengthM: number;
   supportPositionsM: number[];
   pointLoadPosClampedM: number;
@@ -172,10 +246,18 @@ export interface BeamAnalysisResult extends TraceableResultLike {
   maxShear_kN: number;
   maxDeflection_mm: number;
   governingMoment_kNm: number;
+  governingFlexureZone: 'sagging' | 'hogging';
+  governingCaseSagging: string;
+  governingCaseHogging: string;
+  governingCaseShear: string;
+  activeLoadCaseId: 'envelope' | string;
+  loadCaseResults: BeamLoadCaseSummary[];
   axialIgnoreLimit_kN: number;
   axialIgnoredOk: boolean;
   stations: StationResult[];
   flexure: FlexureDesignOutput;
+  saggingFlexure: FlexureDesignOutput;
+  hoggingFlexure: FlexureDesignOutput;
   shear: ShearDesignOutput;
   deflection: DeflectionCheckOutput;
 }

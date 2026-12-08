@@ -31,6 +31,9 @@ export function captureElementSnapshot(element: ActiveElement): Record<string, u
     const s = useWallStore.getState();
     return { inputs: clone(s.inputs), bars: clone(s.bars), stationM: s.stationM };
   }
+  if (element === 'project') {
+    return {};
+  }
   const s = useStairStore.getState();
   return { inputs: clone(s.inputs), stationRatio: s.stationRatio };
 }

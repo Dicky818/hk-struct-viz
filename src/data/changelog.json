@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.10.0",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Table 2.1 · CoP DIL 2011 (2021 Ed.)",
+    "calculationImpact": true,
+    "summary": "階段 B 交付：新增「工程模型 Project」重力荷載可追溯傳遞模組（1-way Slab S1 → Simply-Supported Beams B1/B2 → Columns C1–C4），支援 283.2 kN 全域垂直平衡檢核（殘差 ≤ 0.0001 kN）、符號轉換預覽確認、待重算傳播與列印封鎖，以及 7 項防錯守衛。",
+    "added": [
+      "新增重力荷載傳遞求解引擎（src/engine/projectTransferSolver.ts）與狀態管理（src/store/useProjectStore.ts），首版明確涵蓋單層純重力均布荷載：S1 (4.0m×6.0m) → B1/B2 (6.0m) → C1–C4，同時保留 SLS (1.0G+1.0Q) 與 ULS (1.4G+1.6Q) 多工況同步傳遞，嚴禁把包絡當作單一同時作用傳送。",
+      "新增工程模型三欄互動工作區（src/components/ProjectWorkspace.tsx）：內含可點擊荷載路徑平面拓撲圖、傳力預覽確認視窗（清晰標示梁向上反力 +Ry 轉為柱向下軸壓 +N_down）、T 梁翼緣自重歸屬（in-slab / web-drop-only / full-beam）、傳入荷載與本構件附加荷載分開顯示、完整傳力總帳與本機 JSON 匯入匯出。",
+      "實作全部 7 項防錯與反例測試（src/engine/__tests__/projectTransferSolver.test.ts）：原地冪等更新不重複累加、單位不符拒收、同名不同工況衝突拒收、已分項鎖定 ULS 禁再分項亦禁反推 SLS、循環連線（DAG）拒收、上游刪除保護，以及上游變更觸發下游「待重算 Stale」標記並封鎖 A4 列印。"
+    ],
+    "changed": [
+      "頂部導覽列新增「工程模型 Project」分頁，保留原有 5 大獨立構件工作區不受影響。"
+    ],
+    "fixed": [],
+    "removed": []
+  },
+  {
     "version": "0.9.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023 Amend.)",

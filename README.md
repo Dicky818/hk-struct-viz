@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.9.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.10.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -110,6 +110,12 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.10.0 (2026-12-08) `CoP 計算變動`
+> 階段 B 交付：新增「工程模型 Project」重力荷載可追溯傳遞模組（1-way Slab S1 → Simply-Supported Beams B1/B2 → Columns C1–C4），支援 283.2 kN 全域垂直平衡檢核（殘差 ≤ 0.0001 kN）、符號轉換預覽確認、待重算傳播與列印封鎖，以及 7 項防錯守衛。
+
+- **新增 (Added)**：新增重力荷載傳遞求解引擎（src/engine/projectTransferSolver.ts）與狀態管理（src/store/useProjectStore.ts），首版明確涵蓋單層純重力均布荷載：S1 (4.0m×6.0m) → B1/B2 (6.0m) → C1–C4，同時保留 SLS (1.0G+1.0Q) 與 ULS (1.4G+1.6Q) 多工況同步傳遞，嚴禁把包絡當作單一同時作用傳送。；新增工程模型三欄互動工作區（src/components/ProjectWorkspace.tsx）：內含可點擊荷載路徑平面拓撲圖、傳力預覽確認視窗（清晰標示梁向上反力 +Ry 轉為柱向下軸壓 +N_down）、T 梁翼緣自重歸屬（in-slab / web-drop-only / full-beam）、傳入荷載與本構件附加荷載分開顯示、完整傳力總帳與本機 JSON 匯入匯出。；實作全部 7 項防錯與反例測試（src/engine/__tests__/projectTransferSolver.test.ts）：原地冪等更新不重複累加、單位不符拒收、同名不同工況衝突拒收、已分項鎖定 ULS 禁再分項亦禁反推 SLS、循環連線（DAG）拒收、上游刪除保護，以及上游變更觸發下游「待重算 Stale」標記並封鎖 A4 列印。
+- **優化與更新 (Changed)**：頂部導覽列新增「工程模型 Project」分頁，保留原有 5 大獨立構件工作區不受影響。
+
 ### v0.9.0 (2026-12-08)
 > 階段 A 交付：建立五大構件 25 個單一數據源算例庫（Worked Examples Library）、修正 ST1 說明書面層基準勘誤（1.0 kPa 基準 + 1.5 kPa 單項練習），並以獨立 Python 腳本完成 84 項手算核對（誤差 < 0.5%）。
 
@@ -135,13 +141,6 @@
 - **新增 (Added)**：附有獨立手算的梯段：斜腰板及踏步自重換算至水平投影、簡支有效跨度、ULS 反力、帶符號局部 BMD／SFD／AFD 及跨中單筋抗彎配筋比較。；即時 3D、同步截面、可輸入的滑桿、無 WebGL 示意圖、公式來源、A4 計算書、JSON 匯入匯出及分享。 Interactive flight, linked diagrams and calculation sheet.
 - **優化與更新 (Changed)**：樓梯頁籤由規劃改為可用；簡支按 Cl.6.6.1.3，整體澆築式 Eq.6.70 不混用。 / Staircase tab enabled. Existing four element solvers unchanged.
 - **錯誤修正 (Fixed)**：校正樓梯活荷載引用：Class 8 Table 3.9，與所服務樓面及另行檢查的集中荷載分開。 / Correct stair imposed-load reference.；Pages 只由受保護規則准許的 main 部署；版本標籤繼續測試及打包，避免重複被拒部署。 / Deploy Pages from main; verify release tags without deploying again.
-
-### v0.6.1 (2026-12-08) `CoP 計算變動`
-> 四組固定算例覆核梁、板、柱及牆；圓柱剪力包絡消除誤判通過。 Four reproducible audits; circular shear envelope false pass corrected.
-
-- **新增 (Added)**：四個可匯入／重開的固定算例、條文及手算對照、兩版實際引擎重算工具；牆新增解析控制截面。 Four deep links, hand calculations and side-by-side engine replay.
-- **優化與更新 (Changed)**：先辨識有效鋼筋、最小箍筋及剪力分支，再計抗力；圓柱包絡與已核實截面分列；牆先找控制截面，後檢視任一高度。 Separate demand, resistance, envelope and local checks.
-- **錯誤修正 (Fixed)**：改正梁、單向實心板線抗剪及圓柱使用的 Table 6.3 強度／深度因子；守則註 3 上限 80，不是 40 N/mm²。 Corrected applicable concrete shear branches.；梁另以峰值剪力驗混凝土壓碎，選用最小間距後仍不足則拒用該箍筋組合。圓柱不再以不同位置的作用取得有利軸壓修正；反向側荷載的牆不再漏報內部控制彎矩。 No unsupported compression credit; report interior wall moment extrema.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

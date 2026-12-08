@@ -44,6 +44,8 @@ import { StairWorkspace } from './components/StairWorkspace';
 import { useStairStore, stairPayload, stairShareUrl, parseStairProject } from './store/useStairStore';
 import { WallWorkspace } from './components/WallWorkspace';
 import { useWallStore, parseWallProject, wallPayload, wallShareUrl } from './store/useWallStore';
+import { ProjectWorkspace } from './components/ProjectWorkspace';
+import { useProjectStore } from './store/useProjectStore';
 import { SlabUlsWorkings } from './components/SlabUlsWorkings';
 import { ColumnActionWorkings } from './components/ColumnActionWorkings';
 import { copPageLabel } from './data/copPageLabel';
@@ -113,7 +115,13 @@ export function App() {
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
       ...(activeEx ? { exampleMeta: { id: activeEx.id, revision: activeEx.revision, stationHint: activeEx.stationHint } } : {}),
-      ...(activeElement === 'staircase' ? stairPayload(useStairStore.getState()) : activeElement === 'wall' ? wallPayload(wallStore) : {element: activeElement, inputs: exportInputs}),
+      ...(activeElement === 'project'
+        ? { element: 'project', project: useProjectStore.getState().model }
+        : activeElement === 'staircase'
+        ? stairPayload(useStairStore.getState())
+        : activeElement === 'wall'
+        ? wallPayload(wallStore)
+        : { element: activeElement, inputs: exportInputs }),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -134,7 +142,13 @@ export function App() {
       try {
         const parsed = JSON.parse(String(reader.result));
         const nextInputs = parsed.inputs ?? parsed;
-        if (parsed.element === 'staircase') {
+        if (parsed.element === 'project' || parsed.project) {
+          if (useProjectStore.getState().importProjectJson(parsed)) {
+            setActiveElement('project');
+          } else {
+            alert(t.importError);
+          }
+        } else if (parsed.element === 'staircase') {
           useStairStore.getState().importProject(parsed);
           setActiveElement('staircase');
         } else if (parsed.element === 'wall') {
@@ -188,6 +202,7 @@ export function App() {
     { id: 'slab', label: t.navSlab, enabled: true },
     { id: 'wall', label: t.navWall, enabled: true },
     { id: 'staircase', label: t.navStaircase, enabled: true },
+    { id: 'project', label: t.navProject, enabled: true },
   ];
 
   const activePrintResult =
@@ -357,7 +372,7 @@ export function App() {
       />
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      {activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
+      {activeElement === 'project' ? <ProjectWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
           <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
             <ParamSidebar
@@ -864,7 +879,7 @@ export function App() {
           <p>Cl. 6.2.1.1(e), Tables 6.11/6.12, printed p. 77. Correct the end conditions before producing a calculation sheet.</p>
         </section>
       )}
-      {activeElement !== 'wall' && activeElement !== 'staircase' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
+      {activeElement !== 'wall' && activeElement !== 'staircase' && activeElement !== 'project' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">

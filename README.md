@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.11.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.12.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -117,6 +117,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.12.0 (2026-12-09) `CoP 計算變動`
+> Phase 1 底層加固與效能升級：一次清零 v0.11.0 唯讀稽核發現的五項決策邏輯差異（DISC-01 至 DISC-05，獨立稽核達 20/20 PASS、4/4 突變驗證命中），並完成 App.tsx 模組拆解與 Vite 程式碼分包（主入口由 2,061 kB 壓降至 261.5 kB）。
+
+- **新增 (Added)**：新增全域導覽狀態 Store（src/store/useAppUiStore.ts）、按需序列化與舊檔遷移器（src/utils/elementTransfer.ts，schemaVersion 2.0.0）及靜態部署分包容錯邊界（src/components/ChunkErrorBoundary.tsx）。；將梁、柱、板抽離為獨立對稱工作區（BeamWorkspace.tsx、ColumnWorkspace.tsx、SlabWorkspace.tsx），並為柱分析結果新增 governingFlexureCaseResult、governingShearCaseResult 與 noEnabledCases 欄位。；新增永久回歸測試套件 src/engine/__tests__/auditDiscrepancyFixes.test.ts 鎖定五項稽核修正。
+- **優化與更新 (Changed)**：於 vite.config.ts 啟用 Rollup manualChunks（vendor-three、vendor-r3f、vendor-katex、vendor-icons、vendor-react）並配合 React.lazy 與頁籤 hover 預載，首屏入口 + React 合計由 2,061 kB 縮減至 409.4 kB（gzip 148.2 kB），消除 Vite 大檔警告。；src/App.tsx 由 1,124 行精簡至約 285 行，消除根元件對七大求解器與 Three.js 的同步靜態耦合。
+- **錯誤修正 (Fixed)**：DISC-01（columnSolver.ts）：移除 > 1.0001 偏移門檻，統一以未捨入原始值 <= 1.0 判定柱雙向抗彎 PASS/WARN/FAIL。；DISC-02（slabSolver.ts）：移除 > 1.001 與 + 1e-4 偏移門檻，統一以未捨入原始值 <= 1.0 判定樓板彎矩、撓度與裂縫檢核。；DISC-03（columnSolver.ts）：當柱全部荷載工況停用時禁止靜默回退至停用清單並強制封鎖 PASS 判定。；DISC-04（columnSolver.ts）：柱多工況主控選取改為 FAIL 狀態優先並於介面並列抗彎與抗剪主控工況，避免剪力超限工況被彎矩合格工況遮蔽。；DISC-05（beamSolver.ts）：對 BeamLoadCase 必填數值欄位（含 extraPoint_kN）執行嚴格有限數檢核，阻止舊版缺欄存檔向支座反力傳播 NaN。
+
 ### v0.11.1 (2026-12-08)
 > 完成對固定版本 v0.11.0（28debde）的獨立計算與決策邏輯唯讀領航稽核，並將整套 7 階段稽核程序、可重用腳本、4/4 突變驗證與基準結果固化為第 7 個專案自訂 Skill（structural-calculation-audit），供日後每次更新後執行驗收。
 
@@ -142,12 +149,6 @@
 - **新增 (Added)**：新增單一數據源算例庫（src/data/workedExamples.ts 與頂欄「算例庫 Examples」視窗），完整收錄 5 大構件共 25 個獨立完整輸入快照（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5），載入時不依賴瀏覽器快取或隱式預設補欄。；新增網址深度連結（?example=ST1 等）、未儲存修改保護確認（另存副本 JSON 並載入／直接覆蓋／取消）、即時欄位差異比對橫幅（ActiveExampleBanner）與一鍵「還原此例」按鈕。；新增獨立 Python 第一性原理參考驗算腳本（scripts/verify_worked_examples.py）與單一數據源快照匯出腳本（scripts/export_worked_examples.ts），對全部 25 個算例執行 84 項獨立核對（誤差 < 0.5%）。；JSON 匯出檔與 A4 列印表頭同步加入算例 ID、修訂號、軟件版本與作用位置標記。
 - **優化與更新 (Changed)**：ST1 固定基準算例維持面層 1.0 kPa（自重 7.316 kPa、w_ULS=18.042 kN/m、M_max=29.228 kN·m/m），並明確附註「只改一項」練習（面層改為 1.5 kPa 得 w_ULS=18.742 kN/m、M_max=30.362 kN·m/m）；BM1 改為純均布荷載簡支梁基準。
 - **錯誤修正 (Fixed)**：修正舊手冊 ST1 輸入面層 1.5 kPa 與求解結果 18.042 kN/m（實由 1.0 kPa 算得）不一致的算例勘誤。
-
-### v0.8.1 (2026-12-08)
-> 將全部 6 個專案自訂 Skills 完整同步至 GitHub 倉庫 `skills/` 目錄並於 README 建立索引。 Synced all 6 project Skills into GitHub `skills/` directory with README index.
-
-- **新增 (Added)**：將其餘 4 個專案 Skills 同步至 GitHub `skills/` 目錄：`github-release-changelog-sync`、`structural-qa-benchmark`、`threejs-engineering-viz` 及 `rc-element-refinement`（連同原有 `hk-bd-cop-structural` 與 `hkstructviz-element-layout` 共 6 個完整 Skills，全數通過驗證）。 Synced the remaining 4 project Skills into `skills/` so all 6 project Skills are tracked in GitHub.
-- **優化與更新 (Changed)**：更新 `README.md` 新增全部 6 個專案 Skills 的目錄與連結索引。 Added full 6-Skill index table in README.md.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

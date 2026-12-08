@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.12.0",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 5.1.3.3, 6.2.1.1(b) · BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011",
+    "calculationImpact": true,
+    "summary": "Phase 1 底層加固與效能升級：一次清零 v0.11.0 唯讀稽核發現的五項決策邏輯差異（DISC-01 至 DISC-05，獨立稽核達 20/20 PASS、4/4 突變驗證命中），並完成 App.tsx 模組拆解與 Vite 程式碼分包（主入口由 2,061 kB 壓降至 261.5 kB）。",
+    "added": [
+      "新增全域導覽狀態 Store（src/store/useAppUiStore.ts）、按需序列化與舊檔遷移器（src/utils/elementTransfer.ts，schemaVersion 2.0.0）及靜態部署分包容錯邊界（src/components/ChunkErrorBoundary.tsx）。",
+      "將梁、柱、板抽離為獨立對稱工作區（BeamWorkspace.tsx、ColumnWorkspace.tsx、SlabWorkspace.tsx），並為柱分析結果新增 governingFlexureCaseResult、governingShearCaseResult 與 noEnabledCases 欄位。",
+      "新增永久回歸測試套件 src/engine/__tests__/auditDiscrepancyFixes.test.ts 鎖定五項稽核修正。"
+    ],
+    "changed": [
+      "於 vite.config.ts 啟用 Rollup manualChunks（vendor-three、vendor-r3f、vendor-katex、vendor-icons、vendor-react）並配合 React.lazy 與頁籤 hover 預載，首屏入口 + React 合計由 2,061 kB 縮減至 409.4 kB（gzip 148.2 kB），消除 Vite 大檔警告。",
+      "src/App.tsx 由 1,124 行精簡至約 285 行，消除根元件對七大求解器與 Three.js 的同步靜態耦合。"
+    ],
+    "fixed": [
+      "DISC-01（columnSolver.ts）：移除 > 1.0001 偏移門檻，統一以未捨入原始值 <= 1.0 判定柱雙向抗彎 PASS/WARN/FAIL。",
+      "DISC-02（slabSolver.ts）：移除 > 1.001 與 + 1e-4 偏移門檻，統一以未捨入原始值 <= 1.0 判定樓板彎矩、撓度與裂縫檢核。",
+      "DISC-03（columnSolver.ts）：當柱全部荷載工況停用時禁止靜默回退至停用清單並強制封鎖 PASS 判定。",
+      "DISC-04（columnSolver.ts）：柱多工況主控選取改為 FAIL 狀態優先並於介面並列抗彎與抗剪主控工況，避免剪力超限工況被彎矩合格工況遮蔽。",
+      "DISC-05（beamSolver.ts）：對 BeamLoadCase 必填數值欄位（含 extraPoint_kN）執行嚴格有限數檢核，阻止舊版缺欄存檔向支座反力傳播 NaN。"
+    ],
+    "removed": []
+  },
+  {
     "version": "0.11.1",
     "releaseDate": "2026-12-08",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 5.1.3.3, 6.2.1.1(b) · BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011",

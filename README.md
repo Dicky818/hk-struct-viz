@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.8.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.8.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -96,9 +96,26 @@
 | **Wall（結構牆／剪力牆）** | 已更新：統一三欄介面、單牆內力及局部豎筋 (`v0.8.0`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
 | **Staircase（樓梯）** | 已更新：統一三欄介面、簡支直跑腰板及局部內力 (`v0.8.0`) | Cl. 6.6.1.1、6.6.1.3–4、6.6.2；DIL 2011 Class 8 Table 3.9 |
 
+## 專案自訂 Skills 索引（`skills/`）
+
+| Skill 名稱 | 路徑 | 用途說明 |
+| :--- | :--- | :--- |
+| **hk-bd-cop-structural** | [`skills/hk-bd-cop-structural/SKILL.md`](skills/hk-bd-cop-structural/SKILL.md) | 香港屋宇署 CoP Concrete 2013（含 2022–2024 修訂）、DIL 2011、Wind 2019 及 HKHA RC Manual 規範條文與公式溯源基準。 |
+| **github-release-changelog-sync** | [`skills/github-release-changelog-sync/SKILL.md`](skills/github-release-changelog-sync/SKILL.md) | 純靜態 GitHub Pages 發布 SOP（SemVer、Changelog、README 同步、測試與建置門禁）。 |
+| **structural-qa-benchmark** | [`skills/structural-qa-benchmark/SKILL.md`](skills/structural-qa-benchmark/SKILL.md) | HKIE 手冊與房委會 RC 手冊標準算例基準驗算協議（誤差控制 < 0.5%）。 |
+| **threejs-engineering-viz** | [`skills/threejs-engineering-viz/SKILL.md`](skills/threejs-engineering-viz/SKILL.md) | 五大構件 3D 模型座標、鋼筋色標、BMD 受拉側向下慣例與同步內力圖視覺標準。 |
+| **rc-element-refinement** | [`skills/rc-element-refinement/SKILL.md`](skills/rc-element-refinement/SKILL.md) | RC 構件逐輪精修方法論（公式 → 數值代入 → 逐步推導與來源、工況包絡與列印一致）。 |
+| **hkstructviz-element-layout** | [`skills/hkstructviz-element-layout/SKILL.md`](skills/hkstructviz-element-layout/SKILL.md) | 五大構件統一深色三欄佈局規範、設計 Token、Fail-Closed 與 A4 列印模板。 |
+
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.8.1 (2026-12-08)
+> 將全部 6 個專案自訂 Skills 完整同步至 GitHub 倉庫 `skills/` 目錄並於 README 建立索引。 Synced all 6 project Skills into GitHub `skills/` directory with README index.
+
+- **新增 (Added)**：將其餘 4 個專案 Skills 同步至 GitHub `skills/` 目錄：`github-release-changelog-sync`、`structural-qa-benchmark`、`threejs-engineering-viz` 及 `rc-element-refinement`（連同原有 `hk-bd-cop-structural` 與 `hkstructviz-element-layout` 共 6 個完整 Skills，全數通過驗證）。 Synced the remaining 4 project Skills into `skills/` so all 6 project Skills are tracked in GitHub.
+- **優化與更新 (Changed)**：更新 `README.md` 新增全部 6 個專案 Skills 的目錄與連結索引。 Added full 6-Skill index table in README.md.
+
 ### v0.8.0 (2026-12-08)
 > 統一五大構件三欄深色介面（Wall 與 Staircase 對齊 Beam／Column／Slab）、新增 Column 端部條件 1–4 支承對照說明、撰寫排版規範 Skill 及發布 25 算例 PDF 使用說明書。 Unified tri-pane layout across all 5 elements, Column End Conditions 1–4 guide, layout Skill, and 25-example PDF User Manual.
 
@@ -124,13 +141,6 @@
 
 - **新增 (Added)**：牆的 3D 幾何、同步 BMD／SFD／AFD、帶符號全截面 N/V/M、荷載及自重手算、雙面豎筋面積與間距檢查。 Single-wall worked example, diagrams and equal-face detailing.；房委會網站所載 2013 年 9 月 RC Manual 第 7 章及例 7.1 定位；手冊、CoP 與平衡推導分列。 Official-source links and evidence hierarchy.
 - **優化與更新 (Changed)**：Wall 由規劃中改為可操作，支援 A4 列印、JSON 及分享連結；無新增梁、柱或板的抗力模型。 Wall workspace is now available; existing element solvers are unchanged.
-
-### v0.5.6 (2026-12-08)
-> 樓板面荷載與板帶荷載分列；柱按同工況、同截面展示帶符號作用。 Traceable slab strip loads and signed column station actions.
-
-- **新增 (Added)**：樓板 ULS 自重開／關算例及柱 N–Mx–My 同截面算例；兩者均支援直接連結及列印。 Worked examples for slab self-weight and signed column station demands on screen and print.
-- **優化與更新 (Changed)**：樓板分開 n_d（kN/m²）及 1 m 板帶 w_strip（kN/m），列出自重來源、數值代入及只更改自重時的差別。 Area pressure and unit-strip line load are identified separately.；柱分開顯示同截面帶符號作用、工況設計作用、CoP 規定及數值模型，不把各方向的極值拼成截面作用。 Station inputs are distinguished from the numerical model design demand.
-- **錯誤修正 (Fixed)**：更正樓板 ULS 荷載分項的規範來源；板帶換算不是 CoP 獨立公式。 Clarified ULS factor provenance and dimensional conversion.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

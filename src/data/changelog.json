@@ -1,5 +1,20 @@
 [
   {
+    "version": "0.8.1",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 amendments); CoP DIL 2011 (2021 Ed.); CoP Wind 2019",
+    "calculationImpact": false,
+    "summary": "將全部 6 個專案自訂 Skills 完整同步至 GitHub 倉庫 `skills/` 目錄並於 README 建立索引。 Synced all 6 project Skills into GitHub `skills/` directory with README index.",
+    "added": [
+      "將其餘 4 個專案 Skills 同步至 GitHub `skills/` 目錄：`github-release-changelog-sync`、`structural-qa-benchmark`、`threejs-engineering-viz` 及 `rc-element-refinement`（連同原有 `hk-bd-cop-structural` 與 `hkstructviz-element-layout` 共 6 個完整 Skills，全數通過驗證）。 Synced the remaining 4 project Skills into `skills/` so all 6 project Skills are tracked in GitHub."
+    ],
+    "changed": [
+      "更新 `README.md` 新增全部 6 個專案 Skills 的目錄與連結索引。 Added full 6-Skill index table in README.md."
+    ],
+    "fixed": [],
+    "removed": []
+  },
+  {
     "version": "0.8.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 amendments), Cl. 6.2.1.1(e)(ii), Tables 6.11–6.12, Eq. 6.47; CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³)",

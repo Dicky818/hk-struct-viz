@@ -7,6 +7,7 @@ export interface UiStrings {
   navSlab: string;
   navWall: string;
   navStaircase: string;
+  navPadFooting: string;
   navProject: string;
   btnImport: string;
   btnExport: string;
@@ -131,6 +132,7 @@ const BILINGUAL_STRINGS: UiStrings = {
   navSlab: '樓板 Slab',
   navWall: '剪力牆 Wall',
   navStaircase: '樓梯 Staircase',
+  navPadFooting: '獨立基礎 Pad Footing',
   navProject: '工程模型 Project',
   btnImport: '匯入 JSON · Import',
   btnExport: '匯出 Export',

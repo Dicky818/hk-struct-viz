@@ -46,6 +46,8 @@ import { WallWorkspace } from './components/WallWorkspace';
 import { useWallStore, parseWallProject, wallPayload, wallShareUrl } from './store/useWallStore';
 import { ProjectWorkspace } from './components/ProjectWorkspace';
 import { useProjectStore } from './store/useProjectStore';
+import { PadFootingWorkspace } from './components/PadFootingWorkspace';
+import { usePadFootingStore, parsePadFootingProject } from './store/usePadFootingStore';
 import { SlabUlsWorkings } from './components/SlabUlsWorkings';
 import { ColumnActionWorkings } from './components/ColumnActionWorkings';
 import { copPageLabel } from './data/copPageLabel';
@@ -55,7 +57,7 @@ import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structur
 
 const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.4.0';
   const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
-  const MANUAL_PDF_FILENAME = 'HKStructViz-User-Manual-v0.8.0.pdf';
+  const MANUAL_PDF_FILENAME = 'HKStructViz-User-Manual-v0.11.0.pdf';
   const MANUAL_PDF_URL = `${import.meta.env.BASE_URL}${MANUAL_PDF_FILENAME}`;
 
 export function App() {
@@ -117,6 +119,8 @@ export function App() {
       ...(activeEx ? { exampleMeta: { id: activeEx.id, revision: activeEx.revision, stationHint: activeEx.stationHint } } : {}),
       ...(activeElement === 'project'
         ? { element: 'project', project: useProjectStore.getState().model }
+        : activeElement === 'pad-footing'
+        ? { element: 'pad-footing', inputs: usePadFootingStore.getState().inputs }
         : activeElement === 'staircase'
         ? stairPayload(useStairStore.getState())
         : activeElement === 'wall'
@@ -145,6 +149,14 @@ export function App() {
         if (parsed.element === 'project' || parsed.project) {
           if (useProjectStore.getState().importProjectJson(parsed)) {
             setActiveElement('project');
+          } else {
+            alert(t.importError);
+          }
+        } else if (parsed.element === 'pad-footing') {
+          const pf = parsePadFootingProject(parsed);
+          if (pf) {
+            usePadFootingStore.getState().setInputs(pf);
+            setActiveElement('pad-footing');
           } else {
             alert(t.importError);
           }
@@ -202,6 +214,7 @@ export function App() {
     { id: 'slab', label: t.navSlab, enabled: true },
     { id: 'wall', label: t.navWall, enabled: true },
     { id: 'staircase', label: t.navStaircase, enabled: true },
+    { id: 'pad-footing', label: t.navPadFooting, enabled: true },
     { id: 'project', label: t.navProject, enabled: true },
   ];
 
@@ -366,13 +379,41 @@ export function App() {
             ? slabStore.inputs
             : activeElement === 'wall'
             ? [wallStore.inputs, wallStore.bars, wallStore.stationM]
+            : activeElement === 'pad-footing'
+            ? usePadFootingStore.getState().inputs
             : [stairInputs, useStairStore.getState().stationRatio]
         )}
         onOpenLibrary={() => workedExampleStore.setModalOpen(true)}
       />
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      {activeElement === 'project' ? <ProjectWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
+      {activeElement === 'project' ? (
+        <ProjectWorkspace
+          version={LATEST_VERSION}
+          sha={GIT_SHA}
+          onSendColumnToPadFooting={(colId, evalResult) => {
+            const colSum = evalResult.columnSummaries[colId];
+            const slsN = colSum?.caseTotals.find((c) => c.caseId === 'SLS1')?.totalDownKN;
+            const ulsN = colSum?.caseTotals.find((c) => c.caseId === 'ULS1')?.totalDownKN;
+            if (slsN && ulsN) {
+              const cur = usePadFootingStore.getState().inputs;
+              usePadFootingStore.getState().setInputs({
+                ...cur,
+                nSlsKN: Number(slsN.toFixed(2)),
+                nUlsKN: Number(ulsN.toFixed(2)),
+                mxSlsKNm: 0,
+                mySlsKNm: 0,
+                mxUlsKNm: 0,
+                myUlsKNm: 0,
+                importedFromNode: `${colId} (${colSum.tracePaths.join('; ')})`,
+              });
+              setActiveElement('pad-footing');
+            }
+          }}
+        />
+      ) : activeElement === 'pad-footing' ? (
+        <PadFootingWorkspace version={LATEST_VERSION} sha={GIT_SHA} />
+      ) : activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
           <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
             <ParamSidebar
@@ -879,7 +920,7 @@ export function App() {
           <p>Cl. 6.2.1.1(e), Tables 6.11/6.12, printed p. 77. Correct the end conditions before producing a calculation sheet.</p>
         </section>
       )}
-      {activeElement !== 'wall' && activeElement !== 'staircase' && activeElement !== 'project' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
+      {activeElement !== 'wall' && activeElement !== 'staircase' && activeElement !== 'project' && activeElement !== 'pad-footing' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">

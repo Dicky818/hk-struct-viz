@@ -61,7 +61,7 @@ describe('v0.8.0 unified tri-pane layout, Column Condition 1–4 guide & Manual 
   it('renders the top-right User Manual PDF download link in the App header', () => {
     const html = renderToStaticMarkup(<App />);
     expect(html).toContain('data-testid="download-user-manual"');
-    expect(html).toContain('HKStructViz-User-Manual-v0.8.0.pdf');
-    expect(html).toContain('download="HKStructViz-User-Manual-v0.8.0.pdf"');
+    expect(html).toContain('HKStructViz-User-Manual-v0.11.0.pdf');
+    expect(html).toContain('download="HKStructViz-User-Manual-v0.11.0.pdf"');
   });
 });

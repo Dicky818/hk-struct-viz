@@ -12,6 +12,8 @@ import { analyzeSlab } from '../src/engine/slabSolver';
 import { analyzeWall, wallStation } from '../src/engine/wallSolver';
 import { analyzeWallBars } from '../src/engine/wallDetailing';
 import { analyzeStair, stairStation } from '../src/engine/stairSolver';
+import { analyzePadFooting } from '../src/engine/padFootingSolver';
+import { DEFAULT_PROJECT_BENCHMARK, evaluateProjectModel } from '../src/engine/projectTransferSolver';
 
 const r4 = (n: number | null | undefined) =>
   typeof n === 'number' && Number.isFinite(n) ? Number(n.toFixed(4)) : null;
@@ -153,7 +155,8 @@ const computed = ALL_WORKED_EXAMPLES.map((ex) => {
     };
   }
   // staircase
-  const r = analyzeStair(ex.payload.inputs);
+  if (ex.element === 'staircase') {
+    const r = analyzeStair(ex.payload.inputs);
   const st = stairStation(r, r.spanM * ex.payload.stationRatio);
   const ex15 =
     ex.id === 'ST1'
@@ -192,7 +195,55 @@ const computed = ALL_WORKED_EXAMPLES.map((ex) => {
         : {}),
     },
   };
+  }
+  // pad-footing
+  const pfRes = analyzePadFooting(ex.payload.inputs);
+  const pf5Thick =
+    ex.id === 'PF5'
+      ? analyzePadFooting({ ...ex.payload.inputs, thicknessMm: 550 })
+      : null;
+  return {
+    ...ex,
+    solverOutputs: {
+      blocked: pfRes.blocked,
+      slsBearingVerdict: pfRes.verdicts.slsBearing,
+      slsQMaxGrossKPa: r4(pfRes.sls.grossCorners.qMax),
+      slsQMinGrossKPa: r4(pfRes.sls.grossCorners.qMin),
+      slsComparedMaxKPa: r4(pfRes.sls.comparedMaxKPa),
+      slsKernRatio: r4(pfRes.sls.kernRatio),
+      slsIntegralResidualKN: r4(pfRes.sls.integralEquilibriumResidualKN),
+      ulsPAvgKPa: r4(pfRes.uls.netCorners.qAvg),
+      ulsPMaxKPa: r4(pfRes.uls.netCorners.qMax),
+      ulsPMinKPa: r4(pfRes.uls.netCorners.qMin),
+      flexureX_M_kNm: r4(pfRes.uls.flexureX.momentKNm),
+      flexureX_AsGov: r4(pfRes.uls.flexureX.asGovTotalMm2),
+      flexureX_AsProv: r4(pfRes.uls.flexureX.asProvTotalMm2),
+      flexureX_Verdict: pfRes.verdicts.ulsFlexureX,
+      flexureY_M_kNm: r4(pfRes.uls.flexureY.momentKNm),
+      flexureY_Verdict: pfRes.verdicts.ulsFlexureY,
+      oneWayX_vMPa: r4(pfRes.uls.oneWayShearX.vMPa),
+      oneWayX_vcMPa: r4(pfRes.uls.oneWayShearX.vcMPa),
+      oneWayX_Verdict: pfRes.verdicts.ulsOneWayShearX,
+      punching_v1MPa: r4(pfRes.uls.punching.v1MPa),
+      punching_vcMPa: r4(pfRes.uls.punching.vcMPa),
+      punching_Verdict: pfRes.verdicts.ulsPunching,
+      settlementVerdict: pfRes.verdicts.settlement,
+      slidingOverturningVerdict: pfRes.verdicts.slidingOverturning,
+      ...(pf5Thick
+        ? {
+            thick550Comparison: {
+              punching_v1MPa: r4(pf5Thick.uls.punching.v1MPa),
+              punching_vcMPa: r4(pf5Thick.uls.punching.vcMPa),
+              punching_Verdict: pf5Thick.verdicts.ulsPunching,
+              oneWayX_Verdict: pf5Thick.verdicts.ulsOneWayShearX,
+            },
+          }
+        : {}),
+    },
+  };
 });
+
+const projectEval = evaluateProjectModel(DEFAULT_PROJECT_BENCHMARK);
 
 const outPath = path.resolve(process.cwd(), 'src/data/workedExamples.snapshot.json');
 fs.writeFileSync(
@@ -204,6 +255,15 @@ fs.writeFileSync(
       solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
       count: computed.length,
       examples: computed,
+      projectBenchmark: {
+        model: DEFAULT_PROJECT_BENCHMARK,
+        evaluation: {
+          valid: projectEval.valid,
+          equilibriumByCase: projectEval.equilibriumByCase,
+          b1Summary: projectEval.beamSummaries.B1,
+          c1Summary: projectEval.columnSummaries.C1,
+        },
+      },
     },
     null,
     2

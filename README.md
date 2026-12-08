@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.10.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.11.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -20,12 +20,16 @@
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部內力；樓梯顯示 $M(x), V(x), N(x)$，不計算撓度或應力雲圖。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
   - *Code of Practice for Structural Use of Concrete 2013 (2020 Edition)*（含 2022 年 2 月、2023 年 6 月及 2024 年 4 月修訂）
+  - *Code of Practice for Foundations 2017 (2024 Edition + Sep 2025 Amendments, PNAP APP-18)*
   - *Code of Practice for Dead and Imposed Loads 2011 (2021 Edition)*
   - *Code of Practice on Wind Effects in Hong Kong 2019*（含 2023 年 12 月修訂，後續構件整合）
 - **內建版本號與歷代更新總結**：網頁頂部固定顯示當前版本徽章，點擊可查閱每次發布的新增、優化、修正與移除項目。
 - **無資料庫本地存取與計算書匯出**：支援 LocalStorage 自動暫存、`.hkstruct.json` 匯出／匯入、URL Hash 參數分享連結及 A4 屋宇署計算紙列印排版。
-- **統一五大構件三欄深色介面與可重用排版 Skill（`v0.8.0`）**：Wall 與 Staircase 全面對齊 Beam／Column／Slab 之統一三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 模型＋同步內力圖、右屋宇署 CoP 公式溯源抽屜），並將此標準固化為 [hkstructviz-element-layout Skill](skills/hkstructviz-element-layout/SKILL.md) 供後續新增構件複用。
-- **《HKStructViz v0.8.0 使用說明書》PDF（`v0.8.0`）**：網頁右上角新增「說明書 Manual PDF」下載按鈕（直接下載 [`public/HKStructViz-User-Manual-v0.8.0.pdf`](public/HKStructViz-User-Manual-v0.8.0.pdf)），涵蓋五大構件輸入指南、Column 端部條件 1–4 詳解、工程合理性手算核對清單與 25 個真實引擎算例（每構件 5 種不同類型）。
+- **統一六大構件三欄深色介面與可重用排版 Skill（`v0.8.0–v0.11.0`）**：Beam、Column、Slab、Wall、Staircase 及 Pad Footing 全面對齊統一三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 模型＋同步內力圖、右屋宇署 CoP 公式溯源抽屜），並固化為 [hkstructviz-element-layout Skill](skills/hkstructviz-element-layout/SKILL.md)。
+- **階段 A：單一數據源算例庫（`v0.9.0` → `v0.11.0` 共 30 算例）**：內建全部 6 大構件共 **30 個完整獨立算例（`BM1–BM5`、`CL1–CL5`、`SL1–SL5`、`WL1–WL5`、`ST1–ST5`、`PF1–PF5`）**，支援網址深度連結（如 `?example=ST1`、`?example=PF1`）、未儲存修改三選一保護、即時欄位差異比對與一鍵還原，並經獨立 Python 第一性原理腳本（`scripts/verify_worked_examples.py`）完成 **107 項**核對（誤差 `< 0.5%`）。
+- **階段 B：「工程模型 Project」可追溯重力荷載傳遞（`v0.10.0`）**：實作單層純重力傳力鏈 `1-Way Slab S1 (4m×6m) → Simply-Supported Beams B1/B2 (6m) → Columns C1–C4`，支援 **283.2000 kN** 全域垂直平衡檢核（殘差 `≤ 0.0001 kN`）、符號轉換預覽確認、待重算（Stale）傳播與列印封鎖、7 項防錯守衛及一鍵傳送至獨立基礎。
+- **階段 C：獨立基礎（Pad Footing）模組（`v0.11.0`）**：新增第 6 個核心構件（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1 與《混凝土 2013》Cl. 6.7.1–6.7.2），強制輸入岩土容許承載力與依據（無隱藏預設）、嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計、基底脫空 Fail-Closed 封鎖（2D 反力雲圖紅斜線標示，絕不歸零），並採獨立誠實檢核表（沉降與滑移／傾覆標示 `NOT ASSESSED`）。
+- **《HKStructViz v0.11.0 結構工程師使用說明書（繁中加英文）》PDF（`v0.11.0`）**：由單一數據源快照自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.11.0.pdf`](public/HKStructViz-User-Manual-v0.11.0.pdf)，15 頁雙語版），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、階段 B 傳力基準、6 大工程合理性手算核對法則與屋宇署規範對照表。
 
 ### 梁自重面積 / Beam self-weight area
 
@@ -95,6 +99,8 @@
 | **Slab（樓板）** | 已更新 (`v0.6.1`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 已更新：統一三欄介面、單牆內力及局部豎筋 (`v0.8.0`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
 | **Staircase（樓梯）** | 已更新：統一三欄介面、簡支直跑腰板及局部內力 (`v0.8.0`) | Cl. 6.6.1.1、6.6.1.3–4、6.6.2；DIL 2011 Class 8 Table 3.9 |
+| **Pad Footing（獨立基礎）** | 已上線：單柱剛性矩形基礎、SLS/ULS 分離、脫空 Fail-Closed 與 PF1–PF5 (`v0.11.0`) | Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) Cl. 4.2–4.4.1；Concrete 2013 Cl. 6.7.1–6.7.2 |
+| **Project（工程模型傳力）** | 已上線：`S1 → B1/B2 → C1–C4` 可追溯重力傳力與 7 項防錯守衛 (`v0.10.0`) | Concrete 2013 Table 2.1；283.2 kN 全域垂直平衡（殘差 ≤ 0.0001 kN） |
 
 ## 專案自訂 Skills 索引（`skills/`）
 
@@ -110,6 +116,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.11.0 (2026-12-08) `CoP 計算變動`
+> 階段 C 交付：新增第 6 個核心構件「獨立基礎 Pad Footing」（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7）、擴展單一數據源算例庫至 30 個算例（PF1–PF5），並由單一數據源自動生成全新繁中加英文雙語 PDF 使用說明書（v0.11.0）。
+
+- **新增 (Added)**：新增獨立基礎求解核心（src/engine/padFootingSolver.ts）、狀態管理（src/store/usePadFootingStore.ts）、3D 與 2D 基底反力熱圖及臨界截面視覺化（src/components/PadFootingVisuals.tsx），以及統一三欄互動工作區（src/components/PadFootingWorkspace.tsx）。；強制要求用戶明確輸入岩土容許承載力 qa（標示 Gross 或 Net）與地質依據（欠填即 Fail-Closed 封鎖，絕不以隱藏預設土力假裝通過）；嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）。；實作基底部分脫空 Fail-Closed 封鎖（q_min < 0 時於 2D 反力熱圖以紅斜線標示脫空區並直接封鎖，絕不把負壓截斷歸零）、q_min = 0 剛接觸邊界警示，以及獨立誠實檢核表（沉降 Settlement 與滑移／傾覆 Sliding/Overturning 明示 NOT ASSESSED，絕不輸出虛假全構件 PASS）。；新增 5 個獨立基礎單一數據源驗算例題（PF1 軸心受壓基準、PF2 單向偏心核內、PF3 雙向偏心 q_min=0 邊界、PF4 部分脫空 Fail-Closed 封鎖、PF5 薄基 1.5d 沖切不足 + 厚 550 mm 單參數對照），並於「工程模型 Project」新增柱底荷載一鍵傳送至獨立基礎功能。；由單一數據源快照（src/data/workedExamples.snapshot.json）以 Typst 自動生成全新繁中加英文雙語《HKStructViz v0.11.0 結構工程師使用說明書》（public/HKStructViz-User-Manual-v0.11.0.pdf，共 15 頁，涵蓋全部 30 個算例、階段 B 傳力基準與屋宇署規範對照），並於頂部右上角按鈕提供直接下載。；將經核實之香港屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7 條文納入專案 Skill 參考庫（skills/hk-bd-cop-structural/references/cop-foundations-2017.md）。
+- **優化與更新 (Changed)**：單一數據源算例庫擴充至 6 大構件共 30 個算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5），獨立 Python 第一性原理驗算腳本增至 107 項全數通過。；頂部右上角 PDF 下載按鈕更新指向 HKStructViz-User-Manual-v0.11.0.pdf（繁中加英文雙語版）。
+- **移除／剷除 (Removed)**：移除舊版 v0.8.0 說明書（public/HKStructViz-User-Manual-v0.8.0.pdf），由單一數據源生成的 v0.11.0 繁中加英文說明書完全取代。
+
 ### v0.10.0 (2026-12-08) `CoP 計算變動`
 > 階段 B 交付：新增「工程模型 Project」重力荷載可追溯傳遞模組（1-way Slab S1 → Simply-Supported Beams B1/B2 → Columns C1–C4），支援 283.2 kN 全域垂直平衡檢核（殘差 ≤ 0.0001 kN）、符號轉換預覽確認、待重算傳播與列印封鎖，以及 7 項防錯守衛。
 
@@ -134,13 +147,6 @@
 
 - **新增 (Added)**：右上角新增「說明書 Manual PDF」下載按鈕，提供 21 頁繁中英對照《HKStructViz v0.8.0 使用說明書》PDF（含五大構件參數輸入教學、6 大合理性手算核對法則及 25 個真實引擎算例）。 Added top-right Manual PDF download button serving the 21-page bilingual User Manual with 25 solver-verified worked examples.；柱側欄「截面形狀與長細支承」新增端部支承條件 1–4（剛接 Fixed / 半剛接 Semi-rigid / 鉸支 Pinned / 自由端 Free End）與 Braced vs Unbraced（側移導向滾支 Roller/Sway 辨析）對照說明卡（CoP Cl. 6.2.1.1(e)(ii), Tables 6.11–6.12）。 Added Column End Conditions 1–4 & Braced/Unbraced Roller/Sway reference card.；新增可重用排版規範 Skill `skills/hkstructviz-element-layout`（含設計規範與模板），供未來擴展新構件直接沿用統一三欄風格。 Added reusable `hkstructviz-element-layout` Skill and template.
 - **優化與更新 (Changed)**：重構 Wall 與 Staircase 工作區為與 Beam、Column、Slab 完全一致的深色三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 視口＋同步內力圖、右 CoP 溯源抽屜），保留完整 A4 列印與 Fail-Closed 保護。 Refactored Wall & Staircase workspaces to the unified dark-slate tri-pane layout.；升級 Column X／Y 平面頂底支承下拉選單為完整繁中英支座標籤（1 剛接 / 2 半剛接 / 3 鉸支 / 4 自由端）。 Upgraded Column X/Y end-condition dropdown labels.
-
-### v0.7.0 (2026-12-08) `CoP 計算變動`
-> 新增第五個構件：簡支直跑鋼筋混凝土樓梯。 New longitudinal RC staircase workspace.
-
-- **新增 (Added)**：附有獨立手算的梯段：斜腰板及踏步自重換算至水平投影、簡支有效跨度、ULS 反力、帶符號局部 BMD／SFD／AFD 及跨中單筋抗彎配筋比較。；即時 3D、同步截面、可輸入的滑桿、無 WebGL 示意圖、公式來源、A4 計算書、JSON 匯入匯出及分享。 Interactive flight, linked diagrams and calculation sheet.
-- **優化與更新 (Changed)**：樓梯頁籤由規劃改為可用；簡支按 Cl.6.6.1.3，整體澆築式 Eq.6.70 不混用。 / Staircase tab enabled. Existing four element solvers unchanged.
-- **錯誤修正 (Fixed)**：校正樓梯活荷載引用：Class 8 Table 3.9，與所服務樓面及另行檢查的集中荷載分開。 / Correct stair imposed-load reference.；Pages 只由受保護規則准許的 main 部署；版本標籤繼續測試及打包，避免重複被拒部署。 / Deploy Pages from main; verify release tags without deploying again.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

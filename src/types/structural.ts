@@ -1,6 +1,6 @@
 export type Language = 'zh-HK' | 'en';
 
-export type ActiveElement = 'beam' | 'column' | 'slab' | 'wall' | 'staircase' | 'project';
+export type ActiveElement = 'beam' | 'column' | 'slab' | 'wall' | 'staircase' | 'pad-footing' | 'project';
 
 export type BeamSupportType = 'simply-supported' | 'cantilever' | 'continuous';
 
@@ -57,6 +57,7 @@ export interface CopSourceRef {
   equationNo?: string;
   tableOrFigure?: string;
   pdfPage: number;
+  pdfUrl?: string;
   applicabilityGuard?: string;
 }
 

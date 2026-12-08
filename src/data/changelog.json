@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.11.0",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) Cl. 4.2–4.4.1 · BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Cl. 6.7.1–6.7.2 · CoP DIL 2011",
+    "calculationImpact": true,
+    "summary": "階段 C 交付：新增第 6 個核心構件「獨立基礎 Pad Footing」（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7）、擴展單一數據源算例庫至 30 個算例（PF1–PF5），並由單一數據源自動生成全新繁中加英文雙語 PDF 使用說明書（v0.11.0）。",
+    "added": [
+      "新增獨立基礎求解核心（src/engine/padFootingSolver.ts）、狀態管理（src/store/usePadFootingStore.ts）、3D 與 2D 基底反力熱圖及臨界截面視覺化（src/components/PadFootingVisuals.tsx），以及統一三欄互動工作區（src/components/PadFootingWorkspace.tsx）。",
+      "強制要求用戶明確輸入岩土容許承載力 qa（標示 Gross 或 Net）與地質依據（欠填即 Fail-Closed 封鎖，絕不以隱藏預設土力假裝通過）；嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）。",
+      "實作基底部分脫空 Fail-Closed 封鎖（q_min < 0 時於 2D 反力熱圖以紅斜線標示脫空區並直接封鎖，絕不把負壓截斷歸零）、q_min = 0 剛接觸邊界警示，以及獨立誠實檢核表（沉降 Settlement 與滑移／傾覆 Sliding/Overturning 明示 NOT ASSESSED，絕不輸出虛假全構件 PASS）。",
+      "新增 5 個獨立基礎單一數據源驗算例題（PF1 軸心受壓基準、PF2 單向偏心核內、PF3 雙向偏心 q_min=0 邊界、PF4 部分脫空 Fail-Closed 封鎖、PF5 薄基 1.5d 沖切不足 + 厚 550 mm 單參數對照），並於「工程模型 Project」新增柱底荷載一鍵傳送至獨立基礎功能。",
+      "由單一數據源快照（src/data/workedExamples.snapshot.json）以 Typst 自動生成全新繁中加英文雙語《HKStructViz v0.11.0 結構工程師使用說明書》（public/HKStructViz-User-Manual-v0.11.0.pdf，共 15 頁，涵蓋全部 30 個算例、階段 B 傳力基準與屋宇署規範對照），並於頂部右上角按鈕提供直接下載。",
+      "將經核實之香港屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7 條文納入專案 Skill 參考庫（skills/hk-bd-cop-structural/references/cop-foundations-2017.md）。"
+    ],
+    "changed": [
+      "單一數據源算例庫擴充至 6 大構件共 30 個算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5），獨立 Python 第一性原理驗算腳本增至 107 項全數通過。",
+      "頂部右上角 PDF 下載按鈕更新指向 HKStructViz-User-Manual-v0.11.0.pdf（繁中加英文雙語版）。"
+    ],
+    "fixed": [],
+    "removed": [
+      "移除舊版 v0.8.0 說明書（public/HKStructViz-User-Manual-v0.8.0.pdf），由單一數據源生成的 v0.11.0 繁中加英文說明書完全取代。"
+    ]
+  },
+  {
     "version": "0.10.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) Table 2.1 · CoP DIL 2011 (2021 Ed.)",

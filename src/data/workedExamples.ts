@@ -4,12 +4,13 @@ import { HK_SLAB_PRESETS } from '../store/useSlabStore';
 import { DEFAULT_WALL, type WallInputs } from '../engine/wallSolver';
 import { DEFAULT_WALL_BARS, type WallBars } from '../engine/wallDetailing';
 import { DEFAULT_STAIR, type StairInputs } from '../engine/stairSolver';
+import { DEFAULT_PAD_FOOTING_INPUTS, type PadFootingInputs } from '../engine/padFootingSolver';
 import type { ActiveElement, BeamInputs, ColumnInputs } from '../types/structural';
 import type { SlabInputs } from '../types/slab';
 
 export const WORKED_EXAMPLES_SCHEMA_VERSION = '1.0.0';
 export const WORKED_EXAMPLES_REVISION = 'rev-2026.12';
-export const WORKED_EXAMPLES_SOLVER_VERSION = '0.9.0';
+export const WORKED_EXAMPLES_SOLVER_VERSION = '0.11.0';
 
 export interface IndependentRefMeta {
   metric: string;
@@ -54,13 +55,18 @@ export type StairWorkedExample = WorkedExampleBase<
   'staircase',
   { inputs: StairInputs; stationRatio: number }
 >;
+export type PadFootingWorkedExample = WorkedExampleBase<
+  'pad-footing',
+  { inputs: PadFootingInputs }
+>;
 
 export type AnyWorkedExample =
   | BeamWorkedExample
   | ColumnWorkedExample
   | SlabWorkedExample
   | WallWorkedExample
-  | StairWorkedExample;
+  | StairWorkedExample
+  | PadFootingWorkedExample;
 
 function clone<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
@@ -845,12 +851,178 @@ export const STAIR_WORKED_EXAMPLES: StairWorkedExample[] = [
   },
 ];
 
+export const PAD_FOOTING_WORKED_EXAMPLES: PadFootingWorkedExample[] = [
+  {
+    id: 'PF1',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pad-footing',
+    titleZh: '純軸心方形獨立基礎基準（2.4×2.4×0.55 m，全項手算校核）',
+    titleEn: 'Concentric Square RC Pad Footing Baseline (2.4×2.4×0.55 m)',
+    summaryZh: 'C35、450×450 柱、qa=250 kPa (Gross)、N_SLS=900 kN、N_ULS=1320 kN、T16@150 雙向底筋；均布地基反力、柱面抗彎、1.0d 單向剪及 1.5d 沖切全項手算對照。',
+    summaryEn: 'C35, 450×450 col, qa=250 kPa (gross), N_SLS=900 kN, N_ULS=1320 kN, T16@150 both ways; uniform bearing, flexure, 1.0d shear & 1.5d punching baseline.',
+    stationHint: 'Column Face & 1.0d / 1.5d Perimeters',
+    payload: { inputs: { ...DEFAULT_PAD_FOOTING_INPUTS } },
+    independentRef: {
+      metric: 'q_gross=176.925 kPa, M_ux=M_uy=261.422 kNm, all RC checks PASS',
+      formula: 'q = 900/5.76 + 24.5(0.55) + 18(0.4) = 176.925 kPa; M = 2.4×(1320/5.76)×0.975²/2 = 261.422 kNm',
+      unit: 'kPa, kNm',
+      toleranceDesc: 'Rel. err < 0.5%',
+      applicability: 'BD Foundation Code 2017 Cl. 4.2 & Concrete CoP 2013 Cl. 6.7.1–6.7.2',
+    },
+  },
+  {
+    id: 'PF2',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pad-footing',
+    titleZh: '單向偏心全基底受壓梯形反力（核內 e < L/6）',
+    titleEn: 'Uniaxial Eccentric Full-Contact Trapezoidal Bearing (e < L/6)',
+    summaryZh: '2.8×2.4×0.60 m 矩形基礎承受 N_SLS=1000 kN、Mx_SLS=280 kNm（核比 < 1.0），驗算梯形積分平衡、不對稱懸挑彎矩與偏心沖切警示。',
+    summaryEn: '2.8×2.4×0.60 m rectangular footing under N_SLS=1000 kN, Mx_SLS=280 kNm (kern < 1.0); checks trapezoidal bearing equilibrium and eccentric punching warning.',
+    stationHint: 'Max Pressure Edge (+Lx/2) & Column Face',
+    payload: {
+      inputs: {
+        ...DEFAULT_PAD_FOOTING_INPUTS,
+        soilBearingKPa: 300,
+        soilProvenanceNote: 'BD CoP Foundations 2017 Table 2.1 Cat. 3(a) Very Dense CDG (300 kPa, GI Verified)',
+        lxM: 2.8,
+        lyM: 2.4,
+        thicknessMm: 600,
+        nSlsKN: 1000,
+        mxSlsKNm: 280,
+        mySlsKNm: 0,
+        nUlsKN: 1450,
+        mxUlsKNm: 400,
+        myUlsKNm: 0,
+        barDiaX: 20,
+        barSpacingXMm: 150,
+      },
+    },
+    independentRef: {
+      metric: 'q_max=259.91 / q_min=81.61 kPa (Gross) → adjust qa=300 kPa; exact integral residual = 0',
+      formula: 'q = N_tot/A ± 6Mx/(Ly Lx²); M_ux = Ly·a²·(p_face/6 + p_edge/3)',
+      unit: 'kPa, kNm',
+      toleranceDesc: 'Rel. err < 0.5%',
+      applicability: 'Linear trapezoidal soil reaction inside middle-third',
+    },
+  },
+  {
+    id: 'PF3',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pad-footing',
+    titleZh: '中三分之一核心邊界（q_min = 0.00 kPa 零拉臨界警告）',
+    titleEn: 'Exact Middle-Third Boundary (q_min = 0.00 kPa Zero-Tension Warning)',
+    summaryZh: '精準設定 N_tot=1000.00 kN、Mx_SLS=400.00 kNm（e_x = 0.40 m = Lx/6），使最小基底壓應力恰好為 0.00 kPa，核對系統發出 WARN 而非誤報脫空或靜默通過。',
+    summaryEn: 'Exact N_tot=1000.00 kN, Mx_SLS=400.00 kNm (e_x = 0.40 m = Lx/6) gives q_min = 0.00 kPa exactly, triggering WARN at the zero-tension boundary.',
+    stationHint: 'Zero-Pressure Edge (-Lx/2)',
+    payload: {
+      inputs: {
+        ...DEFAULT_PAD_FOOTING_INPUTS,
+        soilBearingKPa: 380,
+        nSlsKN: 880.912,
+        mxSlsKNm: 400,
+        mySlsKNm: 0,
+        nUlsKN: 1320,
+        mxUlsKNm: 500,
+        myUlsKNm: 0,
+        barDiaX: 20,
+        barSpacingXMm: 150,
+      },
+    },
+    independentRef: {
+      metric: 'q_min = 0.000 kPa (exact boundary), q_max = 347.222 kPa <= 380 kPa ⇒ WARN',
+      formula: 'e_x = 400 / 1000 = 0.400 m = L_x / 6 ⇒ 6e_x/L_x = 1.000, q_min = 0',
+      unit: 'kPa',
+      toleranceDesc: 'Exact boundary detection (±0.0001 kPa)',
+      applicability: 'Middle-third zero-tension boundary guard',
+    },
+  },
+  {
+    id: 'PF4',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pad-footing',
+    titleZh: '雙向偏心部分脫空 Fail-Closed 封鎖（q_min < 0，絕不歸零）',
+    titleEn: 'Biaxial Partial Uplift Fail-Closed Block (q_min < 0, Unclamped)',
+    summaryZh: '大雙向彎矩（Mx_SLS=420, My_SLS=180 kNm）令角點出現負壓脫空（核比 > 1.0），驗證系統以紅斜線標示脫空區、拒絕將負壓歸零，並同步封鎖承載力與 RC 通過結論。',
+    summaryEn: 'Large biaxial moments (Mx_SLS=420, My_SLS=180 kNm) cause corner tension (kern > 1.0), triggering Fail-Closed BLOCKED with hatched uplift zone and no zero-clamping.',
+    stationHint: 'Uplift Corner (-Lx/2, -Ly/2)',
+    payload: {
+      inputs: {
+        ...DEFAULT_PAD_FOOTING_INPUTS,
+        nSlsKN: 700,
+        mxSlsKNm: 420,
+        mySlsKNm: 180,
+        nUlsKN: 1000,
+        mxUlsKNm: 600,
+        myUlsKNm: 260,
+      },
+    },
+    independentRef: {
+      metric: 'q_min = -118.29 kPa < 0 ⇒ BLOCKED (fail-closed, never clamped to 0)',
+      formula: 'q_min = N_tot/A - 6(|Mx|+|My|)/L³ < 0 ⇒ SLS & ULS BLOCKED',
+      unit: 'kPa',
+      toleranceDesc: 'Exact fail-closed blocked state',
+      applicability: 'Partial uplift beyond linear full-contact theory',
+    },
+  },
+  {
+    id: 'PF5',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pad-footing',
+    titleZh: '薄板沖切剪力超限對比（h=350 mm FAIL → 改厚 550 mm PASS）',
+    titleEn: 'Punching-Shear-Governing Thin Pad (h=350 mm FAIL vs 550 mm PASS)',
+    summaryZh: '2.6×2.6×0.35 m 薄獨立基礎受 N_ULS=1650 kN（400×400 柱），1.5d 沖切剪應力超越 Table 6.3 vc 觸發 FAIL；只將厚度由 350 mm 增至 550 mm 即恢復 PASS。',
+    summaryEn: '2.6×2.6×0.35 m thin pad under N_ULS=1650 kN (400×400 col) fails 1.5d punching (v1 > vc); thickening h from 350 mm to 550 mm recovers PASS.',
+    stationHint: '1.5d Punching Perimeter',
+    payload: {
+      inputs: {
+        ...DEFAULT_PAD_FOOTING_INPUTS,
+        lxM: 2.6,
+        lyM: 2.6,
+        thicknessMm: 350,
+        colCxMm: 400,
+        colCyMm: 400,
+        nSlsKN: 1100,
+        nUlsKN: 1650,
+        barDiaX: 20,
+        barSpacingXMm: 150,
+        barDiaY: 20,
+        barSpacingYMm: 150,
+      },
+    },
+    independentRef: {
+      metric: 'h=350 mm: v1 > vc (FAIL); single-param h=550 mm: v1 < vc (PASS)',
+      formula: 'v1 = (N_ULS - p_avg·A_in)/(u1·d_avg) vs Table 6.3 vc',
+      unit: 'MPa',
+      toleranceDesc: 'Rel. err < 0.5%; exact FAIL → PASS transition',
+      applicability: 'CoP Concrete 2013 Cl. 6.7.2.4(b) punching shear thickness control',
+    },
+    singleParamExercise: {
+      field: 'thicknessMm',
+      fromValue: '350 mm',
+      toValue: '550 mm',
+      noteZh: '只改一項練習：將底板厚 h 由 350 mm 增至 550 mm，1.5d 沖切剪應力即降至 vc 以下轉為 PASS。',
+      noteEn: 'Single-parameter exercise: thicken h from 350 mm to 550 mm to drop punching shear v1 below vc (PASS).',
+    },
+  },
+];
+
 export const ALL_WORKED_EXAMPLES: AnyWorkedExample[] = [
   ...BEAM_WORKED_EXAMPLES,
   ...COLUMN_WORKED_EXAMPLES,
   ...SLAB_WORKED_EXAMPLES,
   ...WALL_WORKED_EXAMPLES,
   ...STAIR_WORKED_EXAMPLES,
+  ...PAD_FOOTING_WORKED_EXAMPLES,
 ];
 
 export function findWorkedExampleById(id: string | null | undefined): AnyWorkedExample | undefined {

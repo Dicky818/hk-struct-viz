@@ -295,13 +295,68 @@ def main() -> int:
     check_rel("ST5", "reactionFullWidth_kN (B=0.8m)", o["reactionFullWidth_kN"], 0.8 * o["reactionStrip_kNm"])
     check_eq("ST5", "flexureStatus (B < 1.0m NOT_ASSESSED)", o["flexureStatus"], "NOT_ASSESSED")
 
+    # ===================== PAD FOOTING (PF1–PF5) =====================
+    # PF1: Concentric square 2.4 x 2.4 x 0.55 m
+    pf1 = by_id["PF1"]
+    i, o = pf1["payload"]["inputs"], pf1["solverOutputs"]
+    a1 = i["lxM"] * i["lyM"]
+    q_pf1 = i["nSlsKN"] / a1 + GAMMA_C * (i["thicknessMm"] / 1000.0) + i["soilUnitWeightKNm3"] * i["backfillDepthM"]
+    p_pf1 = i["nUlsKN"] / a1
+    ax1 = (i["lxM"] - i["colCxMm"] / 1000.0) / 2.0
+    m_pf1 = i["lyM"] * p_pf1 * (ax1 ** 2) / 2.0
+    check_eq("PF1", "blocked", o["blocked"], False)
+    check_rel("PF1", "slsQMaxGrossKPa", o["slsQMaxGrossKPa"], q_pf1, 1e-4)
+    check_rel("PF1", "flexureX_M_kNm", o["flexureX_M_kNm"], m_pf1, 1e-4)
+    check_eq("PF1", "slsBearingVerdict", o["slsBearingVerdict"], "PASS")
+    check_eq("PF1", "punching_Verdict", o["punching_Verdict"], "PASS")
+    check_eq("PF1", "settlementVerdict", o["settlementVerdict"], "NOT_ASSESSED")
+
+    # PF2: Uniaxial eccentric 2.8 x 2.4 x 0.60 m inside middle third
+    pf2 = by_id["PF2"]
+    i, o = pf2["payload"]["inputs"], pf2["solverOutputs"]
+    a2 = i["lxM"] * i["lyM"]
+    ntot2 = i["nSlsKN"] + (GAMMA_C * (i["thicknessMm"] / 1000.0) + i["soilUnitWeightKNm3"] * i["backfillDepthM"]) * a2
+    dq2 = 6.0 * i["mxSlsKNm"] / (i["lyM"] * (i["lxM"] ** 2))
+    check_rel("PF2", "slsQMaxGrossKPa", o["slsQMaxGrossKPa"], ntot2 / a2 + dq2, 1e-4)
+    check_rel("PF2", "slsQMinGrossKPa", o["slsQMinGrossKPa"], ntot2 / a2 - dq2, 1e-4)
+    check_abs("PF2", "slsIntegralResidualKN", o["slsIntegralResidualKN"], 0.0, 1e-4)
+    check_eq("PF2", "punching_Verdict (eccentric warn)", o["punching_Verdict"], "WARN")
+
+    # PF3: Exact middle-third boundary (q_min = 0)
+    pf3 = by_id["PF3"]
+    o = pf3["solverOutputs"]
+    check_abs("PF3", "slsQMinGrossKPa == 0", o["slsQMinGrossKPa"], 0.0, 1e-3)
+    check_eq("PF3", "slsBearingVerdict", o["slsBearingVerdict"], "WARN")
+
+    # PF4: Partial uplift Fail-Closed (q_min < 0, unclamped)
+    pf4 = by_id["PF4"]
+    o = pf4["solverOutputs"]
+    check_eq("PF4", "blocked (uplift)", o["blocked"], True)
+    check_eq("PF4", "qMin < 0 (unclamped)", o["slsQMinGrossKPa"] < 0, True)
+    check_eq("PF4", "slsBearingVerdict", o["slsBearingVerdict"], "BLOCKED")
+    check_eq("PF4", "punching_Verdict", o["punching_Verdict"], "BLOCKED")
+
+    # PF5: Thin footing fails punching at 350 mm, passes at 550 mm
+    pf5 = by_id["PF5"]
+    o = pf5["solverOutputs"]
+    check_eq("PF5", "punching_Verdict (350mm FAIL)", o["punching_Verdict"], "FAIL")
+    check_eq("PF5", "thick550 punching PASS", o["thick550Comparison"]["punching_Verdict"], "PASS")
+
+    # ===================== STAGE B PROJECT BENCHMARK =====================
+    proj = data.get("projectBenchmark", {}).get("evaluation", {})
+    uls_eq = next((e for e in proj.get("equilibriumByCase", []) if e["caseId"] == "ULS1"), None)
+    check_eq("PROJ-B", "valid", proj.get("valid"), True)
+    check_rel("PROJ-B", "ULS totalAppliedDownKN", uls_eq["totalAppliedDownKN"], (1.4 * 5.0 + 1.6 * 3.0) * 4.0 * 6.0, 1e-6)
+    check_rel("PROJ-B", "ULS totalColumnDownKN", uls_eq["totalColumnDownKN"], 4.0 * 70.8, 1e-6)
+    check_abs("PROJ-B", "ULS equilibrium residual", uls_eq["residualKN"], 0.0, 0.0001)
+
     if failures:
         print(f"INDEPENDENT VERIFICATION FAILED ({len(failures)} failures / {checks_run} checks):")
         for f in failures:
             print("  FAIL:", f)
         return 1
 
-    print(f"INDEPENDENT VERIFICATION PASSED: 25/25 examples ({checks_run} independent checks, 0 failures)")
+    print(f"INDEPENDENT VERIFICATION PASSED: {len(by_id)}/{len(by_id)} examples + Project Benchmark ({checks_run} independent checks, 0 failures)")
     return 0
 
 

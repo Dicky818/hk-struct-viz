@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "revision": "rev-2026.12",
-  "solverVersion": "0.9.0",
-  "count": 25,
+  "solverVersion": "0.11.0",
+  "count": 30,
   "examples": [
     {
       "id": "BM1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "住宅標準矩形簡支梁（純均布荷載）",
@@ -148,7 +148,7 @@
     {
       "id": "BM2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "商廈不等跨 3 跨連續 T 形梁（活載棋盤工況包絡）",
@@ -304,7 +304,7 @@
     {
       "id": "BM3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "外挑露台懸臂 L 形邊梁（固端－自由端）",
@@ -444,7 +444,7 @@
     {
       "id": "BM4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "高強 C80 固端重載雙筋梁（高強分段 K′=0.094）",
@@ -585,7 +585,7 @@
     {
       "id": "BM5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "偏置重集中荷載抗剪控制簡支梁（x_P = 1.50 m）",
@@ -702,7 +702,7 @@
     {
       "id": "CL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "住宅標準短支撐矩形柱（Cond. 1/1，4 工況包絡）",
@@ -831,7 +831,7 @@
     {
       "id": "CL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "大堂雙層高長細支撐柱（P–Δ 附加彎矩 M_add）",
@@ -936,7 +936,7 @@
     {
       "id": "CL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "高層塔樓 C80 雙向偏壓四角加大筋柱",
@@ -1053,7 +1053,7 @@
     {
       "id": "CL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "圓形螺旋箍筋柱（Cl. 6.2.1.4 Eq. 6.58a/c）",
@@ -1170,7 +1170,7 @@
     {
       "id": "CL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "無側向支撐懸臂柱（頂部 Condition 4 自由端，β = 2.2）",
@@ -1263,7 +1263,7 @@
     {
       "id": "SL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "單向簡支寫字樓樓板（面荷載 → 1 m 板帶與自重切換）",
@@ -1361,7 +1361,7 @@
     {
       "id": "SL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "雙向受約束住宅樓板（Table 6.6 Case 4，l_y/l_x = 1.20）",
@@ -1452,7 +1452,7 @@
     {
       "id": "SL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "外挑懸臂露台樓板（單向懸臂 L_x = 2.00 m）",
@@ -1543,7 +1543,7 @@
     {
       "id": "SL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "商廈無梁樓蓋連柱帽落板與開孔沖切（Cl. 6.1.5.7）",
@@ -1634,7 +1634,7 @@
     {
       "id": "SL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "停車場大跨度井字／密肋樓板（Cl. 6.1.4 Waffle Slab）",
@@ -1725,7 +1725,7 @@
     {
       "id": "WL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "標準 6 m 懸臂剪力牆（底部控制彎矩與同截面 N/V/M）",
@@ -1785,7 +1785,7 @@
     {
       "id": "WL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "反向頂部水平力 — 牆身內部 V = 0 控制極值截面",
@@ -1838,7 +1838,7 @@
     {
       "id": "WL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "關閉自重對照算例 — 驗證 V / M 嚴格不變",
@@ -1891,7 +1891,7 @@
     {
       "id": "WL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "牆長厚比門檻 L/t = 4.00 — 阻斷牆體分析（Cl. 1.4.4）",
@@ -1944,7 +1944,7 @@
     {
       "id": "WL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "高牆每米豎筋面積不足與超間距局部不符（Cl. 9.6.2）",
@@ -1997,7 +1997,7 @@
     {
       "id": "ST1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "標準 12 級直線梯段（基準算例 · 面層 1.0 kPa）",
@@ -2068,7 +2068,7 @@
     {
       "id": "ST2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "商廈高人流寬梯段（Q_k = 5.0 kPa · B = 1.80 m）",
@@ -2127,7 +2127,7 @@
     {
       "id": "ST3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "寬支承墊塊有效跨度控制（淨跨 + 有效深度 d 控制）",
@@ -2186,7 +2186,7 @@
     {
       "id": "ST4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "薄腰板疏配筋觸發局部彎曲不足（LOCAL FAIL）",
@@ -2245,7 +2245,7 @@
     {
       "id": "ST5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.9.0",
+      "solverVersion": "0.11.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "窄梯寬 B = 0.80 m 寬度邊界與關閉自重敏感度",
@@ -2300,6 +2300,734 @@
         "asProvMm2PerM": 753.9822,
         "flexureStatus": "NOT_ASSESSED"
       }
+    },
+    {
+      "id": "PF1",
+      "revision": "rev-2026.12",
+      "solverVersion": "0.11.0",
+      "schemaVersion": "1.0.0",
+      "element": "pad-footing",
+      "titleZh": "純軸心方形獨立基礎基準（2.4×2.4×0.55 m，全項手算校核）",
+      "titleEn": "Concentric Square RC Pad Footing Baseline (2.4×2.4×0.55 m)",
+      "summaryZh": "C35、450×450 柱、qa=250 kPa (Gross)、N_SLS=900 kN、N_ULS=1320 kN、T16@150 雙向底筋；均布地基反力、柱面抗彎、1.0d 單向剪及 1.5d 沖切全項手算對照。",
+      "summaryEn": "C35, 450×450 col, qa=250 kPa (gross), N_SLS=900 kN, N_ULS=1320 kN, T16@150 both ways; uniform bearing, flexure, 1.0d shear & 1.5d punching baseline.",
+      "stationHint": "Column Face & 1.0d / 1.5d Perimeters",
+      "payload": {
+        "inputs": {
+          "lxM": 2.4,
+          "lyM": 2.4,
+          "thicknessMm": 550,
+          "colCxMm": 450,
+          "colCyMm": 450,
+          "coverMm": 50,
+          "backfillDepthM": 0.4,
+          "soilUnitWeightKNm3": 18,
+          "includeOverburdenInSls": true,
+          "fcu": 35,
+          "steelGrade": "500B",
+          "barDiaX": 16,
+          "barSpacingXMm": 150,
+          "barDiaY": 16,
+          "barSpacingYMm": 150,
+          "layerOrder": "x-bottom",
+          "soilBearingKPa": 250,
+          "soilBearingBasis": "gross",
+          "soilProvenanceNote": "BD CoP Foundations 2017 Table 2.1 Category 3(b) Dense CDG (GI Verified)",
+          "nSlsKN": 900,
+          "mxSlsKNm": 0,
+          "mySlsKNm": 0,
+          "nUlsKN": 1320,
+          "mxUlsKNm": 0,
+          "myUlsKNm": 0
+        }
+      },
+      "independentRef": {
+        "metric": "q_gross=176.925 kPa, M_ux=M_uy=261.422 kNm, all RC checks PASS",
+        "formula": "q = 900/5.76 + 24.5(0.55) + 18(0.4) = 176.925 kPa; M = 2.4×(1320/5.76)×0.975²/2 = 261.422 kNm",
+        "unit": "kPa, kNm",
+        "toleranceDesc": "Rel. err < 0.5%",
+        "applicability": "BD Foundation Code 2017 Cl. 4.2 & Concrete CoP 2013 Cl. 6.7.1–6.7.2"
+      },
+      "solverOutputs": {
+        "blocked": false,
+        "slsBearingVerdict": "PASS",
+        "slsQMaxGrossKPa": 176.925,
+        "slsQMinGrossKPa": 176.925,
+        "slsComparedMaxKPa": 176.925,
+        "slsKernRatio": 0,
+        "slsIntegralResidualKN": 0,
+        "ulsPAvgKPa": 229.1667,
+        "ulsPMaxKPa": 229.1667,
+        "ulsPMinKPa": 229.1667,
+        "flexureX_M_kNm": 261.4219,
+        "flexureX_AsGov": 1716,
+        "flexureX_AsProv": 3216.9909,
+        "flexureX_Verdict": "PASS",
+        "flexureY_M_kNm": 261.4219,
+        "flexureY_Verdict": "PASS",
+        "oneWayX_vMPa": 0.225,
+        "oneWayX_vcMPa": 0.4352,
+        "oneWayX_Verdict": "PASS",
+        "punching_v1MPa": 0.1333,
+        "punching_vcMPa": 0.4394,
+        "punching_Verdict": "PASS",
+        "settlementVerdict": "NOT_ASSESSED",
+        "slidingOverturningVerdict": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "PF2",
+      "revision": "rev-2026.12",
+      "solverVersion": "0.11.0",
+      "schemaVersion": "1.0.0",
+      "element": "pad-footing",
+      "titleZh": "單向偏心全基底受壓梯形反力（核內 e < L/6）",
+      "titleEn": "Uniaxial Eccentric Full-Contact Trapezoidal Bearing (e < L/6)",
+      "summaryZh": "2.8×2.4×0.60 m 矩形基礎承受 N_SLS=1000 kN、Mx_SLS=280 kNm（核比 < 1.0），驗算梯形積分平衡、不對稱懸挑彎矩與偏心沖切警示。",
+      "summaryEn": "2.8×2.4×0.60 m rectangular footing under N_SLS=1000 kN, Mx_SLS=280 kNm (kern < 1.0); checks trapezoidal bearing equilibrium and eccentric punching warning.",
+      "stationHint": "Max Pressure Edge (+Lx/2) & Column Face",
+      "payload": {
+        "inputs": {
+          "lxM": 2.8,
+          "lyM": 2.4,
+          "thicknessMm": 600,
+          "colCxMm": 450,
+          "colCyMm": 450,
+          "coverMm": 50,
+          "backfillDepthM": 0.4,
+          "soilUnitWeightKNm3": 18,
+          "includeOverburdenInSls": true,
+          "fcu": 35,
+          "steelGrade": "500B",
+          "barDiaX": 20,
+          "barSpacingXMm": 150,
+          "barDiaY": 16,
+          "barSpacingYMm": 150,
+          "layerOrder": "x-bottom",
+          "soilBearingKPa": 300,
+          "soilBearingBasis": "gross",
+          "soilProvenanceNote": "BD CoP Foundations 2017 Table 2.1 Cat. 3(a) Very Dense CDG (300 kPa, GI Verified)",
+          "nSlsKN": 1000,
+          "mxSlsKNm": 280,
+          "mySlsKNm": 0,
+          "nUlsKN": 1450,
+          "mxUlsKNm": 400,
+          "myUlsKNm": 0
+        }
+      },
+      "independentRef": {
+        "metric": "q_max=259.91 / q_min=81.61 kPa (Gross) → adjust qa=300 kPa; exact integral residual = 0",
+        "formula": "q = N_tot/A ± 6Mx/(Ly Lx²); M_ux = Ly·a²·(p_face/6 + p_edge/3)",
+        "unit": "kPa, kNm",
+        "toleranceDesc": "Rel. err < 0.5%",
+        "applicability": "Linear trapezoidal soil reaction inside middle-third"
+      },
+      "solverOutputs": {
+        "blocked": false,
+        "slsBearingVerdict": "PASS",
+        "slsQMaxGrossKPa": 259.9952,
+        "slsQMinGrossKPa": 81.4238,
+        "slsComparedMaxKPa": 259.9952,
+        "slsKernRatio": 0.523,
+        "slsIntegralResidualKN": 0,
+        "ulsPAvgKPa": 215.7738,
+        "ulsPMaxKPa": 343.3248,
+        "ulsPMinKPa": 88.2228,
+        "flexureX_M_kNm": 509.6841,
+        "flexureX_AsGov": 2283.9913,
+        "flexureX_AsProv": 5026.5482,
+        "flexureX_Verdict": "PASS",
+        "flexureY_M_kNm": 287.168,
+        "flexureY_Verdict": "PASS",
+        "oneWayX_vMPa": 0.3697,
+        "oneWayX_vcMPa": 0.4783,
+        "oneWayX_Verdict": "PASS",
+        "punching_v1MPa": 0.1266,
+        "punching_vcMPa": 0.4484,
+        "punching_Verdict": "WARN",
+        "settlementVerdict": "NOT_ASSESSED",
+        "slidingOverturningVerdict": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "PF3",
+      "revision": "rev-2026.12",
+      "solverVersion": "0.11.0",
+      "schemaVersion": "1.0.0",
+      "element": "pad-footing",
+      "titleZh": "中三分之一核心邊界（q_min = 0.00 kPa 零拉臨界警告）",
+      "titleEn": "Exact Middle-Third Boundary (q_min = 0.00 kPa Zero-Tension Warning)",
+      "summaryZh": "精準設定 N_tot=1000.00 kN、Mx_SLS=400.00 kNm（e_x = 0.40 m = Lx/6），使最小基底壓應力恰好為 0.00 kPa，核對系統發出 WARN 而非誤報脫空或靜默通過。",
+      "summaryEn": "Exact N_tot=1000.00 kN, Mx_SLS=400.00 kNm (e_x = 0.40 m = Lx/6) gives q_min = 0.00 kPa exactly, triggering WARN at the zero-tension boundary.",
+      "stationHint": "Zero-Pressure Edge (-Lx/2)",
+      "payload": {
+        "inputs": {
+          "lxM": 2.4,
+          "lyM": 2.4,
+          "thicknessMm": 550,
+          "colCxMm": 450,
+          "colCyMm": 450,
+          "coverMm": 50,
+          "backfillDepthM": 0.4,
+          "soilUnitWeightKNm3": 18,
+          "includeOverburdenInSls": true,
+          "fcu": 35,
+          "steelGrade": "500B",
+          "barDiaX": 20,
+          "barSpacingXMm": 150,
+          "barDiaY": 16,
+          "barSpacingYMm": 150,
+          "layerOrder": "x-bottom",
+          "soilBearingKPa": 380,
+          "soilBearingBasis": "gross",
+          "soilProvenanceNote": "BD CoP Foundations 2017 Table 2.1 Category 3(b) Dense CDG (GI Verified)",
+          "nSlsKN": 880.912,
+          "mxSlsKNm": 400,
+          "mySlsKNm": 0,
+          "nUlsKN": 1320,
+          "mxUlsKNm": 500,
+          "myUlsKNm": 0
+        }
+      },
+      "independentRef": {
+        "metric": "q_min = 0.000 kPa (exact boundary), q_max = 347.222 kPa <= 380 kPa ⇒ WARN",
+        "formula": "e_x = 400 / 1000 = 0.400 m = L_x / 6 ⇒ 6e_x/L_x = 1.000, q_min = 0",
+        "unit": "kPa",
+        "toleranceDesc": "Exact boundary detection (±0.0001 kPa)",
+        "applicability": "Middle-third zero-tension boundary guard"
+      },
+      "solverOutputs": {
+        "blocked": false,
+        "slsBearingVerdict": "WARN",
+        "slsQMaxGrossKPa": 347.2222,
+        "slsQMinGrossKPa": 0,
+        "slsComparedMaxKPa": 347.2222,
+        "slsKernRatio": 1,
+        "slsIntegralResidualKN": 0,
+        "ulsPAvgKPa": 229.1667,
+        "ulsPMaxKPa": 446.1806,
+        "ulsPMinKPa": 12.1528,
+        "flexureX_M_kNm": 441.9333,
+        "flexureX_AsGov": 2182.4677,
+        "flexureX_AsProv": 5026.5482,
+        "flexureX_Verdict": "PASS",
+        "flexureY_M_kNm": 261.4219,
+        "flexureY_Verdict": "PASS",
+        "oneWayX_vMPa": 0.3982,
+        "oneWayX_vcMPa": 0.5062,
+        "oneWayX_Verdict": "PASS",
+        "punching_v1MPa": 0.137,
+        "punching_vcMPa": 0.4751,
+        "punching_Verdict": "WARN",
+        "settlementVerdict": "NOT_ASSESSED",
+        "slidingOverturningVerdict": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "PF4",
+      "revision": "rev-2026.12",
+      "solverVersion": "0.11.0",
+      "schemaVersion": "1.0.0",
+      "element": "pad-footing",
+      "titleZh": "雙向偏心部分脫空 Fail-Closed 封鎖（q_min < 0，絕不歸零）",
+      "titleEn": "Biaxial Partial Uplift Fail-Closed Block (q_min < 0, Unclamped)",
+      "summaryZh": "大雙向彎矩（Mx_SLS=420, My_SLS=180 kNm）令角點出現負壓脫空（核比 > 1.0），驗證系統以紅斜線標示脫空區、拒絕將負壓歸零，並同步封鎖承載力與 RC 通過結論。",
+      "summaryEn": "Large biaxial moments (Mx_SLS=420, My_SLS=180 kNm) cause corner tension (kern > 1.0), triggering Fail-Closed BLOCKED with hatched uplift zone and no zero-clamping.",
+      "stationHint": "Uplift Corner (-Lx/2, -Ly/2)",
+      "payload": {
+        "inputs": {
+          "lxM": 2.4,
+          "lyM": 2.4,
+          "thicknessMm": 550,
+          "colCxMm": 450,
+          "colCyMm": 450,
+          "coverMm": 50,
+          "backfillDepthM": 0.4,
+          "soilUnitWeightKNm3": 18,
+          "includeOverburdenInSls": true,
+          "fcu": 35,
+          "steelGrade": "500B",
+          "barDiaX": 16,
+          "barSpacingXMm": 150,
+          "barDiaY": 16,
+          "barSpacingYMm": 150,
+          "layerOrder": "x-bottom",
+          "soilBearingKPa": 250,
+          "soilBearingBasis": "gross",
+          "soilProvenanceNote": "BD CoP Foundations 2017 Table 2.1 Category 3(b) Dense CDG (GI Verified)",
+          "nSlsKN": 700,
+          "mxSlsKNm": 420,
+          "mySlsKNm": 180,
+          "nUlsKN": 1000,
+          "mxUlsKNm": 600,
+          "myUlsKNm": 260
+        }
+      },
+      "independentRef": {
+        "metric": "q_min = -118.29 kPa < 0 ⇒ BLOCKED (fail-closed, never clamped to 0)",
+        "formula": "q_min = N_tot/A - 6(|Mx|+|My|)/L³ < 0 ⇒ SLS & ULS BLOCKED",
+        "unit": "kPa",
+        "toleranceDesc": "Exact fail-closed blocked state",
+        "applicability": "Partial uplift beyond linear full-contact theory"
+      },
+      "solverOutputs": {
+        "blocked": true,
+        "slsBearingVerdict": "BLOCKED",
+        "slsQMaxGrossKPa": 402.6194,
+        "slsQMinGrossKPa": -118.2139,
+        "slsComparedMaxKPa": 402.6194,
+        "slsKernRatio": 1.8313,
+        "slsIntegralResidualKN": 0,
+        "ulsPAvgKPa": 173.6111,
+        "ulsPMaxKPa": 546.875,
+        "ulsPMinKPa": -199.6528,
+        "flexureX_M_kNm": 414.6606,
+        "flexureX_AsGov": 2039.4584,
+        "flexureX_AsProv": 3216.9909,
+        "flexureX_Verdict": "BLOCKED",
+        "flexureY_M_kNm": 291.9128,
+        "flexureY_Verdict": "BLOCKED",
+        "oneWayX_vMPa": 0,
+        "oneWayX_vcMPa": 0.4352,
+        "oneWayX_Verdict": "BLOCKED",
+        "punching_v1MPa": 0.101,
+        "punching_vcMPa": 0.4394,
+        "punching_Verdict": "BLOCKED",
+        "settlementVerdict": "NOT_ASSESSED",
+        "slidingOverturningVerdict": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "PF5",
+      "revision": "rev-2026.12",
+      "solverVersion": "0.11.0",
+      "schemaVersion": "1.0.0",
+      "element": "pad-footing",
+      "titleZh": "薄板沖切剪力超限對比（h=350 mm FAIL → 改厚 550 mm PASS）",
+      "titleEn": "Punching-Shear-Governing Thin Pad (h=350 mm FAIL vs 550 mm PASS)",
+      "summaryZh": "2.6×2.6×0.35 m 薄獨立基礎受 N_ULS=1650 kN（400×400 柱），1.5d 沖切剪應力超越 Table 6.3 vc 觸發 FAIL；只將厚度由 350 mm 增至 550 mm 即恢復 PASS。",
+      "summaryEn": "2.6×2.6×0.35 m thin pad under N_ULS=1650 kN (400×400 col) fails 1.5d punching (v1 > vc); thickening h from 350 mm to 550 mm recovers PASS.",
+      "stationHint": "1.5d Punching Perimeter",
+      "payload": {
+        "inputs": {
+          "lxM": 2.6,
+          "lyM": 2.6,
+          "thicknessMm": 350,
+          "colCxMm": 400,
+          "colCyMm": 400,
+          "coverMm": 50,
+          "backfillDepthM": 0.4,
+          "soilUnitWeightKNm3": 18,
+          "includeOverburdenInSls": true,
+          "fcu": 35,
+          "steelGrade": "500B",
+          "barDiaX": 20,
+          "barSpacingXMm": 150,
+          "barDiaY": 20,
+          "barSpacingYMm": 150,
+          "layerOrder": "x-bottom",
+          "soilBearingKPa": 250,
+          "soilBearingBasis": "gross",
+          "soilProvenanceNote": "BD CoP Foundations 2017 Table 2.1 Category 3(b) Dense CDG (GI Verified)",
+          "nSlsKN": 1100,
+          "mxSlsKNm": 0,
+          "mySlsKNm": 0,
+          "nUlsKN": 1650,
+          "mxUlsKNm": 0,
+          "myUlsKNm": 0
+        }
+      },
+      "independentRef": {
+        "metric": "h=350 mm: v1 > vc (FAIL); single-param h=550 mm: v1 < vc (PASS)",
+        "formula": "v1 = (N_ULS - p_avg·A_in)/(u1·d_avg) vs Table 6.3 vc",
+        "unit": "MPa",
+        "toleranceDesc": "Rel. err < 0.5%; exact FAIL → PASS transition",
+        "applicability": "CoP Concrete 2013 Cl. 6.7.2.4(b) punching shear thickness control"
+      },
+      "singleParamExercise": {
+        "field": "thicknessMm",
+        "fromValue": "350 mm",
+        "toValue": "550 mm",
+        "noteZh": "只改一項練習：將底板厚 h 由 350 mm 增至 550 mm，1.5d 沖切剪應力即降至 vc 以下轉為 PASS。",
+        "noteEn": "Single-parameter exercise: thicken h from 350 mm to 550 mm to drop punching shear v1 below vc (PASS)."
+      },
+      "solverOutputs": {
+        "blocked": false,
+        "slsBearingVerdict": "PASS",
+        "slsQMaxGrossKPa": 178.4969,
+        "slsQMinGrossKPa": 178.4969,
+        "slsComparedMaxKPa": 178.4969,
+        "slsKernRatio": 0,
+        "slsIntegralResidualKN": 0,
+        "ulsPAvgKPa": 244.0828,
+        "ulsPMaxKPa": 244.0828,
+        "ulsPMinKPa": 244.0828,
+        "flexureX_M_kNm": 383.9423,
+        "flexureX_AsGov": 3235.2368,
+        "flexureX_AsProv": 5445.4273,
+        "flexureX_Verdict": "PASS",
+        "flexureY_M_kNm": 383.9423,
+        "flexureY_Verdict": "PASS",
+        "oneWayX_vMPa": 0.6817,
+        "oneWayX_vcMPa": 0.6874,
+        "oneWayX_Verdict": "PASS",
+        "punching_v1MPa": 0.9178,
+        "punching_vcMPa": 0.7018,
+        "punching_Verdict": "FAIL",
+        "settlementVerdict": "NOT_ASSESSED",
+        "slidingOverturningVerdict": "NOT_ASSESSED",
+        "thick550Comparison": {
+          "punching_v1MPa": 0.2331,
+          "punching_vcMPa": 0.5124,
+          "punching_Verdict": "PASS",
+          "oneWayX_Verdict": "PASS"
+        }
+      }
     }
-  ]
+  ],
+  "projectBenchmark": {
+    "model": {
+      "schemaVersion": "1.0.0",
+      "projectId": "HK-PROJ-01",
+      "projectName": "單層重力荷載傳遞基準模型 S1 → B1/B2 → C1–C4",
+      "slabs": [
+        {
+          "id": "S1",
+          "kind": "slab",
+          "label": "S1 單向簡支板 (4.0m × 6.0m)",
+          "spanShortM": 4,
+          "lengthLongM": 6,
+          "gkTotalKPa": 5,
+          "qkKPa": 3,
+          "includesSelfWeight": true,
+          "revision": 1
+        }
+      ],
+      "beams": [
+        {
+          "id": "B1",
+          "kind": "beam",
+          "label": "B1 簡支主梁 (6.0m · 承擔 S1 左半 2.0m)",
+          "spanM": 6,
+          "widthMm": 300,
+          "depthMm": 600,
+          "flangeThicknessMm": 150,
+          "includeExtraSelfWeight": false,
+          "flangeWeightOwnership": "in-slab",
+          "localExtraGkLineKNm": 0,
+          "localExtraQkLineKNm": 0,
+          "revision": 1
+        },
+        {
+          "id": "B2",
+          "kind": "beam",
+          "label": "B2 簡支主梁 (6.0m · 承擔 S1 右半 2.0m)",
+          "spanM": 6,
+          "widthMm": 300,
+          "depthMm": 600,
+          "flangeThicknessMm": 150,
+          "includeExtraSelfWeight": false,
+          "flangeWeightOwnership": "in-slab",
+          "localExtraGkLineKNm": 0,
+          "localExtraQkLineKNm": 0,
+          "revision": 1
+        }
+      ],
+      "columns": [
+        {
+          "id": "C1",
+          "kind": "column",
+          "label": "C1 支柱 (B1 左支座)",
+          "widthMm": 450,
+          "depthMm": 450,
+          "heightM": 3.2,
+          "includeExtraSelfWeight": false,
+          "localExtraGkKN": 0,
+          "localExtraQkKN": 0,
+          "revision": 1
+        },
+        {
+          "id": "C2",
+          "kind": "column",
+          "label": "C2 支柱 (B1 右支座)",
+          "widthMm": 450,
+          "depthMm": 450,
+          "heightM": 3.2,
+          "includeExtraSelfWeight": false,
+          "localExtraGkKN": 0,
+          "localExtraQkKN": 0,
+          "revision": 1
+        },
+        {
+          "id": "C3",
+          "kind": "column",
+          "label": "C3 支柱 (B2 左支座)",
+          "widthMm": 450,
+          "depthMm": 450,
+          "heightM": 3.2,
+          "includeExtraSelfWeight": false,
+          "localExtraGkKN": 0,
+          "localExtraQkKN": 0,
+          "revision": 1
+        },
+        {
+          "id": "C4",
+          "kind": "column",
+          "label": "C4 支柱 (B2 右支座)",
+          "widthMm": 450,
+          "depthMm": 450,
+          "heightM": 3.2,
+          "includeExtraSelfWeight": false,
+          "localExtraGkKN": 0,
+          "localExtraQkKN": 0,
+          "revision": 1
+        }
+      ],
+      "loadCases": [
+        {
+          "id": "SLS1",
+          "name": "SLS Gravity (1.0G + 1.0Q)",
+          "kind": "SLS",
+          "gammaG": 1,
+          "gammaQ": 1
+        },
+        {
+          "id": "ULS1",
+          "name": "ULS Gravity (1.4G + 1.6Q)",
+          "kind": "ULS",
+          "gammaG": 1.4,
+          "gammaQ": 1.6
+        }
+      ],
+      "links": [
+        {
+          "transferId": "S1->B1",
+          "sourceId": "S1",
+          "sourceSupportOrSection": "S1 左支承邊 (x = 0)",
+          "targetId": "B1",
+          "targetPosition": "B1 全跨均布 (0–6.0 m)",
+          "localAxis": "Global Z (垂直向下 +Down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN/m",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "pinned_concentric_zero",
+          "confirmedSourceRevision": 1
+        },
+        {
+          "transferId": "S1->B2",
+          "sourceId": "S1",
+          "sourceSupportOrSection": "S1 右支承邊 (x = 4.0 m)",
+          "targetId": "B2",
+          "targetPosition": "B2 全跨均布 (0–6.0 m)",
+          "localAxis": "Global Z (垂直向下 +Down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN/m",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "pinned_concentric_zero",
+          "confirmedSourceRevision": 1
+        },
+        {
+          "transferId": "B1->C1",
+          "sourceId": "B1",
+          "sourceSupportOrSection": "B1 左支座 (x = 0.0 m)",
+          "targetId": "C1",
+          "targetPosition": "C1 柱頂中心 (z = H)",
+          "localAxis": "Column Local -Z (軸壓向下 +N_down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "not_provided",
+          "confirmedSourceRevision": 1
+        },
+        {
+          "transferId": "B1->C2",
+          "sourceId": "B1",
+          "sourceSupportOrSection": "B1 右支座 (x = 6.0 m)",
+          "targetId": "C2",
+          "targetPosition": "C2 柱頂中心 (z = H)",
+          "localAxis": "Column Local -Z (軸壓向下 +N_down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "not_provided",
+          "confirmedSourceRevision": 1
+        },
+        {
+          "transferId": "B2->C3",
+          "sourceId": "B2",
+          "sourceSupportOrSection": "B2 左支座 (x = 0.0 m)",
+          "targetId": "C3",
+          "targetPosition": "C3 柱頂中心 (z = H)",
+          "localAxis": "Column Local -Z (軸壓向下 +N_down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "not_provided",
+          "confirmedSourceRevision": 1
+        },
+        {
+          "transferId": "B2->C4",
+          "sourceId": "B2",
+          "sourceSupportOrSection": "B2 右支座 (x = 6.0 m)",
+          "targetId": "C4",
+          "targetPosition": "C4 柱頂中心 (z = H)",
+          "localAxis": "Column Local -Z (軸壓向下 +N_down)",
+          "tributaryFraction": 0.5,
+          "expectedUnit": "kN",
+          "valueKind": "characteristic_Gk_Qk",
+          "momentsStatus": "not_provided",
+          "confirmedSourceRevision": 1
+        }
+      ]
+    },
+    "evaluation": {
+      "valid": true,
+      "equilibriumByCase": [
+        {
+          "caseId": "SLS1",
+          "caseName": "SLS Gravity (1.0G + 1.0Q)",
+          "kind": "SLS",
+          "totalAppliedDownKN": 192,
+          "totalColumnDownKN": 192,
+          "residualKN": 0,
+          "balanced": true
+        },
+        {
+          "caseId": "ULS1",
+          "caseName": "ULS Gravity (1.4G + 1.6Q)",
+          "kind": "ULS",
+          "totalAppliedDownKN": 283.20000000000005,
+          "totalColumnDownKN": 283.2,
+          "residualKN": 5.684341886080802e-14,
+          "balanced": true
+        }
+      ],
+      "b1Summary": {
+        "beamId": "B1",
+        "transferredGkLineKNm": 10,
+        "transferredQkLineKNm": 6,
+        "localExtraSelfWeightGkKNm": 0,
+        "localExtraGkLineKNm": 0,
+        "localExtraQkLineKNm": 0,
+        "totalGkLineKNm": 10,
+        "totalQkLineKNm": 6,
+        "reactionLeftGkKN": 30,
+        "reactionLeftQkKN": 18,
+        "reactionRightGkKN": 30,
+        "reactionRightQkKN": 18,
+        "isStale": false,
+        "incomingRecords": [
+          {
+            "transferId": "S1->B1",
+            "sourceId": "S1",
+            "sourceSupportOrSection": "S1 左支承邊 (x = 0)",
+            "targetId": "B1",
+            "targetPosition": "B1 全跨均布 (0–6.0 m)",
+            "localAxis": "Global Z (垂直向下 +Down)",
+            "signConversion": "板支承向上反力 (+R_slab) → 梁頂向下均布線荷載 (+w_down，分擔寬 2.00 m)",
+            "valueKind": "characteristic_Gk_Qk",
+            "gkValue": 10,
+            "qkValue": 6,
+            "unit": "kN/m",
+            "loadCategory": "Gravity UDL (1-Way Slab Tributary)",
+            "includedSelfWeight": "S1 已含板自重 / Slab SW included",
+            "flangeOwnership": "in-slab",
+            "momentsStatus": "pinned_concentric_zero",
+            "sourceRevision": 1,
+            "confirmedSourceRevision": 1,
+            "status": "synced",
+            "caseActions": [
+              {
+                "caseId": "SLS1",
+                "caseName": "SLS Gravity (1.0G + 1.0Q)",
+                "kind": "SLS",
+                "gammaG": 1,
+                "gammaQ": 1,
+                "value": 16
+              },
+              {
+                "caseId": "ULS1",
+                "caseName": "ULS Gravity (1.4G + 1.6Q)",
+                "kind": "ULS",
+                "gammaG": 1.4,
+                "gammaQ": 1.6,
+                "value": 23.6
+              }
+            ]
+          }
+        ]
+      },
+      "c1Summary": {
+        "columnId": "C1",
+        "transferredGkKN": 30,
+        "transferredQkKN": 18,
+        "localExtraSelfWeightGkKN": 0,
+        "localExtraGkKN": 0,
+        "localExtraQkKN": 0,
+        "caseTotals": [
+          {
+            "caseId": "SLS1",
+            "caseName": "SLS Gravity (1.0G + 1.0Q)",
+            "kind": "SLS",
+            "transferredDownKN": 48,
+            "localDownKN": 0,
+            "totalDownKN": 48
+          },
+          {
+            "caseId": "ULS1",
+            "caseName": "ULS Gravity (1.4G + 1.6Q)",
+            "kind": "ULS",
+            "transferredDownKN": 70.8,
+            "localDownKN": 0,
+            "totalDownKN": 70.8
+          }
+        ],
+        "momentsStatus": "not_provided",
+        "isStale": false,
+        "incomingRecords": [
+          {
+            "transferId": "B1->C1",
+            "sourceId": "B1",
+            "sourceSupportOrSection": "B1 左支座 (x = 0.0 m)",
+            "targetId": "C1",
+            "targetPosition": "C1 柱頂中心 (z = H)",
+            "localAxis": "Column Local -Z (軸壓向下 +N_down)",
+            "signConversion": "梁支座向上反力 (+R_y,beam) → 支柱向下軸壓 (+N_down,col)；Mx/My：未提供 Not provided",
+            "valueKind": "characteristic_Gk_Qk",
+            "gkValue": 30,
+            "qkValue": 18,
+            "unit": "kN",
+            "loadCategory": "Gravity Support Reaction",
+            "includedSelfWeight": "僅含上游板自重（B1 額外梁自重關閉）",
+            "flangeOwnership": "in-slab",
+            "momentsStatus": "not_provided",
+            "sourceRevision": 1,
+            "confirmedSourceRevision": 1,
+            "status": "synced",
+            "caseActions": [
+              {
+                "caseId": "SLS1",
+                "caseName": "SLS Gravity (1.0G + 1.0Q)",
+                "kind": "SLS",
+                "gammaG": 1,
+                "gammaQ": 1,
+                "value": 48
+              },
+              {
+                "caseId": "ULS1",
+                "caseName": "ULS Gravity (1.4G + 1.6Q)",
+                "kind": "ULS",
+                "gammaG": 1.4,
+                "gammaQ": 1.6,
+                "value": 70.8
+              }
+            ]
+          }
+        ],
+        "tracePaths": [
+          "C1 ← B1 左支座 (x = 0.0 m) ← S1"
+        ]
+      }
+    }
+  }
 }

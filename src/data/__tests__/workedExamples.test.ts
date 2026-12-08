@@ -11,13 +11,14 @@ import { analyzeBeam } from '../../engine/beamSolver';
 import { analyzeColumn } from '../../engine/columnSolver';
 import { analyzeSlab } from '../../engine/slabSolver';
 import { analyzeWall } from '../../engine/wallSolver';
+import { analyzePadFooting } from '../../engine/padFootingSolver';
 
-describe('Stage A: Single-Source Worked Examples Library (25/25)', () => {
-  it('contains exactly 25 unique worked examples (5 per element) with complete metadata', () => {
-    expect(ALL_WORKED_EXAMPLES).toHaveLength(25);
+describe('Single-Source Worked Examples Library (30/30 across 6 RC elements)', () => {
+  it('contains exactly 30 unique worked examples (5 per element) with complete metadata', () => {
+    expect(ALL_WORKED_EXAMPLES).toHaveLength(30);
     const ids = new Set(ALL_WORKED_EXAMPLES.map((e) => e.id));
-    expect(ids.size).toBe(25);
-    for (const el of ['beam', 'column', 'slab', 'wall', 'staircase'] as const) {
+    expect(ids.size).toBe(30);
+    for (const el of ['beam', 'column', 'slab', 'wall', 'staircase', 'pad-footing'] as const) {
       expect(ALL_WORKED_EXAMPLES.filter((e) => e.element === el)).toHaveLength(5);
     }
   });
@@ -77,6 +78,13 @@ describe('Stage A: Single-Source Worked Examples Library (25/25)', () => {
           expect(res.valid).toBe(false);
         } else {
           expect(res.valid).toBe(true);
+        }
+      } else if (ex.element === 'pad-footing') {
+        const res = analyzePadFooting(ex.payload.inputs);
+        if (ex.id === 'PF4') {
+          expect(res.blocked).toBe(true);
+        } else {
+          expect(res.blocked).toBe(false);
         }
       } else {
         const res = analyzeStair(ex.payload.inputs);

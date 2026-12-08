@@ -20,6 +20,7 @@ const ELEMENT_TABS: { id: ActiveElement; label: string }[] = [
   { id: 'slab', label: '樓板 Slab (5)' },
   { id: 'wall', label: '牆 Wall (5)' },
   { id: 'staircase', label: '樓梯 Staircase (5)' },
+  { id: 'pad-footing', label: '獨立基礎 Pad Footing (5)' },
 ];
 
 export function WorkedExamplesModal({
@@ -28,7 +29,7 @@ export function WorkedExamplesModal({
   onClose,
   onExportCurrentCopy,
 }: WorkedExamplesModalProps) {
-  const [selectedTab, setSelectedTab] = useState<ActiveElement>(activeElement);
+  const [selectedTab, setSelectedTab] = useState<ActiveElement>(activeElement === 'project' ? 'beam' : activeElement);
   const [pendingExample, setPendingExample] = useState<AnyWorkedExample | null>(null);
   const { isElementDirty, loadExampleById, loadedByElement } = useWorkedExampleStore();
 

@@ -13,6 +13,7 @@ export interface UiStrings {
   btnCopied: string;
   btnPrint: string;
   btnChangelog: string;
+  btnManual: string;
   importError: string;
   sharePrompt: string;
   // KPI strip
@@ -135,6 +136,7 @@ const BILINGUAL_STRINGS: UiStrings = {
   btnCopied: '已複製 Copied',
   btnPrint: '列印 Print BD',
   btnChangelog: '更新日誌 Changelog',
+  btnManual: '說明書 Manual PDF',
   importError: '無法讀取專案檔案，請確認為有效的 .hkstruct.json 格式。 / Failed to load valid .hkstruct.json file.',
   sharePrompt: '複製以下分享網址（含所有參數） / Copy shareable URL:',
   kpiMoment: '包絡彎矩 Gov. MEd / Mu',

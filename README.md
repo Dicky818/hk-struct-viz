@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.7.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.8.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -24,6 +24,8 @@
   - *Code of Practice on Wind Effects in Hong Kong 2019*（含 2023 年 12 月修訂，後續構件整合）
 - **內建版本號與歷代更新總結**：網頁頂部固定顯示當前版本徽章，點擊可查閱每次發布的新增、優化、修正與移除項目。
 - **無資料庫本地存取與計算書匯出**：支援 LocalStorage 自動暫存、`.hkstruct.json` 匯出／匯入、URL Hash 參數分享連結及 A4 屋宇署計算紙列印排版。
+- **統一五大構件三欄深色介面與可重用排版 Skill（`v0.8.0`）**：Wall 與 Staircase 全面對齊 Beam／Column／Slab 之統一三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 模型＋同步內力圖、右屋宇署 CoP 公式溯源抽屜），並將此標準固化為 [hkstructviz-element-layout Skill](skills/hkstructviz-element-layout/SKILL.md) 供後續新增構件複用。
+- **《HKStructViz v0.8.0 使用說明書》PDF（`v0.8.0`）**：網頁右上角新增「說明書 Manual PDF」下載按鈕（直接下載 [`public/HKStructViz-User-Manual-v0.8.0.pdf`](public/HKStructViz-User-Manual-v0.8.0.pdf)），涵蓋五大構件輸入指南、Column 端部條件 1–4 詳解、工程合理性手算核對清單與 25 個真實引擎算例（每構件 5 種不同類型）。
 
 ### 梁自重面積 / Beam self-weight area
 
@@ -45,6 +47,7 @@
 
 ### 柱驗算：如何核對原文 / Reading a column check
 
+- **端部支承條件 1–4 與 Fixed / Pinned / Roller 對照（`v0.8.0`）**：柱側欄依 [CoP Cl. 6.2.1.1(e)(ii) 與 Tables 6.11–6.12](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=91) 標明：Condition 1 = 剛接／固端（Fixed）、Condition 2 = 半剛接（Semi-rigid）、Condition 3 = 鉸支（Pinned）、Condition 4 = 自由端（Free End，僅適用於 Unbraced + 柱底 Condition 1，β = 2.2）。水平側移由 Braced（鎖定側移）vs Unbraced（容許側移，頂部 Condition 1/2/3 對應側移導向滾支 Guided/Sway Roller + 轉動約束）區分。
 - **自由端 Free end**：按 [Table 6.12（印刷 p.77／PDF 91）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=91)，頂端可平移亦可轉動。無支撐柱頂 4、底 1 才有表列 β = 2.2；不得把破折號當數值。[Eq. 6.47（p.78）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=92) 另限制自由端柱的淨高。
 - **三維應變相容 Strain compatibility**：[Cl. 6.2.1.4(a)、(d)（p.83）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=97) 指向 [Cl. 6.1.2.4(a) 的截面假設（p.46）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=60)。三維曲面與使用率是程式數值結果，不是 p.83 的編號公式。Eq. 6.57–6.58 與 Table 6.14 屬對稱配筋矩形柱的另一種簡化法。
 - **矩形柱抗剪 Rectangular shear**：[Cl. 6.1.2.5(k) Eq. 6.22（p.51）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=65) 的軸力修正以壓為正、拉為負，Vh/M 不得大於 1。受壓矩形柱的免檢條件另見 [Cl. 6.2.1.4(e)(ii)（p.84）](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=98)。
@@ -88,14 +91,20 @@
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
 | **Beam（梁）** | 已更新 (`v0.6.1`) | Cl. 5.2.1.2 (Eq. 5.1–5.3), Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1, CoP DIL App. A (24.5 kN/m³) |
-| **Column（柱）** | 已更新 (`v0.6.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Column（柱）** | 已更新 (`v0.8.0`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14，含端部條件 1–4 詳解), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已更新 (`v0.6.1`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
-| **Wall（結構牆／剪力牆）** | 已更新：單牆內力、控制截面及局部豎筋 (`v0.6.1`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
-| **Staircase（樓梯）** | 已實作：簡支直跑腰板、局部內力、跨中配筋比較 (`v0.7.0`) | Cl. 6.6.1.1、6.6.1.3–4、6.6.2；DIL 2011 Class 8 Table 3.9 |
+| **Wall（結構牆／剪力牆）** | 已更新：統一三欄介面、單牆內力及局部豎筋 (`v0.8.0`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
+| **Staircase（樓梯）** | 已更新：統一三欄介面、簡支直跑腰板及局部內力 (`v0.8.0`) | Cl. 6.6.1.1、6.6.1.3–4、6.6.2；DIL 2011 Class 8 Table 3.9 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.8.0 (2026-12-08)
+> 統一五大構件三欄深色介面（Wall 與 Staircase 對齊 Beam／Column／Slab）、新增 Column 端部條件 1–4 支承對照說明、撰寫排版規範 Skill 及發布 25 算例 PDF 使用說明書。 Unified tri-pane layout across all 5 elements, Column End Conditions 1–4 guide, layout Skill, and 25-example PDF User Manual.
+
+- **新增 (Added)**：右上角新增「說明書 Manual PDF」下載按鈕，提供 21 頁繁中英對照《HKStructViz v0.8.0 使用說明書》PDF（含五大構件參數輸入教學、6 大合理性手算核對法則及 25 個真實引擎算例）。 Added top-right Manual PDF download button serving the 21-page bilingual User Manual with 25 solver-verified worked examples.；柱側欄「截面形狀與長細支承」新增端部支承條件 1–4（剛接 Fixed / 半剛接 Semi-rigid / 鉸支 Pinned / 自由端 Free End）與 Braced vs Unbraced（側移導向滾支 Roller/Sway 辨析）對照說明卡（CoP Cl. 6.2.1.1(e)(ii), Tables 6.11–6.12）。 Added Column End Conditions 1–4 & Braced/Unbraced Roller/Sway reference card.；新增可重用排版規範 Skill `skills/hkstructviz-element-layout`（含設計規範與模板），供未來擴展新構件直接沿用統一三欄風格。 Added reusable `hkstructviz-element-layout` Skill and template.
+- **優化與更新 (Changed)**：重構 Wall 與 Staircase 工作區為與 Beam、Column、Slab 完全一致的深色三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 視口＋同步內力圖、右 CoP 溯源抽屜），保留完整 A4 列印與 Fail-Closed 保護。 Refactored Wall & Staircase workspaces to the unified dark-slate tri-pane layout.；升級 Column X／Y 平面頂底支承下拉選單為完整繁中英支座標籤（1 剛接 / 2 半剛接 / 3 鉸支 / 4 自由端）。 Upgraded Column X/Y end-condition dropdown labels.
+
 ### v0.7.0 (2026-12-08) `CoP 計算變動`
 > 新增第五個構件：簡支直跑鋼筋混凝土樓梯。 New longitudinal RC staircase workspace.
 
@@ -122,14 +131,6 @@
 - **新增 (Added)**：樓板 ULS 自重開／關算例及柱 N–Mx–My 同截面算例；兩者均支援直接連結及列印。 Worked examples for slab self-weight and signed column station demands on screen and print.
 - **優化與更新 (Changed)**：樓板分開 n_d（kN/m²）及 1 m 板帶 w_strip（kN/m），列出自重來源、數值代入及只更改自重時的差別。 Area pressure and unit-strip line load are identified separately.；柱分開顯示同截面帶符號作用、工況設計作用、CoP 規定及數值模型，不把各方向的極值拼成截面作用。 Station inputs are distinguished from the numerical model design demand.
 - **錯誤修正 (Fixed)**：更正樓板 ULS 荷載分項的規範來源；板帶換算不是 CoP 獨立公式。 Clarified ULS factor provenance and dimensional conversion.
-
-### v0.5.5 (2026-12-08)
-> Beam ULS：先看一條重力組合式，再讀工況數值，最後核對來源。 Formula, values, then derivation.
-
-- **新增 (Added)**：數值摘要新增特徵均布恆載 g_k；下方另列自重與額外恆載、q_k 輸入、實際荷載系數及數值代入。 The derivation follows the values for each displayed load case and span.
-- **優化與更新 (Changed)**：畫面及列印皆依序呈現重力組合式、逐工況／跨數值和推導，內力驗算置後。 Formula/values remain visible with the main workings closed.
-- **錯誤修正 (Fixed)**：把兩項重力組合 w_d 與含正／負附加已分項 UDL 的實際總施加荷載 w_applied 分開；求解器作用值不變。 Existing analysis results are unchanged.
-- **移除／剷除 (Removed)**：移除主公式區內的重複面積／自重及附加荷載式；詳細計算仍保留於下方。 Removed duplicative formulas from the headline, not the calculation sheet.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

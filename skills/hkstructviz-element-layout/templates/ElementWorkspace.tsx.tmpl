@@ -1,0 +1,134 @@
+import { useMemo } from 'react';
+import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
+
+/**
+ * Starter tri-pane workspace shell matching HKStructViz Beam / Column / Slab / Wall / Staircase.
+ * Replace <Element>, solver calls, store hooks, KPI metrics, visuals, and CoP provenance cards.
+ */
+export function ElementWorkspaceTemplate({ version, sha }: { version: string; sha: string }) {
+  const valid = true; // Replace with fail-closed validation + solver result guard
+  const summary = useMemo(() => ({ kpi1: '—', kpi2: '—', kpi3: '—', kpi4: '—' }), []);
+
+  return (
+    <main
+      className="flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0 print:block"
+      data-testid="element-workspace"
+      data-analysis-valid={valid}
+    >
+      {/* 1. LEFT PANE: Parametric Inputs (hidden on print) */}
+      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:hidden">
+        <aside
+          id="element-inputs"
+          data-testid="element-inputs"
+          className="flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4"
+        >
+          <section className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                <Layers className="h-3.5 w-3.5 text-sky-400" />
+                構件預設 · Element Presets
+              </div>
+              <button
+                type="button"
+                data-testid="element-reset"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-[10.5px] font-medium text-slate-300 hover:border-sky-500"
+              >
+                <RotateCcw className="h-3 w-3" /> 重設 Reset
+              </button>
+            </div>
+          </section>
+
+          <section className="space-y-2.5 border-t border-slate-800 pt-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <Sliders className="h-3.5 w-3.5 text-sky-400" />
+              幾何與材料 · Geometry &amp; Materials
+            </div>
+            {/* Mount dual slider + 2dp numeric inputs here */}
+          </section>
+        </aside>
+      </div>
+
+      {/* 2. CENTER PANE: 4-Card KPI Strip + 3D/SVG Model + Synchronized Force Diagrams */}
+      <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0">
+        {/* Print-only A4 Header & Input Snapshot */}
+        <header className="hidden print:flex items-center justify-between border-b border-slate-400 pb-2 mb-3">
+          <div>
+            <div className="font-mono text-xs font-bold">RC ELEMENT / E–01</div>
+            <h2 className="text-lg font-bold">構件名稱 Element Name</h2>
+          </div>
+          <span className="font-mono text-xs">
+            HKStructViz v{version} · {sha}
+          </span>
+        </header>
+
+        {!valid ? (
+          <section role="alert" data-testid="element-blocked" className="rounded-lg border border-amber-700 bg-amber-950/30 p-4 text-sm text-amber-200">
+            <h3 className="font-bold">分析已停止 / Analysis blocked</h3>
+            <p className="mt-1">請修正輸入或載入標準算例；已清除舊結果。No stale results are displayed.</p>
+          </section>
+        ) : (
+          <>
+            {/* 4-Card KPI Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 print:hidden">
+              {[
+                { label: '主控彎矩 Gov. MEd', value: summary.kpi1, cls: 'text-rose-300' },
+                { label: '配筋檢核 Rebar As', value: summary.kpi2, cls: 'text-sky-300' },
+                { label: '抗剪檢核 Shear V', value: summary.kpi3, cls: 'text-emerald-300' },
+                { label: '正常使用 SLS Check', value: summary.kpi4, cls: 'text-amber-300' },
+              ].map((card) => (
+                <div key={card.label} className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                  <div className="text-[10px] text-slate-400">{card.label}</div>
+                  <div className={`font-mono text-sm font-bold ${card.cls}`}>{card.value}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* 3D Viewport + 2D Vector Print Fallback */}
+            <div className="h-[325px] shrink-0 rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center text-xs text-slate-400">
+              3D WebGL Viewport + 2D Print SVG
+            </div>
+
+            {/* Synchronized SVG BMD / SFD / AFD */}
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
+              Synchronized Force Diagrams (BMD / SFD / AFD)
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* 3. RIGHT PANE: HK BD CoP Formula Provenance & Workings Drawer */}
+      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:block print:h-auto print:overflow-visible">
+        <div className="flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
+          <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2 print:hidden">
+            <div className="flex items-center gap-2 min-w-0">
+              <BookOpen className="h-4 w-4 text-amber-400 shrink-0" />
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold text-slate-100 leading-tight truncate">
+                  屋宇署 CoP 公式溯源 · Element Provenance
+                </h2>
+                <p className="text-[11px] text-slate-400 truncate">HKCP-2020 (CoP Concrete 2013 + 2022–2024 Amend.)</p>
+              </div>
+            </div>
+            <span className="rounded-full px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 border bg-sky-500/20 text-sky-300 border-sky-500/40">
+              INFO
+            </span>
+          </div>
+
+          <div className="p-2.5 border-b border-slate-800 bg-amber-950/30">
+            <div className="flex items-start gap-2 text-xs text-amber-200 leading-relaxed">
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5 print:hidden" />
+              <div>
+                <b>模型界線 / Model Boundary：</b>
+                State applicability limits explicitly; never emit an unsupported global PASS.
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5 print:overflow-visible print:p-0">
+            {/* Render Formula -> Current Value -> Derivation -> CoP Citation cards here */}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

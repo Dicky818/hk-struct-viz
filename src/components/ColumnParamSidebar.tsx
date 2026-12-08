@@ -252,72 +252,108 @@ export function ColumnParamSidebar({
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <label className="space-y-0.5">
-            <span className="text-[10px] text-slate-400">
-              {isEn ? 'X-Plane Top / Bot Cond.' : 'X 平面 頂 / 底支承'}
-            </span>
-            <div className="grid grid-cols-2 gap-1">
-              <select
-                aria-label="X-plane top end condition / X 平面柱頂支承條件"
-                value={inputs.endCondTopX}
-                onChange={(e) => onChange('endCondTopX', Number(e.target.value) as ColumnEndCondition)}
-                className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
-              >
-                {endConditions.map((c) => (
-                  <option key={c} value={c} disabled={!isAvailable(c, inputs.endCondBotX)}>
-                    {c === 4 ? '4 · 自由端 / Free end' : `T:${c}`}
-                  </option>
-                ))}
-              </select>
-              <select
-                aria-label="X-plane bottom end condition / X 平面柱底支承條件"
-                value={inputs.endCondBotX}
-                onChange={(e) => onChange('endCondBotX', Number(e.target.value) as ColumnBottomEndCondition)}
-                className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
-              >
-                {[1, 2, 3].map((c) => (
-                  <option key={c} value={c} disabled={!isAvailable(inputs.endCondTopX, c as ColumnBottomEndCondition)}>B:{c}</option>
-                ))}
-              </select>
-            </div>
-          </label>
-          <label className="space-y-0.5">
-            <span className="text-[10px] text-slate-400">
-              {isEn ? 'Y-Plane Top / Bot Cond.' : 'Y 平面 頂 / 底支承'}
-            </span>
-            <div className="grid grid-cols-2 gap-1">
-              <select
-                aria-label="Y-plane top end condition / Y 平面柱頂支承條件"
-                value={inputs.endCondTopY}
-                onChange={(e) => onChange('endCondTopY', Number(e.target.value) as ColumnEndCondition)}
-                className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
-              >
-                {endConditions.map((c) => (
-                  <option key={c} value={c} disabled={!isAvailable(c, inputs.endCondBotY)}>
-                    {c === 4 ? '4 · 自由端 / Free end' : `T:${c}`}
-                  </option>
-                ))}
-              </select>
-              <select
-                aria-label="Y-plane bottom end condition / Y 平面柱底支承條件"
-                value={inputs.endCondBotY}
-                onChange={(e) => onChange('endCondBotY', Number(e.target.value) as ColumnBottomEndCondition)}
-                className="rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[11px] font-mono text-slate-200"
-              >
-                {[1, 2, 3].map((c) => (
-                  <option key={c} value={c} disabled={!isAvailable(inputs.endCondTopY, c as ColumnBottomEndCondition)}>B:{c}</option>
-                ))}
-              </select>
-            </div>
-          </label>
+        <div className="space-y-2 text-xs">
+          {([
+            {
+              plane: 'X',
+              heading: 'X 平面 頂 / 底支承 · X-Plane Top / Bot Cond.',
+              topVal: inputs.endCondTopX,
+              botVal: inputs.endCondBotX,
+              topKey: 'endCondTopX' as const,
+              botKey: 'endCondBotX' as const,
+              topAria: 'X-plane top end condition / X 平面柱頂支承條件',
+              botAria: 'X-plane bottom end condition / X 平面柱底支承條件',
+            },
+            {
+              plane: 'Y',
+              heading: 'Y 平面 頂 / 底支承 · Y-Plane Top / Bot Cond.',
+              topVal: inputs.endCondTopY,
+              botVal: inputs.endCondBotY,
+              topKey: 'endCondTopY' as const,
+              botKey: 'endCondBotY' as const,
+              topAria: 'Y-plane top end condition / Y 平面柱頂支承條件',
+              botAria: 'Y-plane bottom end condition / Y 平面柱底支承條件',
+            },
+          ]).map((row) => {
+            const condLabel = (c: ColumnEndCondition) =>
+              c === 1
+                ? '1 · 剛接 / Fixed'
+                : c === 2
+                ? '2 · 半剛接 / Semi-rigid'
+                : c === 3
+                ? '3 · 鉸支 / Pinned'
+                : '4 · 自由端 / Free end';
+            return (
+              <div key={row.plane} className="space-y-1">
+                <div className="text-[10px] font-medium text-slate-400">{row.heading}</div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <label className="space-y-0.5 min-w-0">
+                    <span className="block text-[9.5px] text-slate-500">柱頂 Top</span>
+                    <select
+                      aria-label={row.topAria}
+                      value={row.topVal}
+                      onChange={(e) => onChange(row.topKey, Number(e.target.value) as ColumnEndCondition)}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[10.5px] font-mono text-slate-200"
+                    >
+                      {endConditions.map((c) => (
+                        <option key={c} value={c} disabled={!isAvailable(c, row.botVal)}>
+                          {condLabel(c)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="space-y-0.5 min-w-0">
+                    <span className="block text-[9.5px] text-slate-500">柱底 Bot</span>
+                    <select
+                      aria-label={row.botAria}
+                      value={row.botVal}
+                      onChange={(e) => onChange(row.botKey, Number(e.target.value) as ColumnBottomEndCondition)}
+                      className="w-full rounded bg-slate-950 border border-slate-800 px-1.5 py-1 text-[10.5px] font-mono text-slate-200"
+                    >
+                      {([1, 2, 3] as ColumnBottomEndCondition[]).map((c) => (
+                        <option key={c} value={c} disabled={!isAvailable(row.topVal, c)}>
+                          {condLabel(c)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <p className="text-[10px] leading-relaxed text-slate-400">
-          {isEn
-            ? 'Condition 4 Free End: no lateral or rotational restraint. Table 6.12 permits only Unbraced + bottom Condition 1, β = 2.2. Set the bottom restraint first. L₀ ≤ min(100b²/h, 60b), b/h = smaller/larger dimensions (Cl. 6.2.1.1(e)(ii), (g), Eq. 6.47).'
-            : '條件 4 自由端：無側移及轉動約束。Table 6.12 僅允許無側向支撐＋底部條件 1，β = 2.2。請先設定底部支承。L₀ ≤ min(100b²/h, 60b)，b/h 為較小／較大尺寸（Cl. 6.2.1.1(e)(ii), (g), Eq. 6.47）。'}
-        </p>
+        {/* CoP Concrete 2013 Cl. 6.2.1.1(e)(ii) End Condition 1-4 Reference Guide */}
+        <div
+          data-testid="column-end-cond-guide"
+          className="rounded-lg border border-slate-800 bg-slate-950/75 p-2 text-[10px] leading-relaxed text-slate-300 space-y-1"
+        >
+          <div className="font-semibold text-sky-300">
+            端部支承條件說明 · End Conditions 1–4 (CoP Cl. 6.2.1.1(e)(ii), Tables 6.11–6.12)
+          </div>
+          <ul className="space-y-0.5 text-slate-300">
+            <li>
+              <span className="font-mono font-bold text-emerald-300">1</span>{' '}
+              <strong className="text-slate-100">剛接／固端 Fixed</strong>：與該平面深度 ≥ 柱尺寸之梁整體澆築，或抗彎基礎（Fully fixed rotational restraint）。
+            </li>
+            <li>
+              <span className="font-mono font-bold text-sky-300">2</span>{' '}
+              <strong className="text-slate-100">半剛接 Semi-rigid</strong>：與該平面深度 &lt; 柱尺寸之梁或樓板整體澆築（Partial fixity，介乎 Fixed 與 Pinned 之間）。
+            </li>
+            <li>
+              <span className="font-mono font-bold text-amber-300">3</span>{' '}
+              <strong className="text-slate-100">鉸支 Pinned</strong>：連接非專為抗轉動設計之構件，僅具名義轉動約束（Nominal rotational restraint）。
+            </li>
+            <li>
+              <span className="font-mono font-bold text-rose-300">4</span>{' '}
+              <strong className="text-slate-100">自由端 Free End</strong>：無側移亦無轉動約束（懸臂柱頂；Table 6.12 僅允許 Unbraced + 柱底 Condition 1，β = 2.2）。
+            </li>
+          </ul>
+          <div className="border-t border-slate-800/80 pt-1 text-[9.5px] text-slate-400">
+            <strong className="text-slate-300">滾支 / 側移對照 (Roller / Sway)：</strong>
+            Braced (Table 6.11) 鎖定水平側移；Unbraced (Table 6.12) 容許柱頂水平側移——其中頂部 Condition 1/2/3 對應可側移導向支承 (Guided / Sway Roller + 轉動約束)，而 Condition 4 為完全自由端 (Free)，非單純滾支。L₀ ≤ min(100b²/h, 60b) (Cl. 6.2.1.1(g), Eq. 6.47)。
+          </div>
+        </div>
         <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
           <input
             type="checkbox"

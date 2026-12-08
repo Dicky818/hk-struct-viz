@@ -6,6 +6,7 @@ import {
   Share2,
   Printer,
   GitBranch,
+  BookOpen,
   Eye,
   Activity,
   Flame,
@@ -46,7 +47,9 @@ import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
 const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.4.0';
-const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
+  const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
+  const MANUAL_PDF_FILENAME = 'HKStructViz-User-Manual-v0.8.0.pdf';
+  const MANUAL_PDF_URL = `${import.meta.env.BASE_URL}${MANUAL_PDF_FILENAME}`;
 
 export function App() {
   const beamStore = useBeamStore();
@@ -274,6 +277,18 @@ export function App() {
           >
             <Printer className="h-3.5 w-3.5" /> {t.btnPrint}
           </button>
+
+          <a
+            href={MANUAL_PDF_URL}
+            download={MANUAL_PDF_FILENAME}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="download-user-manual"
+            title="下載香港結構工程師完整使用說明書 PDF / Download HKStructViz User Manual (PDF)"
+            className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition-colors"
+          >
+            <BookOpen className="h-3.5 w-3.5" /> {t.btnManual}
+          </a>
 
           {/* Clickable Version Badge -> Opens Changelog Modal */}
           <button

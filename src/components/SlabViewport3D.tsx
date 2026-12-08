@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Edges, Grid, Html, OrbitControls } from '@react-three/drei';
+import { Edges, Grid, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Language, ViewMode3D } from '../types/structural';
 import type { SlabAnalysisResult, SlabInputs } from '../types/slab';
@@ -693,16 +693,6 @@ function SlabScene({
             <Edges color="#38BDF8" />
           </mesh>
         )}
-
-        {/* Dimension Callout */}
-        <Html position={[0, hM / 2 + 0.55, ly / 2 + 0.25]} center distanceFactor={14}>
-          <div className="pointer-events-none rounded bg-slate-950/85 border border-slate-700 px-2 py-0.5 font-mono text-[10px] text-sky-300 whitespace-nowrap">
-            {lx.toFixed(2)}m × {ly.toFixed(2)}m · h={inputs.thicknessMm}mm
-            {inputs.slabType === 'flat-slab' && inputs.hasDropPanel
-              ? ` (+${inputs.dropExtraDepthMm} drop)`
-              : ''}
-          </div>
-        </Html>
       </group>
 
       <Grid
@@ -753,6 +743,12 @@ export function SlabViewport3D({
       <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
         <span className="rounded bg-slate-900/90 border border-slate-700 px-2 py-0.5 text-[10px] font-mono text-sky-300">
           {inputs.slabType.toUpperCase()} · C{inputs.fcu} · {inputs.mainSteelGrade}
+        </span>
+        <span className="rounded bg-slate-900/90 border border-slate-700 px-2 py-0.5 text-[10px] font-mono text-slate-200">
+          {inputs.lxM.toFixed(2)}m × {inputs.lyM.toFixed(2)}m · h={inputs.thicknessMm}mm
+          {inputs.slabType === 'flat-slab' && inputs.hasDropPanel
+            ? ` (+${inputs.dropExtraDepthMm} drop)`
+            : ''}
         </span>
         {result.punching.applicable && (
           <span

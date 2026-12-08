@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.4.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.4.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -38,6 +38,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.4.1 (2026-12-08)
+> 優化樓板 3D 視口尺寸標註顯示：將原本容易在近距視角放大的 3D Html 漂浮尺寸標籤移至左上角 HUD 狀態列，保持無梁樓蓋鋼筋網與井字密肋空腔 100% 清晰無遮擋。
+
+- **優化與更新 (Changed)**：將樓板跨度與板厚（含托板加厚）尺寸標註整合至 SlabViewport3D 左上角 HUD 徽章列，風格與 ColumnViewport3D 保持一致。
+- **錯誤修正 (Fixed)**：修正 SlabViewport3D 內 <Html distanceFactor={14}> 在大跨樓板（8.0m–9.6m）視角下文字過大並遮擋左下角 3D 結構模型的問題。
+- **移除／剷除 (Removed)**：移除 SlabViewport3D 3D 場景內冗餘的 <Html> 漂浮尺寸標籤元件。
+
 ### v0.4.0 (2026-12-08) `CoP 計算變動`
 > 正式推出第三構件「Slab 樓板」完整互動設計模組：涵蓋單向板（One-Way）、雙向板（Two-Way Table 6.5–6.7）、無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Fig. 6.14 開孔扣減與 Eq. 6.40–6.45 多圈沖切抗剪）、井字／密肋板（Waffle / Ribbed Cl. 6.1.4），以及統一 SLS 撓度（Table 7.3–7.5）與直接表面裂縫寬度（Eq. 7.1–7.2）檢核。
 
@@ -63,14 +70,6 @@
 - **優化與更新 (Changed)**：3D 視口與 SVG 內力圖升級支援多跨支座標記、集中荷載定位線與 2 位小數即時數值顯示。；擴充 Vitest 基準驗算測試至 16 組，新增 2–5 跨連續梁 DSM 靜力平衡、3 跨解析閉合解（-0.10 wL²）、對稱 TDL 解析解（wL²/12）、偏心集中荷載（Pab/L）、Grade 250 箍筋與 As,prov 覆寫測試。
 - **錯誤修正 (Fixed)**：修正先前版本無法獨立選擇抗剪箍筋鋼材級別（fyv）之介面缺口。
 - **移除／剷除 (Removed)**：移除舊版固定「兩跨連續梁（two-span-continuous）」硬編碼分支，統一由支援 2–5 跨之直接剛度法連續梁引擎取代（保留舊版 LocalStorage / URL 分享連結自動向下兼容遷移）。
-
-### v0.1.1 (2026-12-07)
-> 啟用 GitHub Pages 自動初始化管線並清理建置暫存追蹤檔。
-
-- **新增 (Added)**：在 GitHub Actions 工作流加入 actions/configure-pages@v5（enablement: true），支援自動啟用與配置 GitHub Pages 靜態託管。
-- **優化與更新 (Changed)**：於 .gitignore 新增 *.tsbuildinfo 規則，保持 Git 歷史紀錄整潔。
-- **錯誤修正 (Fixed)**：修正首次推送至全新倉庫時因 GitHub Pages 尚未啟用而導致 actions/deploy-pages@v4 回傳 404 的部署問題。
-- **移除／剷除 (Removed)**：從版本追蹤中移除本機 TypeScript 增量建置暫存檔 tsconfig.tsbuildinfo。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

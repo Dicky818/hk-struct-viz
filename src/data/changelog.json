@@ -1,5 +1,22 @@
 [
   {
+    "version": "0.4.1",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) | CS2:2012",
+    "calculationImpact": false,
+    "summary": "優化樓板 3D 視口尺寸標註顯示：將原本容易在近距視角放大的 3D Html 漂浮尺寸標籤移至左上角 HUD 狀態列，保持無梁樓蓋鋼筋網與井字密肋空腔 100% 清晰無遮擋。",
+    "added": [],
+    "changed": [
+      "將樓板跨度與板厚（含托板加厚）尺寸標註整合至 SlabViewport3D 左上角 HUD 徽章列，風格與 ColumnViewport3D 保持一致。"
+    ],
+    "fixed": [
+      "修正 SlabViewport3D 內 <Html distanceFactor={14}> 在大跨樓板（8.0m–9.6m）視角下文字過大並遮擋左下角 3D 結構模型的問題。"
+    ],
+    "removed": [
+      "移除 SlabViewport3D 3D 場景內冗餘的 <Html> 漂浮尺寸標籤元件。"
+    ]
+  },
+  {
     "version": "0.4.0",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) | CS2:2012",

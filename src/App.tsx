@@ -15,26 +15,32 @@ import {
 import changelogData from './data/changelog.json';
 import { analyzeBeam } from './engine/beamSolver';
 import { analyzeColumn } from './engine/columnSolver';
+import { analyzeSlab } from './engine/slabSolver';
 import { useBeamStore } from './store/useBeamStore';
 import { useColumnStore } from './store/useColumnStore';
+import { useSlabStore } from './store/useSlabStore';
 import { ParamSidebar } from './components/ParamSidebar';
 import { BeamViewport3D } from './components/BeamViewport3D';
 import { ForceDiagrams } from './components/ForceDiagrams';
 import { ColumnParamSidebar } from './components/ColumnParamSidebar';
 import { ColumnViewport3D } from './components/ColumnViewport3D';
 import { InteractionDiagramPanel } from './components/InteractionDiagramPanel';
+import { SlabParamSidebar } from './components/SlabParamSidebar';
+import { SlabViewport3D } from './components/SlabViewport3D';
+import { SlabAnalysisPanel } from './components/SlabAnalysisPanel';
 import { CopDrawer } from './components/CopDrawer';
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
-const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.3.0';
+const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.4.0';
 const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
 
 export function App() {
   const beamStore = useBeamStore();
   const colStore = useColumnStore();
+  const slabStore = useSlabStore();
   const { lang, activeElement, changelogOpen, setLang, setActiveElement, setChangelogOpen } =
     beamStore;
 
@@ -45,15 +51,21 @@ export function App() {
 
   const beamResult = useMemo(() => analyzeBeam(beamStore.inputs), [beamStore.inputs]);
   const colResult = useMemo(() => analyzeColumn(colStore.inputs), [colStore.inputs]);
+  const slabResult = useMemo(() => analyzeSlab(slabStore.inputs), [slabStore.inputs]);
 
   const handleExportJson = () => {
-    const isCol = activeElement === 'column';
+    const exportInputs =
+      activeElement === 'column'
+        ? colStore.inputs
+        : activeElement === 'slab'
+        ? slabStore.inputs
+        : beamStore.inputs;
     const payload = {
       app: 'HKStructViz',
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
       element: activeElement,
-      inputs: isCol ? colStore.inputs : beamStore.inputs,
+      inputs: exportInputs,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -74,7 +86,10 @@ export function App() {
       try {
         const parsed = JSON.parse(String(reader.result));
         const nextInputs = parsed.inputs ?? parsed;
-        if (parsed.element === 'column' || typeof nextInputs?.clearHeightM === 'number') {
+        if (parsed.element === 'slab' || typeof nextInputs?.lxM === 'number') {
+          slabStore.setInputs(nextInputs, null);
+          setActiveElement('slab');
+        } else if (parsed.element === 'column' || typeof nextInputs?.clearHeightM === 'number') {
           colStore.setInputs(nextInputs, null);
           setActiveElement('column');
         } else if (nextInputs && typeof nextInputs.spanM === 'number') {
@@ -93,7 +108,11 @@ export function App() {
 
   const handleShareUrl = async () => {
     const url =
-      activeElement === 'column' ? colStore.encodeShareUrl() : beamStore.encodeShareUrl();
+      activeElement === 'slab'
+        ? slabStore.encodeShareUrl()
+        : activeElement === 'column'
+        ? colStore.encodeShareUrl()
+        : beamStore.encodeShareUrl();
     try {
       await navigator.clipboard.writeText(url);
       setCopiedUrl(true);
@@ -109,15 +128,16 @@ export function App() {
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
-  const elementTabs: { id: ActiveElement | 'slab' | 'wall' | 'staircase'; label: string; enabled: boolean }[] = [
+  const elementTabs: { id: ActiveElement | 'wall' | 'staircase'; label: string; enabled: boolean }[] = [
     { id: 'beam', label: t.navBeam, enabled: true },
     { id: 'column', label: t.navColumn, enabled: true },
-    { id: 'slab', label: t.navSlab, enabled: false },
+    { id: 'slab', label: t.navSlab, enabled: true },
     { id: 'wall', label: t.navWall, enabled: false },
     { id: 'staircase', label: t.navStaircase, enabled: false },
   ];
 
-  const activePrintResult = activeElement === 'column' ? colResult : beamResult;
+  const activePrintResult =
+    activeElement === 'slab' ? slabResult : activeElement === 'column' ? colResult : beamResult;
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
@@ -382,7 +402,7 @@ export function App() {
             />
           </div>
         </main>
-      ) : (
+      ) : activeElement === 'column' ? (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
           {/* Left: Column Parametric Sidebar */}
           <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
@@ -543,6 +563,180 @@ export function App() {
             />
           </div>
         </main>
+      ) : (
+        <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
+          {/* Left: Slab Parametric Sidebar */}
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <SlabParamSidebar
+              lang={lang}
+              inputs={slabStore.inputs}
+              result={slabResult}
+              activePresetId={slabStore.activePresetId}
+              onChange={slabStore.setInput}
+              onApplyPreset={slabStore.applyPreset}
+            />
+          </div>
+
+          {/* Center: Slab KPI Strip + 3D Slab Viewport + 4-Tab Analysis Panel */}
+          <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            {/* Slab KPI Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Gov. Flexure (M / Util)' : '主控板帶彎矩 / 配筋率'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    slabResult.governingStrip.status === 'FAIL'
+                      ? 'text-red-400'
+                      : slabResult.governingStrip.status === 'WARN'
+                      ? 'text-amber-300'
+                      : 'text-rose-300'
+                  }`}
+                >
+                  {slabResult.maxMomentKNmPerM.toFixed(1)} kNm/m · {(slabResult.governingStrip.utilRatio * 100).toFixed(0)}%
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {slabResult.punching.applicable
+                    ? isEn
+                      ? 'Punching v₁ / vc (Eq. 6.43)'
+                      : '沖切剪應力 v₁ / vc (1.5d)'
+                    : isEn
+                    ? 'Linear Shear v / vc (Eq. 6.35)'
+                    : '樓板線抗剪 v / vc (Eq. 6.35)'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    (slabResult.punching.applicable
+                      ? slabResult.punching.status
+                      : slabResult.slabShearStatus) === 'FAIL'
+                      ? 'text-red-400'
+                      : (slabResult.punching.applicable
+                          ? slabResult.punching.status
+                          : slabResult.slabShearStatus) === 'WARN'
+                      ? 'text-amber-300'
+                      : 'text-emerald-300'
+                  }`}
+                >
+                  {slabResult.punching.applicable
+                    ? `${(slabResult.punching.perimeters[1]?.vMPa ?? 0).toFixed(2)} / ${slabResult.punching.vcMPa.toFixed(2)} MPa`
+                    : `${slabResult.slabShearStressMPa.toFixed(2)} / ${slabResult.slabVcMPa.toFixed(2)} MPa`}
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'SLS Deflection l/d (T7.3–7.4)' : 'SLS 撓度跨高比 l/d'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    slabResult.deflection.status === 'FAIL'
+                      ? 'text-red-400'
+                      : slabResult.deflection.status === 'WARN'
+                      ? 'text-amber-300'
+                      : 'text-emerald-300'
+                  }`}
+                >
+                  {slabResult.deflection.actualSpanOverD.toFixed(1)} / {slabResult.deflection.allowableSpanOverD.toFixed(1)}
+                </div>
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="text-[10px] text-slate-400">
+                  {isEn ? 'Crack Width wk (Eq. 7.1)' : '設計裂縫寬度 wk (Eq. 7.1)'}
+                </div>
+                <div
+                  className={`font-mono text-sm font-bold ${
+                    slabResult.cracking.status === 'FAIL'
+                      ? 'text-red-400'
+                      : slabResult.cracking.status === 'WARN'
+                      ? 'text-amber-300'
+                      : 'text-sky-300'
+                  }`}
+                >
+                  {slabResult.cracking.wkMm.toFixed(3)} / {slabResult.cracking.wkLimitMm.toFixed(2)} mm
+                </div>
+              </div>
+            </div>
+
+            {/* Slab 3D Toolbar */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
+                {viewModes.map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => slabStore.setViewMode(m.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
+                        slabStore.viewMode === m.id
+                          ? 'bg-sky-600 border-sky-400 text-white'
+                          : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-slate-200'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" /> {m.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-3 text-xs text-slate-300">
+                {slabResult.punching.applicable && (
+                  <label className="flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={slabStore.showPunchingCones}
+                      onChange={(e) => slabStore.setShowPunchingCones(e.target.checked)}
+                      className="accent-emerald-500"
+                    />
+                    {isEn ? 'Punching Cones & Links' : '3D 沖切錐體與箍筋'}
+                  </label>
+                )}
+                <label className="flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={slabStore.showLoadArrows}
+                    onChange={(e) => slabStore.setShowLoadArrows(e.target.checked)}
+                    className="accent-amber-500"
+                  />
+                  {t.toggleLoadArrows}
+                </label>
+              </div>
+            </div>
+
+            {/* 3D Slab Viewport */}
+            <div className="h-[295px] sm:h-[325px] shrink-0">
+              <SlabViewport3D
+                lang={lang}
+                inputs={slabStore.inputs}
+                result={slabResult}
+                viewMode={slabStore.viewMode}
+                showPunchingCones={slabStore.showPunchingCones}
+                showLoadArrows={slabStore.showLoadArrows}
+                hoverPosX={slabStore.hoverPosX}
+              />
+            </div>
+
+            {/* 4-Tab Slab Engineering Analysis Panel */}
+            <SlabAnalysisPanel
+              lang={lang}
+              inputs={slabStore.inputs}
+              result={slabResult}
+              hoverPosX={slabStore.hoverPosX}
+              onHoverPosX={slabStore.setHoverPosX}
+            />
+          </section>
+
+          {/* Right: HK BD CoP Provenance Drawer */}
+          <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <CopDrawer
+              lang={lang}
+              result={slabResult}
+              selectedStepId={slabStore.selectedStepId}
+              onSelectStep={slabStore.setSelectedStepId}
+            />
+          </div>
+        </main>
       )}
 
       {/* Print-Only A4 BD-Style Calculation Sheet (Beam or Column) */}
@@ -550,14 +744,20 @@ export function App() {
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">
-              {activeElement === 'column'
+              {activeElement === 'slab'
+                ? `HKStructViz — Reinforced Concrete Slab Design Calculation Sheet (${slabStore.inputs.slabType.toUpperCase()})`
+                : activeElement === 'column'
                 ? 'HKStructViz — Reinforced Concrete Column Design Calculation Sheet (Biaxial & Multi-Load-Case)'
                 : 'HKStructViz — Reinforced Concrete Beam Design Calculation Sheet'}
             </h1>
             <p className="text-[11px] text-slate-600">
               Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
             </p>
-            {activeElement === 'column' ? (
+            {activeElement === 'slab' ? (
+              <p className="text-[10px] text-slate-600 mt-1 font-mono">
+                Panel: {slabStore.inputs.lxM.toFixed(2)}m × {slabStore.inputs.lyM.toFixed(2)}m | h={slabStore.inputs.thicknessMm}mm | Cover={slabStore.inputs.coverMm}mm | C{slabStore.inputs.fcu} | n_ULS={slabResult.nUlsKPa.toFixed(2)} kPa | Rebar X: {slabResult.mainRebarLabelX} | Rebar Y: {slabResult.mainRebarLabelY}
+              </p>
+            ) : activeElement === 'column' ? (
               <p className="text-[10px] text-slate-600 mt-1 font-mono">
                 Section:{' '}
                 {colStore.inputs.shape === 'circular'
@@ -579,6 +779,36 @@ export function App() {
         </div>
 
         {/* Column Multi-Load-Case Summary Table on Print */}
+        {/* Slab Flexural Strips Summary Table on Print */}
+        {activeElement === 'slab' && (
+          <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
+            <thead>
+              <tr className="bg-slate-100">
+                <th className="border border-slate-700 p-1 text-left">Design Strip</th>
+                <th className="border border-slate-700 p-1 text-right">M (kNm/m)</th>
+                <th className="border border-slate-700 p-1 text-right">d (mm)</th>
+                <th className="border border-slate-700 p-1 text-right">As,req (mm²/m)</th>
+                <th className="border border-slate-700 p-1 text-right">As,prov (mm²/m)</th>
+                <th className="border border-slate-700 p-1 text-left">Provided</th>
+                <th className="border border-slate-700 p-1 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {slabResult.strips.map((s) => (
+                <tr key={s.id}>
+                  <td className="border border-slate-700 p-1">{s.labelEn}</td>
+                  <td className="border border-slate-700 p-1 text-right">{s.momentKNmPerM.toFixed(2)}</td>
+                  <td className="border border-slate-700 p-1 text-right">{s.dEffMm.toFixed(1)}</td>
+                  <td className="border border-slate-700 p-1 text-right">{Math.max(s.AsReqMm2PerM, s.AsMinMm2PerM).toFixed(0)}</td>
+                  <td className="border border-slate-700 p-1 text-right">{s.AsProvMm2PerM.toFixed(0)}</td>
+                  <td className="border border-slate-700 p-1">{s.barLabel}</td>
+                  <td className="border border-slate-700 p-1 text-center font-bold">{s.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
         {activeElement === 'column' && (
           <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
             <thead>

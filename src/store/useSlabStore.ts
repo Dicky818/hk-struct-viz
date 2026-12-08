@@ -1,0 +1,324 @@
+import { create } from 'zustand';
+import type { ViewMode3D } from '../types/structural';
+import type { SlabInputs, SlabPreset } from '../types/slab';
+
+const SLAB_STORAGE_KEY = 'hkstructviz_slab_state_v040';
+
+export const HK_SLAB_PRESETS: Record<string, SlabPreset> = {
+  residential_two_way: {
+    id: 'residential_two_way',
+    name: '標準住宅雙向連續板 (5.4m × 6.6m)',
+    nameEn: 'HK Residential Two-Way Slab (5.4m × 6.6m)',
+    description: 'Table 6.6 兩鄰邊連續 (Case 4)、Table 6.7 梁傳荷與 Cl. 9.3.1.1 裂縫控制',
+    descriptionEn: 'Table 6.6 Case 4 (2 adj. disc.), Table 6.7 beam load & Cl. 9.3.1.1 spacing',
+    inputs: {
+      slabType: 'two-way',
+      lxM: 5.4,
+      lyM: 6.6,
+      thicknessMm: 165,
+      coverMm: 25,
+      oneWaySupport: 'continuous',
+      oneWaySpanCount: 3,
+      twoWayCase: 'case4_two_adj_disc',
+      columnLocation: 'internal',
+      colWidthXmm: 600,
+      colWidthYmm: 600,
+      hasDropPanel: false,
+      dropSizeXmm: 2400,
+      dropSizeYmm: 2400,
+      dropExtraDepthMm: 125,
+      hasColumnHead: false,
+      columnHeadDiaMm: 1200,
+      useExactMomentTransfer: true,
+      mtTransferKNm: 120,
+      applyFlatSlab09Factor: true,
+      hasOpening: false,
+      openingOffsetXmm: 600,
+      openingOffsetYmm: 0,
+      openingWidthXmm: 350,
+      openingWidthYmm: 350,
+      waffleDirection: 'two-way',
+      toppingMm: 90,
+      ribWidthMm: 150,
+      ribSpacingMm: 900,
+      solidHeadSizeMm: 2700,
+      fcu: 35,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      barDiaX: 12,
+      barSpacingXmm: 150,
+      barDiaY: 10,
+      barSpacingYmm: 175,
+      topBarDia: 12,
+      topBarSpacingMm: 150,
+      waffleBarsPerRib: 2,
+      punchLinkDia: 10,
+      includeSelfWeight: true,
+      gkFinishesKPa: 2.0,
+      qkImposedKPa: 2.0,
+      crackLimitMm: 0.3,
+    },
+  },
+  commercial_flat_slab: {
+    id: 'commercial_flat_slab',
+    name: '商廈無梁樓蓋連開孔沖切 (8.0m × 8.0m)',
+    nameEn: 'Commercial Flat Slab w/ Drop & Opening (8.0m × 8.0m)',
+    description: 'Table 6.10 柱／跨中帶、Drop Panel、Fig. 6.14 開孔扣減與 Eq. 6.44 多圈沖切',
+    descriptionEn: 'Table 6.10 strips, drop panel, Fig. 6.14 opening & Eq. 6.44 multi-ring punching',
+    inputs: {
+      slabType: 'flat-slab',
+      lxM: 8.0,
+      lyM: 8.0,
+      thicknessMm: 275,
+      coverMm: 30,
+      oneWaySupport: 'continuous',
+      oneWaySpanCount: 3,
+      twoWayCase: 'case1_interior',
+      columnLocation: 'internal',
+      colWidthXmm: 700,
+      colWidthYmm: 700,
+      hasDropPanel: true,
+      dropSizeXmm: 2800,
+      dropSizeYmm: 2800,
+      dropExtraDepthMm: 125,
+      hasColumnHead: false,
+      columnHeadDiaMm: 1400,
+      useExactMomentTransfer: true,
+      mtTransferKNm: 165,
+      applyFlatSlab09Factor: true,
+      hasOpening: true,
+      openingOffsetXmm: 750,
+      openingOffsetYmm: 150,
+      openingWidthXmm: 400,
+      openingWidthYmm: 400,
+      waffleDirection: 'two-way',
+      toppingMm: 100,
+      ribWidthMm: 175,
+      ribSpacingMm: 900,
+      solidHeadSizeMm: 2700,
+      fcu: 45,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      barDiaX: 16,
+      barSpacingXmm: 150,
+      barDiaY: 16,
+      barSpacingYmm: 175,
+      topBarDia: 20,
+      topBarSpacingMm: 150,
+      waffleBarsPerRib: 2,
+      punchLinkDia: 10,
+      includeSelfWeight: true,
+      gkFinishesKPa: 2.5,
+      qkImposedKPa: 4.0,
+      crackLimitMm: 0.3,
+    },
+  },
+  carpark_waffle: {
+    id: 'carpark_waffle',
+    name: '停車場大跨井字密肋板 (9.6m × 9.6m · Waffle)',
+    nameEn: 'Carpark Long-Span Waffle Slab (9.6m × 9.6m)',
+    description: 'Cl. 6.1.4 幾何檢核、柱頂 Solid Head 沖切、Eq. 6.36 肋剪力與 Table 7.3 翼緣撓度',
+    descriptionEn: 'Cl. 6.1.4 geometry, Solid Head punching, Eq. 6.36 rib shear & flanged Table 7.3',
+    inputs: {
+      slabType: 'waffle',
+      lxM: 9.6,
+      lyM: 9.6,
+      thicknessMm: 450,
+      coverMm: 30,
+      oneWaySupport: 'continuous',
+      oneWaySpanCount: 3,
+      twoWayCase: 'case1_interior',
+      columnLocation: 'internal',
+      colWidthXmm: 750,
+      colWidthYmm: 750,
+      hasDropPanel: false,
+      dropSizeXmm: 2700,
+      dropSizeYmm: 2700,
+      dropExtraDepthMm: 0,
+      hasColumnHead: false,
+      columnHeadDiaMm: 1200,
+      useExactMomentTransfer: false,
+      mtTransferKNm: 140,
+      applyFlatSlab09Factor: true,
+      hasOpening: false,
+      openingOffsetXmm: 850,
+      openingOffsetYmm: 0,
+      openingWidthXmm: 350,
+      openingWidthYmm: 350,
+      waffleDirection: 'two-way',
+      toppingMm: 100,
+      ribWidthMm: 175,
+      ribSpacingMm: 900,
+      solidHeadSizeMm: 2700,
+      fcu: 40,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      barDiaX: 25,
+      barSpacingXmm: 900,
+      barDiaY: 20,
+      barSpacingYmm: 900,
+      topBarDia: 20,
+      topBarSpacingMm: 150,
+      waffleBarsPerRib: 2,
+      punchLinkDia: 10,
+      includeSelfWeight: true,
+      gkFinishesKPa: 1.5,
+      qkImposedKPa: 2.5,
+      crackLimitMm: 0.3,
+    },
+  },
+  balcony_one_way: {
+    id: 'balcony_one_way',
+    name: '連續單向板／陽台懸臂板 (3.6m · One-Way)',
+    nameEn: 'Continuous One-Way / Balcony Slab (3.6m)',
+    description: 'Table 6.4 連續板係數、Cl. 9.4 懸臂最小厚度警戒與 Eq. 6.35 板線抗剪',
+    descriptionEn: 'Table 6.4 continuous coefficients, Cl. 9.4 cantilever guard & Eq. 6.35 shear',
+    inputs: {
+      slabType: 'one-way',
+      lxM: 3.6,
+      lyM: 7.5,
+      thicknessMm: 150,
+      coverMm: 25,
+      oneWaySupport: 'continuous',
+      oneWaySpanCount: 3,
+      twoWayCase: 'case1_interior',
+      columnLocation: 'internal',
+      colWidthXmm: 500,
+      colWidthYmm: 500,
+      hasDropPanel: false,
+      dropSizeXmm: 2000,
+      dropSizeYmm: 2000,
+      dropExtraDepthMm: 100,
+      hasColumnHead: false,
+      columnHeadDiaMm: 1000,
+      useExactMomentTransfer: false,
+      mtTransferKNm: 80,
+      applyFlatSlab09Factor: true,
+      hasOpening: false,
+      openingOffsetXmm: 600,
+      openingOffsetYmm: 0,
+      openingWidthXmm: 300,
+      openingWidthYmm: 300,
+      waffleDirection: 'one-way',
+      toppingMm: 80,
+      ribWidthMm: 150,
+      ribSpacingMm: 900,
+      solidHeadSizeMm: 1800,
+      fcu: 35,
+      mainSteelGrade: '500B',
+      linkSteelGrade: '500B',
+      barDiaX: 12,
+      barSpacingXmm: 150,
+      barDiaY: 10,
+      barSpacingYmm: 200,
+      topBarDia: 12,
+      topBarSpacingMm: 150,
+      waffleBarsPerRib: 2,
+      punchLinkDia: 10,
+      includeSelfWeight: true,
+      gkFinishesKPa: 2.0,
+      qkImposedKPa: 3.0,
+      crackLimitMm: 0.3,
+    },
+  },
+};
+
+function loadInitialSlabInputs(): SlabInputs {
+  const fallback = HK_SLAB_PRESETS.commercial_flat_slab.inputs;
+  try {
+    if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
+      const encoded = window.location.hash.slice('#state='.length);
+      const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+      if (parsed?.element === 'slab' && parsed?.inputs && typeof parsed.inputs.lxM === 'number') {
+        return { ...fallback, ...parsed.inputs };
+      }
+    }
+    if (typeof window !== 'undefined') {
+      const raw = window.localStorage.getItem(SLAB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.lxM === 'number') {
+          return { ...fallback, ...parsed };
+        }
+      }
+    }
+  } catch {
+    // Fallback cleanly
+  }
+  return fallback;
+}
+
+interface SlabStoreState {
+  inputs: SlabInputs;
+  activePresetId: string | null;
+  viewMode: ViewMode3D;
+  showPunchingCones: boolean;
+  showLoadArrows: boolean;
+  hoverPosX: number | null;
+  selectedStepId: string | null;
+  setInput: <K extends keyof SlabInputs>(key: K, value: SlabInputs[K]) => void;
+  setInputs: (next: SlabInputs, presetId?: string | null) => void;
+  applyPreset: (presetId: string) => void;
+  setViewMode: (mode: ViewMode3D) => void;
+  setShowPunchingCones: (v: boolean) => void;
+  setShowLoadArrows: (v: boolean) => void;
+  setHoverPosX: (x: number | null) => void;
+  setSelectedStepId: (id: string | null) => void;
+  encodeShareUrl: () => string;
+}
+
+function persistSlab(inputs: SlabInputs) {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(SLAB_STORAGE_KEY, JSON.stringify(inputs));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export const useSlabStore = create<SlabStoreState>((set, get) => ({
+  inputs: loadInitialSlabInputs(),
+  activePresetId: 'commercial_flat_slab',
+  viewMode: 'rebar',
+  showPunchingCones: true,
+  showLoadArrows: true,
+  hoverPosX: null,
+  selectedStepId: 'slab.punching',
+
+  setInput: (key, value) =>
+    set((state) => {
+      const next = { ...state.inputs, [key]: value };
+      persistSlab(next);
+      return { inputs: next, activePresetId: null };
+    }),
+
+  setInputs: (next, presetId = null) => {
+    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next };
+    persistSlab(merged);
+    set({ inputs: merged, activePresetId: presetId });
+  },
+
+  applyPreset: (presetId) => {
+    const preset = HK_SLAB_PRESETS[presetId];
+    if (!preset) return;
+    persistSlab(preset.inputs);
+    set({ inputs: { ...preset.inputs }, activePresetId: presetId, hoverPosX: null });
+  },
+
+  setViewMode: (viewMode) => set({ viewMode }),
+  setShowPunchingCones: (showPunchingCones) => set({ showPunchingCones }),
+  setShowLoadArrows: (showLoadArrows) => set({ showLoadArrows }),
+  setHoverPosX: (hoverPosX) => set({ hoverPosX }),
+  setSelectedStepId: (selectedStepId) => set({ selectedStepId }),
+
+  encodeShareUrl: () => {
+    const payload = { element: 'slab', inputs: get().inputs };
+    const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+    const base =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://dicky818.github.io/hk-struct-viz/';
+    return `${base}#state=${encoded}`;
+  },
+}));

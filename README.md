@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.3.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.4.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -15,6 +15,7 @@
 - **多元支承與完整荷載求解（直接剛度法 DSM）**：支援簡支梁、懸臂梁及 **2 至 5 跨連續梁**，同步求解 **UDL（均布荷載）**、**TDL（對稱／遞增／遞減三角形分佈荷載）**、**任意位置集中荷載（Point Load）** 及軸向力。
 - **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
 - **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（嚴謹應變協調法 vs Table 6.14 簡化法同框對照）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
+- **樓板（Slab）四大結構系統與沖切／裂縫全檢核（`v0.4.0`）**：同步支援**單向板（Table 6.4／Cl. 9.4 懸臂）**、**雙向板（Table 6.5–6.7 九大約束工況與角部抗扭）**、**無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Table 6.10 柱／跨中帶、Eq. 6.39 邊柱傳彎與 Eq. 6.40–6.45 多圈沖切抗剪＋Fig. 6.14 MEP 開孔徑向扣減）**及**井字／密肋板（Waffle / Ribbed Cl. 6.1.4、3D 空腔肋格、Solid Head 沖切與 Eq. 6.36 肋剪力）**，並內建統一 SLS 跨高比（Table 7.3–7.5）與 Eq. 7.1–7.2 直接裂縫寬度曲線。
 - **即時 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
 - **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部 $M(x), V(x), N(x), \delta(x)$。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
@@ -29,14 +30,20 @@
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
 | :--- | :--- | :--- |
 | **Beam（梁）** | 已上線 (`v0.1.0` / `v0.2.0`) | Cl. 6.1.2 (Eq. 6.1–6.19, Table 6.1–6.3), Cl. 7.3.4 (Table 7.3–7.5), Table 9.1 |
-| **Column（柱）** | 已上線 (`v0.3.0`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
-| **Slab（樓板）** | 規劃中 (`v0.4.0`) | Cl. 6.1.3 (Eq. 6.26–6.29, Table 6.4–6.8), Cl. 6.1.5 |
+| **Column（柱）** | 已上線 (`v0.3.0` / `v0.3.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
+| **Slab（樓板）** | 已上線 (`v0.4.0`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 規劃中 (`v0.6.0`) | Cl. 6.2.2 (Eq. 6.59, Table 6.15), Cl. 5.4, Cl. 9.6 |
 | **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.4.0 (2026-12-08) `CoP 計算變動`
+> 正式推出第三構件「Slab 樓板」完整互動設計模組：涵蓋單向板（One-Way）、雙向板（Two-Way Table 6.5–6.7）、無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Fig. 6.14 開孔扣減與 Eq. 6.40–6.45 多圈沖切抗剪）、井字／密肋板（Waffle / Ribbed Cl. 6.1.4），以及統一 SLS 撓度（Table 7.3–7.5）與直接表面裂縫寬度（Eq. 7.1–7.2）檢核。
+
+- **新增 (Added)**：新增 Slab（樓板）互動設計模組並正式啟用頂部「Beam 梁 / Column 柱 / Slab 樓板」三構件切換，內建 4 組香港工程預設（標準住宅雙向連續板、商廈無梁樓蓋連開孔沖切、停車場大跨井字密肋板、連續單向板／陽台懸臂板）。；新增單向板（One-Way）求解器：支援簡支、2–5 跨連續板（Table 6.4 精確係數 0.086/−0.086/0.063/−0.063 及 0.40/0.60/0.50）、懸臂板（Cl. 9.4.1 >1200 mm 與最小板厚 110/125/150 mm 強制警戒）及 Eq. 6.35 線抗剪。；新增雙向板（Two-Way）完整官方附表引擎：內建 Table 6.5 簡支板（Eq. 6.26–6.27）、Table 6.6 全部 9 種約束邊界條件彎矩係數、Table 6.7 傳遞至支承梁剪力係數、Fig. 6.6 中間／邊緣板帶分配與不連續角部抗扭配筋（0.75 Asx / 0.375 Asx）。；新增無梁樓蓋（Flat Slab）Cl. 6.1.5 完整引擎：支援中柱／邊柱／角柱、托板 Drop Panel（含 Cl. 6.1.5.1(d) ≥ l/3 判別與托板外緣 1.5d_slab 沖切校核）、擴口柱帽（Eq. 6.37）、Table 6.10 柱／跨中板帶彎矩分配（75%/25% 負、55%/45% 正）及邊／角柱 Eq. 6.39 彎矩傳遞上限 Mt,max = 0.15 be d² fcu。；新增多圈沖切抗剪（Cl. 6.1.5.6–6.1.5.7）與互動 MEP 板面開孔系統：支援 Eq. 6.40/6.41 不平衡彎矩放大（精確 Mt 或簡化 1.15/1.40/1.25）、Eq. 6.42 柱面壓碎上限、Eq. 6.43–6.45 多圈周長（1.5d, 2.25d, 3.0d...）自動遞推至安全圈、香港規範 Table 6.2 vr 最低配筋下限、h ≤ 200 mm 嚴禁沖切箍筋硬性攔截、v > 2vc 超限判失敗，以及 Fig. 6.14 6d 內開孔徑向投影周長折減與 Fig. 6.15 自由邊截斷。；新增井字／密肋板（Waffle / Ribbed）Cl. 6.1.4 完整引擎：自動按空腔扣除精算等效自重、校核 sr ≤ 1500 mm／肋淨深 ≤ 4bw／Table 6.9 面層厚 hf ≥ max(50, 淨距/10)、T 形截面跨中抗彎（中性軸進肋腹自動拆分翼緣＋肋腹）、實心頭（Solid Head）多圈沖切、Eq. 6.36 肋梁抗剪與 Cl. 6.1.4.5 面層雙向 0.12% 焊網需求。；新增統一 SLS 撓度與裂縫檢核模組：Table 7.3–7.5 跨高比（含 >10m 之 10/L 折減、Waffle 翼緣查表與香港無托板無梁樓蓋預設 0.9 折減開關）、HKCP-2020 Cl. 9.3.1.1(a) 高強混凝土 αmin 最低鋼筋放大與 Cl. 9.3.1.1(b) 香港最大間距上限 min(3h, 400 mm)，以及 Cl. 7.2.3 Eq. 7.1–7.2 直接表面裂縫寬度 wk（井字板精確取肋寬 bt = bw）。；新增 60 FPS 樓板 3D 視覺化視口（SlabViewport3D）：支援實心板雙層鋼筋網、無梁樓蓋柱帽／托板／3D 沖切錐體／InstancedMesh 沖切箍筋圈／3D 開孔貫穿實體、井字板真實 3D 肋格空腔與實心頭、三種檢視模式（鋼筋籠／放大變形／應力雲圖）及懸停同步青色切面。；新增四分頁樓板分析中心（SlabAnalysisPanel）：X/Y 向同步 BMD/SFD 與板帶配筋表、平面板帶與 45° 傳荷示意圖、等比例多圈沖切與 Fig. 6.14 開孔徑向投影平面圖，以及 SLS 跨高比儀表與 wk 裂縫寬度－間距曲線。；於 slabSolver.test.ts 新增 15 組 HKCP-2020 樓板基準驗算測試（覆蓋四大樓板類型、Table 6.4–6.10、Eq. 6.39–6.45、Fig. 6.14 開孔、h≤200 禁箍、Waffle 幾何與 Eq. 7.1 裂縫單調性），全站回歸測試擴充至 43 組（43/43 通過）。
+- **優化與更新 (Changed)**：擴充 JSON 專案檔匯出／匯入、URL Hash 分享連結與 A4 屋宇署列印計算書，全面支援 Slab（樓板）控制板帶配筋總表與逐條 CoP 公式溯源列印。
+
 ### v0.3.1 (2026-12-08) `CoP 計算變動`
 > 針對 C80 高強混凝土圓形螺旋柱實測驗證發現之邊界條件進行修正：補齊 Cl. 6.1.2.5(k) Eq. 6.22 軸向拉力（N < 0）抗剪折減與 Eq. 6.23 防剪裂參考值，並新增 C80 圓形螺旋柱回歸基準測試。
 
@@ -64,12 +71,6 @@
 - **優化與更新 (Changed)**：於 .gitignore 新增 *.tsbuildinfo 規則，保持 Git 歷史紀錄整潔。
 - **錯誤修正 (Fixed)**：修正首次推送至全新倉庫時因 GitHub Pages 尚未啟用而導致 actions/deploy-pages@v4 回傳 404 的部署問題。
 - **移除／剷除 (Removed)**：從版本追蹤中移除本機 TypeScript 增量建置暫存檔 tsconfig.tsbuildinfo。
-
-### v0.1.0 (2026-12-07) `CoP 計算變動`
-> HKStructViz 初始版本上線：推出 Beam（梁）完整 3D 互動原型、BMD/SFD/AFD 聯動圖表、屋宇署 CoP 公式溯源抽屜及純前端 GitHub Pages 部署管線。
-
-- **新增 (Added)**：新增 Beam（梁）互動設計模組，支援簡支梁（Simply Supported）、懸臂梁（Cantilever）及兩跨連續梁（Two-Span Continuous），即時調整幾何、材料（C30–C100）、保護層、荷載與彎矩重分佈。；新增 Three.js / React Three Fiber 互動式 3D 視口，支援鋼筋籠實體透視（InstancedMesh 箍筋間距聯動）、放大變形模式、應力利用率雲圖及中性軸平面顯示。；新增同步懸停聯動的 SVG 彎矩圖（BMD，受拉側向下＋抗彎承載力包絡）、剪力圖（SFD，d 距離臨界截面＋vc/vr/vmax 門檻色帶）與軸力圖（AFD）。；新增屋宇署 CoP 公式溯源抽屜，逐行以 KaTeX 呈現標準公式與即時代入數值，並標註精確條文、公式編號、附表及官方 PDF 頁碼。；新增頂部版本號徽章與歷代更新總結視窗（Changelog Modal），清楚分類展示每次發布的新增、優化、修正與移除項目。；新增純前端 LocalStorage 自動暫存、.hkstruct.json 專案檔匯出／匯入、URL 參數分享連結及 A4 屋宇署計算紙列印樣式（零 Supabase／零後端）。
-- **優化與更新 (Changed)**：建立單一事實來源版本同步機制（scripts/sync_release.mjs）與 GitHub Actions CI/CD 管線，每次更新自動校核基準測試並同步更新 README.md 與 GitHub Pages。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

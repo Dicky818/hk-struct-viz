@@ -1,6 +1,6 @@
 export type Language = 'zh-HK' | 'en';
 
-export type ActiveElement = 'beam' | 'column';
+export type ActiveElement = 'beam' | 'column' | 'slab';
 
 export type BeamSupportType = 'simply-supported' | 'cantilever' | 'continuous';
 

@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.11.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.11.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -112,10 +112,17 @@
 | **threejs-engineering-viz** | [`skills/threejs-engineering-viz/SKILL.md`](skills/threejs-engineering-viz/SKILL.md) | 五大構件 3D 模型座標、鋼筋色標、BMD 受拉側向下慣例與同步內力圖視覺標準。 |
 | **rc-element-refinement** | [`skills/rc-element-refinement/SKILL.md`](skills/rc-element-refinement/SKILL.md) | RC 構件逐輪精修方法論（公式 → 數值代入 → 逐步推導與來源、工況包絡與列印一致）。 |
 | **hkstructviz-element-layout** | [`skills/hkstructviz-element-layout/SKILL.md`](skills/hkstructviz-element-layout/SKILL.md) | 五大構件統一深色三欄佈局規範、設計 Token、Fail-Closed 與 A4 列印模板。 |
+| **structural-calculation-audit** | [`skills/structural-calculation-audit/SKILL.md`](skills/structural-calculation-audit/SKILL.md) | 更新後獨立計算與決策邏輯稽核協議（Pilot A/B/C、嚴格 PASS/FAIL 門檻紀律、舊檔缺欄、4/4 突變驗證及歷史影響分軌結案）。 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.11.1 (2026-12-08)
+> 完成對固定版本 v0.11.0（28debde）的獨立計算與決策邏輯唯讀領航稽核，並將整套 7 階段稽核程序、可重用腳本、4/4 突變驗證與基準結果固化為第 7 個專案自訂 Skill（structural-calculation-audit），供日後每次更新後執行驗收。
+
+- **新增 (Added)**：新增第 7 個專案自訂 Skill：skills/structural-calculation-audit/SKILL.md，固化固定版本證據凍結、雙向規則清冊、Pilot Tests A/B/C、PASS/FAIL 嚴格門檻紀律、舊檔缺欄遷移、Level-3 瀏覽器實測、4 項突變驗證（Test the Tests）及發布審批／歷史影響結案雙軌分立流程。；內建可執行稽核腳本（scripts/run_calculation_audit.ts）、臨時沙盒 4 項突變驗證腳本（scripts/run_mutation_check.py）、未來版本稽核範本（templates/audit-evidence-register.md）及 v0.11.0（28debde）實證基準報告（references/v0.11.0-audit-baseline.md），誠實登記 5 項待修決策邏輯差異（DISC-01 至 DISC-05）。
+- **優化與更新 (Changed)**：README.md 專案自訂 Skills 索引表新增第 7 項 structural-calculation-audit。
+
 ### v0.11.0 (2026-12-08) `CoP 計算變動`
 > 階段 C 交付：新增第 6 個核心構件「獨立基礎 Pad Footing」（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》與《混凝土 2013》Cl. 6.7）、擴展單一數據源算例庫至 30 個算例（PF1–PF5），並由單一數據源自動生成全新繁中加英文雙語 PDF 使用說明書（v0.11.0）。
 
@@ -141,12 +148,6 @@
 
 - **新增 (Added)**：將其餘 4 個專案 Skills 同步至 GitHub `skills/` 目錄：`github-release-changelog-sync`、`structural-qa-benchmark`、`threejs-engineering-viz` 及 `rc-element-refinement`（連同原有 `hk-bd-cop-structural` 與 `hkstructviz-element-layout` 共 6 個完整 Skills，全數通過驗證）。 Synced the remaining 4 project Skills into `skills/` so all 6 project Skills are tracked in GitHub.
 - **優化與更新 (Changed)**：更新 `README.md` 新增全部 6 個專案 Skills 的目錄與連結索引。 Added full 6-Skill index table in README.md.
-
-### v0.8.0 (2026-12-08)
-> 統一五大構件三欄深色介面（Wall 與 Staircase 對齊 Beam／Column／Slab）、新增 Column 端部條件 1–4 支承對照說明、撰寫排版規範 Skill 及發布 25 算例 PDF 使用說明書。 Unified tri-pane layout across all 5 elements, Column End Conditions 1–4 guide, layout Skill, and 25-example PDF User Manual.
-
-- **新增 (Added)**：右上角新增「說明書 Manual PDF」下載按鈕，提供 21 頁繁中英對照《HKStructViz v0.8.0 使用說明書》PDF（含五大構件參數輸入教學、6 大合理性手算核對法則及 25 個真實引擎算例）。 Added top-right Manual PDF download button serving the 21-page bilingual User Manual with 25 solver-verified worked examples.；柱側欄「截面形狀與長細支承」新增端部支承條件 1–4（剛接 Fixed / 半剛接 Semi-rigid / 鉸支 Pinned / 自由端 Free End）與 Braced vs Unbraced（側移導向滾支 Roller/Sway 辨析）對照說明卡（CoP Cl. 6.2.1.1(e)(ii), Tables 6.11–6.12）。 Added Column End Conditions 1–4 & Braced/Unbraced Roller/Sway reference card.；新增可重用排版規範 Skill `skills/hkstructviz-element-layout`（含設計規範與模板），供未來擴展新構件直接沿用統一三欄風格。 Added reusable `hkstructviz-element-layout` Skill and template.
-- **優化與更新 (Changed)**：重構 Wall 與 Staircase 工作區為與 Beam、Column、Slab 完全一致的深色三欄佈局（左參數側欄、中 4 格 KPI＋3D／2D 視口＋同步內力圖、右 CoP 溯源抽屜），保留完整 A4 列印與 Fail-Closed 保護。 Refactored Wall & Staircase workspaces to the unified dark-slate tri-pane layout.；升級 Column X／Y 平面頂底支承下拉選單為完整繁中英支座標籤（1 剛接 / 2 半剛接 / 3 鉸支 / 4 自由端）。 Upgraded Column X/Y end-condition dropdown labels.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

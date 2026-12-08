@@ -32,7 +32,8 @@ import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaT
 import { ChangelogModal } from './components/ChangelogModal';
 import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
-import { BeamUlsFactors } from './components/BeamUlsFactors';
+import { BeamUlsValueDerivation } from './components/BeamUlsFactors';
+import { BeamUlsOverview } from './components/BeamUlsOverview';
 import { UI_STRINGS } from './i18n/translations';
 import type { ActiveElement, ChangelogEntry, ViewMode3D } from './types/structural';
 
@@ -405,7 +406,7 @@ export function App() {
             <CopDrawer
               lang={lang}
               result={beamResult}
-              ulsFactorSummary={<BeamUlsFactors result={beamResult} />}
+              beamResult={beamResult}
               selectedStepId={beamStore.selectedStepId}
               onSelectStep={beamStore.setSelectedStepId}
             />
@@ -891,14 +892,12 @@ export function App() {
           <tbody>
             {activePrintResult.steps.map((step) => (
               <Fragment key={step.stepId}>
-              {activeElement === 'beam' && step.stepId === 'beam.load.uls' && <tr data-print-uls-factors>
-                <td colSpan={2} className="border border-slate-700 p-2"><BeamUlsFactors result={beamResult} /></td>
-              </tr>}
               <tr data-print-step={step.stepId}>
                 <td className="border border-slate-700 p-2 align-top space-y-1">
                   <div className="font-bold">
                     {step.title} — [{step.status}]
                   </div>
+                  {activeElement === 'beam' && step.stepId === 'beam.load.uls' ? <BeamUlsOverview result={beamResult} step={step} /> : <>
                   <div>
                     {step.formulaKind && <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>}
                     <MathBlock latex={step.formulaLatex} />
@@ -908,6 +907,7 @@ export function App() {
                   </div>
                   {step.note && <div className="text-slate-600">{step.note}</div>}
                   {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
+                  </>}
                 </td>
                 <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
                   <div className="font-bold">{step.copSource.clause}</div>
@@ -918,6 +918,14 @@ export function App() {
                     {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
                 </td>
               </tr>
+              {activeElement === 'beam' && step.stepId === 'beam.load.uls' && <>
+                <tr data-print-uls-derivation><td colSpan={2} className="border border-slate-700 p-2"><BeamUlsValueDerivation result={beamResult} /></td></tr>
+                <tr data-print-uls-weight><td colSpan={2} className="border border-slate-700 p-2">
+                  <strong>截面及自重計算 · Section area &amp; self-weight</strong><div><MathBlock latex={step.substitutionLatex} /></div>
+                  <p>{step.note}</p><p>{step.noteEn}</p>
+                </td></tr>
+                <tr><td colSpan={2} className="border border-slate-700 p-2"><strong>彎矩、剪力及包絡驗算 · Moment, shear &amp; envelope workings</strong><div>{step.symbol} = {step.value}</div></td></tr>
+              </>}
               {step.workingGroups?.map((g, i) => <tr key={g.id} data-print-working={g.id}>
                 <td colSpan={2} className="border border-slate-700 p-2">
                   <CalculationWorkings groups={[g]} startIndex={i} />

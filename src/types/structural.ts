@@ -179,6 +179,14 @@ export interface BeamUlsSpanTrace {
   patternLoaded: boolean;
   gammaG: number;
   gammaQ: number;
+  /** Direct characteristic permanent UDL: included self-weight + input extra G, before factoring. */
+  characteristicGk_kNm: number;
+  characteristicSelfWeight_kNm: number;
+  characteristicExtraPermanent_kNm: number;
+  selfWeightIncluded: boolean;
+  /** Case-option source; pattern exclusion is not the same as a case-option gammaQ of zero. */
+  gammaGSource: 'gammaG' | 'gammaGMin';
+  gammaQSource: 'gammaQ' | 'pattern-excluded';
   /** Unfactored imposed UDL input, retained even when its applied factor is zero. */
   characteristicQk_kNm: number;
   appliedSelfWeight_kNm: number;

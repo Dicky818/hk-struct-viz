@@ -151,12 +151,12 @@ export function buildBeamUlsWorkingGroups(params: {
       groups.push({ id: `uls.${c.id}.span.${s.spanIndex}.fixed-load`, title: `${c.name} · 跨 Span ${s.spanIndex + 1} · 固端荷載彎矩 Fixed-end load moments`,
         note: 'CCW+ element end actions; not sagging sign. TDL coefficients are exact integration for specified shape, not numbered CoP equations. 逆時針正；指定三角形精確積分。', lines: [
           String.raw`c_A=${n(ca)},\quad c_B=${n(cb)},\quad b=L-a=${n(b)}\;\mathrm{m}`,
-          String.raw`f_A=w_dL^2/12+c_Aq_{T,peak}L^2+P_dab^2/L^2`,
+          String.raw`f_A=w_{\mathrm{applied}}L^2/12+c_Aq_{T,peak}L^2+P_dab^2/L^2`,
           String.raw`f_A=(${n(s.totalUdl_kNm)})(${n(L)})^2/12`,
           String.raw`\phantom{f_A={}}+(${n(ca)})(${n(s.tdlPeak_kNm)})(${n(L)})^2`,
           String.raw`\phantom{f_A={}}+(${n(s.point_kN)})(${n(a)})(${n(b)})^2/(${n(L)})^2`,
           String.raw`f_A=${n(fA)}\;\mathrm{kNm}`,
-          String.raw`f_B=-[w_dL^2/12+c_Bq_{T,peak}L^2+P_da^2b/L^2]`,
+          String.raw`f_B=-[w_{\mathrm{applied}}L^2/12+c_Bq_{T,peak}L^2+P_da^2b/L^2]`,
           String.raw`f_B=-[(${n(s.totalUdl_kNm)})(${n(L)})^2/12`,
           String.raw`\phantom{f_B={}}+(${n(cb)})(${n(s.tdlPeak_kNm)})(${n(L)})^2`,
           String.raw`\phantom{f_B={}}+(${n(s.point_kN)})(${n(a)})^2(${n(b)})/(${n(L)})^2]`,
@@ -172,9 +172,9 @@ export function buildBeamUlsWorkingGroups(params: {
           `\\gamma_G=${n(s.gammaG)},\\quad\\gamma_Q=${n(s.gammaQ)}\\quad\\text{(applied)}`,
           `w_{extra,d}=${n(s.extraFactoredUdl_kNm)}\\;\\mathrm{kN/m}`,
           `G_{k,self}=${n(selfWeight)},\\quad G_{k,extra}=${n(extraG)},\\quad Q_k=${n(q)}\\;\\mathrm{kN/m}`,
-          `w_d=${n(s.gammaG)}(${n(selfWeight)}+${n(extraG)})`,
-          `\\phantom{w_d={}}+${n(s.gammaQ)}(${n(q)})+(${n(s.extraFactoredUdl_kNm)})`,
-          `w_d=${n(w)}\\;\\mathrm{kN/m}`,
+          `w_{\\mathrm{applied}}=${n(s.gammaG)}(${n(selfWeight)}+${n(extraG)})`,
+          `\\phantom{w_{\\mathrm{applied}}={}}+${n(s.gammaQ)}(${n(q)})+(${n(s.extraFactoredUdl_kNm)})`,
+          `w_{\\mathrm{applied}}=${n(w)}\\;\\mathrm{kN/m}`,
           `q_{T,peak}=${n(s.gammaG)}(${n(tdlG)})+${n(s.gammaQ)}(${n(tdlQ)})`,
           `q_{T,peak}=${n(s.tdlPeak_kNm)}\\;\\mathrm{kN/m}`,
           `W_U=${n(w)}(${n(L)})=${n(w * L)}\\;\\mathrm{kN}`,
@@ -194,8 +194,8 @@ export function buildBeamUlsWorkingGroups(params: {
         `R_B=${n(s.totalVerticalLoad_kN)}-(${n(s.reactionLeft_kN)})=${n(s.reactionRight_kN)}\\;\\mathrm{kN}`,
         `A_T(x)=\\int_0^x q_T(u)\\,du`,
         `J_T(x)=\\int_0^x q_T(u)(x-u)\\,du`,
-        `V(x)=R_A-w_dx-A_T(x)-P_d H(x-a)`,
-        `M(x)=M_A+R_Ax-w_dx^2/2-J_T(x)-P_d\\langle x-a\\rangle`,
+        `V(x)=R_A-w_{\\mathrm{applied}}x-A_T(x)-P_d H(x-a)`,
+        `M(x)=M_A+R_Ax-w_{\\mathrm{applied}}x^2/2-J_T(x)-P_d\\langle x-a\\rangle`,
       ] });
     }
     const sumR = c.reactions_kN.reduce((a, b) => a + b, 0), sumW = trace.spans.reduce((a, s) => a + s.totalVerticalLoad_kN, 0);
@@ -229,13 +229,13 @@ export function buildBeamUlsWorkingGroups(params: {
       const s = trace.spans[0];
       groups.push({ id: `uls.${c.id}.ss-check`, title: `${c.name} · 簡支純均布手算 SS pure UDL hand check`, note: '只適用於本簡支純均布工況；不是一般連續／固定端模型。Only this SS pure UDL case, not general fixed/continuous loading.', lines: [
         `x=L/2=${n(s.lengthM / 2)}\\;\\mathrm{m}`,
-        `M_{mid}=w_dL^2/8`, `=${n(s.totalUdl_kNm)}(${n(s.lengthM)})^2/8=${n(s.totalUdl_kNm * s.lengthM ** 2 / 8)}\\;\\mathrm{kNm}`,
-        `|V|=|w_dL/2|=${n(Math.abs(s.totalUdl_kNm * s.lengthM / 2))}\\;\\mathrm{kN}`,
+        `M_{mid}=w_{\\mathrm{applied}}L^2/8`, `=${n(s.totalUdl_kNm)}(${n(s.lengthM)})^2/8=${n(s.totalUdl_kNm * s.lengthM ** 2 / 8)}\\;\\mathrm{kNm}`,
+        `|V|=|w_{\\mathrm{applied}}L/2|=${n(Math.abs(s.totalUdl_kNm * s.lengthM / 2))}\\;\\mathrm{kN}`,
       ] });
     }
   }
   const selected = cases.find(c => c.id === activeId);
-  groups.unshift({ id: 'uls.selection', title: '顯示選擇與設計包絡 Display selector vs design envelope', note: selected ? `顯示 Display: ${selected.name}; 截面設計仍按全部已啟用工況包絡 Section design still uses ALL enabled cases.` : '顯示 Display: envelope 包絡；包絡不是單一平衡工況 Envelope is not one equilibrium load case.', lines: [] });
+  groups.unshift({ id: 'uls.selection', title: '設計包絡讀法 · Reading the design envelope', note: selected ? `顯示 Display: ${selected.name}; 截面設計仍按全部已啟用工況包絡 Section design still uses ALL enabled cases.` : '顯示 Display: envelope 包絡；包絡不是單一平衡工況 Envelope is not one equilibrium load case.', lines: [] });
   for (const kind of ['sagging', 'hogging', 'shear'] as const) {
     const all = cases.map(c => c.ulsTrace!.extrema[kind]).filter((e): e is BeamUlsExtremum => e !== null);
     const gov = all.sort((a, b) => b.absoluteValue - a.absoluteValue)[0];

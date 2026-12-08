@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.5.5",
+    "releaseDate": "2026-12-08",
+    "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",
+    "calculationImpact": false,
+    "summary": "Beam ULS：先看一條重力組合式，再讀工況數值，最後核對來源。 Formula, values, then derivation.",
+    "added": [
+      "數值摘要新增特徵均布恆載 g_k；下方另列自重與額外恆載、q_k 輸入、實際荷載系數及數值代入。 The derivation follows the values for each displayed load case and span."
+    ],
+    "changed": [
+      "畫面及列印皆依序呈現重力組合式、逐工況／跨數值和推導，內力驗算置後。 Formula/values remain visible with the main workings closed."
+    ],
+    "fixed": [
+      "把兩項重力組合 w_d 與含正／負附加已分項 UDL 的實際總施加荷載 w_applied 分開；求解器作用值不變。 Existing analysis results are unchanged."
+    ],
+    "removed": [
+      "移除主公式區內的重複面積／自重及附加荷載式；詳細計算仍保留於下方。 Removed duplicative formulas from the headline, not the calculation sheet."
+    ]
+  },
+  {
     "version": "0.5.4",
     "releaseDate": "2026-12-08",
     "copBaseline": "HK BD CoP Concrete 2013 (2020 Ed. + Feb 2022, Jun 2023 & Apr 2024 Amend.) | CoP DIL 2011 (2021 Ed.) Appendix A (24.5 kN/m³) | CS2:2012",

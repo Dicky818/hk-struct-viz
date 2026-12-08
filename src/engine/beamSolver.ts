@@ -1011,6 +1011,7 @@ function solveSingleBeamLoadCase(params: {
   gkTotal: number;
   selfWeight: number;
   extraPermanent: number;
+  selfWeightIncluded: boolean;
   qk: number;
   tdlShape: TdlShape;
   tdlGkPeak: number;
@@ -1238,6 +1239,12 @@ function solveSingleBeamLoadCase(params: {
       const reactionLeft_kN = (endMomentsRight[sp] - endMomentsLeft[sp] + wUdlPerSpan[sp] * L * L / 2 + wTdlPerSpan[sp] * L / 2 * (L - tdlCentroid) + point_kN * (L - (pointLocalXM ?? 0))) / L;
       return {
         spanIndex: sp, startXM, lengthM: L, patternLoaded: loaded, gammaG, gammaQ, characteristicQk_kNm: qk,
+        characteristicGk_kNm: gkTotal,
+        characteristicSelfWeight_kNm: params.selfWeight,
+        characteristicExtraPermanent_kNm: params.extraPermanent,
+        selfWeightIncluded: params.selfWeightIncluded,
+        gammaGSource: loaded ? 'gammaG' as const : 'gammaGMin' as const,
+        gammaQSource: loaded ? 'gammaQ' as const : 'pattern-excluded' as const,
         appliedSelfWeight_kNm: gammaG * params.selfWeight,
         extraPermanent_kNm: gammaG * params.extraPermanent,
         imposed_kNm: gammaQ * qk, extraFactoredUdl_kNm: lc.extraUdl_kNm,
@@ -1468,6 +1475,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       gkTotal,
       selfWeight: selfWeight_kNm,
       extraPermanent: gkExtra,
+      selfWeightIncluded: includeSelfWeight,
       qk,
       tdlShape,
       tdlGkPeak,
@@ -1946,8 +1954,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       symbol: 'Env M+/M-/V',
       value: `+${maxSagging_kNm.toFixed(1)} / ${maxHogging_kNm.toFixed(1)} kNm · ${maxShear_kN.toFixed(1)} kN`,
       unit: '-',
-      formulaLatex:
-        `\\begin{gathered}w_d=\\gamma_G(G_{k,self}+G_{k,extra})\\\\{}+\\gamma_Q Q_k+w_{extra,d}\\\\G_{k,self}=I_{sw}\\,24.5\\,A_{sw}\\\\${sectionType === 'rectangular' ? 'A_{sw}=b_w h' : 'A_{sw}=b_w(h-h_f)+h_f b_{sw}'}\\end{gathered}`,
+      formulaLatex: String.raw`w_d=\gamma_g(g_k)+\gamma_q(q_k)`,
       formulaKind: 'geometry-load',
       substitutionLatex: weightSubstitutionLatex,
       workingGroups: buildBeamUlsWorkingGroups({

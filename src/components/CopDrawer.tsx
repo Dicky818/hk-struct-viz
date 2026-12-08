@@ -4,11 +4,12 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
-import type { Language, TraceableResultLike } from '../types/structural';
+import type { BeamAnalysisResult, Language, TraceableResultLike } from '../types/structural';
 import { UI_STRINGS } from '../i18n/translations';
 import { MathBlock } from './MathBlock';
 import { CalculationWorkings } from './CalculationWorkings';
+import { BeamUlsOverview } from './BeamUlsOverview';
+import { BeamUlsValueDerivation } from './BeamUlsFactors';
 import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
 
 function jumpToWorking(root: HTMLElement, groupId: string) {
@@ -21,12 +22,12 @@ function jumpToWorking(root: HTMLElement, groupId: string) {
 interface CopDrawerProps {
   lang: Language;
   result: TraceableResultLike;
-  ulsFactorSummary?: ReactNode;
+  beamResult?: BeamAnalysisResult;
   selectedStepId: string | null;
   onSelectStep: (id: string | null) => void;
 }
 
-export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFactorSummary }: CopDrawerProps) {
+export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResult }: CopDrawerProps) {
   const t = UI_STRINGS[lang];
   const warningsZh = result.warnings ?? [];
   const warningsEn = result.warningsEn ?? [];
@@ -78,6 +79,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFacto
         <ProvenanceKey />
         {result.steps.map((step) => {
           const isOpen = selectedStepId === step.stepId;
+          const uls = step.stepId === 'beam.load.uls' ? beamResult : undefined;
           const badgeText = [
             step.copSource.clause,
             step.copSource.equationNo,
@@ -134,9 +136,9 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFacto
 
                 {/* Value Row + Wrapping Clause Pill (FIXES Clause box overflow / 出界) */}
                 <div className="flex flex-col gap-1 min-w-0">
-                  <div className="font-mono text-xs font-bold text-sky-300 break-words">
+                  {!uls && <div className="font-mono text-xs font-bold text-sky-300 break-words">
                     {step.symbol} = {step.value} {step.unit !== '-' ? step.unit : ''}
-                  </div>
+                  </div>}
                   <div className="min-w-0">
                     <span className="inline-block max-w-full rounded bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 text-[10px] font-mono text-amber-300 whitespace-normal break-words leading-snug">
                       {badgeText}
@@ -144,27 +146,39 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFacto
                   </div>
                 </div>
               </button>
-              {step.stepId === 'beam.load.uls' && ulsFactorSummary && <div className="px-2.5 pb-2.5">{ulsFactorSummary}</div>}
+              {uls && <div className="px-2.5 pb-2.5"><BeamUlsOverview result={uls} step={step} /></div>}
 
               {isOpen && (
                 <div className="px-2.5 pb-3 pt-1 border-t border-slate-800/80 space-y-2.5 text-xs min-w-0">
-                  {step.stepId === 'beam.load.uls' && !!step.workingGroups?.length && <nav aria-label="工況驗算索引 Load working index"
-                    className="flex flex-wrap gap-1.5 text-[11px]">
-                    {[
-                      { name: '均布荷載 · UDL', group: step.workingGroups.find(g => g.id.endsWith('.loads')) },
-                      { name: '彎矩 · M', group: step.workingGroups.find(g => g.id.endsWith('.sagging') && !g.id.startsWith('uls.envelope.')) },
-                      { name: '剪力 · V', group: step.workingGroups.find(g => g.id.endsWith('.shear') && !g.id.startsWith('uls.envelope.')) },
-                      { name: '包絡 · Envelope', group: step.workingGroups.find(g => g.id.startsWith('uls.envelope.')) },
-                    ].map(({ name, group }) => group && <button key={name} type="button"
-                      className="rounded border border-slate-700 px-1.5 py-1 text-sky-300 hover:border-sky-400"
-                      onClick={e => jumpToWorking(e.currentTarget, group.id)}>{name}</button>)}
-                    <select aria-label="跳至工況與算式 Jump to a case or calculation" defaultValue=""
-                      className="w-full min-w-0 rounded border border-slate-700 bg-slate-950 px-1.5 py-1.5 text-slate-200"
-                      onChange={e => { if (e.currentTarget.value) jumpToWorking(e.currentTarget, e.currentTarget.value); e.currentTarget.value = ''; }}>
-                      <option value="">選擇工況及步驟 · Jump to working…</option>
-                      {step.workingGroups.map(g => <option key={g.id} value={g.id}>{g.title}</option>)}
-                    </select>
-                  </nav>}
+                  {uls ? <>
+                    <BeamUlsValueDerivation result={uls} />
+                    <details className="rounded border border-slate-800 bg-slate-950/70 p-2" data-testid="beam-uls-weight-detail">
+                      <summary className="cursor-pointer text-[11px] font-semibold text-sky-200">截面及自重計算 · Section area &amp; self-weight</summary>
+                      <div className="mt-2 overflow-x-auto"><MathBlock latex={step.substitutionLatex} /></div>
+                    </details>
+                    <details className="rounded border border-slate-800 p-2 space-y-2" data-testid="beam-uls-advanced">
+                      <summary className="cursor-pointer text-[11px] font-semibold text-sky-200">彎矩、剪力及包絡驗算 · Moment, shear &amp; envelope workings</summary>
+                      <div className="text-xs font-mono">{step.symbol} = {step.value}</div>
+                      {!!step.workingGroups?.length && <nav aria-label="工況驗算索引 Load working index"
+                        className="flex flex-wrap gap-1.5 text-[11px]">
+                        {[
+                          { name: '均布荷載 · UDL', group: step.workingGroups.find(g => g.id.endsWith('.loads')) },
+                          { name: '彎矩 · M', group: step.workingGroups.find(g => g.id.endsWith('.sagging') && !g.id.startsWith('uls.envelope.')) },
+                          { name: '剪力 · V', group: step.workingGroups.find(g => g.id.endsWith('.shear') && !g.id.startsWith('uls.envelope.')) },
+                          { name: '包絡 · Envelope', group: step.workingGroups.find(g => g.id.startsWith('uls.envelope.')) },
+                        ].map(({ name, group }) => group && <button key={name} type="button"
+                          className="rounded border border-slate-700 px-1.5 py-1 text-sky-300 hover:border-sky-400"
+                          onClick={e => jumpToWorking(e.currentTarget, group.id)}>{name}</button>)}
+                        <select aria-label="跳至工況與算式 Jump to a case or calculation" defaultValue=""
+                          className="w-full min-w-0 rounded border border-slate-700 bg-slate-950 px-1.5 py-1.5 text-slate-200"
+                          onChange={e => { if (e.currentTarget.value) jumpToWorking(e.currentTarget, e.currentTarget.value); e.currentTarget.value = ''; }}>
+                          <option value="">選擇工況及步驟 · Jump to working…</option>
+                          {step.workingGroups.map(g => <option key={g.id} value={g.id}>{g.title}</option>)}
+                        </select>
+                      </nav>}
+                      <CalculationWorkings groups={step.workingGroups} />
+                    </details>
+                  </> : <>
                   <div className="rounded bg-slate-950/90 p-2 overflow-x-auto border border-slate-800">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 mb-1">
                       {derivedFormulaTitle(step.formulaKind) ?? t.copFormulaTitle}
@@ -181,6 +195,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, ulsFacto
 
                   <CalculationWorkings groups={step.workingGroups} />
 
+                  </>}
                   {(step.note || step.noteEn) && (
                     <div className="space-y-1 text-[11px] leading-relaxed break-words">
                       {step.note && <p className="text-slate-200">{step.note}</p>}

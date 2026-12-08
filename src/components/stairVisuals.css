@@ -1,0 +1,63 @@
+.stair-visuals {
+  --stair-muted: #94a3b8;
+  --stair-border: #1e293b;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #e2e8f0;
+}
+.stair-visuals .stair-visual-header { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.stair-visuals .stair-visual-header h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.stair-visuals .stair-visual-header span { font-size: 12px; color: var(--stair-muted); }
+.stair-visuals .stair-viewport { position: relative; height: 350px; overflow: hidden; border: 1px solid var(--stair-border); border-radius: 12px; background: #020617; }
+.stair-visuals .stair-canvas, .stair-visuals .stair-vector { height: 100%; width: 100%; }
+.stair-visuals .stair-vector-hidden { display: none; }
+.stair-visuals .stair-schematic { width: 100%; height: 100%; cursor: crosshair; }
+.stair-visuals svg text { font-size: 12px; font-family: inherit; }
+.stair-visuals svg text:not([fill]) { fill: #94a3b8; }
+.stair-visuals .stair-view-toggle { position: absolute; right: 8px; top: 8px; min-height: 44px; border: 1px solid #334155; border-radius: 6px; background: #0f172aee; color: #e2e8f0; padding: 0 12px; font-size: 12px; cursor: pointer; }
+.stair-visuals .stair-view-toggle:hover { background: #1e293b; }
+.stair-visuals .stair-view-toggle:active { background: #334155; }
+.stair-visuals button:focus-visible, .stair-visuals svg:focus-visible { outline: 2px solid #38bdf8; outline-offset: -3px; }
+.stair-visuals .stair-orbit-hint { position: absolute; left: 12px; right: 12px; bottom: 8px; pointer-events: none; color: var(--stair-muted); font-size: 11px; margin: 0; }
+.stair-visuals .stair-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 11px; color: var(--stair-muted); }
+.stair-visuals .stair-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.stair-visuals .stair-legend i { display: inline-block; width: 12px; height: 8px; }
+.stair-visuals .stair-concrete-key { background: #94a3b844; border: 1px solid #64748b; }
+.stair-visuals .stair-support-key { background: #f59e0b; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.stair-visuals .stair-cut-key { background: #38bdf8; }
+.stair-visuals .stair-model-note { font-size: 12px; line-height: 1.65; color: var(--stair-muted); margin: 0; text-wrap: pretty; }
+.stair-visuals .stair-readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 12px; border: 1px solid var(--stair-border); border-radius: 8px; background: #0f172ab3; font-size: 12px; }
+.stair-visuals .stair-readings dt { color: var(--stair-muted); }
+.stair-visuals .stair-readings dd { margin: 4px 0 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.stair-visuals .stair-readings div:first-child, .stair-visuals .stair-readings div:nth-child(2) { color: #38bdf8; }
+.stair-visuals .stair-readings div:nth-child(3) { color: #ef4444; }
+.stair-visuals .stair-readings div:nth-child(4) { color: #10b981; }
+.stair-visuals .stair-readings div:nth-child(5) { color: #f59e0b; }
+.stair-visuals .stair-diagram-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.stair-visuals .stair-force-card { min-width: 0; margin: 0; padding: 8px; border: 1px solid var(--stair-border); border-radius: 8px; background: #0f172ab3; break-inside: avoid; }
+.stair-visuals .stair-force-card figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 12px; }
+.stair-visuals .stair-force-card figcaption span { font-family: ui-monospace, monospace; }
+.stair-visuals .stair-force-svg { display: block; width: 100%; height: auto; min-height: 120px; cursor: crosshair; user-select: none; touch-action: pan-y; }
+.stair-visuals .stair-invalid { border: 1px solid #b45309; border-radius: 8px; color: #fcd34d; padding: 12px; font-size: 14px; }
+@media (min-width: 1100px) {
+  .stair-visuals .stair-diagram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stair-visuals .stair-readings { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .stair-visuals .stair-viewport { height: 280px; }
+  .stair-visuals .stair-schematic { min-height: 230px; }
+}
+@media print {
+  .stair-visuals { color: #0f172a !important; gap: 8px; }
+  .stair-visuals .stair-screen-only { display: none !important; }
+  .stair-visuals .stair-vector-hidden { display: block !important; }
+  .stair-visuals .stair-viewport { height: 85mm; background: white !important; border-color: #94a3b8; break-inside: avoid; }
+  .stair-visuals .stair-force-card, .stair-visuals .stair-readings { background: white !important; border-color: #94a3b8 !important; }
+  .stair-visuals .stair-readings { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stair-visuals .stair-diagram-grid { grid-template-columns: minmax(0, 1fr); }
+  .stair-visuals .stair-force-svg { max-height: 65mm; }
+  .stair-visuals svg text, .stair-visuals .stair-model-note, .stair-visuals .stair-legend, .stair-visuals .stair-readings dt, .stair-visuals .stair-visual-header span { fill: #334155 !important; color: #334155 !important; }
+  .stair-visuals .stair-readings dd { color: #0f172a !important; }
+}

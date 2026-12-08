@@ -154,6 +154,7 @@ function loadInitialActiveElement(): ActiveElement {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+      if (parsed?.element === 'staircase') return 'staircase';
       if (parsed?.element === 'wall') return 'wall';
       if (typeof parsed?.spanM === 'number') return 'beam';
       if (parsed && parsed.element === 'column') return 'column';
@@ -161,7 +162,7 @@ function loadInitialActiveElement(): ActiveElement {
     }
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('hkstructviz_active_element');
-      if (saved === 'column' || saved === 'beam' || saved === 'slab' || saved === 'wall') return saved;
+      if (saved === 'column' || saved === 'beam' || saved === 'slab' || saved === 'wall' || saved === 'staircase') return saved;
     }
   } catch {
     // ignore

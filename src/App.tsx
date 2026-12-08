@@ -34,6 +34,8 @@ import { MathBlock } from './components/MathBlock';
 import { CalculationWorkings } from './components/CalculationWorkings';
 import { BeamUlsValueDerivation } from './components/BeamUlsFactors';
 import { BeamUlsOverview } from './components/BeamUlsOverview';
+import { StairWorkspace } from './components/StairWorkspace';
+import { useStairStore, stairPayload, stairShareUrl, parseStairProject } from './store/useStairStore';
 import { WallWorkspace } from './components/WallWorkspace';
 import { useWallStore, parseWallProject, wallPayload, wallShareUrl } from './store/useWallStore';
 import { SlabUlsWorkings } from './components/SlabUlsWorkings';
@@ -51,6 +53,8 @@ export function App() {
   const colStore = useColumnStore();
   const slabStore = useSlabStore();
   const wallStore = useWallStore();
+  const stairInputs = useStairStore(s => s.inputs);
+  const stairError = useStairStore(s => s.error);
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = beamStore;
 
   // A worked-example link should open at the specified calculation even on stacked layouts.
@@ -73,7 +77,8 @@ export function App() {
   const colResult = useMemo(() => analyzeColumn(colStore.inputs), [colStore.inputs]);
   const slabResult = useMemo(() => analyzeSlab(slabStore.inputs), [slabStore.inputs]);
 
-  const wallTransferBlocked = activeElement === 'wall' && (!!wallStore.error || !parseWallProject(wallPayload(wallStore)));
+  const stairTransferOk = useMemo(() => activeElement !== 'staircase' || (!stairError && !!parseStairProject({element:'staircase', inputs:stairInputs})), [activeElement, stairError, stairInputs]);
+  const transferBlocked = !stairTransferOk || activeElement === 'wall' && (!!wallStore.error || !parseWallProject(wallPayload(wallStore)));
   const handleExportJson = () => {
     const exportInputs =
       activeElement === 'column'
@@ -85,7 +90,7 @@ export function App() {
       app: 'HKStructViz',
       version: LATEST_VERSION,
       exportedAt: new Date().toISOString(),
-      ...(activeElement === 'wall' ? wallPayload(wallStore) : {element: activeElement, inputs: exportInputs}),
+      ...(activeElement === 'staircase' ? stairPayload(useStairStore.getState()) : activeElement === 'wall' ? wallPayload(wallStore) : {element: activeElement, inputs: exportInputs}),
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -106,7 +111,10 @@ export function App() {
       try {
         const parsed = JSON.parse(String(reader.result));
         const nextInputs = parsed.inputs ?? parsed;
-        if (parsed.element === 'wall') {
+        if (parsed.element === 'staircase') {
+          useStairStore.getState().importProject(parsed);
+          setActiveElement('staircase');
+        } else if (parsed.element === 'wall') {
           wallStore.importProject(parsed);
           setActiveElement('wall');
         } else if (parsed.element === 'slab' || typeof nextInputs?.lxM === 'number') {
@@ -131,7 +139,7 @@ export function App() {
 
   const handleShareUrl = async () => {
     const url =
-      activeElement === 'wall' ? wallShareUrl(wallStore, window.location.href) : activeElement === 'slab'
+      activeElement === 'staircase' ? stairShareUrl(useStairStore.getState(), window.location.href) : activeElement === 'wall' ? wallShareUrl(wallStore, window.location.href) : activeElement === 'slab'
         ? slabStore.encodeShareUrl()
         : activeElement === 'column'
         ? colStore.encodeShareUrl()
@@ -151,12 +159,12 @@ export function App() {
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
-  const elementTabs: { id: ActiveElement | 'staircase'; label: string; enabled: boolean }[] = [
+  const elementTabs: { id: ActiveElement; label: string; enabled: boolean }[] = [
     { id: 'beam', label: t.navBeam, enabled: true },
     { id: 'column', label: t.navColumn, enabled: true },
     { id: 'slab', label: t.navSlab, enabled: true },
     { id: 'wall', label: t.navWall, enabled: true },
-    { id: 'staircase', label: t.navStaircase, enabled: false },
+    { id: 'staircase', label: t.navStaircase, enabled: true },
   ];
 
   const activePrintResult =
@@ -187,7 +195,7 @@ export function App() {
           </div>
 
           {/* Element Switcher Navigation */}
-          <nav className="flex items-center gap-1 pl-2 border-l border-slate-800">
+          <nav aria-label="構件 / Elements" className="flex max-w-full flex-wrap items-center gap-1 pl-2 border-l border-slate-800">
             {elementTabs.map((tab) => {
               const isSelected = tab.id === activeElement;
               if (!tab.enabled) {
@@ -204,6 +212,7 @@ export function App() {
                 <button
                   key={tab.id}
                   type="button"
+                  aria-current={isSelected ? 'page' : undefined}
                   onClick={() => setActiveElement(tab.id as ActiveElement)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold border transition-colors ${
                     isSelected
@@ -236,7 +245,7 @@ export function App() {
           </button>
           <button
             type="button"
-            disabled={wallTransferBlocked}
+            disabled={transferBlocked}
             onClick={handleExportJson}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
           >
@@ -244,7 +253,7 @@ export function App() {
           </button>
           <button
             type="button"
-            disabled={wallTransferBlocked}
+            disabled={transferBlocked}
             onClick={handleShareUrl}
             className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
           >
@@ -280,13 +289,13 @@ export function App() {
       </header>
 
       <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs">
-        <span className="text-slate-400">{elementTabs.find(tab => tab.id === activeElement)?.label} · v0.6.1 驗算 / Audit</span>
-        <a data-testid="audit-open" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={`?example=audit-${activeElement}`}>載入固定算例 / Open example</a>
-        <a data-testid="audit-report" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={auditReportUrl(activeElement)} target="_blank" rel="noreferrer">手算及修正前後 / Worked comparison ↗</a>
+        <span className="text-slate-400">{elementTabs.find(tab => tab.id === activeElement)?.label} · {activeElement === 'staircase' ? 'v0.7.0' : 'v0.6.1'} 驗算 / Audit</span>
+        <a data-testid="audit-open" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={activeElement === 'staircase' ? '?example=stair-flight' : `?example=audit-${activeElement}`}>載入固定算例 / Open example</a>
+        <a data-testid="audit-report" className="text-sky-300 underline underline-offset-2 hover:text-sky-100" href={auditReportUrl(activeElement)} target="_blank" rel="noreferrer">{activeElement === 'staircase' ? '獨立手算 / Worked example ↗' : '手算及修正前後 / Worked comparison ↗'}</a>
       </aside>
 
       {/* Main Tri-Pane Workspace (hidden on print) */}
-      {activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
+      {activeElement === 'staircase' ? <StairWorkspace version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'wall' ? <WallWorkspace store={wallStore} version={LATEST_VERSION} sha={GIT_SHA} /> : activeElement === 'beam' ? (
         <main className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0">
           <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
             <ParamSidebar
@@ -793,7 +802,7 @@ export function App() {
           <p>Cl. 6.2.1.1(e), Tables 6.11/6.12, printed p. 77. Correct the end conditions before producing a calculation sheet.</p>
         </section>
       )}
-      {activeElement !== 'wall' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
+      {activeElement !== 'wall' && activeElement !== 'staircase' && <section className={`hidden ${activeElement === 'column' && colStore.supportError ? 'print:hidden' : 'print:block'} p-6 bg-white text-slate-900 text-xs`}>
         <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
           <div>
             <h1 className="text-base font-bold">

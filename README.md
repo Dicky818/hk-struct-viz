@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.6.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.7.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--08-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -16,8 +16,8 @@
 - **HKCP-2020 完整鋼筋規格與 $A_{s,\text{prov}}$ 實配校核**：提供 CS2:2012 全系列 **10 種標準鋼筋直徑（6–50 mm）**、主筋與**剪力箍筋獨立鋼材級別（Grade 250 / 500B / 500C）**，以及自動／手動實配面積 $A_{s,\text{prov}}$ 聯動校核（影響 $M_u$、抗剪 $v_c$ 與撓度 $f_s$）。
 - **柱（Column）HKCP-2020 軸壓與雙向彎矩互動圖（`v0.3.0`）**：同時支援**矩形／正方形柱**（$n_x \times n_y$ 配筋＋四角加大筋）與**圓形柱**（Eq. 6.58a–c 圓柱抗剪＋螺旋／圓形箍筋），提供 **2D $N\text{–}M$ 互動曲線**、**定軸力 $N$ 之 $M_x\text{–}M_y$ 雙向切面（數值應變相容分析；對稱矩形柱另比較 Table 6.14 簡化法）**、**3D $N\text{–}M_x\text{–}M_y$ 破壞曲面**、**多荷載工況包絡（Multi-Load-Case Envelope）**、長細柱 $P\text{–}\Delta$（$M_{\text{add}}$ 與 $K$ 迭代）及 Cl. 9.9.2 / 2024 年 4 月修訂延性臨界區檢核。
 - **樓板（Slab）四大結構系統與沖切／裂縫全檢核（`v0.4.0`）**：同步支援**單向板（Table 6.4／Cl. 9.4 懸臂）**、**雙向板（Table 6.5–6.7 九大約束工況與角部抗扭）**、**無梁樓蓋（Flat Slab Cl. 6.1.5、Drop Panel、Column Head、Table 6.10 柱／跨中帶、Eq. 6.39 邊柱傳彎與 Eq. 6.40–6.45 多圈沖切抗剪＋Fig. 6.14 MEP 開孔徑向扣減）**及**井字／密肋板（Waffle / Ribbed Cl. 6.1.4、3D 空腔肋格、Solid Head 沖切與 Eq. 6.36 肋剪力）**，並內建統一 SLS 跨高比（Table 7.3–7.5）與 Eq. 7.1–7.2 直接裂縫寬度曲線。
-- **即時 3D 結構視口（Three.js / React Three Fiber）**：支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
-- **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部 $M(x), V(x), N(x), \delta(x)$。
+- **即時 3D 結構視口（Three.js / React Three Fiber）**：視構件而定，梁等模組支援 `3D 鋼筋籠`（GPU `InstancedMesh` 箍筋間距聯動）、`放大變形`、`應力雲圖`、`中性軸平面` 及 UDL／TDL／可移動集中荷載 3D 箭頭群。
+- **同步內力圖表（BMD / SFD / AFD）**：滑鼠懸停於彎矩圖、剪力圖或軸力圖任一點時，3D 視口同步移動青色剖面游標並顯示局部內力；樓梯顯示 $M(x), V(x), N(x)$，不計算撓度或應力雲圖。
 - **香港屋宇署 CoP 公式溯源抽屜**：逐行以 KaTeX 呈現標準公式與當前滑桿代入數值，精確標註所屬《作業守則》版本、條文編號、公式編號、附表及官方 PDF 頁碼：
   - *Code of Practice for Structural Use of Concrete 2013 (2020 Edition)*（含 2022 年 2 月、2023 年 6 月及 2024 年 4 月修訂）
   - *Code of Practice for Dead and Imposed Loads 2011 (2021 Edition)*
@@ -73,6 +73,16 @@
 - **適用範圍**：[Concrete CoP 2013 (2020 Edition), Cl. 6.2.2.2(d)，印刷 p.86／PDF 100](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=100) 容許從單牆靜力求面內彎矩，以上是平衡推導，不是編號規範式。[Cl. 5.4，p.43／PDF 57](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=57) 要求從整體分析分配結構牆側力；本版只接收已分配荷載，沒有自動風壓或側力分配。構件定義 L/t > 4，等於 4 本模組停止；[Cl. 9.6.1–2，pp.143–144／PDF 157–158](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=157) 的詳圖範圍另寫為 ≥ 4。開孔、耦合牆、面外／二階、邊界構件、完整強度／延性及 SLS **未檢核**。
 - **手冊與守則分列**：香港房屋委員會網站的 [*Manual for Design and Detailing of Reinforced Concrete to the Code of Practice for Structural Use of Concrete 2013*，September 2013，§7 Walls，p.106／PDF 110](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=110) 為解說及算例來源；[Worked Example 7.1，p.108／PDF 112](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=112) 是軸力＋面內彎矩**截面設計**，不是本版內力或承載力驗證。以現行屋宇署 CoP 及適用修訂為準。[本專案規範技能及手冊索引](skills/hk-bd-cop-structural/SKILL.md)。
 
+## Staircase：簡支直跑腰板樓梯 / Longitudinal waist-slab flight
+
+[開啟互動樓梯及四分一跨截面](https://dicky818.github.io/hk-struct-viz/?example=stair-flight) · [手算與獨立重算程序](docs/audits/v0.7.0/staircase.md) · [完整可匯入 JSON](src/data/stair070.json)。下端鉸支、上端水平自由滾支，無平台及梯側梁。切換自重或修改每級高度、踏面、梯寬、腰厚及荷載，3D、水平座標及圖表顯示同一個計算狀態。
+
+固定例：12 個 150 × 300 mm 重複踏級單元，腰板垂直於梯底厚 200 mm，梯寬 1.20 m，兩端支承各 150 mm。**有效水平跨度 3.600 m**，不是斜長 4.025 m。按水平投影，腰板及踏步自重分別為 5.4784 及 1.8375 kPa；加上面層 1.0 kPa 和示例活荷載 4.0 kPa，1 m 板帶的 `wULS = 18.0422 kN/m`，跨中 `M = +29.2284 kN·m`。每端反力為 32.4760 kN／1 m 板帶；全梯寬每端 38.9712 kN。在 `x=0.90 m`，同一截面 `M=+21.9213 kN·m`、`V局部=+14.5237 kN`、`N局部=+7.2619 kN`（正為壓力）。數值僅對此例。
+
+[Concrete CoP Cl.6.6，印刷 p.96／PDF p.110](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=110) 區分簡支有效跨度與整體澆築式 Eq.6.70。[DIL Class 8 Table 3.9，印刷 p.13／PDF p.17](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/DIL2011e.pdf#page=17) 之樓梯、平台及走廊活荷載取決於所服務樓面。本版為均布荷載模型，**不含另行比較的 4.5 kN 集中荷載、平台、整體接駁、剪力抗力、完整 SLS、錨固、逃生或無障礙合規**。跨中局部鋼筋面積符合不代表整條樓梯設計通過。
+
+自行重算：在倉庫根目錄執行 `python3 docs/audits/v0.7.0/stair_reference.py`，不需 Node.js 或第三方 Python 套件。如需核對實際介面、截面同步與 A4 PDF，可在安裝 Python Playwright、Chromium 和 Poppler 後執行 `npm ci && npm run build && python3 scripts/qa_stair070_browser.py`。在指令末加上公開 Pages 網址即可驗收線上版本。
+
 ## 構件模組開發進度
 
 | 構件模組 | 狀態 | 對應屋宇署 CoP 核心條文 |
@@ -81,11 +91,18 @@
 | **Column（柱）** | 已更新 (`v0.6.1`) | Cl. 6.2.1 (Eq. 6.46–6.58c, Table 6.11–6.14), Cl. 9.5 & 9.9.2 (incl. Apr 2024 Amend.) |
 | **Slab（樓板）** | 已更新 (`v0.6.1`) | Cl. 6.1.3–6.1.5 (Table 6.4–6.10, Eq. 6.24–6.45, Fig. 6.14), Cl. 7.2–7.3, Cl. 9.3–9.4 |
 | **Wall（結構牆／剪力牆）** | 已更新：單牆內力、控制截面及局部豎筋 (`v0.6.1`) | Cl. 1.4.4、5.2.1.1(e)、5.4、6.2.2.2(d)、9.6.1–2；無整牆承載力判定 |
-| **Staircase（樓梯）** | 規劃中 (`v0.7.0`) | Cl. 6.6 (Eq. 6.70, Cl. 6.6.2.1), CoP DIL 2011 Table 3.2 |
+| **Staircase（樓梯）** | 已實作：簡支直跑腰板、局部內力、跨中配筋比較 (`v0.7.0`) | Cl. 6.6.1.1、6.6.1.3–4、6.6.2；DIL 2011 Class 8 Table 3.9 |
 
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.7.0 (2026-12-08) `CoP 計算變動`
+> 新增第五個構件：簡支直跑鋼筋混凝土樓梯。 New longitudinal RC staircase workspace.
+
+- **新增 (Added)**：附有獨立手算的梯段：斜腰板及踏步自重換算至水平投影、簡支有效跨度、ULS 反力、帶符號局部 BMD／SFD／AFD 及跨中單筋抗彎配筋比較。；即時 3D、同步截面、可輸入的滑桿、無 WebGL 示意圖、公式來源、A4 計算書、JSON 匯入匯出及分享。 Interactive flight, linked diagrams and calculation sheet.
+- **優化與更新 (Changed)**：樓梯頁籤由規劃改為可用；簡支按 Cl.6.6.1.3，整體澆築式 Eq.6.70 不混用。 / Staircase tab enabled. Existing four element solvers unchanged.
+- **錯誤修正 (Fixed)**：校正樓梯活荷載引用：Class 8 Table 3.9，與所服務樓面及另行檢查的集中荷載分開。 / Correct stair imposed-load reference.；Pages 只由受保護規則准許的 main 部署；版本標籤繼續測試及打包，避免重複被拒部署。 / Deploy Pages from main; verify release tags without deploying again.
+
 ### v0.6.1 (2026-12-08) `CoP 計算變動`
 > 四組固定算例覆核梁、板、柱及牆；圓柱剪力包絡消除誤判通過。 Four reproducible audits; circular shear envelope false pass corrected.
 
@@ -113,13 +130,6 @@
 - **優化與更新 (Changed)**：畫面及列印皆依序呈現重力組合式、逐工況／跨數值和推導，內力驗算置後。 Formula/values remain visible with the main workings closed.
 - **錯誤修正 (Fixed)**：把兩項重力組合 w_d 與含正／負附加已分項 UDL 的實際總施加荷載 w_applied 分開；求解器作用值不變。 Existing analysis results are unchanged.
 - **移除／剷除 (Removed)**：移除主公式區內的重複面積／自重及附加荷載式；詳細計算仍保留於下方。 Removed duplicative formulas from the headline, not the calculation sheet.
-
-### v0.5.4 (2026-12-08)
-> 梁 ULS 卡直接顯示 w_d、γ_Q、γ_G、Q_k 的工況／跨數值。 Four applied-load values are visible without opening the detailed workings.
-
-- **新增 (Added)**：畫面及列印共用逐工況、逐跨數值表。Displayed quantities: factored UDL w_d (kN/m), applied γ_Q and γ_G (dimensionless), and characteristic imposed UDL Q_k (kN/m).
-- **優化與更新 (Changed)**：選取單一工況只顯示該工況；包絡列出全部啟用工況，不虛構單一包絡均布荷載。Pattern-unloaded spans keep the input Q_k and show the actually applied γ_Q = 0.
-- **錯誤修正 (Fixed)**：總 UDL 示意公式包括已分項附加均布荷載，不會對其再套分項系數；分析結果不變。The trace names the already-factored extra UDL explicitly; solver actions are unchanged.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

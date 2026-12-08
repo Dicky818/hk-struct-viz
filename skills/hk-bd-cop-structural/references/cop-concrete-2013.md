@@ -121,6 +121,7 @@ For explanatory wall examples and independently checked comparison cases, read `
 - **Torsion (Cl. 6.3.3–6.3.6, Eq. 6.65–6.66, Table 6.17–6.18)**: `v_t = 2T / (h_min^2 * (h_max - h_min / 3))`; `v + v_t <= v_tu`.
 - **Staircases (Cl. 6.6.1–6.6.2, Eq. 6.70, p. 96)**:
   - Eq. 6.70 (monolithic without stringer beams): `l_eff = l_a + 0.5 * (min(l_b1, 1.8) + min(l_b2, 1.8))` (metres).
+  - **Simply supported**, without stringers (Cl. 6.6.1.3): horizontal effective span is the lesser of distance between support centre-lines and clear horizontal face-to-face distance plus effective depth. Do not apply monolithic Eq. 6.70 to this case. Under Cl. 6.6.1.1 distribute ultimate loads over plan; distinguish structural waist self-weight per sloping area from total weight per plan area. [Concrete Code, printed p.96 / PDF p.110](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=110).
   - Depth (Cl. 6.6.1.4): minimum waist thickness perpendicular to soffit.
   - Deflection bonus (Cl. 6.6.2.1): If flight occupies `>= 60%` of span, permissible span/effective depth ratio may be increased by `15%`.
 - **Strut-and-Tie System (Cl. 6.9, Fig. 6.21–6.25)**: Added in **April 2024 Amendment**.

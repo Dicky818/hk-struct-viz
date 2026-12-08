@@ -7,10 +7,11 @@
 - Plain concrete (normal weight aggregate): `23.6 kN/m³`; Cement mortar: `23 kN/m³`.
 - All values in the Code are characteristic (unfactored) loads (`Cl. 1.1.3`).
 
-### Typical Imposed Floor & Staircase Loads (Section 3.2, Table 3.1 & Table 3.2)
-- **Class 1 (Domestic / Residential)**: Floors `2.0 kPa` (`Q_k = 2.0 kN`), Balconies `3.0 kPa`, Stairs & Landings (domestic) `3.0 kPa`.
-- **Class 2 (Office / General Commercial)**: General offices `3.0 kPa` (`Q_k = 4.5 kN`), Corridors/Stairs/Landings `4.0 kPa`.
-- **Class 3 (Assembly / Retail / Public)**: Retail shops `4.0 kPa`, Public assembly / corridors / stairs subject to crowds `4.0–5.0 kPa`.
+### Typical Imposed Floor Loads (Section 3.2, Tables 3.1 & 3.2); Stairs (Section 3.5, Table 3.9)
+- **Stairs, landings and corridors** are Class 8, not a fixed Class 1/2 floor value. DIL 2011 (2021 Ed.) Cl. 3.5, [Table 3.9 (continued), printed p.13 / PDF p.17](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/DIL2011e.pdf#page=17): distributed `qk` follows the floors served, not less than 3.0 or more than 5.0 kPa in this row; concentrated `Qk=4.5 kN`. The `1.0 at 1 m centres` entry belongs to maintenance catwalks, not stairs. Consider separately under Cl. 3.1.3–3.1.6 and govern by adverse effect; also account for intended use/higher anticipated actions under Cl. 3.1.1–3.1.2. Do not certify a UDL-only example as satisfying both load cases.
+- **Class 1 (Domestic / Residential)**: Floors `2.0 kPa` (`Q_k = 2.0 kN`), Balconies `3.0 kPa`.
+- **Class 2 (Office / General Commercial)**: General offices `3.0 kPa` (`Q_k = 4.5 kN`).
+- **Class 3 (Assembly / Retail / Public)**: Retail shops `4.0 kPa`, Public assembly areas `4.0–5.0 kPa`.
 - **Class 4–5 (Plant Rooms / Storage / Industrial)**: Plant rooms `7.5 kPa` (or actual equipment load), Light workshops `5.0 kPa`.
 - **Partitions not indicated on plan (Cl. 3.6)**: Minimum `1.0 kPa` uniformly distributed for offices, or calculated per partition weight.
 - **Reduction of Distributed Imposed Loads (Cl. 3.7, Tables 3.10–3.12)**: Reduction based on tributary area (beams) or number of storeys carried (columns/walls).

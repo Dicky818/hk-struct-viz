@@ -16,6 +16,8 @@ from time import time_ns
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+APP_VERSION = json.loads((ROOT / 'package.json').read_text())['version']
+VERSION_BADGE = re.compile(r'v' + re.escape(APP_VERSION) + r'\b')
 
 
 @contextmanager
@@ -49,7 +51,7 @@ def test(base):
             fixture = json.loads((ROOT / f'src/data/audit061/{element}.json').read_text())
             page.set_viewport_size({'width': 1380, 'height': 900})
             page.goto(f'{base}?example=audit-{element}&acceptance={time_ns()}', wait_until='domcontentloaded')
-            version = page.get_by_role('button', name=re.compile(r'v0\.6\.1')); version.wait_for()
+            version = page.get_by_role('button', name=VERSION_BADGE); version.wait_for()
             expect(page.get_by_test_id('audit-open')).to_have_attribute('href', f'?example=audit-{element}')
             expect(page.get_by_test_id('audit-report')).to_have_attribute('href', re.compile(r'/v0\.6\.1/docs/audits/v0\.6\.1/'+element+r'\.md$'))
             if step:
@@ -61,7 +63,7 @@ def test(base):
                 expect(page.get_by_test_id('wall-action-M')).to_have_text('−45')
             with page.expect_download() as dl:
                 page.get_by_role('button', name=re.compile('匯出|Export')).first.click()
-            payload = json.loads(Path(dl.value.path()).read_text()); assert payload['version'] == '0.6.1'
+            payload = json.loads(Path(dl.value.path()).read_text()); assert payload['version'] == APP_VERSION
             for k, v in fixture.items():
                 assert payload[k] == v, (element, k)
             page.emulate_media(media='print')
@@ -81,7 +83,7 @@ def test(base):
                 expect(page.get_by_test_id('wall-action-M')).to_have_text('0'); expect(page.get_by_test_id('wall-governing-summary')).to_contain_text('45')
                 page.get_by_role('button', name=re.compile('分享|Share')).first.click(); url = page.evaluate('navigator.clipboard.readText()'); assert '#state=' in url
                 page.goto(url, wait_until='domcontentloaded'); expect(page.get_by_test_id('wall-station-number')).to_have_value('0'); expect(page.get_by_test_id('wall-governing-summary')).to_contain_text('45')
-                page.get_by_role('button', name=re.compile(r'v0\.6\.1')).click(); expect(page.get_by_text(re.compile('Four reproducible audits')).first).to_be_visible()
+                page.get_by_role('button', name=VERSION_BADGE).click(); expect(page.get_by_text(re.compile('Four reproducible audits')).first).to_be_visible()
             print(f'PASS {element}: complete fixture, calculated screen/print, PDF and 390/360 px', flush=True)
         assert not errors, errors
         browser.close()

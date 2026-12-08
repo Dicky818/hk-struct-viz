@@ -1,0 +1,20 @@
+{
+  "element": "staircase",
+  "inputs": {
+    "steps": 12,
+    "riseMm": 150,
+    "goingMm": 300,
+    "widthM": 1.2,
+    "waistMm": 200,
+    "supportLeftMm": 150,
+    "supportRightMm": 150,
+    "coverMm": 25,
+    "barDiaMm": 12,
+    "barSpacingMm": 150,
+    "fcu": 35,
+    "finishesKPa": 1,
+    "imposedKPa": 4,
+    "includeSelfWeight": true
+  },
+  "stationRatio": 0.25
+}

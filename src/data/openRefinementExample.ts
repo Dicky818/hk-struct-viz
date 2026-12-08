@@ -1,3 +1,4 @@
+import { makeStairExample, useStairStore } from '../store/useStairStore';
 import { makeWallExample, parseWallProject, useWallStore } from '../store/useWallStore';
 import { makeColumnActionsExample } from './columnActionsExample';
 import { makeSlabUlsExample } from './slabUlsExample';
@@ -16,6 +17,10 @@ import wall from './audit061/wall.json';
 export function openRefinementExample(search: string, hash: string) {
   const example = readRefinementExample(search, hash);
   switch (example) {
+    case 'stair-flight':
+      useStairStore.setState({ ...makeStairExample(), error:null });
+      useBeamStore.setState({activeElement:'staircase'});
+      break;
     case 'audit-beam':
       useBeamStore.setState({ inputs: structuredClone(beam.inputs) as BeamInputs, activeElement: 'beam', activePreset: null, selectedStepId: auditSteps[example], hoverX: null });
       break;

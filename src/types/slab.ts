@@ -60,6 +60,9 @@ export interface SlabInputs {
 
   // Slab Opening near column (Cl. 6.1.5.7(g) Fig. 6.14) — applies to Flat Slab & Waffle Solid Head
   hasOpening: boolean;
+  /** Transfer-plate guard only: one rectangle is supported; any other declared count is NOT_ASSESSED.
+   * Omission retains the existing one-entered-rectangle model, never proves single-hole exception eligibility. */
+  openingCount?: number;
   openingOffsetXmm: number; // Centre offset from column centre along X (mm)
   openingOffsetYmm: number; // Centre offset from column centre along Y (mm)
   openingWidthXmm: number;  // Opening width along X (mm)

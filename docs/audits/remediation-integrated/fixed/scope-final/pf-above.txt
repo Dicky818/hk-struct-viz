@@ -1,0 +1,416 @@
+HKStructViz v0.16.5 —                                 獨立基礎計算書 RC Pad Footing Calculation Sheet                                                                                           e86a471
+Pad: 2.40m × 2.40m × 550mm | Col: 450×450mm | C35 | qa=250 kPa (gross) | SLS N=900kN | ULS N=1320kN
+
+
+
+ SLS   地基承壓 Bearing (gross)                            ULS    柱面彎矩 Flexure X / Y                                          1.0d   單向剪 One-Way v/vc                   1.5d沖切剪應力 Punching
+ 176.9 / 250 kPa                                       261.4 / 261.4 kNm                                                  0.240 / 0.357 MPa                         v1/vc
+ q_min=176.9 kPa · PASS                                T16@281.2056368681283 ·                                            X:PASS · Y:PASS                           0.133 / 0.358 MPa
+                                                       FAIL/FAIL                                                                                                    PASS · d_avg=484mm
+
+
+ SLS   基底總反力雲圖與臨界截面 · Bearing Heatmap & Critical Sections (kPa)                                                                                      q_max=176.9 · q_min=176.9 kPa (Gross)
+
+
+
+
+                                                                                                                                                          反力刻度 Scale (kPa)
+                                                                                                                                                               > qa (250+)
+                               176.9                                                                                                    176.9
+                                                                                                                                                               85–100% qa
+
+                                                                                                                                                               65–85% qa
+
+                                                                                                                                                               35–65% qa
+                  Ly = 2.40 m (Y)
+
+
+
+
+                                                                                                                                                               0–35% qa
+
+                                                                                 COL                                                                           <0   脫空 Uplift
+                                                                                                                                                          臨界線 Critical Lines
+                                                                                                                                                               柱面抗彎 Cl. 6.7.1.2
+                                                                                                                                                               1.0d 單向剪 Cl. 6.7.2.4(a)
+                                                                                                                                                               1.5d 沖切 Cl. 6.7.2.4(b)
+                               176.9                                                                                                    176.9
+
+                                                                            Lx = 2.40 m (X)
+
+
+
+
+ 獨立分項檢核總表 · Honest Per-Check Verdict Matrix (SLS vs ULS Strictly Separated)
+   SLS   地基承壓 Beari… PASS                              ULS X   向抗彎 Flexur… FAIL                                       ULS Y      向抗彎 Flexur… FAIL                ULS 1.0d    單向剪 X       PASS
+
+
+
+   ULS 1.0d   單向剪 Y                     PASS           ULS 1.5d             沖切 Pun…                  PASS             沉降 / 差…                   NOT_ASSESSED     滑移 / 傾…        NOT_ASSESSED
+
+
+
+
+       屋宇署 CoP 公式溯源 · Pad Footing Provenance                                                                                                                                         PER-CHECK
+ Foundation Code 2017 (2024 Ed. + Sep 2025) Cl. 4.2–4.4.1 · Concrete CoP 2013 Cl. 6.7
+
+
+
+
+   SLS   地基承壓與核比檢核（非分項）                                                                                                                                                                  PASS
+   SLS Geotechnical Bearing & Kern Check (Unfactored)
+
+                                NSLS,tot 6Mx,SLS 6My,SLS                                                    6∣ex ∣ 6∣ey ∣
+       q(x, y) =                 Lx Ly ± Ly L2x ± Lx L2y ,                                                   Lx + Ly ≤ 1.0
+                                              ​                     ​                        ​                    ​                     ​
+
+
+
+
+                                                  ​                     ​                        ​                    ​                     ​
+
+
+
+
+                                    ​     ​               ​     ​                    ​   ​                    ​                     ​
+
+
+
+
+   N_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa,
+   qa=250.0 kPa
+
+   積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI
+   verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。
+
+   HK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))
+   Cl. 4.2 (printed p.47 / PDF p.55) · PDF p. 55 · PDF              官方           ↗
+ULS   淨基底反力（僅柱分項荷載，與 SLS 嚴格分開）                                                                                                                                                                      PASS
+ULS Net Soil Reaction (Factored Column Actions Only)
+
+                                                                              6Mx,ULS  6M
+    pULS (x, y) = LNxULS ±                                                            ± Lxy,ULS
+                                                                                                          ​                             ​
+                                                                 ​
+
+
+
+
+                      Ly                                                       Ly L2x      L2y
+                    ​                                                 ​                                       ​                             ​
+
+
+
+
+                                                 ​                ​               ​                   ​                 ​           ​
+
+
+
+
+N_ULS=1320.0 kN, Mx_ULS=0.0 kNm, My_ULS=0.0 kNm → p_avg=229.17, p_max=229.17, p_min=229.17 kPa
+
+基礎自重與均布回填土重直接垂直自平衡，不產生底板抗彎與抗剪內力；線性反力假設依 Cl. 6.7.1.1 僅適用於 p_min ≥ 0 全接觸狀態。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.7.1.1 · PDF p. 111 · PDF              官方                            ↗
+
+X   向柱面抗彎配筋（無彎矩重分佈）                                                                                                                                                                                 FAIL
+X-Direction Column-Face Flexure (No Redistribution)
+
+                                                                              p
+    Mux = Ly a2x ( pface + edge ),                                                                                           Mux
+                                                                                                                  As,req = 0.87f
+                                                                                          ​
+                                                         ​
+                                                                                                                                                           ​
+
+
+
+
+                     6      3                                                                                                    yz
+                ​               ​       ​                        ​                                ​                             ​                                          ​
+
+
+
+
+                                                                                                                                                                   ​
+
+
+
+
+a_x=0.975 m, d_x=492.0 mm → M_ux=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=1716 mm²
+(T16@281.2056368681283)
+
+K=0.0129 (K'=0.156), z=467.4 mm, Table 9.1 As,min=1716 mm² (0.130%). Cl. 6.7.2.2                                                                                                   集中配筋：無須集中，可均布。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111) · PDF p. 111 ·                                                                          官方 PDF ↗
+
+Y   向柱面抗彎配筋（無彎矩重分佈）                                                                                                                                                                                 FAIL
+Y-Direction Column-Face Flexure (No Redistribution)
+
+                                                                              p                                                                    M
+    Muy = Lx a2y ( pface + edge ),                                                                                As,req = 0.87fuyy z
+                                                                                      ​                                                                ​
+                                                     ​
+
+
+
+
+                     6      3
+            ​                   ​   ​                        ​                                ​                             ​                                          ​
+
+
+
+
+                                                                                                                                                               ​
+
+
+
+
+a_y=0.975 m, d_y=476.0 mm → M_uy=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=1716 mm²
+(T16@281.2056368681283)
+
+K=0.0137 (K'=0.156), z=452.2 mm, Table 9.1 As,min=1716 mm². Cl. 6.7.2.2                                                                                                        集中配筋：無須集中，可均布。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111) · PDF p. 111 ·                                                                          官方 PDF ↗
+
+柱面外 1.0d 雙向全寬單向抗剪檢核                                                                                                                                                                                 PASS
+One-Way Beam Shear at 1.0d from Column Face (X & Y)
+
+
+    v1w = Vb1wd ≤ vc (Table 6.3, (400/d)0.25 ≥ 0.67)
+        ​
+                        ​
+
+
+
+
+                            ​                ​
+
+
+
+
+ 向                                           向
+X : V=265.65 kN, v=0.225 / vc=0.357 MPa (PASS) | Y : V=274.45 kN, v=0.240 / vc=0.360 MPa (PASS)
+
+X向懸挑餘長 a_x−d_x=0.483 m；Y向懸挑餘長 a_y−d_y=0.499 m。Table 6.3 混凝土強度上限 80 N/mm²（註 3）
+                                                                            。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.7.2.3–6.7.2.4(a) & Cl. 6.1.3.5 · PDF p. 111 · PDF                                               官方            ↗
+柱面最大剪應力及 1.5d 沖切抗剪檢核                                                                                                                    PASS
+Column-Face Max Shear & 1.5d Punching Shear Check
+
+                                                                                            NULS −pavg Ain
+    vmax = uN0 dULS  ≤ min(0.8 fcu , 7.0),                                           v1 =                  ≤ vc
+                                                                                                ​           ​       ​
+                          ​
+
+
+
+
+                                                                                               u1 davg
+          ​                       ​                                 ​                 ​                                 ​   ​
+
+
+
+
+                 avg ​        ​                                                                     ​   ​
+
+
+
+
+u0=1800 mm, vmax=1.515 / 4.73 MPa | u1=7608 mm, V_punch=490.97 kN, v1=0.133 / vc=0.358 MPa (PASS)
+
+按 Cl. 6.7.2.4(b) 柱面最大剪應力及 1.5d 周長均滿足 v < vc（無須配抗剪筋）。 d_avg=484.0 mm, ρ_avg=√(ρx·ρy)=0.148%, A_in=3.618
+m²。
+
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.7.2.4(b), Cl. 6.1.5.6–6.1.5.7 · PDF p. 111 · PDF         官方       ↗
+
+非岩上獨立基腳沉降接口（未評估）                                                                                                                NOT_ASSESSED
+Pad Footing Settlement Interface (Not Assessed)
+
+
+    Settlement: NOT ASSESSED
+真實 GI、總沉降及差異沉降計算未提供。
+Foundations Cl.4.4.1（印刷49／PDF57）沉降句限 not founded on rock；本程式沒有判定岩／土或完成沉降計算。
+
+HK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))
+Cl. 4.3 / Cl. 4.4.1 · PDF p. 57 ·          官方 PDF ↗
+
+X   向最低拉筋（Table 9.1）                                                                                                                    FAIL
+X Minimum Tension Steel (Table 9.1)
+
+                                               2/3
+    αmin = max(40fcu /fy , 1),
+              ​                                      ​     ​            As,min = ρmin bh/100
+                                                                             ​              ​
+
+
+
+
+fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²
+
+原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 9.2.1.1 / Table 9.1 Note 2 · PDF p. 150 ·              官方 PDF ↗
+
+X   向簡化抗彎原式（不含最低筋）                                                                                                                      FAIL
+X Flexural Steel Equation (Before Minimum Steel)
+
+
+    K = M /(fcu bd2 ),                ​                  z ≤ 0.95d,         As = M /(0.87fy z )
+                                                                                 ​                              ​
+
+
+
+
+M=261.421875 kN·m, d=492 mm, K=0.012856786546415117, K'=0.156, z=467.4 mm, As,req=1285.7719888451154
+mm², util=1.0000005
+
+柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.2.4(c) · PDF p. 61 · PDF          官方    ↗
+Y   向最低拉筋（Table 9.1）                                                                                                FAIL
+Y Minimum Tension Steel (Table 9.1)
+
+                                       2/3
+    αmin = max(40fcu /fy , 1),
+           ​                                 ​       ​          As,min = ρmin bh/100
+                                                                     ​       ​
+
+
+
+
+fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²
+
+原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 9.2.1.1 / Table 9.1 Note 2 · PDF p. 150 ·        官方 PDF ↗
+
+Y   向簡化抗彎原式（不含最低筋）                                                                                                  FAIL
+Y Flexural Steel Equation (Before Minimum Steel)
+
+
+    K = M /(fcu bd2 ),         ​                 z ≤ 0.95d,         As = M /(0.87fy z )
+                                                                         ​             ​
+
+
+
+
+M=261.421875 kN·m, d=476 mm, K=0.013735634747596518, K'=0.156, z=452.2 mm, As,req=1328.9912153609175
+mm², util=1.0000005
+
+柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.2.4(c) · PDF p. 61 ·       官方 PDF ↗
+
+x   無箍筋混凝土抗剪（Table 6.3）                                                                                     NOT_ASSESSED
+x Concrete Shear Without Links (Table 6.3)
+
+                                        1/3
+    vc = (0.79/1.25)ρef f max[(400/d)1/4 , 0.67](min(fcu , 80)/25)1/3
+      ​                                          ​                                         ​
+
+
+
+
+rho_input=0.14532513058946717%, rho_eff=0.15%, d=492 mm, depth_raw=0.9495628650423479, fcu=35 MPa,
+vc=0.3567088617322043 MPa
+
+         （印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模
+Table6.3 Notes2–3
+型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.2.5 / Table 6.3 Notes 2–3 · PDF p. 63 ·          官方 PDF ↗
+
+y   無箍筋混凝土抗剪（Table 6.3）                                                                                     NOT_ASSESSED
+y Concrete Shear Without Links (Table 6.3)
+
+                                        1/3
+    vc = (0.79/1.25)ρef f max[(400/d)1/4 , 0.67](min(fcu , 80)/25)1/3
+      ​                                          ​                                         ​
+
+
+
+
+rho_input=0.15021000892860892%, rho_eff=0.15021000892860892%, d=476 mm, depth_raw=0.9574437304762151,
+fcu=35 MPa, vc=0.35983712963432146 MPa
+
+         （印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模
+Table6.3 Notes2–3
+型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.2.5 / Table 6.3 Notes 2–3 · PDF p. 63 ·          官方 PDF ↗
+punching              無箍筋混凝土抗剪（Table 6.3）                                                                                 NOT_ASSESSED
+punching Concrete Shear Without Links (Table 6.3)
+
+                                    1/3
+ vc = (0.79/1.25)ρef f max[(400/d)1/4 , 0.67](min(fcu , 80)/25)1/3
+      ​                                      ​                                                     ​
+
+
+
+
+rho_input=0.14774738293247403%, rho_eff=0.15%, d=484 mm, depth_raw=0.9534625892455924, fcu=35 MPa,
+vc=0.3581738160104519 MPa
+
+         （印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模
+Table6.3 Notes2–3
+型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.2.5 / Table 6.3 Notes 2–3 · PDF p. 63 ·      官方 PDF ↗
+
+柱面剪應力（Eq.6.42，u0）                                                                                                                 PASS
+Column-Face Shear Stress (Eq.6.42, u0)
+
+
+ vmax = 1000NU LS /(u0 davg ) ≤ min(0.8 fcu , 7)
+                  ​                  ​           ​           ​                     ​
+
+
+
+
+N=1320 kN, u0=1800 mm, d_avg=484 mm, v_face=1.5151515151515151 MPa, limit=4.732863826479693 MPa
+
+                  ／
+Eq6.42 Cl.6.1.5.7(b)         （印刷73／PDF87）。不得超過上限：等號允許，原值比較，無容量padding。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.5.7(b) · PDF p. 87 ·   官方 PDF ↗
+
+外周剪應力（Eq.6.43，u1）                                                                                                                 PASS
+Outer-Perimeter Shear Stress (Eq.6.43, u1)
+
+
+ Vp = max(0, NU LS − pavg Ain ),
+              ​                          ​               ​       ​       v1 = 1000Vp /(u1 davg )
+                                                                           ​           ​       ​             ​
+
+
+
+
+p_avg=229.16666666666669 kPa, A_in=3.6176039999999996 m², Vp=490.96575000000007 kN, u1=7608 mm,
+d_avg=484 mm, v1=0.13333228778319475 MPa, vc=0.3581738160104519 MPa, ratio=0.37225582056312007
+
+反力相減是Cl.6.7.2.3下的自由體力學；應力式為Eq6.43（印刷73／PDF87）。既有等號採Cl.6.1.5.7(f) does not exceed；Cl.6.7.2.4(b)另
+寫v<vc，等號適用解釋待具名覆核，未作工程放行。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.5.7(c) · PDF p. 87 ·   官方 PDF ↗
+
+1.5d      周長幾何及越界guard                                                                                                            PASS
+1.5d Perimeter Geometry and Edge Guard
+
+
+ u1 = 2(cx + cy ) + 12davg ,
+          ​              ​      ​                    ​           hx = cx /2 + 1.5davg ,
+                                                                     ​         ​           ​           hy = cy /2 + 1.5davg
+                                                                                                         ​       ​            ​
+
+
+
+
+cx=450 mm, cy=450 mm, d_avg=484 mm, u1=7608 mm, hx=0.951 m, hy=0.951 m, inside=true
+
+Cl.6.1.5.7(f)         （印刷74／PDF88）要求首圈距柱面1.5d。矩形周長為幾何推導；邊緣1e-6 m安全間隔為數值模型，與容量比較無關。
+HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)
+Cl. 6.1.5.7(f) · PDF p. 88 ·   官方 PDF ↗
+

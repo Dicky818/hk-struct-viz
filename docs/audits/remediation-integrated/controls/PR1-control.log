@@ -1,0 +1,15 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run padFootingBearingImport --pool=forks --maxWorkers=1 --minWorkers=1
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ✓ src/engine/__tests__/padFootingBearingImport.test.ts (43 tests) 685ms
+   ✓ PF bearing JSON incident: real parser → import → store → solver > actual export → reimport keeps an originally omitted qa explicitly null and BLOCKED 612ms
+
+ Test Files  1 passed (1)
+      Tests  43 passed (43)
+   Start at  09:30:21
+   Duration  1.27s (transform 652ms, setup 0ms, collect 218ms, tests 685ms, environment 0ms, prepare 106ms)
+

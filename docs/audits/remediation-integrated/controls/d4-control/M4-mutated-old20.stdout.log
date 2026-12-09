@@ -1,0 +1,23 @@
+[PASS] PILOT-A (A1 SW=OFF, extra=10): SW=0.0000 (exp 0), Extra=10.0000 (exp 10), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m
+[PASS] PILOT-A (A2 SW=ON, extra=7, SW=3): SW=3.0000 (exp 3), Extra=7.0000 (exp 7), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m
+[PASS] PILOT-A (A1→A2→A1 toggle): Repeated A1 matches initial A1 identically (M=45.000000)
+[PASS] PILOT-B ((14.99, 14.99) -> SHORT): ratios=(14.9900, 14.9900), isSlender=false (X=false, Y=false), MaddX=0.000, MaddY=0.000 kN·m
+[PASS] PILOT-B ((15.00, 14.99) -> SLENDER X): ratios=(15.0000, 14.9900), isSlender=true (X=true, Y=false), MaddX=54.000, MaddY=0.000 kN·m
+[PASS] PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed)): ratios=(14.9900, 15.0000), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.000 kN·m
+[PASS] PILOT-B ((14.99, 15.01) -> SLENDER Y): ratios=(14.9900, 15.0100), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.036 kN·m
+[PASS] PILOT-B (clearHeightM=NaN): Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres.
+[PASS] PILOT-B (clearHeightM=0): Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres.
+[PASS] PILOT-B (endCondTopY=4 in braced): Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: Condition 4 Free End is unrestrained laterally and rotationally; no braced effective-height factor is tabulated.
+[PASS] PILOT-B (endCondTopY=undefined (missing)): Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: top must be Condition 1–4 and bottom Condition 1–3; received undefined/1.
+[DISCREPANCY] PILOT-C (Combined Case C governs & order-invariant): DCRs: A=0.1414, B=0.6672, C=0.8503; gov([A,B,C])=LC-C, gov([C,B,A])=LC-A, gov([B,A,C])=LC-C; signs preserved=true
+[PASS] PILOT-C (Disable C -> switches to verified winner A/B): When LC-C disabled, gov=LC-B (expected LC-B)
+[DISCREPANCY] PILOT-C (Equal-DCR tie rule): Deterministic first-in-order tie rule: selected TIE-2
+[PASS] EDGE-COL (All load cases disabled): When ALL load cases have enabled=false, overallStatus=FAIL (gov=LC-B)
+[PASS] EDGE-COL (Shear-FAIL case vs governingCaseResult): overallStatus=FAIL, governingCaseResult.caseId=LC-SHEAR (dcr=0.096, shear=FAIL) vs failing LC-SHEAR (shear=FAIL)
+[PASS] THRESHOLD-COL (Raw DCR > 1.0000 must FAIL): At raw dcrExact=1.000050 (> 1.0), status=FAIL
+[PASS] THRESHOLD-SLAB (Raw utilRatio > 1.0000 must FAIL): At raw utilRatio=1.000500 (> 1.0), strip status=FAIL, overall=FAIL
+[PASS] MIGRATION-PF (Missing/null soil qa fail-closed): soilBearingKPa=null -> blocked=true, slsBearing=BLOCKED
+[PASS] MIGRATION-BEAM (Missing extraPoint_kN must not leak NaN): Explicitly rejected via Error: BeamLoadCase "LC-STATIC" 缺少或包含無效數值欄位 "extraPoint_kN"（舊版存檔請先完成欄位遷移，不得靜默傳播 NaN）。 / Missing or non-finite numeric field "extraPoint_kN" in BeamLoadCase "LC-STATIC".
+
+=== AUDIT SUMMARY ===
+PASS: 18 / 20 | OPEN DISCREPANCY: 2 / 20

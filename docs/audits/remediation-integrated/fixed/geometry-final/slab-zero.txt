@@ -1,0 +1,66 @@
+HKStructViz —            已封鎖 BLOCKED · 未進行分析 No analysis
+已封鎖 BLOCKED：板厚須為有限正數（mm）。請輸入有效板厚或載入有效算例後重新分
+析。Slab thickness must be a finite positive number (mm). Enter a valid thickness or
+load a valid example to resume analysis.
+
+作用、容量、圖表及舊判定已清除。Actions, capacities, diagrams and previous verdicts
+have been cleared.
+v0.16.5 (e86a471) ·   輸入修正前不可採用任何設計結果 No design results may be used until the input is corrected.
+保留原輸入 · Retained input snapshot
+{
+    "slabType": "transfer-slab",
+    "lxM": 5,
+    "lyM": 5,
+    "thicknessMm": 0,
+    "coverMm": 50,
+    "oneWaySupport": "continuous",
+    "oneWaySpanCount": 3,
+    "twoWayCase": "case1_interior",
+    "columnLocation": "internal",
+    "colWidthXmm": 400,
+    "colWidthYmm": 400,
+    "hasDropPanel": false,
+    "dropSizeXmm": 2800,
+    "dropSizeYmm": 2800,
+    "dropExtraDepthMm": 0,
+    "hasColumnHead": false,
+    "columnHeadDiaMm": 1200,
+    "useExactMomentTransfer": true,
+    "mtTransferKNm": 800,
+    "applyFlatSlab09Factor": false,
+    "hasOpening": false,
+    "openingOffsetXmm": 800,
+    "openingOffsetYmm": 0,
+    "openingWidthXmm": 350,
+    "openingWidthYmm": 350,
+    "waffleDirection": "two-way",
+    "toppingMm": 100,
+    "ribWidthMm": 175,
+    "ribSpacingMm": 900,
+    "solidHeadSizeMm": 2700,
+    "fcu": 60,
+    "mainSteelGrade": "500B",
+    "linkSteelGrade": "500B",
+    "barDiaX": 32,
+    "barSpacingXmm": 150,
+    "barDiaY": 32,
+    "barSpacingYmm": 150,
+    "topBarDia": 32,
+    "topBarSpacingMm": 150,
+    "waffleBarsPerRib": 2,
+    "punchLinkDia": 16,
+    "includeSelfWeight": true,
+    "gkFinishesKPa": 5,
+    "qkImposedKPa": 5,
+    "crackLimitMm": 0.3,
+    "transferUpperLoadGkKN": 1857.1428571428573,
+    "transferUpperLoadQkKN": 0,
+    "transferUpperColXmm": 900,
+    "transferUpperColYmm": 900,
+    "transferEccXmm": 0,
+    "transferEccYmm": 0,
+    "transferStrutOffsetMm": 800,
+    "transferBarLayers": 2,
+    "transferStoreyHeightBelowM": 6
+}
+

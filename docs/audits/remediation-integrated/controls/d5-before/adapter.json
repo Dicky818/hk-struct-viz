@@ -1,0 +1,15 @@
+{
+  "productSHA": "cc21fbbe7b3aec2baf1988dd3b724b864e8d033f",
+  "phaseSHA": "2ce6a522241947d141c7664c40ef3e959125112f",
+  "runnerSHA256": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+  "originalD1SHA256": "05ee559a5ed12c1282e2e4b6d4d190da8cc28449cf284de036995b781c8bece8",
+  "boundD1SHA256": "0ed7eeb2effd4e04f2ae63f29a03c78da7930418267cd038e1b5d432f131185f",
+  "literal": "v0.16.0",
+  "bound": "v0.16.1",
+  "literalOccurrences": 9,
+  "manualSignoff": false,
+  "notAmended": [
+    "all engineering assertions",
+    "all 117 D5 rows including hardcoded REVERSE=false"
+  ]
+}

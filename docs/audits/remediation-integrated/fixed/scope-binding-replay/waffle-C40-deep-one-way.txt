@@ -1,0 +1,66 @@
+HKStructViz —        樓板工程依賴封鎖 / Slab engineering reliance hold
+Version: 0.16.5 (e86a471) · Status: NOT ASSESSED · D2-SLAB-01
+
+    NOT ASSESSED ·未評估
+    D2-SLAB-01 — 禁止工程依賴：雙向板線剪力、平板柱周／托板外緣沖切及井字板肋剪力仍未完成獨
+    立工程覆核。Table 6.3 常數已修正，但方向／截面／有效實配筋與延伸錨固、實配箍筋及托板外緣
+    0.75 頂筋假設尚未確認。局部或整體數值狀態、零所需箍筋與建議筋量均不可採用。此限制持續適用
+    於畫面、3D 及 A4；須由獨立工程覆核者另行批准恢復使用。
+    D2-SLAB-01 — ENGINEERING RELIANCE PROHIBITED. Two-way line shear, flat-slab
+    column/drop-edge punching and waffle rib shear remain under independent engineering
+    review. Table 6.3 constants are corrected, but direction/section/effective PROVIDED steel,
+    continuation/anchorage, installed links and the drop-edge 0.75 top-steel assumption are
+    unverified. Local/global numerical statuses, zero required links and suggested reinforcement
+    must not be adopted. The hold persists on screen, 3D and A4 until separate independent
+    engineering approval.
+
+
+原輸入（未驗證） / Original inputs (unverified)
+{
+    "slabType": "waffle",
+    "lxM": 6,
+    "lyM": 6,
+    "thicknessMm": 600,
+    "coverMm": 30,
+    "oneWaySupport": "continuous",
+    "oneWaySpanCount": 3,
+    "twoWayCase": "case1_interior",
+    "columnLocation": "internal",
+    "colWidthXmm": 750,
+    "colWidthYmm": 750,
+    "hasDropPanel": false,
+    "dropSizeXmm": 2700,
+    "dropSizeYmm": 2700,
+    "dropExtraDepthMm": 0,
+    "hasColumnHead": false,
+    "columnHeadDiaMm": 1200,
+    "useExactMomentTransfer": false,
+    "mtTransferKNm": 140,
+    "applyFlatSlab09Factor": true,
+    "hasOpening": false,
+    "openingOffsetXmm": 850,
+    "openingOffsetYmm": 0,
+    "openingWidthXmm": 350,
+    "openingWidthYmm": 350,
+    "waffleDirection": "one-way",
+    "toppingMm": 100,
+    "ribWidthMm": 175,
+    "ribSpacingMm": 900,
+    "solidHeadSizeMm": 2700,
+    "fcu": 40,
+    "mainSteelGrade": "500B",
+    "linkSteelGrade": "500B",
+    "barDiaX": 25,
+    "barSpacingXmm": 900,
+    "barDiaY": 20,
+    "barSpacingYmm": 900,
+    "topBarDia": 20,
+    "topBarSpacingMm": 150,
+    "waffleBarsPerRib": 2,
+    "punchLinkDia": 10,
+    "includeSelfWeight": true,
+    "gkFinishesKPa": 12,
+    "qkImposedKPa": 10,
+    "crackLimitMm": 0.3
+}
+

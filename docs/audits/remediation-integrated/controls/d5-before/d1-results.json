@@ -1,0 +1,226 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "name": "Version badge displays v0.16.1",
+      "status": "PASS",
+      "detail": "v0.16.1 in header"
+    },
+    {
+      "name": "P0 Desktop Transfer Beam preset honest verdict",
+      "status": "PASS",
+      "detail": "LOCAL PASS · GLOBAL NOT ASSESSED"
+    },
+    {
+      "name": "P0 A4 PDF Transfer Beam preset has single-line Status: NOT ASSESSED & v0.16.1",
+      "status": "PASS",
+      "detail": "Status: NOT ASSESSED + v0.16.1 in PDF"
+    },
+    {
+      "name": "P0+P1 Import TB-ENV-AB -> FAIL on screen",
+      "status": "PASS",
+      "detail": "TB FAIL"
+    },
+    {
+      "name": "P0+P1 Import TB-ENV-AB -> FAIL in A4 PDF + LC-B",
+      "status": "PASS",
+      "detail": "Status: FAIL + LC-B in PDF"
+    },
+    {
+      "name": "P0 Desktop Transfer Plate preset honest verdict",
+      "status": "PASS",
+      "detail": "LOCAL PASS · GLOBAL NOT ASSESSED"
+    },
+    {
+      "name": "P0 A4 PDF Transfer Plate preset has single-line Status: NOT ASSESSED & v0.16.1",
+      "status": "PASS",
+      "detail": "Status: NOT ASSESSED + v0.16.1 in PDF"
+    },
+    {
+      "name": "P0+P1 Import TP-M800 -> FAIL on screen",
+      "status": "PASS",
+      "detail": "TP FAIL"
+    },
+    {
+      "name": "P0+P1 Import TP-M800 -> FAIL in A4 PDF with Mt=800",
+      "status": "PASS",
+      "detail": "Status: FAIL + Mt=800.0 kNm in PDF"
+    },
+    {
+      "name": "P1 Import TP04-corner -> NOT ASSESSED (never PASS)",
+      "status": "PASS",
+      "detail": "LOCAL NOT_ASSESSED · GLOBAL NOT ASSESSED"
+    },
+    {
+      "name": "P1 Import TP08-opening -> shows Fig. 6.14 deduction 1651.3 mm",
+      "status": "PASS",
+      "detail": "1651.3 mm"
+    },
+    {
+      "name": "Desktop Chromium zero console/page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "P2 chromium 390x844 Beam slim header (<=120px)",
+      "status": "PASS",
+      "detail": "headerH=105.0px"
+    },
+    {
+      "name": "P2 chromium 390x844 Beam first-screen results visible without 3D",
+      "status": "PASS",
+      "detail": "top=130.5, bot=354.1, canvas=0"
+    },
+    {
+      "name": "P2 chromium 390x844 Beam zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "P2 chromium 390x844 Beam tap targets >= 44px",
+      "status": "PASS",
+      "detail": "headerMin=44.0, sumMin=44.0"
+    },
+    {
+      "name": "P2 chromium 390x844 Beam Workings jump clears header & preserves #state=",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.5, hash=#state=test-preserve"
+    },
+    {
+      "name": "P2 chromium 390x844 Slab TP-M800 first-screen FAIL without 3D & 0 overflow",
+      "status": "PASS",
+      "detail": "bot=369.2, canvas=0, ov=0"
+    },
+    {
+      "name": "P2 chromium 390x844 Slab Workings jump clears header",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=114.8"
+    },
+    {
+      "name": "P2 chromium 390x844 zero console/page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "P2 chromium 360x800 Beam slim header (<=120px)",
+      "status": "PASS",
+      "detail": "headerH=105.0px"
+    },
+    {
+      "name": "P2 chromium 360x800 Beam first-screen results visible without 3D",
+      "status": "PASS",
+      "detail": "top=130.5, bot=369.2, canvas=0"
+    },
+    {
+      "name": "P2 chromium 360x800 Beam zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "P2 chromium 360x800 Beam tap targets >= 44px",
+      "status": "PASS",
+      "detail": "headerMin=44.0, sumMin=44.0"
+    },
+    {
+      "name": "P2 chromium 360x800 Beam Workings jump clears header & preserves #state=",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=114.7, hash=#state=test-preserve"
+    },
+    {
+      "name": "P2 chromium 360x800 Slab TP-M800 first-screen FAIL without 3D & 0 overflow",
+      "status": "PASS",
+      "detail": "bot=369.2, canvas=0, ov=0"
+    },
+    {
+      "name": "P2 chromium 360x800 Slab Workings jump clears header",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.3"
+    },
+    {
+      "name": "P2 chromium 360x800 zero console/page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "P2 webkit 390x844 Beam slim header (<=120px)",
+      "status": "PASS",
+      "detail": "headerH=105.0px"
+    },
+    {
+      "name": "P2 webkit 390x844 Beam first-screen results visible without 3D",
+      "status": "PASS",
+      "detail": "top=130.5, bot=354.1, canvas=0"
+    },
+    {
+      "name": "P2 webkit 390x844 Beam zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "P2 webkit 390x844 Beam tap targets >= 44px",
+      "status": "PASS",
+      "detail": "headerMin=44.0, sumMin=44.0"
+    },
+    {
+      "name": "P2 webkit 390x844 Beam Workings jump clears header & preserves #state=",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.1, hash=#state=test-preserve"
+    },
+    {
+      "name": "P2 webkit 390x844 Slab TP-M800 first-screen FAIL without 3D & 0 overflow",
+      "status": "PASS",
+      "detail": "bot=369.2, canvas=0, ov=0"
+    },
+    {
+      "name": "P2 webkit 390x844 Slab Workings jump clears header",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.8"
+    },
+    {
+      "name": "P2 webkit 390x844 zero console/page errors",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "P2 webkit 360x800 Beam slim header (<=120px)",
+      "status": "PASS",
+      "detail": "headerH=105.0px"
+    },
+    {
+      "name": "P2 webkit 360x800 Beam first-screen results visible without 3D",
+      "status": "PASS",
+      "detail": "top=130.5, bot=369.2, canvas=0"
+    },
+    {
+      "name": "P2 webkit 360x800 Beam zero horizontal overflow",
+      "status": "PASS",
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "P2 webkit 360x800 Beam tap targets >= 44px",
+      "status": "PASS",
+      "detail": "headerMin=44.0, sumMin=44.0"
+    },
+    {
+      "name": "P2 webkit 360x800 Beam Workings jump clears header & preserves #state=",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.5, hash=#state=test-preserve"
+    },
+    {
+      "name": "P2 webkit 360x800 Slab TP-M800 first-screen FAIL without 3D & 0 overflow",
+      "status": "PASS",
+      "detail": "bot=369.2, canvas=0, ov=0"
+    },
+    {
+      "name": "P2 webkit 360x800 Slab Workings jump clears header",
+      "status": "PASS",
+      "detail": "hdr=105.0, top=115.3"
+    },
+    {
+      "name": "P2 webkit 360x800 zero console/page errors",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "denominator": 44
+}

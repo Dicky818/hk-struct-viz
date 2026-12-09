@@ -40,7 +40,7 @@ Replace `<el>` with the lowercase element slug (e.g. `footing`, `pilecap`, `corb
 ## 4. Mandatory Verification Checklist Before Release
 
 1. **Desktop Tri-Pane Parity**: Visually compare `1440×900` and `1280×800` screenshots against Beam, Column, and Slab. Confirm left sidebar width, 4-card KPI alignment, 3D viewport contrast, and right CoP header align seamlessly when switching tabs.
-2. **Mobile Zero-Overflow**: Verify `document.documentElement.scrollWidth <= window.innerWidth + 2` at `360px`, `390px`, and `768px`. Confirm quick-jump links preserve `#state=` URL hashes.
+2. **Mobile Zero-Overflow**: Verify `document.documentElement.scrollWidth <= window.innerWidth` at `360px`, `390px`, and `768px`. Confirm quick-jump links preserve `#state=` URL hashes.
 3. **Fail-Closed Verification**: Inject an invalid parameter and malformed JSON import; verify `<el>-blocked` appears and `<el>-actions`, `<el>-workings`, and `<el>-viewport` unmount on both screen and print.
 4. **A4 Print & PDF Audit**: Emulate `media='print'` and generate A4 PDF via Playwright; extract text with `pdftotext` and verify printed input snapshot, 2D vector schematic, exact solver numbers, and primary BD CoP citations appear cleanly with zero clipped formulas.
 5. **Dual-Screen Single-Solver Guarantee**: Confirm both screen and print consume the exact same unrounded solver output object without duplicating formulas in JSX.

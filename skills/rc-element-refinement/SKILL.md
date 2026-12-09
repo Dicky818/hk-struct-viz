@@ -42,6 +42,8 @@ description: "把香港鋼筋混凝土構件的疑問轉成可重現、可手算
 ## 5．測試、交付、再迭代
 
 用[單輪驗收表](templates/refinement-ticket.md)記錄基準、只改一項輸入的變化、可揭發錯誤的反例。建立工程測試時不可用被測函數產生預期答案。可執行 `python3 scripts/check_examples.py` 重做本技能的三個小算例；它只核對算術，不檢查專案程式或認證設計。
+工程驗收先使用範本的「固定版本及可載入輸入 → 條文及方法來源 → 先封存獨立預期及允差」三節，再執行 solver。保存完整 JSON、輸入與實際 solver SHA-256、未取整值、單位、作用位置、控制工況、條文印刷／PDF 雙頁碼及預期摘要哈希。轉換及地基驗收另讀 `hk-bd-cop-structural/references/d2-transfer-locators.md`；分開孔洞、自由邊與受載區重疊方法。PF 匯入核對 `element: "pad-footing"` 與 parser 的預設補值，不能把省略、`null`、`0` 當作同一輸入。
+未有具名獨立工程師時，維持 **draft only／0/3 human**。自動數值吻合、局部 `PASS`、整體 `NOT_ASSESSED`、正式恢復採用及歷史事故結案各自記錄；browser／A4 未執行者不代簽。D3 實例放在專案 `docs/audits/phase-1-d3/engineering/`，不是本 skill 的通用設計認證。
 
 - **數值鏈**：按 `structural-qa-benchmark` 設容差，測來源、係數／分支、未取整結果及單位。近零用有單位的絕對誤差；身份、方向及離散分支須完全吻合。
 - **工程影響**：若屬展示改動，比較前後同一算例的工程輸出；若修正模型，報告舊值、新值、差異原因及適用範圍。不得只改測試預期令它通過。

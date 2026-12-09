@@ -1,0 +1,43 @@
+{
+  "firstViewport": {
+    "canvas": 0,
+    "rendererRequests": [],
+    "allRequests": [
+      "",
+      "assets/index-C-hV0pzx.js",
+      "assets/vendor-react-BAUgXVYr.js",
+      "assets/vendor-katex-CQhXSTMp.js",
+      "assets/vendor-icons-DmLTzpkn.js",
+      "assets/vendor-katex-DtL88OG6.css",
+      "assets/index-DDOIBB6Z.css",
+      "assets/BeamWorkspace-BlG3sWyk.js",
+      "assets/DeferredViewport-CzPTd4fQ.js",
+      "assets/beamSolver-BTHKJhRU.js",
+      "assets/useBeamStore-Cl5YPtB0.js",
+      "assets/deferredLocalStorage-CRuCRTo8.js",
+      "assets/CopDrawer-C7JdKkMv.js",
+      "assets/MathBlock-oAbqdPVr.js",
+      "assets/KaTeX_Main-Regular-B22Nviop.woff2",
+      "assets/KaTeX_Math-Italic-t53AETM-.woff2",
+      "assets/useSlabStore-Bh57NKcI.js",
+      "assets/SlabWorkspace-DXq0H8SQ.js",
+      "assets/slabSolver-zo414kTy.js",
+      "assets/hkcpMaterials-DcvpDb5l.js",
+      "assets/NumericParamField-C7qgrAbv.js"
+    ]
+  },
+  "activation": [
+    {
+      "asset": "SlabViewport3D-Dn7pRJ7v.js",
+      "status": 200
+    },
+    {
+      "asset": "vendor-r3f-AVVu7jph.js",
+      "status": 200
+    },
+    {
+      "asset": "vendor-three-BxIb_EAx.js",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/src/engine/transferBeamDesign.ts
++++ b/src/engine/transferBeamDesign.ts
+@@ -373,7 +373,7 @@
+     ? 'FAIL'
+     : upliftBlocked
+     ? 'BLOCKED'
+-    : 'NOT_ASSESSED';
++    : 'PASS'; // D4 MUTANT M5
+   const status: TransferBeamResult['status'] = globalVerdict;
+ 
+   const warnings: string[] = [];

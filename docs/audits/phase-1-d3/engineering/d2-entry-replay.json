@@ -1,0 +1,44 @@
+{
+  "scope": "file migration only, not design acceptance",
+  "source": "5efa71b9a3e90575374740369bba9a6964091b3f",
+  "d1FrozenFilesVerified": 7,
+  "generatorSHA256": "917863fef6c13e12c8a9d857c4f6da44eed61fcd3da05320d40b3477004cb460",
+  "frozenJsonSHA256": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521",
+  "runs": {
+    "legacy": {
+      "exitCode": 0,
+      "caseIds": [
+        "BM-01-C35-SINGLY",
+        "BM-02-C35-DOUBLY",
+        "BM-03-C60-HSC",
+        "BM-04-C80-UHSC",
+        "SH-01-C35-DESIGN-LINKS",
+        "SH-02-C60-VR-SCALING",
+        "SH-03-C80-VMAX-7MPA"
+      ],
+      "matchedExpectedFields": 46,
+      "byteIdenticalToD1": true,
+      "generatedSHA256": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521"
+    },
+    "candidate": {
+      "exitCode": 0,
+      "caseIds": [
+        "BM-01-C35-SINGLY",
+        "BM-02-C35-DOUBLY",
+        "BM-03-C60-HSC",
+        "BM-04-C80-UHSC",
+        "SH-01-C35-DESIGN-LINKS",
+        "SH-02-C60-VR-SCALING",
+        "SH-03-C80-VMAX-7MPA"
+      ],
+      "matchedExpectedFields": 46,
+      "byteIdenticalToD1": true,
+      "generatedSHA256": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521"
+    }
+  },
+  "sourceCopiesUnchangedAfterReplay": true,
+  "engineeringHold": [
+    "SH-02-C60-VR-SCALING.vc_MPa",
+    "SH-03-C80-VMAX-7MPA.vc_MPa"
+  ]
+}

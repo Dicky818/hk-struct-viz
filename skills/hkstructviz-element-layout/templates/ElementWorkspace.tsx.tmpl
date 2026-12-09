@@ -1,19 +1,40 @@
-import { useMemo } from 'react';
+import type { ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
 
 /**
  * Starter tri-pane workspace shell matching HKStructViz Beam / Column / Slab / Wall / Staircase.
  * Replace <Element>, solver calls, store hooks, KPI metrics, visuals, and CoP provenance cards.
  */
-export function ElementWorkspaceTemplate({ version, sha }: { version: string; sha: string }) {
-  const valid = true; // Replace with fail-closed validation + solver result guard
-  const summary = useMemo(() => ({ kpi1: '—', kpi2: '—', kpi3: '—', kpi4: '—' }), []);
-
+export type Cut = Readonly<{
+  caseId: string; stationId: string; xM: number;
+  mKNm: number; vKN: number; nKN: number;
+}>;
+type Result = Readonly<{ revision: string; cuts: readonly Cut[] }>;
+type Picker = (stationId: string) => void;
+type Props = {
+  version: string; sha: string; revision: string; caseId: string; stationId: string;
+  result: Result | null; // null for invalid, blocked or not yet solved
+  onStation: Picker; activate3D: () => void; threeActive: boolean;
+  render3D: (cut: Cut, select: Picker) => ReactNode; // lazy real renderer, never a second solver
+  renderDiagram: (cut: Cut, select: Picker) => ReactNode;
+  renderPrintSVG: (cut: Cut) => ReactNode;
+  onReset: () => void;
+};
+export function pickCut({ result, revision, caseId, stationId }: Pick<Props, 'result' | 'revision' | 'caseId' | 'stationId'>): Cut | null {
+  if (!result || !revision || !caseId || !stationId || result.revision !== revision) return null;
+  const rows = result.cuts.filter(c => c.caseId === caseId && c.stationId === stationId);
+  if (rows.length !== 1) return null; // distinguish left/right of a force jump in stationId
+  const c = rows[0];
+  return [c.xM, c.mKNm, c.vKN, c.nKN].every(Number.isFinite) ? c : null;
+}
+export function ElementWorkspaceTemplate(p: Props) {
+  const { version, sha } = p;
+  const cut = pickCut(p);
   return (
     <main
       className="flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0 print:block"
       data-testid="element-workspace"
-      data-analysis-valid={valid}
+      data-analysis-valid={cut !== null}
     >
       {/* 1. LEFT PANE: Parametric Inputs (hidden on print) */}
       <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:hidden">
@@ -30,7 +51,7 @@ export function ElementWorkspaceTemplate({ version, sha }: { version: string; sh
               </div>
               <button
                 type="button"
-                data-testid="element-reset"
+                data-testid="element-reset" onClick={p.onReset}
                 className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 text-[10.5px] font-medium text-slate-300 hover:border-sky-500"
               >
                 <RotateCcw className="h-3 w-3" /> 重設 Reset
@@ -61,36 +82,35 @@ export function ElementWorkspaceTemplate({ version, sha }: { version: string; sh
           </span>
         </header>
 
-        {!valid ? (
+        {!cut ? (
           <section role="alert" data-testid="element-blocked" className="rounded-lg border border-amber-700 bg-amber-950/30 p-4 text-sm text-amber-200">
             <h3 className="font-bold">分析已停止 / Analysis blocked</h3>
             <p className="mt-1">請修正輸入或載入標準算例；已清除舊結果。No stale results are displayed.</p>
           </section>
         ) : (
           <>
-            {/* 4-Card KPI Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 print:hidden">
-              {[
-                { label: '主控彎矩 Gov. MEd', value: summary.kpi1, cls: 'text-rose-300' },
-                { label: '配筋檢核 Rebar As', value: summary.kpi2, cls: 'text-sky-300' },
-                { label: '抗剪檢核 Shear V', value: summary.kpi3, cls: 'text-emerald-300' },
-                { label: '正常使用 SLS Check', value: summary.kpi4, cls: 'text-amber-300' },
-              ].map((card) => (
-                <div key={card.label} className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                  <div className="text-[10px] text-slate-400">{card.label}</div>
-                  <div className={`font-mono text-sm font-bold ${card.cls}`}>{card.value}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* 3D Viewport + 2D Vector Print Fallback */}
-            <div className="h-[325px] shrink-0 rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center text-xs text-slate-400">
-              3D WebGL Viewport + 2D Print SVG
-            </div>
-
-            {/* Synchronized SVG BMD / SFD / AFD */}
-            <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
-              Synchronized Force Diagrams (BMD / SFD / AFD)
+            <div data-testid="element-same-station" data-case-id={cut.caseId}
+                 data-station-id={cut.stationId} data-x-m={cut.xM} data-revision={p.revision}>
+              <p>工況及截面 / Case &amp; station: {cut.caseId} · {cut.stationId}</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="element-actions">
+                {([
+                  ['x', '截面 Station', cut.xM, 'm'], ['M', '彎矩 Moment', cut.mKNm, 'kN·m'],
+                  ['V', '剪力 Shear', cut.vKN, 'kN'], ['N', '軸力 Axial', cut.nKN, 'kN'],
+                ] as const).map(([id,label,value,unit]) => (
+                  <div key={id} className="rounded-lg border border-slate-800 p-2">
+                    <span>{label}</span>{' '}<output data-testid={`element-action-${id}`} data-value={value}>
+                      {value.toFixed(2)} {unit}
+                    </output>
+                  </div>
+                ))}
+              </div>
+              <div className="print:hidden" data-testid="element-viewport">
+                {p.threeActive ? p.render3D(cut, p.onStation) : (
+                  <button type="button" onClick={p.activate3D}>啟用 3D / Activate 3D</button>
+                )}
+              </div>
+              <div data-testid="element-diagram">{p.renderDiagram(cut, p.onStation)}</div>
+              <div className="hidden print:block" data-testid="element-schematic">{p.renderPrintSVG(cut)}</div>
             </div>
           </>
         )}

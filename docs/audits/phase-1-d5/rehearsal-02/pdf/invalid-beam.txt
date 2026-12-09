@@ -1,0 +1,710 @@
+HKStructViz
+
+梁 Beam
+
+匯入 JSON · Import
+
+柱 Column
+
+樓板 Slab
+
+匯出 Export
+
+剪力牆 Wall
+
+分享 Share
+
+樓梯 Staircase
+
+列印 Print BD
+
+獨立基礎 Pad Footing
+
+算例庫 Examples
+工程模型 Project
+
+梁 Beam · v0.6.1 驗算 / Audit 載入固定算例 / Open example 手算及修正前後 / Worked comparison ↗
+
+轉換梁 · Transfer Beam (Cl. 5.5 / 6.9)
+
+FAIL
+
+主控彎矩 M_gov
+
+上柱承壓 σ_bear / f_cb
+
+斜壓桿 (左 L) σ_s / f_ce
+
+主控工況 Gov. Case
+
+3600.0 kNm
+
+26.67 / 20.0 MPa
+
+62.36 / 16.0 MPa
+
+LC-B
+
+局部檢核 FAIL；節點詳圖／錨固／Cl. 5.5 側移未評估，不發全局 PASS。
+
+參數 Inputs
+
+結果 Results
+
+詳算 Workings
+
+香港工程預設 HK PRESETS
+住宅矩形單跨梁 · Residential Rect. (C35 · UDL+TDL)
+6.00m Pinned–Roller
+
+矩形次梁，含雙向板對稱 TDL 與 24.5 kN/m³ 自重
+
+商廈不等跨連續 T 梁 · Office 3-Span Unequal T-Beam (C45)
+6.5+8.5+6.5m
+
+不等跨 T-Beam，含 HKCP 4 工況棋盤活載包絡 (LC1–LC4)
+
+外挑懸臂 L 形邊梁 · Cantilever L-Beam (C40 · Fixed–Free)
+2.80m Fixed–Free
+
+懸臂 L 梁，測試負彎頂翼緣受拉與 Table 9.1(ii)
+
+高強固端重載梁 · C80 Fixed–Fixed Heavy Beam (K′=0.094)
+7.00m Fixed–Fixed
+
+固端梁，觸發 K > K′ 雙筋設計與 αz = 0.36
+
+香港平台深轉換梁 · HK Podium Transfer Beam (6.0m · 1000×2600 · C50)
+
+承托上層轉換柱 6,080 kN (ULS)，觸發 Cl. 6.9 (2024修訂) 壓拉桿 STM、Cl. 6.1.2.5(g) 短剪跨增強與 0.25% 防裂腰筋
+
+截面、支座與跨度 SECTION, SUPPORTS & SPANS
+
+截面形狀 Section Type
+矩形 Rect
+
+1000×0mm
+T
+
+形梁 T-Beam
+
+L
+
+形梁 L-Beam
+
+轉換梁模式 Transfer Beam (Cl. 5.5 & Cl. 6.9 STM)
+
+啟用深轉換梁壓拉桿、短剪跨增強與 0.25% 腹板腰筋檢核
+
+上層轉換柱寬 Upper Col cx
+
+300 mm
+
+上層轉換柱深 Upper Col cy
+
+300 mm
+
+支座柱寬 Support ws
+
+1000 mm
+
+腹板正交腰筋直徑 Web Steel Dia (Cl. 6.9.3.5)
+T20 (2 Faces)
+
+腹板腰筋間距 Web Spacing s_web
+
+200 mm
+
+下層層高 Hs (Cl. 5.5(g))
+
+5.50 m
+
+FLEXURAL TRANSFER
+
+FAIL
+
+θ = 1.6° / 1.6° · σs = 62.36/16.0 MPa
+As,tie = 97363 mm² · ρweb = 0.31%
+
+單跨 Single
+兩端獨立支座 End Supports (Left / Right)
+左端 Left End
+鉸支 Pinned
+
+懸臂 Cantilever
+
+連續 Continuous
+
+右端 Right End
+滾軸 Roller
+
+有效跨度 Span L
+
+6.00 m
+
+肋寬 Web Width bw
+
+1000.00 mm
+
+梁總深 Overall Depth h
+
+0.00 mm
+
+保護層 Cover
+
+50.00 mm
+
+材料與鋼筋 MATERIALS & HKCP-2020 BARS
+混凝土等級 Concrete fcu
+C50 (50 N/mm²)
+
+主筋級別 Main fy
+
+箍筋級別 Link fyv
+
+500B (500)
+
+500B (500)
+
+受拉主筋 Tension φ (CS2)
+T40 (40 mm · 1256.64 mm²)
+
+受壓／頂筋 Comp. φ′
+
+抗剪箍筋 Link φv
+
+T32 (804.2)
+
+T16 (201.1)
+
+實配面積校核 PROVIDED STEEL (AS,PROV)
+自動優化 Auto
+
+不足 FAIL
+
+自訂支數 Manual
+
+受拉主筋支數 Tension Bars
+
+12 bars
+
+受壓／頂筋支數 Comp. Bars
+
+6 bars
+
+需配 As,req / 最小 As,min:
+實配 As,prov (12T40):
+受壓 As′,prov (6T32):
+正彎 M+ As,req: 453746
+
+453746.3 / 0.0 mm²
+15079.6 mm² (3%)
+4825.5 mm² (req 452107.3)
+
+負彎 M- As,req: 0
+
+荷載與多工況包絡 LOADS & ENVELOPE
+
+自重 Self-Wt (24.5 kN/m³)
+
+均布荷載 UDL (CoP DIL 2011)
+
+sw=0.00 kN/m
+
+附加恆載 UDL Gk
+
+0.00 kN/m
+
+外加活載 UDL Qk
+
+0.00 kN/m
+
+三角形荷載 TDL (Two-way Slab / Earth)
+分佈形狀 TDL Profile
+
+對稱三角 Symmetric (0→Peak→0)
+峰值恆載 TDL Gk,peak
+
+0.00 kN/m
+
+峰值活載 TDL Qk,peak
+
+0.00 kN/m
+
+可調位置集中荷載 Movable Point Load
+
+轉換柱恆載 Col Gk
+
+500.00 kN
+
+轉換柱活載 Col Qk
+
+0.00 kN
+
+作用位置 Pos x_P
+
+3.00 m
+
+軸力與重分佈 Axial & Redistribution
+
+服務軸力 Service Nk (+壓/-拉)
+
+0.00 kN
+
+多工況包絡 LOAD CASES
+
+新增 Add
+
+LC-A: factored base column load
+γG
+
+γQ
+
++UDL
+
+Pattern
+
+1.4
+
+1.6
+
+0
+
+All
+
+M+: 1050.0
+
+M-: 0.0
+
+V: 350.0
+
+LC-B: same column + 1700 kN design action
+γG
+
+γQ
+
++UDL
+
+Pattern
+
+1.4
+
+1.6
+
+0
+
+All
+
+M+: 3600.0
+
+包絡彎矩 Gov. MEd / Mu
+
+3600.00 / 97.8 kNm
+
+M-: 0.0
+
+配筋 As,req / As,prov
+
+453746 / 15080 mm²
+(12T40)
+
+抗剪箍筋 Shear Links (Cl. 6.1.2.5)
+FAIL (peak v >
+vmax) · 500B
+
+V: 1200.0
+
+跨高比 Span/Depth L/d (Cl. 7.3.4)
+60.00 / 16.50
+
+逐步驗算 · Workings 有效深度 · d = 100 mm
+底拉桿 As,tie=97363 mm² · ρweb=0.31%
+TRANSFER BEAM · D-REGION STM
+
+荷載及內力 · UDL / M / V
+
+壓拉桿 STM (L) · σs=62.4/16.0 MPa
+
+範圍判定 · FAIL
+L/h = 15.00 · Gov: LC-B
+
+未評估)
+
+上柱承壓 26.67/20.0 MPa · 斜壓桿(L) 62.36/16.0 MPa
+
+Cl. 5.5(g) Δ≤7.9 mm (
+TB FAIL
+
+3D
+
+鋼筋籠 Rebar
+
+變形 Deformed
+
+雲圖 Heatmap
+
+中性軸 NA (x=39.6mm)
+
+荷載箭頭 Loads
+
+RECT 1000×0 mm | TRANSFER BEAM · STM θ=1.6° | PINNED–ROLLER | 2 Cases Env
+
+受拉主筋 Tension (12T40) 受壓／架立筋 Comp. (6T32) 抗剪箍筋 Links (FAIL (peak v > vmax))
+配筋籠已隱藏：箍筋方案不成立 / Cage hidden: rejected shear-link design 集中荷載 Point P @3.00m
+包絡 Envelope (2)
+
+LC-A
+
+LC-B
+
+彎矩圖 BMD Envelope (kNm · 受拉側向下)
+
+Cl. 6.9 STM
+
+斜壓桿 Strut & Tie
+
+M+=3600.0 (LC-B) M-=0.0 (LC-A) Vmax=1200.0 (LC-B)
+
+Mu ≈ 97.8
+
+-4248
+
+0
+
++4248
+0.00m
+
+6.00m
+
+剪力圖 SFD Envelope (kN · d 臨界區)
+
+Vd = 1200.0 kN
+
++1416
+
+0
+
+-1416
+0m (d=0.10m)
+
+6.00m
+
+軸力圖 AFD (kN · +壓 / -拉)
+
+0.1fcuAc = 0
+
++50
+
+0
+
+-50
+Nd = 0.00 kN
+
+6.00m
+
+屋宇署 CoP 公式溯源 · BD CoP Provenance
+
+FAIL
+
+HKCP-2020 (CoP Concrete 2013 + 2022–2024 Amend.)
+
+規範定義：Cl. 1.5（印刷第 4 頁）d 為受拉鋼筋有效深度，d′ 為受壓鋼筋有效深度；本截面幾何模型由受壓面量至相應鋼筋重心。Cl. 4.2.4.1(a)
+（第 28 頁）名義保護層包括箍筋。上式由假定配筋位置推導，並非規範編號公式；100 mm 下限亦非規範要求。單層理想化：名義保護層 c
+由混凝土表面量至包圍箍筋之外緣，主筋緊貼箍筋內側；未計算鋼筋層距或多層鋼筋面積加權重心。求解器兩區均按受力角色採用
+mainBarDia 作受拉筋、compBarDia 作受壓／架立筋：正彎矩（+M）頂部受壓、底部受拉；負彎矩（−M）底部受壓、頂部受拉；不按彎矩
+正負交換直徑。並非實際多層配筋、耐久／防火保護層、排筋或間距驗證。 無效／受數值保護之深度：輸入須為有限數值、h > 0、c ≥ 0、直徑
+> 0、幾何 d ≥ 100 mm 且 0 < d′ < 幾何 d < h。軟件採用 d = 100 mm（原有 100 mm 數值下限；非有限 d 回退至 100）、d′ = 82 mm（非有
+限 d′ 回退至 0）；這些保護值並非已驗證實體深度，修正幾何前不可採用設計結果。
+Code definitions: Cl 1 5 (printed p 4) defines d for tension reinforcement and d' for compression reinforcement; this section geometry model measures
+
+狀態圖例 Status key
+PASS
+
+INFO
+
+本項符合判據 · Check satisfied
+
+資料，非合格判定 · Information only
+
+WARN
+
+FAIL
+
+需工程師覆核 · Review needed
+INFO
+
+未通過本項檢核 · Check failed
+
+極限荷載組合與多工況包絡 ULS Load Cases & Envelope
+
+Concrete Cl. 2.3.2.1 & DIL Cl. 2.2.1.1 + Appendix A (printed p. 20) · Concrete Table 2.1 ·
+
+印刷 / Printed p.11 · PDF p.25
+
+截面幾何與荷載組合 · Section geometry & load combination
+w d = γ g (g k ) + γ q (q k )
+​
+
+​
+
+​
+
+​
+
+​
+
+顯示選擇與設計包絡 · Display selector vs design envelope
+
+全部啟用工況 · All enabled cases
+
+工況 · Case LC-A
+工況 / 跨
+
+Case / span
+
+gk
+
+特徵恆載 · Permanent
+kN/m
+
+qk
+
+特徵活載 · Imposed
+kN/m
+
+γg
+
+恆載系數 · G factor
+—
+
+γq
+
+活載系數 · Q factor
+—
+
+wd
+
+重力設計 UDL · Gravity
+kN/m
+
+LC-A / 1
+
+0
+
+0
+
+1.4
+
+1.6
+
+0
+
+工況 · Case LC-B
+工況 / 跨
+
+gk
+
+Case / span
+
+γg
+
+γq
+
+wd
+
+特徵活載 · Imposed
+
+恆載系數 · G factor
+
+活載系數 · Q factor
+
+重力設計 UDL · Gravity
+
+kN/m
+
+kN/m
+
+—
+
+—
+
+kN/m
+
+0
+
+0
+
+1.4
+
+1.6
+
+0
+
+LC-B / 1
+
+FAIL
+
+qk
+
+特徵恆載 · Permanent
+
+有效深度與鋼筋重心（單層幾何假設）
+
+Effective depth & bar centroids (single-layer geometry assumption)
+
+d / d' = d = 100 / d' = 82 (GUARDED / NOT VALIDATED) mm
+Cl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) ·
+
+PASS
+
+印刷 / Printed p.4 · PDF p.18
+
+梁軸力忽略門檻 Axial Thrust Limit Check
+Beam Axial Thrust Limit Check
+
+|N_d| = 0.00 / 0.00 kN
+Clause 6.1.2.4(a) · Beam section analysis assumptions ·
+
+WARN
+
+印刷 / Printed p.46 · PDF p.60
+
+受彎係數與單／雙筋判別 Flexural K vs K′ / βf
+Flexural Moment Factor K vs K′ / βf
+
+K / K′ = 7.2000 / 0.120
+Clause 6.1.2.4(b)-(c) · Eq. 6.7, 6.8 & 6.13–6.16 · Figure 6.1 ·
+
+印刷 / Printed p.47 · PDF p.61
+
+規範標準公式 · CODE STANDARD FORMULA
+K = bdM
+2f ,
+cu
+​
+
+​
+
+K > K ′ ⇒ Doubly Reinforced (Eq. 6.13–6.16)
+
+當前數值代入 · LIVE SUBSTITUTION
+6
+
+′
+3600.00×10
+K = 1000×100.00
+2 ×50 = 7.2000 > K = 0.120 (Doubly)
+​
+
+，屬雙筋截面（Doubly Reinforced），須按 Eq. 6.13–6.16 配置受壓鋼筋 As′。
+
+K = 7.2000 > K′ = 0.120
+
+K = 7.2000 > K' = 0.120: Doubly reinforced section; compression steel As' required per Eq. 6.13-6.16.
+
+出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)
+修訂 Amendments：Incl. Amendments Feb 2022, Jun 2023 & Apr 2024
+位置 Location：Section 6: Ultimate Limit States → Clause 6.1.2.4(b)-(c) → Eq. 6.7, 6.8 & 6.13–6.16 → Figure 6.1 (p. 46)印刷 / Printed p.47 · PDF
+p.61
+
+適用條件 Note：香港強度分檔：fcu ≤ 45 取 K′=0.156；45 < fcu ≤ 70 取 0.120；70 < fcu ≤ 100 取 0.094 且禁用彎矩重分佈。
+PASS
+
+內力臂與中性軸深度 Lever Arm z & Neutral Axis x
+
+z / x = 84.16 / 39.61 mm
+Clause 6.1.2.4(c) · Eq. 6.13 & Eq. 6.14 · Figure 6.1 ·
+
+FAIL
+
+印刷 / Printed p.47 · PDF p.61
+
+縱向配筋需求與實配校核 Flexural Steel (As,req vs As,prov)
+Tension & Compression Steel (As,req vs As,prov)
+
+As,prov = 12T40 = 15079.6 / req 453746.3 mm²
+Cl. 3.2.3, Cl. 6.1.2.4(c)-(d) & Cl. 9.2.1.1 · Eq. 6.15 & Eq. 6.16 · Table 3.3 ·
+
+印刷 / Printed p.47 · PDF p.61
+
+FAIL
+
+峰值剪應力上限與臨界剪應力 Peak Ceiling & Critical Shear
+Peak Shear Ceiling & Critical Section Shear
+
+v_peak / v_max = 12.000 / 5.66 N/mm²
+Clause 6.1.2.5(a) · Eq. 6.19 · Table 6.2 ·
+
+印刷 / Printed p.48 · PDF p.62
+
+混凝土抗剪：Table 6.3 守衛與代入
+
+INFO
+
+Concrete shear: Table 6.3 guards & substitution
+
+v_c = 1.6241114428896113 N/mm²
+Cl. 6.1.2.5(c)-(d) · Table 6.3 Notes 1–3 ·
+
+FAIL
+
+印刷 / Printed p.49 · PDF p.63
+
+混凝土抗剪與箍筋配置 Shear Links (vc, vr & fyv)
+Concrete Shear vc, vr & Shear Links (fyv)
+
+Links = FAIL (peak v > vmax) Grade 500B
+Cl. 3.2.3 & Cl. 6.1.2.5(b)-(d) · Table 3.3, Table 6.2 & Table 6.3 ·
+
+FAIL
+
+印刷 / Printed p.48 · PDF p.62
+
+正常使用跨高比檢核 SLS Deflection (L/d)
+
+L / d = 60.00 / 16.50
+Cl. 7.3.4.2 – 7.3.4.5 · Table 7.3, Table 7.4 & Table 7.5 ·
+
+WARN
+
+印刷 / Printed p.107 · PDF p.121
+
+轉換梁跨高比判別與壓拉桿傾角檢核（Cl. 5.2.1.1 & Cl. 6.9.2）
+
+Transfer Beam Span/Depth Classification & Trial STM Angle (Cl. 5.2.1.1 & Cl. 6.9.2)
+
+L/h, l_0/h, θ = 15.00 · 12.50 · 1.6°/1.6° FLEXURAL
+Cl. 5.2.1.1(a), Cl. 5.5(g), Cl. 6.1.2.1(a) & Cl. 6.9.2 · Fig. 6.21 – 6.22 · 2024 Amend. p.6 · PDF p.6
+
+FAIL
+
+逐工況壓拉桿雙側斜壓桿與 C-C-C / C-C-T 節點壓應力（Eq. 6.74–6.79）
+Coexistent Multi-Case STM Both Struts & Node Bearing (Eq. 6.74–6.79)
+
+σ_s / f_ce · σ_b / f_cb = 62.36/16.00 · 26.67/20.00 MPa
+Cl. 6.9.3.1, Cl. 6.9.3.2 & Cl. 6.9.3.3 · Eq. 6.74 – 6.79 · Fig. 6.23 – 6.24 · 2024 Amend. p.7 · PDF p.7
+
+FAIL
+
+底部拉桿鋼筋（Eq. 6.81）與腹板 0.25% 正交防裂腰筋（Cl. 6.9.3.5）
+
+STM Bottom Tension Tie (Eq. 6.81) & 0.25% Orthogonal Web Steel (Cl. 6.9.3.5)
+
+A_{s,tie} = 97363 / 15080 mm²
+Cl. 6.9.3.4 & Cl. 6.9.3.5 · Eq. 6.81 · Fig. 6.25 · 2024 Amend. p.9 · PDF p.9
+
+FAIL
+
+短剪跨近支座增強抗剪與延性箍筋檢核（Cl. 6.1.2.5(g) & Cl. 9.9.1.3(b)）
+Short-Shear-Span Enhancement (Cl. 6.1.2.5(g)) & Ductility Links (Cl. 9.9.1.3(b))
+
+v / v_{c,enh} = 12.00 / 1.62 MPa
+Cl. 6.1.2.5(g)–(h) & Cl. 9.9.1.3(b) · Eq. 6.19 – 6.20 · Fig. 6.3 ·
+
+FAIL
+
+轉換梁全局判定邊界與未評估項目（P0 誠實聲明）
+
+印刷 / Printed p.51 · PDF p.65
+
+

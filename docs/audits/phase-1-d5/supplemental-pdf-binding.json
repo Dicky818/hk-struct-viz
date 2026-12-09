@@ -1,0 +1,51 @@
+{
+  "kind": "supplemental offline validation of native PDFs; no replacement of recorded browser run",
+  "browserRun": "rehearsal-03",
+  "rows": [
+    {
+      "id": "TB-ENV-AB-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/TB-ENV-AB-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:FAILDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2700mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(T16-150(2L))",
+      "scope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[FAIL](LocalChecks:[FAIL])GoverningSTMCase(s):top=LC-B,strut=LC-B,sup=LC-B,tie=LC-B|GoverningStrutSide:LEFT(σ_s=2.75/16.00MPa)|BearingTop=26.67/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與"
+    },
+    {
+      "id": "TP-M800-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/TP-M800-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:5.00m×5.00m|h=800mm|Cover=50mm|C60|n_ULS=42.44kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "scope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=677.0mm·d_top=677.0mm|Upperv0/v1=1.07/0.374MPa[PASS]|Lower(internal)v0/v1=6.15/0.593MPa[PASS]|Mt=800.0kNm未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求"
+    },
+    {
+      "id": "TP04-corner-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/TP04-corner-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2300mm|Cover=50mm|C50|n_ULS=93.89kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "scope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[NOTASSESSED])d_bot=2177.0mm·d_top=2177.0mm|Upperv0/v1=1.53/0.265MPa[NOT_ASSESSED]|Lower(corner)v0/v1=4.45/1.076MPa[NOT_ASSESSED]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc"
+    },
+    {
+      "id": "TP08-opening-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/TP08-opening-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2300mm|Cover=50mm|C50|n_ULS=93.89kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "scope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2177.0mm·d_top=2177.0mm|Upperv0/v1=1.53/0.265MPa[PASS]|Lower(internal)v0/v1=2.05/0.235MPa[PASS]|Opening-1718.0mm未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出"
+    },
+    {
+      "id": "beam-preset-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/beam-preset-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2700mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(T16-150(2L))",
+      "scope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])GoverningSTMCase(s):top=LC1,strut=LC1,sup=LC1,tie=LC1|GoverningStrutSide:LEFT(σ_s=8.01/16.00MPa)|BearingTop=7.51/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排"
+    },
+    {
+      "id": "slab-preset-bound-pdf-header-scope",
+      "status": "PASS",
+      "evidence": "rehearsal-03/slab-preset-edited-print-binding.json",
+      "header": "Version:v0.16.0(e657cf9)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2300mm|Cover=50mm|C50|n_ULS=93.89kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "scope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2177.0mm·d_top=2177.0mm|Upperv0/v1=1.53/0.265MPa[PASS]|Lower(internal)v0/v1=2.05/0.222MPa[PASS]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);"
+    }
+  ],
+  "latestHarnessSHA256": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+  "frozenIDsUnchanged": true,
+  "note": "Latest CLI additionally asserts extracted bound PDF header/scope. Those six stronger comparisons were validated offline after rehearsal-03; a later full parent run is required to validate this exact latest CLI end-to-end."
+}

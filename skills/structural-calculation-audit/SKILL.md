@@ -1,6 +1,6 @@
 ---
 name: structural-calculation-audit
-description: Independent calculation and decision-logic audit protocol for HKStructViz and Hong Kong BD CoP structural WebApps. Use after any solver, load-combination, verdict-threshold, saved-file schema, or print-sheet update to verify that an independent engineer can reproduce results for the right reason (Pilot Tests A/B/C, PASS/FAIL boundary discipline, missing-field migration, 3-level Rule/Integration/E2E verification, 4-fault mutation testing, historical impact tracking, and separate release vs incident-closure gates).
+description: Independent calculation and decision-logic audit protocol for HKStructViz and Hong Kong BD CoP structural WebApps. Use after solver, load-combination, verdict-threshold, saved-file schema, or print-sheet changes, and for reproducible Phase-1 D4 technical rehearsals (Pilot A/B/C, preserved original 20 assertions, isolated six-fault mutation testing, raw threshold discipline, incident replay, and separate human release and incident-closure gates).
 ---
 
 # Structural Calculation & Decision-Logic Audit
@@ -15,6 +15,7 @@ Agreement between two releases proves nothing if both inherited the same error. 
 
 - `scripts/run_calculation_audit.ts`: Executable TypeScript audit suite covering Pilot Tests A/B/C, strict PASS/FAIL boundary checks (`0.9999` vs `1.0001`), disabled-case and shear-vs-flexure governing-case edge cases, and missing-field JSON migration checks.
 - `scripts/run_mutation_check.py`: Disposable-sandbox mutation harness ("Test the Tests") injecting four canonical faults (`M1`–`M4`) into a `/tmp` copy without modifying the repository.
+- `scripts/run_d4_rehearsal.py` and `scripts/run_d4_assertions.ts`: New Phase-1 D4 one-command isolated harness and 13 additional production-rule assertions. Preserve the two original scripts and D1 frozen hashes. Read `references/d4-rehearsal.md` before running; require exact candidate SHA, original 20/20, full input/diff/hash/exit evidence, six declared faults and restored green baselines. Treat output as technical rehearsal only.
 - `references/v0.11.0-audit-baseline.md`: Complete baseline audit record for `HKStructViz v0.11.0` (`28debde`), including the dual-direction rule inventory, exact Pilot A/B/C traces, 4/4 mutation proofs, and open discrepancies (`DISC-01`–`DISC-05`).
 - `templates/audit-evidence-register.md`: Reusable per-release evidence pack template (rule inventory, defect register, historical impact dispositions, and progress denominators).
 - `references/benchmark-cases.json` and `scripts/verify_benchmarks.py`: frozen v0.16.0 legacy fixtures and writer (four beam-flexure and three beam-shear cases). Use these to reproduce the old data, **not as evidence that a solver or a design complies**. The writer replaces its sibling `references/benchmark-cases.json`; run only in a temporary copy. In an HKStructViz Phase-1 checkout, run `python3 docs/audits/phase-1-d2/replay-migration.py` from the repository root for a non-destructive old/new comparison.
@@ -58,6 +59,16 @@ Verify all three canonical pilot tracks:
 ### Step 5 — Mutation Testing ("Test the Tests")
 Run the disposable-sandbox mutation check to prove the audit suite actually catches real defects:
 
+For Phase-1 D4, use the new isolated entry below instead of changing the frozen four-fault runner. Read `references/d4-rehearsal.md` for exact assertion IDs, the composite two-gate M5 fault and actual production ratio-rule M6. Keep unsigned D3 fixtures labelled technical only; automated 6/6 grants neither human signoff nor formal D4 approval.
+
+```bash
+python3 skills/structural-calculation-audit/scripts/run_d4_rehearsal.py \
+  --repo "$PWD" --candidate-sha "$CANDIDATE_SHA" --require-clean \
+  --tsx "$TSX_BIN" --out "$NEW_EVIDENCE_DIRECTORY"
+```
+
+For the historical canonical four-fault audit, retain the existing command unchanged:
+
 ```bash
 python3 "/home/ubuntu/skills/structural-calculation-audit/scripts/run_mutation_check.py" \
   --repo "/home/ubuntu/hk-struct-viz"
@@ -81,7 +92,7 @@ When a discrepancy is found in a released build:
 Always report audit completion using explicit denominators (additions to inventory must remain visible):
 - Critical rules independently verified / critical rules inventoried
 - Decision outcomes tested / identified outcomes
-- Deliberately introduced faults detected / faults tried (must be `4/4`)
+- Deliberately introduced faults detected / faults tried (canonical `4/4`; Phase-1 D4 requires six exact-reason detections plus unchanged original 20/20 and additional 13/13, all restored green)
 - Historical cases disposed / known candidates (with `unresolved` and `uncontactable` shown separately)
 
 Consult `references/v0.11.0-audit-baseline.md` before auditing any build after `v0.11.0` to check whether open discrepancies `DISC-01` through `DISC-05` have been resolved and whether any expected engineering value changed (never update a reference value merely to make a failing test pass without independent derivation and sign-off).

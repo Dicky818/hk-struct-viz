@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "fixtures": 9,
+    "assertions": 615,
+    "matched": 615,
+    "discrepancies": 0,
+    "diagnosticDiscrepancies": 1
+  },
+  "discrepancies": [],
+  "diagnostic": {
+    "id": "PF1-omitted-qa",
+    "originalFieldPresent": false,
+    "parserSoilBearingKPa": 250,
+    "blocked": false,
+    "slsBearing": "PASS",
+    "expected": {
+      "parseMustNotInventGeotechnicalEvidence": true,
+      "desiredBlocked": true,
+      "desiredSlsBearing": "BLOCKED",
+      "scope": "Omitted-field migration diagnostic, distinct from explicit-null D3 acceptance"
+    },
+    "discrepancy": true
+  }
+}
+
+exitCode=1

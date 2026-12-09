@@ -1,0 +1,11 @@
+--- a/src/engine/beamSolver.ts
++++ b/src/engine/beamSolver.ts
+@@ -1451,7 +1451,7 @@
+   const selfWeight_kNm = includeSelfWeight
+     ? CONCRETE_UNIT_WEIGHT_KN_M3 * (selfWeightAreaMm2 / 1e6)
+     : 0;
+-  const gkTotal = selfWeight_kNm + gkExtra;
++  const gkTotal = 0 + gkExtra; // D4 MUTANT M1
+   const wd_kNm = 1.4 * gkTotal + 1.6 * qk;
+   const tdlPeakWd_kNm = 1.4 * tdlGkPeak + 1.6 * tdlQkPeak;
+   const Pd_kN = 1.4 * pointLoadGk + 1.6 * pointLoadQk;

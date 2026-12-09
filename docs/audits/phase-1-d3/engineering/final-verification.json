@@ -1,0 +1,43 @@
+{
+  "verifiedUtc": "2026-12-09T08:03:51Z",
+  "sourceBaselines": {
+    "976d9cc43f987ce139d0b2a602d8bd026c7c6341": {
+      "matchedFiles": 37,
+      "totalFiles": 37,
+      "allMatched": true
+    },
+    "5efa71b9a3e90575374740369bba9a6964091b3f": {
+      "matchedFiles": 37,
+      "totalFiles": 37,
+      "allMatched": true
+    }
+  },
+  "currentSourceMatchesSeal": true,
+  "fixturesMatchSeal": "9/9",
+  "expectedMatchesSeal": true,
+  "independentRecheck": {
+    "independentExpectedByteIdentical": true,
+    "fixturesIdentical": "9/9",
+    "expectedSHA256": "35dd38b638448dd9306a3e8e76fdfeb064049ce423f666329bffccc9524f4669",
+    "productImports": false,
+    "sealedFilesUnchanged": true,
+    "humanSignoffs": "0/3"
+  },
+  "solverCounts": {
+    "fixtures": 9,
+    "assertions": 615,
+    "matched": 615,
+    "discrepancies": 0,
+    "diagnosticDiscrepancies": 1
+  },
+  "replayExitCode": 1,
+  "replayExitReason": "D3-PF-IMPORT-01 omitted qa parser default produces PASS",
+  "replayScriptSHA256": "954efd7ba78a34ffa5467206aaed7bfc300e6861620cd6fcb3ac6f9ff9114e8c",
+  "nodeVersion": "v22.23.4",
+  "pythonVersion": "Python 3.12.3",
+  "skillFormatValidated": true,
+  "missingLocalLinks": [],
+  "browserExecuted": false,
+  "humanSignoff": "draft only, 0/3",
+  "scope": "Only engineering evidence and repo rc-element-refinement documents written; no src edits or Git staging/commits/tags."
+}

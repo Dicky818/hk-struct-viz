@@ -1,0 +1,1450 @@
+{
+  "id": "M4",
+  "path": "src/engine/columnSolver.ts",
+  "old": "const governingCaseResult = pool.reduce((best, c) => {\n    const cFail = c.status === 'FAIL';\n    const bFail = best.status === 'FAIL';\n    if (cFail !== bFail) return cFail ? c : best;\n    return c.dcrExact > best.dcrExact ? c : best;\n  }, pool[0]);",
+  "new": "const governingCaseResult = pool[pool.length - 1]; // D4 MUTANT M4",
+  "target": "PILOT-C (Combined Case C governs & order-invariant)",
+  "failures": [
+    "PILOT-C (Combined Case C governs & order-invariant)",
+    "PILOT-C (Equal-DCR tie rule)"
+  ],
+  "reasons": [
+    "gov([C,B,A])=LC-A",
+    "signs preserved=true"
+  ],
+  "diffFile": "M4.diff",
+  "preSourceSha256": "dc9f4c17a78e1b52066d78cdf19ba65634c9df168f93f847b02495a942619d56",
+  "mutantSourceSha256": "991e82c8a231417e13ca49a762933f1976df638be5381b5b96ed66bae2d9ba90",
+  "restoredSourceSha256": "dc9f4c17a78e1b52066d78cdf19ba65634c9df168f93f847b02495a942619d56",
+  "preFingerprint": "c7c86a3eb3e18549e0598023ba48afb2ac35cb9dbb01d4ee0d3973c2af785011",
+  "mutantFingerprint": "f1a927e876c312404d69b2eee353efd945c6144c430b63798875080094128bb1",
+  "postFingerprint": "c7c86a3eb3e18549e0598023ba48afb2ac35cb9dbb01d4ee0d3973c2af785011",
+  "expectedFailureIds": [
+    "PILOT-C (Combined Case C governs & order-invariant)",
+    "PILOT-C (Equal-DCR tie rule)"
+  ],
+  "actualFailureIds": [
+    "PILOT-C (Combined Case C governs & order-invariant)",
+    "PILOT-C (Equal-DCR tie rule)"
+  ],
+  "exactTargetAssertion": {
+    "status": "DISCREPANCY",
+    "id": "PILOT-C (Combined Case C governs & order-invariant)",
+    "detail": "DCRs: A=0.1414, B=0.6672, C=0.8503; gov([A,B,C])=LC-C, gov([C,B,A])=LC-A, gov([B,A,C])=LC-C; signs preserved=true"
+  },
+  "mutated": {
+    "old": {
+      "command": [
+        "/home/ubuntu/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/cli.mjs",
+        "/tmp/hksv-d4-vb9q14dt/skills/structural-calculation-audit/scripts/run_calculation_audit.ts"
+      ],
+      "cwd": "/tmp/hksv-d4-vb9q14dt",
+      "exitStatus": 2,
+      "timeout": false,
+      "stdoutFile": "M4-mutated-old20.stdout.log",
+      "stderrFile": "M4-mutated-old20.stderr.log"
+    },
+    "added": {
+      "command": [
+        "/home/ubuntu/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/cli.mjs",
+        "/tmp/hksv-d4-vb9q14dt/skills/structural-calculation-audit/scripts/run_d4_assertions.ts"
+      ],
+      "cwd": "/tmp/hksv-d4-vb9q14dt",
+      "exitStatus": 0,
+      "timeout": false,
+      "stdoutFile": "M4-mutated-added13.stdout.log",
+      "stderrFile": "M4-mutated-added13.stderr.log"
+    },
+    "findings": [
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A1 SW=OFF, extra=10)",
+        "detail": "SW=0.0000 (exp 0), Extra=10.0000 (exp 10), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A2 SW=ON, extra=7, SW=3)",
+        "detail": "SW=3.0000 (exp 3), Extra=7.0000 (exp 7), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A1→A2→A1 toggle)",
+        "detail": "Repeated A1 matches initial A1 identically (M=45.000000)"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 14.99) -> SHORT)",
+        "detail": "ratios=(14.9900, 14.9900), isSlender=false (X=false, Y=false), MaddX=0.000, MaddY=0.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "detail": "ratios=(15.0000, 14.9900), isSlender=true (X=true, Y=false), MaddX=54.000, MaddY=0.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))",
+        "detail": "ratios=(14.9900, 15.0000), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 15.01) -> SLENDER Y)",
+        "detail": "ratios=(14.9900, 15.0100), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.036 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (clearHeightM=NaN)",
+        "detail": "Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (clearHeightM=0)",
+        "detail": "Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (endCondTopY=4 in braced)",
+        "detail": "Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: Condition 4 Free End is unrestrained laterally and rotationally; no braced effective-height factor is tabulated."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (endCondTopY=undefined (missing))",
+        "detail": "Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: top must be Condition 1–4 and bottom Condition 1–3; received undefined/1."
+      },
+      {
+        "status": "DISCREPANCY",
+        "id": "PILOT-C (Combined Case C governs & order-invariant)",
+        "detail": "DCRs: A=0.1414, B=0.6672, C=0.8503; gov([A,B,C])=LC-C, gov([C,B,A])=LC-A, gov([B,A,C])=LC-C; signs preserved=true"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-C (Disable C -> switches to verified winner A/B)",
+        "detail": "When LC-C disabled, gov=LC-B (expected LC-B)"
+      },
+      {
+        "status": "DISCREPANCY",
+        "id": "PILOT-C (Equal-DCR tie rule)",
+        "detail": "Deterministic first-in-order tie rule: selected TIE-2"
+      },
+      {
+        "status": "PASS",
+        "id": "EDGE-COL (All load cases disabled)",
+        "detail": "When ALL load cases have enabled=false, overallStatus=FAIL (gov=LC-B)"
+      },
+      {
+        "status": "PASS",
+        "id": "EDGE-COL (Shear-FAIL case vs governingCaseResult)",
+        "detail": "overallStatus=FAIL, governingCaseResult.caseId=LC-SHEAR (dcr=0.096, shear=FAIL) vs failing LC-SHEAR (shear=FAIL)"
+      },
+      {
+        "status": "PASS",
+        "id": "THRESHOLD-COL (Raw DCR > 1.0000 must FAIL)",
+        "detail": "At raw dcrExact=1.000050 (> 1.0), status=FAIL"
+      },
+      {
+        "status": "PASS",
+        "id": "THRESHOLD-SLAB (Raw utilRatio > 1.0000 must FAIL)",
+        "detail": "At raw utilRatio=1.000500 (> 1.0), strip status=FAIL, overall=FAIL"
+      },
+      {
+        "status": "PASS",
+        "id": "MIGRATION-PF (Missing/null soil qa fail-closed)",
+        "detail": "soilBearingKPa=null -> blocked=true, slsBearing=BLOCKED"
+      },
+      {
+        "status": "PASS",
+        "id": "MIGRATION-BEAM (Missing extraPoint_kN must not leak NaN)",
+        "detail": "Explicitly rejected via Error: BeamLoadCase \"LC-STATIC\" 缺少或包含無效數值欄位 \"extraPoint_kN\"（舊版存檔請先完成欄位遷移，不得靜默傳播 NaN）。 / Missing or non-finite numeric field \"extraPoint_kN\" in BeamLoadCase \"LC-STATIC\"."
+      },
+      {
+        "id": "D4-M5-COEXISTENT-LC-A",
+        "status": "PASS",
+        "actual": {
+          "Pd_kN": 6080,
+          "caseId": "LC-A"
+        },
+        "expected": {
+          "Pd_kN": 6080,
+          "caseId": "LC-A"
+        }
+      },
+      {
+        "id": "D4-M5-LOCAL-PASS",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "unassessedItems": [
+            "Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）",
+            "Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）",
+            "Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度",
+            "Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核"
+          ]
+        },
+        "expected": {
+          "local": "PASS",
+          "unassessedItems": "nonempty"
+        }
+      },
+      {
+        "id": "D4-M5-GLOBAL-NOT_ASSESSED",
+        "status": "PASS",
+        "actual": {
+          "globalVerdict": "NOT_ASSESSED",
+          "status": "NOT_ASSESSED",
+          "overall": "NOT_ASSESSED"
+        },
+        "expected": {
+          "globalVerdict": "NOT_ASSESSED",
+          "status": "NOT_ASSESSED",
+          "overall": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "D4-M5-HEAVY-FAIL-CONTROL",
+        "status": "PASS",
+        "actual": {
+          "local": "FAIL",
+          "overall": "FAIL",
+          "caseId": "LC-B"
+        },
+        "expected": {
+          "local": "FAIL",
+          "overall": "FAIL",
+          "caseId": "LC-B"
+        }
+      },
+      {
+        "id": "D4-M6-BELOW-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 0.9999995,
+          "rawRatio": 0.9999995,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16199.9919,
+          "stress_MPa": 19.99999,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+        },
+        "expected": {
+          "ratio": 0.9999995,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-BELOW-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423282580993245,
+          "strutRatio": 0.43839755431802196,
+          "supportRatio": 0.14655493249999998,
+          "shear_MPa": 1.1659103619729516,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-BELOW-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "targetRatio": 0.9999995,
+          "rawRatio": 0.9999995,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16199.9919,
+          "stress_MPa": 19.99999,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+        },
+        "expected": {
+          "local": "PASS",
+          "ratio": 0.9999995
+        }
+      },
+      {
+        "id": "D4-M6-EQUAL-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 1,
+          "rawRatio": 1,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200,
+          "stress_MPa": 20,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+        },
+        "expected": {
+          "ratio": 1,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-EQUAL-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423285181350189,
+          "strutRatio": 0.43839775623435756,
+          "supportRatio": 0.14655500000000005,
+          "shear_MPa": 1.1659108989657918,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-EQUAL-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "targetRatio": 1,
+          "rawRatio": 1,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200,
+          "stress_MPa": 20,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+        },
+        "expected": {
+          "local": "PASS",
+          "ratio": 1
+        }
+      },
+      {
+        "id": "D4-M6-ABOVE-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 1.0000005,
+          "rawRatio": 1.0000005,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200.008100000001,
+          "stress_MPa": 20.000010000000003,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+        },
+        "expected": {
+          "ratio": 1.0000005,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-ABOVE-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423287781707135,
+          "strutRatio": 0.438397958150693,
+          "supportRatio": 0.1465550675,
+          "shear_MPa": 1.1659114359586318,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-ABOVE-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "FAIL",
+          "targetRatio": 1.0000005,
+          "rawRatio": 1.0000005,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200.008100000001,
+          "stress_MPa": 20.000010000000003,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+        },
+        "expected": {
+          "local": "FAIL",
+          "ratio": 1.0000005
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "TB-ENV-disabled-B",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 1000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 12,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 3200,
+          "pointLoadQk": 1000,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "LC-A",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1.4,
+              "gammaGMin": 1,
+              "gammaQ": 1.6,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1.4
+            },
+            {
+              "id": "LC-B",
+              "name": "Heavy",
+              "enabled": false,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 16000,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 20,
+          "transferWebSpacingMm": 200,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "810402acc2c4af57815a2fa2a6db6326e998ddb69701e3549d549f572063b688"
+      },
+      {
+        "id": "TB-ENV-heavy-B",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 1000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 12,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 3200,
+          "pointLoadQk": 1000,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "LC-A",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1.4,
+              "gammaGMin": 1,
+              "gammaQ": 1.6,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1.4
+            },
+            {
+              "id": "LC-B",
+              "name": "Heavy",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 16000,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 20,
+          "transferWebSpacingMm": 200,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "1dd4dc5ab63d468a36e8dd5573479ba2d3d75e5868558df0f809082e2e7b399b"
+      },
+      {
+        "id": "TB-BEARING-BELOW",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16199.9919,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+      },
+      {
+        "id": "TB-BEARING-EQUAL",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16200,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+      },
+      {
+        "id": "TB-BEARING-ABOVE",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16200.008100000001,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+      }
+    ],
+    "complete": true,
+    "green": false
+  },
+  "restored": {
+    "old": {
+      "command": [
+        "/home/ubuntu/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/cli.mjs",
+        "/tmp/hksv-d4-vb9q14dt/skills/structural-calculation-audit/scripts/run_calculation_audit.ts"
+      ],
+      "cwd": "/tmp/hksv-d4-vb9q14dt",
+      "exitStatus": 0,
+      "timeout": false,
+      "stdoutFile": "M4-restored-old20.stdout.log",
+      "stderrFile": "M4-restored-old20.stderr.log"
+    },
+    "added": {
+      "command": [
+        "/home/ubuntu/.npm/_npx/fd45a72a545557e9/node_modules/tsx/dist/cli.mjs",
+        "/tmp/hksv-d4-vb9q14dt/skills/structural-calculation-audit/scripts/run_d4_assertions.ts"
+      ],
+      "cwd": "/tmp/hksv-d4-vb9q14dt",
+      "exitStatus": 0,
+      "timeout": false,
+      "stdoutFile": "M4-restored-added13.stdout.log",
+      "stderrFile": "M4-restored-added13.stderr.log"
+    },
+    "findings": [
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A1 SW=OFF, extra=10)",
+        "detail": "SW=0.0000 (exp 0), Extra=10.0000 (exp 10), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A2 SW=ON, extra=7, SW=3)",
+        "detail": "SW=3.0000 (exp 3), Extra=7.0000 (exp 7), Total=10.0000, RL=30.0000, RR=30.0000, M_mid=45.0000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-A (A1→A2→A1 toggle)",
+        "detail": "Repeated A1 matches initial A1 identically (M=45.000000)"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 14.99) -> SHORT)",
+        "detail": "ratios=(14.9900, 14.9900), isSlender=false (X=false, Y=false), MaddX=0.000, MaddY=0.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "detail": "ratios=(15.0000, 14.9900), isSlender=true (X=true, Y=false), MaddX=54.000, MaddY=0.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))",
+        "detail": "ratios=(14.9900, 15.0000), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.000 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B ((14.99, 15.01) -> SLENDER Y)",
+        "detail": "ratios=(14.9900, 15.0100), isSlender=true (X=false, Y=true), MaddX=0.000, MaddY=54.036 kN·m"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (clearHeightM=NaN)",
+        "detail": "Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (clearHeightM=0)",
+        "detail": "Blocked via Error: Cl. 6.2.1.1(e), Eq. 6.46: clear height L0 must be a finite positive number in metres."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (endCondTopY=4 in braced)",
+        "detail": "Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: Condition 4 Free End is unrestrained laterally and rotationally; no braced effective-height factor is tabulated."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-B (endCondTopY=undefined (missing))",
+        "detail": "Blocked via Error: Y-plane: Cl. 6.2.1.1(e), Tables 6.11/6.12: top must be Condition 1–4 and bottom Condition 1–3; received undefined/1."
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-C (Combined Case C governs & order-invariant)",
+        "detail": "DCRs: A=0.1414, B=0.6672, C=0.8503; gov([A,B,C])=LC-C, gov([C,B,A])=LC-C, gov([B,A,C])=LC-C; signs preserved=true"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-C (Disable C -> switches to verified winner A/B)",
+        "detail": "When LC-C disabled, gov=LC-B (expected LC-B)"
+      },
+      {
+        "status": "PASS",
+        "id": "PILOT-C (Equal-DCR tie rule)",
+        "detail": "Deterministic first-in-order tie rule: selected TIE-1"
+      },
+      {
+        "status": "PASS",
+        "id": "EDGE-COL (All load cases disabled)",
+        "detail": "When ALL load cases have enabled=false, overallStatus=FAIL (gov=LC-B)"
+      },
+      {
+        "status": "PASS",
+        "id": "EDGE-COL (Shear-FAIL case vs governingCaseResult)",
+        "detail": "overallStatus=FAIL, governingCaseResult.caseId=LC-SHEAR (dcr=0.096, shear=FAIL) vs failing LC-SHEAR (shear=FAIL)"
+      },
+      {
+        "status": "PASS",
+        "id": "THRESHOLD-COL (Raw DCR > 1.0000 must FAIL)",
+        "detail": "At raw dcrExact=1.000050 (> 1.0), status=FAIL"
+      },
+      {
+        "status": "PASS",
+        "id": "THRESHOLD-SLAB (Raw utilRatio > 1.0000 must FAIL)",
+        "detail": "At raw utilRatio=1.000500 (> 1.0), strip status=FAIL, overall=FAIL"
+      },
+      {
+        "status": "PASS",
+        "id": "MIGRATION-PF (Missing/null soil qa fail-closed)",
+        "detail": "soilBearingKPa=null -> blocked=true, slsBearing=BLOCKED"
+      },
+      {
+        "status": "PASS",
+        "id": "MIGRATION-BEAM (Missing extraPoint_kN must not leak NaN)",
+        "detail": "Explicitly rejected via Error: BeamLoadCase \"LC-STATIC\" 缺少或包含無效數值欄位 \"extraPoint_kN\"（舊版存檔請先完成欄位遷移，不得靜默傳播 NaN）。 / Missing or non-finite numeric field \"extraPoint_kN\" in BeamLoadCase \"LC-STATIC\"."
+      },
+      {
+        "id": "D4-M5-COEXISTENT-LC-A",
+        "status": "PASS",
+        "actual": {
+          "Pd_kN": 6080,
+          "caseId": "LC-A"
+        },
+        "expected": {
+          "Pd_kN": 6080,
+          "caseId": "LC-A"
+        }
+      },
+      {
+        "id": "D4-M5-LOCAL-PASS",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "unassessedItems": [
+            "Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）",
+            "Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）",
+            "Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度",
+            "Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核"
+          ]
+        },
+        "expected": {
+          "local": "PASS",
+          "unassessedItems": "nonempty"
+        }
+      },
+      {
+        "id": "D4-M5-GLOBAL-NOT_ASSESSED",
+        "status": "PASS",
+        "actual": {
+          "globalVerdict": "NOT_ASSESSED",
+          "status": "NOT_ASSESSED",
+          "overall": "NOT_ASSESSED"
+        },
+        "expected": {
+          "globalVerdict": "NOT_ASSESSED",
+          "status": "NOT_ASSESSED",
+          "overall": "NOT_ASSESSED"
+        }
+      },
+      {
+        "id": "D4-M5-HEAVY-FAIL-CONTROL",
+        "status": "PASS",
+        "actual": {
+          "local": "FAIL",
+          "overall": "FAIL",
+          "caseId": "LC-B"
+        },
+        "expected": {
+          "local": "FAIL",
+          "overall": "FAIL",
+          "caseId": "LC-B"
+        }
+      },
+      {
+        "id": "D4-M6-BELOW-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 0.9999995,
+          "rawRatio": 0.9999995,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16199.9919,
+          "stress_MPa": 19.99999,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+        },
+        "expected": {
+          "ratio": 0.9999995,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-BELOW-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423282580993245,
+          "strutRatio": 0.43839755431802196,
+          "supportRatio": 0.14655493249999998,
+          "shear_MPa": 1.1659103619729516,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-BELOW-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "targetRatio": 0.9999995,
+          "rawRatio": 0.9999995,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16199.9919,
+          "stress_MPa": 19.99999,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+        },
+        "expected": {
+          "local": "PASS",
+          "ratio": 0.9999995
+        }
+      },
+      {
+        "id": "D4-M6-EQUAL-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 1,
+          "rawRatio": 1,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200,
+          "stress_MPa": 20,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+        },
+        "expected": {
+          "ratio": 1,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-EQUAL-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423285181350189,
+          "strutRatio": 0.43839775623435756,
+          "supportRatio": 0.14655500000000005,
+          "shear_MPa": 1.1659108989657918,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-EQUAL-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "PASS",
+          "targetRatio": 1,
+          "rawRatio": 1,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200,
+          "stress_MPa": 20,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+        },
+        "expected": {
+          "local": "PASS",
+          "ratio": 1
+        }
+      },
+      {
+        "id": "D4-M6-ABOVE-RAW",
+        "status": "PASS",
+        "actual": {
+          "targetRatio": 1.0000005,
+          "rawRatio": 1.0000005,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200.008100000001,
+          "stress_MPa": 20.000010000000003,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+        },
+        "expected": {
+          "ratio": 1.0000005,
+          "numericalToleranceOnly": 1e-12,
+          "limit_MPa": 20
+        }
+      },
+      {
+        "id": "D4-M6-ABOVE-ISOLATED",
+        "status": "PASS",
+        "actual": {
+          "tieRatio": 0.5423287781707135,
+          "strutRatio": 0.438397958150693,
+          "supportRatio": 0.1465550675,
+          "shear_MPa": 1.1659114359586318,
+          "shearLimit_MPa": 5.656854249492381,
+          "webSteelOk": true,
+          "angleOk": true,
+          "thetaLeft": 35.462270806659305,
+          "thetaRight": 35.462270806659305
+        },
+        "expected": "All other fail flags false"
+      },
+      {
+        "id": "D4-M6-ABOVE-LOCAL",
+        "status": "PASS",
+        "actual": {
+          "local": "FAIL",
+          "targetRatio": 1.0000005,
+          "rawRatio": 1.0000005,
+          "displayedRatio": "1.00",
+          "Pd_kN": 16200.008100000001,
+          "stress_MPa": 20.000010000000003,
+          "limit_MPa": 20,
+          "area_mm2": 810000,
+          "inputSha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+        },
+        "expected": {
+          "local": "FAIL",
+          "ratio": 1.0000005
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "id": "TB-ENV-disabled-B",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 1000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 12,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 3200,
+          "pointLoadQk": 1000,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "LC-A",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1.4,
+              "gammaGMin": 1,
+              "gammaQ": 1.6,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1.4
+            },
+            {
+              "id": "LC-B",
+              "name": "Heavy",
+              "enabled": false,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 16000,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 20,
+          "transferWebSpacingMm": 200,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "810402acc2c4af57815a2fa2a6db6326e998ddb69701e3549d549f572063b688"
+      },
+      {
+        "id": "TB-ENV-heavy-B",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 1000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 12,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 3200,
+          "pointLoadQk": 1000,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "LC-A",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1.4,
+              "gammaGMin": 1,
+              "gammaQ": 1.6,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1.4
+            },
+            {
+              "id": "LC-B",
+              "name": "Heavy",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 16000,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 20,
+          "transferWebSpacingMm": 200,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "1dd4dc5ab63d468a36e8dd5573479ba2d3d75e5868558df0f809082e2e7b399b"
+      },
+      {
+        "id": "TB-BEARING-BELOW",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16199.9919,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "0e3492bfa571a113b051a8cdd9eeda88c51bb0626a0077260c0ad8e4f66010c3"
+      },
+      {
+        "id": "TB-BEARING-EQUAL",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16200,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "d257038dad22e68ce057e1d396c54c9762ac7ad09b3cabf5994419403166475e"
+      },
+      {
+        "id": "TB-BEARING-ABOVE",
+        "input": {
+          "supportType": "simply-supported",
+          "spanCount": 2,
+          "spanM": 6,
+          "spanMode": "equal",
+          "spanLengthsM": [
+            6,
+            6
+          ],
+          "leftSupport": "pinned",
+          "rightSupport": "roller",
+          "sectionType": "rectangular",
+          "flangeWidthMode": "manual",
+          "flangeWidthMm": 1000,
+          "flangeThicknessMm": 200,
+          "slabClearDistMm": 2000,
+          "widthMm": 3000,
+          "depthMm": 2600,
+          "coverMm": 50,
+          "fcu": 50,
+          "mainSteelGrade": "500B",
+          "linkSteelGrade": "500B",
+          "mainBarDia": 40,
+          "compBarDia": 32,
+          "linkDia": 16,
+          "asProvMode": "manual",
+          "mainBarCount": 40,
+          "compBarCount": 6,
+          "includeSelfWeight": true,
+          "gkExtra": 25,
+          "qk": 15,
+          "tdlShape": "symmetric",
+          "tdlGkPeak": 0,
+          "tdlQkPeak": 0,
+          "pointLoadGk": 16200.008100000001,
+          "pointLoadQk": 0,
+          "pointLoadPosM": 3,
+          "axialNk": 0,
+          "redistributionPct": 0,
+          "loadCases": [
+            {
+              "id": "D4-B",
+              "name": "Base",
+              "enabled": true,
+              "gammaG": 1,
+              "gammaGMin": 1,
+              "gammaQ": 1,
+              "patternMode": "all-spans",
+              "extraUdl_kNm": 0,
+              "extraPoint_kN": 0,
+              "axialScale": 1
+            }
+          ],
+          "activeLoadCaseId": "envelope",
+          "isTransferBeam": true,
+          "transferColWidthMm": 900,
+          "transferColDepthMm": 900,
+          "supportColWidthMm": 1000,
+          "transferWebBarDia": 32,
+          "transferWebSpacingMm": 100,
+          "transferStoreyHeightBelowM": 5.5
+        },
+        "sha256": "0eae6f3394e64cda540c95ad50b9c2c45c9e04d6686e0ef610f1312e215f0769"
+      }
+    ],
+    "complete": true,
+    "green": true
+  },
+  "detectedForExactReason": true,
+  "fixedInputsUnchanged": true,
+  "changedFiles": {
+    "src/engine/columnSolver.ts": {
+      "before": "dc9f4c17a78e1b52066d78cdf19ba65634c9df168f93f847b02495a942619d56",
+      "mutated": "991e82c8a231417e13ca49a762933f1976df638be5381b5b96ed66bae2d9ba90",
+      "restored": "dc9f4c17a78e1b52066d78cdf19ba65634c9df168f93f847b02495a942619d56"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+--- a/src/engine/transferBeamDesign.ts
++++ b/src/engine/transferBeamDesign.ts
+@@ -373,7 +373,7 @@
+     ? 'FAIL'
+     : upliftBlocked
+     ? 'BLOCKED'
+-    : 'NOT_ASSESSED';
++    : 'PASS'; // D4 MUTANT M5
+   const status: TransferBeamResult['status'] = globalVerdict;
+ 
+   const warnings: string[] = [];
+--- a/src/engine/beamSolver.ts
++++ b/src/engine/beamSolver.ts
+@@ -2282,7 +2282,7 @@
+     } else if (tbEval.result.status === 'BLOCKED') {
+       finalOverallStatus = 'BLOCKED';
+     } else {
+-      finalOverallStatus = 'NOT_ASSESSED';
++      finalOverallStatus = 'PASS'; // D4 MUTANT M5: bypass redundant integration scope gate
+     }
+   }
+ 

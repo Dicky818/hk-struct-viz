@@ -1,0 +1,11 @@
+--- a/src/engine/transferBeamDesign.ts
++++ b/src/engine/transferBeamDesign.ts
+@@ -331,7 +331,7 @@
+   const failFlags: boolean[] = [
+     tieUtilRatio > 1.0,
+     strutUtilRatio > 1.0,
+-    topBearingUtilRatio > 1.0,
++    topBearingUtilRatio > 1.0 + 1e-6, // D4 MUTANT M6
+     supBearingUtilRatio > 1.0,
+     vSupportMPa > vMaxEq619MPa,
+     !webSteelOk,

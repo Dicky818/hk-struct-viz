@@ -1,0 +1,16 @@
+--- a/src/engine/columnSolver.ts
++++ b/src/engine/columnSolver.ts
+@@ -1239,12 +1239,7 @@
+     const bUtil = best.shear.v_MPa / Math.max(1e-9, best.shear.v_max_MPa);
+     return cUtil > bUtil ? c : best;
+   }, pool[0]);
+-  const governingCaseResult = pool.reduce((best, c) => {
+-    const cFail = c.status === 'FAIL';
+-    const bFail = best.status === 'FAIL';
+-    if (cFail !== bFail) return cFail ? c : best;
+-    return c.dcrExact > best.dcrExact ? c : best;
+-  }, pool[0]);
++  const governingCaseResult = pool[pool.length - 1]; // D4 MUTANT M4
+ 
+   // Oblique N-M curve along active load case's compression angle
+   const curveNMOblique = generateNMInteractionCurve(ctx, activeObliqueAlpha, 60);

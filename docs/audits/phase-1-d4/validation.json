@@ -1,0 +1,93 @@
+[
+  {
+    "id": "skill-format",
+    "command": [
+      "python3",
+      "/home/ubuntu/skills/skill-creator/scripts/quick_validate.py",
+      "--path",
+      "/home/ubuntu/hksv-phase1/skills/structural-calculation-audit"
+    ],
+    "exitStatus": 0,
+    "stdout": "Validating skill at: /home/ubuntu/hksv-phase1/skills/structural-calculation-audit\nSkill is valid!\n",
+    "stderr": ""
+  },
+  {
+    "id": "python-syntax",
+    "exitStatus": 0,
+    "note": "compile() only; no pycache written"
+  },
+  {
+    "id": "D1-frozen-inputs",
+    "exitStatus": 0,
+    "files": [
+      {
+        "path": "package-lock.json",
+        "expected": "558b85798cfa3975a011a92fb46214ff82c1f8f40a5ef21fe236b20540ddcc35",
+        "actual": "558b85798cfa3975a011a92fb46214ff82c1f8f40a5ef21fe236b20540ddcc35"
+      },
+      {
+        "path": "skills/structural-qa-benchmark/references/benchmark-cases.json",
+        "expected": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521",
+        "actual": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521"
+      },
+      {
+        "path": "skills/structural-qa-benchmark/scripts/verify_benchmarks.py",
+        "expected": "917863fef6c13e12c8a9d857c4f6da44eed61fcd3da05320d40b3477004cb460",
+        "actual": "917863fef6c13e12c8a9d857c4f6da44eed61fcd3da05320d40b3477004cb460"
+      },
+      {
+        "path": "skills/structural-calculation-audit/scripts/run_calculation_audit.ts",
+        "expected": "e4023621bc10251de6d7249f708731051a3ae5daa06d92d59ada85ce84e24daf",
+        "actual": "e4023621bc10251de6d7249f708731051a3ae5daa06d92d59ada85ce84e24daf"
+      },
+      {
+        "path": "skills/structural-calculation-audit/scripts/run_mutation_check.py",
+        "expected": "4fc0a8ef72eae8148619007e3e82ead169551146bd3b48df3d7954d55dfffdcc",
+        "actual": "4fc0a8ef72eae8148619007e3e82ead169551146bd3b48df3d7954d55dfffdcc"
+      },
+      {
+        "path": "src/engine/__tests__/transferBeamAndSlab.test.ts",
+        "expected": "7475adf14989dd884e65c7060e63089d4d3a54861aeaae82a8926c2cfa91971a",
+        "actual": "7475adf14989dd884e65c7060e63089d4d3a54861aeaae82a8926c2cfa91971a"
+      },
+      {
+        "path": "scripts/check_startup_budget.mjs",
+        "expected": "66584c761432c626d3d724db826f7b4d52dfbec33b448b884a9b9b91460961ed",
+        "actual": "66584c761432c626d3d724db826f7b4d52dfbec33b448b884a9b9b91460961ed"
+      }
+    ]
+  },
+  {
+    "id": "rehearsal-1-integrity",
+    "exitStatus": 0,
+    "checkedFiles": 73,
+    "stderr": ""
+  },
+  {
+    "id": "rehearsal-2-integrity",
+    "exitStatus": 0,
+    "checkedFiles": 73,
+    "stderr": ""
+  },
+  {
+    "id": "rehearsal-final-integrity",
+    "exitStatus": 0,
+    "checkedFiles": 79,
+    "stderr": ""
+  },
+  {
+    "id": "production-and-frozen-unchanged",
+    "exitStatus": 0,
+    "changedFiles": []
+  },
+  {
+    "id": "final-scripts-match-executed",
+    "exitStatus": 0,
+    "files": {
+      "skills/structural-calculation-audit/scripts/run_calculation_audit.ts": "e4023621bc10251de6d7249f708731051a3ae5daa06d92d59ada85ce84e24daf",
+      "skills/structural-calculation-audit/scripts/run_mutation_check.py": "4fc0a8ef72eae8148619007e3e82ead169551146bd3b48df3d7954d55dfffdcc",
+      "skills/structural-calculation-audit/scripts/run_d4_assertions.ts": "82aa8fdf68b06a42808156931bfa27b932461a2883978c5357ebdc95bcc0324d",
+      "skills/structural-calculation-audit/scripts/run_d4_rehearsal.py": "ae9599829ef7d2a9322f4a057dff02a217ca0c04126f7555449c022b018a00cf"
+    }
+  }
+]

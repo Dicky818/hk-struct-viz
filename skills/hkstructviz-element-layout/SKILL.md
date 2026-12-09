@@ -66,10 +66,13 @@ Render content in strict top-to-bottom engineering scanning order:
 ## Fail-Closed Gating, Responsive Mobile & A4 Print Rules
 
 - **Fail-Closed State**: On invalid inputs, unsupported geometry (e.g., Wall `L/t ≤ 4`, invalid Column Condition 4 combination), or corrupted JSON/URL import, render a prominent `role="alert"` blocked card and **unmount** stale 3D models, force diagrams, actions, and capacity verdicts on both screen and print. Never display stale outputs behind an error banner.
-- **Mobile Breakpoints (`<1024px`, verified at `360px` and `390px`)**: Collapse the tri-pane grid to `grid-cols-1`, remove fixed viewport heights (`lg:h-[calc(100vh-53px)]` only applies at `lg+`), display a compact quick-jump bar (`lg:hidden print:hidden`) whose links use `event.preventDefault()` + `window.scrollTo(...)` so `#state=` share hashes are never overwritten, and guarantee `document.documentElement.scrollWidth <= window.innerWidth + 2`.
+- **Mobile Breakpoints (`<1024px`, verified at `360px` and `390px`)**: Collapse the tri-pane grid to `grid-cols-1`, remove fixed viewport heights (`lg:h-[calc(100vh-53px)]` only applies at `lg+`), display a compact quick-jump bar (`lg:hidden print:hidden`) whose links use `event.preventDefault()` + `window.scrollTo(...)` so `#state=` share hashes are never overwritten, and require zero document-level horizontal overflow at the D5 viewports (360 × 800 and 390 × 844); sticky header ≤110 CSS px, interactive targets ≥44 × 44 CSS px.
 - **A4 Print Sheet (`@media print`)**: Hide the sticky app header and left input sidebar (`print:hidden`), switch `<main>` to `print:block` with white background (`#fff`) and dark ink (`#111`), reveal a print-only header (`HKStructViz vX.Y.Z · <sha>`) + complete input snapshot, render the 2D vector schematic instead of WebGL canvas, keep every step card and candidate table unbroken (`break-inside: avoid`), and guarantee screen and print consume the exact same solver result.
 
 ## Bundled References & Starter Template
 
 - Read `references/tri-pane-blueprint.md` for exact Tailwind design tokens, color semantics, `data-testid` naming conventions, and the mandatory pre-release visual/Playwright QA checklist.
+- Read [3D / SVG conventions](references/viz-tokens-and-conventions.md) for case, station, units, force signs, colors and performance. Pass one selected solver sample into every renderer; never reconstruct member actions in the UI.
 - Start any new element workspace from `templates/ElementWorkspace.tsx.tmpl` to inherit the tri-pane shell, fail-closed gate, KPI strip, provenance drawer, and print structure directly.
+
+- For candidate rehearsals run [the D5 browser/A4 CLI](scripts/run_d5_browser_qa.py) with the exact Git SHA and a new output directory. Preserve original and added denominators, including manual holds.

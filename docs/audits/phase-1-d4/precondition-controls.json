@@ -1,0 +1,41 @@
+[
+  {
+    "id": "wrong-exact-sha",
+    "command": [
+      "python3",
+      "/home/ubuntu/hksv-phase1/skills/structural-calculation-audit/scripts/run_d4_rehearsal.py",
+      "--repo",
+      "/home/ubuntu/hksv-phase1",
+      "--candidate-sha",
+      "0000000000000000000000000000000000000000",
+      "--out",
+      "/tmp/d4-negative-mwv0k_l8/wrong-exact-sha"
+    ],
+    "exitStatus": 1,
+    "stdout": "D4 HARNESS BLOCKED: Candidate must match exact full HEAD SHA\n",
+    "stderr": "",
+    "evidenceDirectoryCreated": false,
+    "expectedReason": "Candidate must match exact full HEAD SHA",
+    "controlPassed": true
+  },
+  {
+    "id": "require-clean-dirty-overlay",
+    "command": [
+      "python3",
+      "/home/ubuntu/hksv-phase1/skills/structural-calculation-audit/scripts/run_d4_rehearsal.py",
+      "--repo",
+      "/home/ubuntu/hksv-phase1",
+      "--candidate-sha",
+      "e657cf9bc1bba714058313c9f5b15bc4f438aa3e",
+      "--out",
+      "/tmp/d4-negative-mwv0k_l8/require-clean-dirty-overlay",
+      "--require-clean"
+    ],
+    "exitStatus": 1,
+    "stdout": "D4 HARNESS BLOCKED: Clean exact candidate checkout required; working tree is dirty\n",
+    "stderr": "",
+    "evidenceDirectoryCreated": false,
+    "expectedReason": "Clean exact candidate checkout required",
+    "controlPassed": true
+  }
+]

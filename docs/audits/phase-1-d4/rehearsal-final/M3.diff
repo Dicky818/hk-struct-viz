@@ -1,0 +1,11 @@
+--- a/src/engine/columnSolver.ts
++++ b/src/engine/columnSolver.ts
+@@ -899,7 +899,7 @@
+   const slenderLimit = inputs.bracing === 'braced' ? 15 : 10;
+   const isSlenderX = slenderRatioX >= slenderLimit;
+   const isSlenderY = slenderRatioY >= slenderLimit;
+-  const isSlender = isSlenderX || isSlenderY;
++  const isSlender = isSlenderX && isSlenderY; // D4 MUTANT M3
+ 
+   // Cl. 6.2.1.1(f) & (g) Eq. 6.47 absolute slenderness limit
+   const L0_mm = inputs.clearHeightM * 1000;

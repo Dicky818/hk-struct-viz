@@ -1,0 +1,486 @@
+HKStructViz
+
+梁 Beam
+
+匯入 JSON · Import
+
+柱 Column
+
+樓板 Slab
+
+匯出 Export
+
+剪力牆 Wall
+
+分享 Share
+
+樓梯 Staircase
+
+列印 Print BD
+
+獨立基礎 Pad Footing
+
+算例庫 Examples
+工程模型 Project
+
+樓板 Slab · v0.6.1 驗算 / Audit 載入固定算例 / Open example 手算及修正前後 / Worked comparison ↗
+
+轉換板 · Transfer Plate (Cl. 5.5 / 6.1.5 / 6.9)
+
+FAIL
+
+下柱面剪 v₀ / v_max
+
+上下 1.5d v₁ / v_c
+
+有效深度 d_bot / d_top
+
+3D STM σ_s / f_ce
+
+8.50 / 6.20 MPa
+
+0.63 / 1.15 MPa
+
+477 / 477 mm
+
+4.74 / 19.2 MPa
+
+局部檢核 FAIL；整板支承反力、3D STM 節點及 Cl. 5.5 側移未評估，不發全局 PASS。
+
+參數 Inputs
+
+結果 Results
+
+詳算 Workings
+
+香港樓板工程預設 (PRESETS)
+標準住宅雙向連續板 (5.4m × 6.6m)
+Table 6.6
+
+兩鄰邊連續 (Case 4)、Table 6.7 梁傳荷與 Cl. 9.3.1.1 裂縫控制
+
+商廈無梁樓蓋連開孔沖切 (8.0m × 8.0m)
+Table 6.10
+
+柱／跨中帶、Drop Panel、Fig. 6.14 開孔扣減與 Eq. 6.44 多圈沖切
+
+停車場大跨井字密肋板 (9.6m × 9.6m · Waffle)
+Cl. 6.1.4
+
+幾何檢核、柱頂 Solid Head 沖切、Eq. 6.36 肋剪力與 Table 7.3 翼緣撓度
+
+連續單向板／陽台懸臂板 (3.6m · One-Way)
+Table 6.4
+
+連續板係數、Cl. 9.4 懸臂最小厚度警戒與 Eq. 6.35 板線抗剪
+
+香港高層平台轉換板 (8.4m × 8.4m × 2200mm · Transfer Plate)
+Cl. 5.5
+
+轉換結構、Cl. 6.1.5.7 上／下柱雙重沖切與 2024 年 4 月修訂 Cl. 6.9 三維壓拉桿檢核
+
+樓板類型與幾何尺寸
+單向板
+無梁樓蓋
+
+雙向板
+井字／密肋
+轉換板 Transfer Plate
+
+X
+
+向跨度 Lx
+
+5.00 m
+
+Y
+
+向跨度 Ly
+
+5.00 m
+
+轉換板厚度 h (1000–3500)
+
+0 mm
+
+名義保護層 c
+
+50 mm
+
+轉換柱荷載、支承與三維壓拉桿 (CL. 5.5 / 6.9)
+
+上層轉換柱恆載 Gk,up
+
+1857 kN
+
+上層轉換柱活載 Qk,up
+
+0 kN
+
+上柱 cx,up
+
+900 mm
+
+上柱 cy,up
+
+900 mm
+
+下柱 cx,low
+
+400 mm
+
+下柱 cy,low
+
+400 mm
+
+水平傳力偏距 STM ah
+
+800 mm
+
+配筋層數 Layers
+
+2
+
+下層支承柱位置 (Fig. 6.15)
+中柱 Int.
+
+層
+
+下層層高 Hs
+
+6.00 m
+
+邊柱 Edge
+
+角柱 Cor.
+
+精確不平衡彎矩 Mt (Eq. 6.40/6.41)
+下柱傳遞彎矩 Mt
+
+800.00 kNm
+
+板面開孔沖切折減 (Fig. 6.14)
+材料與 HKCP-2020 配筋規格
+fcu (MPa)
+
+主筋級別
+
+箍筋級別
+
+C60
+
+500B
+
+500B
+
+底筋 X 向直徑 φx
+T32 (Ø32mm)
+
+底筋 Y 向直徑 φy
+T32 (Ø32mm)
+
+底筋 X 向間距 sx
+
+150 mm
+
+底筋 Y 向間距 sy
+
+150 mm
+
+頂部負筋直徑 φtop
+T32 (Ø32mm)
+
+頂部負筋間距 s_top
+樓面荷載 (COP DIL 2011)
+計入樓板自重 / Include slab self-weight (14.700 kN/m²)
+飾面及間牆恆載 SDL
+外加活荷載 Qk
+
+沖切箍筋直徑 φv
+T16 (Ø16mm)
+150 mm
+
+N_ULS = 35.58 KPA
+
+5.00 kPa
+
+5.00 kPa
+
+裂縫限值 wk (Cl. 7.2)
+核對自重開／關 · Worked 4 m slab example
+SLS
+
+主控板帶彎矩 Gov. Flexure (M /
+
+0.3
+
+沖切剪應力 Punching v₁ / vc (1.5d)
+
+Util)
+
+撓度跨高比 SLS Deflection l/d
+
+1.15 / 1.06 MPa
+
+350.3 kNm/m · 17%
+
+逐步驗算 · Workings 雙深度 d_bot/top = 477/477 mm
+TRANSFER PLATE · 2L · Cl. 5.5 & 6.9
+
+0.1
+
+設計裂縫寬度 Crack Width wk (Eq.
+7.1)
+
+10.1 / 52.0
+
+雙重沖切 · v₀=8.50 · v₁=1.15 MPa
+
+0.2
+
+0.000 / 0.30 mm
+
+範圍判定 · FAIL
+
+3D STM · θ=26.9°
+
+下柱(internal) v₀=8.50 / v₁=1.15 MPa
+
+d_bot/top=477/477mm ·
+
+3D STM θ=26.9° · σs=4.74/19.2 MPa
+TP FAIL
+
+鋼筋籠 Rebar
+變形 Deformed
+3D 沖切錐體與箍筋 Punching Cones & Links
+3D
+
+TRANSFER-SLAB · C60 · 500B
+
+X
+
+向底筋
+X/Y
+
+X
+
+Y
+
+向底筋
+
+5.00m × 5.00m · h=0mm
+
+頂部負筋
+
+內力圖 & 配筋表
+
+向板帶彎矩圖 BMD（受拉向下）
+
+雲圖 Heatmap
+荷載箭頭 Loads
+
+1.5d
+
+沖切區／箍筋
+
+板帶與荷載分配平面
+
+Punching v₁/vc = 109%
+
+Cl. 6.9
+
+三維斜壓桿
+
+拖曳旋轉 · 滾輪縮放
+
+沖切臨界周長 & 開孔
+
+Max = 350.33 kNm/m
+
+-350
+
+X
+
+SLS
+
+撓度與裂縫曲線
+
+向板帶剪力圖 SFD（kN/m）
+
+Max = 348.95 kN/m
+
++349
+
++350
+
+-349
+0.00m
+
+控制板帶
+
+向支座柱帶負彎矩 (Top X)
+X向上層轉換柱帶正彎矩 (Bot X)
+Y向支座柱帶負彎矩 (Top Y)
+Y向上層轉換柱帶正彎矩 (Bot Y)
+X
+
+3D STM θ=26.9° · 2L Rebar
+
+5.00m
+
+0.00m
+
+5.00m
+
+實配鋼筋
+
+校核
+
+10723
+
+2L-T32@150
+
+PASS
+
+1219
+
+10723
+
+2L-T32@150
+
+PASS
+
+0.027/0.120
+
+1839
+
+10723
+
+2L-T32@150
+
+PASS
+
+0.019/0.120
+
+1304
+
+10723
+
+2L-T32@150
+
+PASS
+
+M (kNm/m)
+
+K / K′
+
+As,req
+
+As,prov
+
+350.33
+
+0.024/0.120
+
+1720
+
+248.42
+
+0.017/0.120
+
+350.33
+248.42
+
+屋宇署 CoP 公式溯源 · BD CoP Provenance
+
+FAIL
+
+HKCP-2020 (CoP Concrete 2013 + 2022–2024 Amend.)
+
+下層支承柱向上沖切破壞：柱面剪應力 v₀ = 8.50 MPa（上限 6.20 MPa，含 Eq. 6.40/6.41 Mt = 800.0 kNm）或 1.5d 圈超過 2vc。
+Lower supporting column punching FAIL: v0 = 8.50 MPa (limit 6.20 MPa, incl. Eq. 6.40/6.41 Mt = 800.0 kNm) or v1 > 2vc.
+
+轉換板範圍聲明（NOT ASSESSED）：本模組局部驗算結果為 FAIL，但整板支承反力分佈、3D STM 節點／錨固、沖切箍筋詳圖及 Cl. 5.5 長期
+側移均超出本工具範圍，整體不發出全局 PASS。
+Transfer plate scope notice (NOT ASSESSED): local check status is FAIL; global support reaction distribution, 3D STM nodes/anchorage, provided
+punching links, and Cl. 5.5 drift/creep are unassessed, so no global PASS is issued.
+
+狀態圖例 Status key
+PASS
+
+INFO
+
+本項符合判據 · Check satisfied
+
+資料，非合格判定 · Information only
+
+WARN
+
+FAIL
+
+需工程師覆核 · Review needed
+INFO
+
+未通過本項檢核 · Check failed
+
+轉換板厚板自重、上層柱荷載與上下獨立多層有效高度（Cl. 5.5）
+
+Transfer Plate Loads & Independent Bottom / Top Multi-Layer Effective Depths
+
+N_{up,u}, d_{bot} / d_{top} = 2600 kN · 477/477 mm 2L
+Cl. 5.5(a)–(i) & Table 2.1 · Cl. 5.5 ·
+
+FAIL
+
+印刷 / Printed p.43 · PDF p.57
+
+雙重沖切抗剪檢核：上柱向下 + 下柱向上（Eq. 6.40–6.45, Fig. 6.14–6.15）
+Dual Punching Shear: Upper DOWN & Lower UP (Eq. 6.40–6.45, Fig. 6.14–6.15)
+
+v_0, v_1 / v_c = Up 0.628 · Low v₀=8.50 / v₁=1.152 MPa
+Cl. 6.1.5.6 – Cl. 6.1.5.7 & Table 6.3 · Eq. 6.40 – 6.45 · Table 6.3 ·
+
+NOT ASSESSED
+
+印刷 / Printed p.73 · PDF p.87
+
+轉換板三維壓拉桿試算與承壓檢核（Cl. 6.9, 2024 年 4 月修訂）
+
+Transfer Plate Trial 3D STM & Bearing Check (Cl. 6.9, Apr 2024 Amend.)
+
+θ, σ_s, A_{s,tie} = 26.9° · 4.74/19.2 MPa TRIAL STM
+Cl. 6.9.2, Cl. 6.9.3.1 – Cl. 6.9.3.5 · Eq. 6.74 – 6.81 · Fig. 6.21 – 6.25 · 2024 Amend. p.7 · PDF p.7
+
+FAIL
+
+轉換板全局判定邊界與未評估項目（P0 誠實聲明）
+
+Transfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)
+
+Verdict = FAIL
+Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 ·
+
+PASS
+
+印刷 / Printed p.43 · PDF p.57
+
+轉換板多層抗彎配筋檢核（Y向支座柱帶負彎矩 (Top Y)）
+
+Transfer Plate Multi-Layer Flexure (Y-Dir Lower Column Strip Hogging (Top))
+
+K, As,prov = 1839 / 10723 mm²/m
+Cl. 6.1.2.4, Cl. 6.1.5.2 & Table 9.1 · Eq. 6.11–6.12 · Table 6.10 & Table 9.1 · CoP p.68
+
+PASS
+
+轉換板 SLS 撓度跨高比檢核（Table 7.3–7.5）
+
+Transfer Plate SLS Span/Depth Check (Table 7.3–7.5)
+
+l / d = 10.1 / 52.0 PASS
+Cl. 7.3.4.2 – Cl. 7.3.4.5 · Table 7.3 – Table 7.5 ·
+
+印刷 / Printed p.107 · PDF p.121
+
+

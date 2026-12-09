@@ -1,0 +1,15 @@
+{
+  "manifest.json": "234044944ad260486e8ca10e1882f49aadfbeb11cf3dc81694f52d32a478e902",
+  "preview.log": "c93543f06360107aa3ab2401b20350c064f9962a23b53626ce41ada693b74079",
+  "scene-before.json": "40df0d9eccab229a07f9b7e6449a1dec13d08d3642f97404dbf815ddfdfa25da",
+  "scene-after.json": "c1f99a62e2066679a9d2ac4d4acd16d409c183d9b97baf916f539b8efae2ab6e",
+  "after-reverse.png": "2fbd1de47ed0c986129a4cab55d5c5f0a629b0aa8c29810b9729c0c723e62332",
+  "same-station.pdf": "b812e9d9860ce53ba8f8d1204e3d07286f8b07252d90f575658dd46489dde0ae",
+  "same-station.txt": "60c3153ab496d5f0cee16545c9fe2994e96eb3001fc90b7bb9a95c3c3c41fb6a",
+  "saved.hkstruct.json": "383b11c04dedf93f04ce4dc424d5711c76e40e6607d26e0236b455b749d4d0b8",
+  "geometry3.hkstruct.json": "3b6cbc6dabfa3d4f6ea0caace929b30cd7fdbdf36afe3ed7268f07775b2f536e",
+  "browser.json": "777bac79e88ee75aee5295ba4e2c24d8140f75f5f7233392860db677d5303644",
+  "results.json": "20d7b2054e5f6d9195e88d31efd9eeb710c1e5afd22066dbb975b475359d296b",
+  "video/page@cb98bfc77fb5b44d377f7bb6c617fc2d.webm": "ea6c9484cefe44316104ca4c72aa4acaeb28e287f23846895ef9fc693743db93",
+  "video/page@71e013b704be7d431ad7d982240d489c.webm": "8ede6633a2c76aab111e165d34eff8830b73cf329b484daa5938237dc91c91d0"
+}

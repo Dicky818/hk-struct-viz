@@ -1,0 +1,31 @@
+{
+  "candidate": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "upstream": "2ce6a522241947d141c7664c40ef3e959125112f",
+  "phaseSeal": "f8e54b75c408800e79134e12d6afd2e528d78a5a6a23a848a21f19a981b40f89",
+  "replaySeal": "5911edb7e4b6694f82b7c7a73a1f31f4c693ed4b0fa2f6f3ccc4a75b5fa55e48",
+  "frozenExpected": "35dd38b638448dd9306a3e8e76fdfeb064049ce423f666329bffccc9524f4669",
+  "namedSignoffs": "0/3",
+  "exit": 0,
+  "counts": {
+    "fixtures": 9,
+    "assertions": 615,
+    "matched": 615,
+    "discrepancies": 0,
+    "diagnosticDiscrepancies": 0
+  },
+  "diagnostic": {
+    "id": "PF1-omitted-qa",
+    "originalFieldPresent": false,
+    "parserSoilBearingKPa": null,
+    "blocked": true,
+    "slsBearing": "BLOCKED",
+    "expected": {
+      "parseMustNotInventGeotechnicalEvidence": true,
+      "desiredBlocked": true,
+      "desiredSlsBearing": "BLOCKED",
+      "scope": "Omitted-field migration diagnostic, distinct from explicit-null D3 acceptance"
+    },
+    "discrepancy": false
+  },
+  "failed": []
+}

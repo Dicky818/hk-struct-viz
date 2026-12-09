@@ -1,0 +1,78 @@
+{
+  "exitCode": 0,
+  "errors": [],
+  "rows": [
+    {
+      "id": "W4-SVG-0",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-SVG-1",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-SVG-2",
+      "status": "PASS"
+    },
+    {
+      "id": "D5-STATION-CURSORS",
+      "status": "PASS"
+    },
+    {
+      "id": "D5-STATION-UNITS",
+      "status": "PASS"
+    },
+    {
+      "id": "D5-STATION-3D",
+      "status": "PASS"
+    },
+    {
+      "id": "D5-STATION-REVERSE",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-ORBIT-NO-SELECT",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-ROUNDTRIP",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-CASE-NEGATIVE",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-ENDPOINT-0",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-ENDPOINT-6",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-A4-SAME-STATION",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-PDF-SAME-STATION",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-SAVE-REOPEN",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-IMPORT-CLEAR",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-GEOMETRY-REVISION",
+      "status": "PASS"
+    },
+    {
+      "id": "W4-CONSOLE",
+      "status": "PASS"
+    }
+  ]
+}

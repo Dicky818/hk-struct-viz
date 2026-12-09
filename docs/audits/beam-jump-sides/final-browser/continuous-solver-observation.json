@@ -1,0 +1,61 @@
+{
+  "leftSupport": "pinned",
+  "rightSupport": "roller",
+  "spanLengthsM": [
+    6,
+    6
+  ],
+  "supportPositionsM": [
+    0,
+    6,
+    12
+  ],
+  "globalDesignWd": 14,
+  "globalDesignPd": 0,
+  "loads": [
+    {
+      "totalUdl": 10,
+      "point": 0,
+      "selfWeight": 0,
+      "gammaG": 1,
+      "gammaQ": 0
+    },
+    {
+      "totalUdl": 10,
+      "point": 0,
+      "selfWeight": 0,
+      "gammaG": 1,
+      "gammaQ": 0
+    }
+  ],
+  "Nd": 100,
+  "reactions": [
+    22.5,
+    75,
+    22.5
+  ],
+  "case": "QA-SUPPORT",
+  "stations": [
+    {
+      "index": 64,
+      "x": 6,
+      "M": -45,
+      "V": -37.5,
+      "N": 100
+    },
+    {
+      "index": 65,
+      "x": 6,
+      "M": -45,
+      "V": 37.5,
+      "N": 100
+    },
+    {
+      "index": 66,
+      "x": 6,
+      "M": -45,
+      "V": 37.5,
+      "N": 100
+    }
+  ]
+}

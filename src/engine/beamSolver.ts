@@ -1587,6 +1587,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
 
     stations.push({
       x: activeSt.x,
+      side: activeSt.side,
       M: repM,
       V: repV,
       N: repN,

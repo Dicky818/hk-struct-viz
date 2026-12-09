@@ -1,0 +1,45 @@
+{
+  "baselineSHA": "feaca59b2ebf4692f223f446b721a80baf58b581",
+  "fixture": "docs/audits/remediation-w4/station.hkstruct.json",
+  "fixtureSHA256": "a9853404ab34766f3a864913db7f4f99190f80a9ccc6ba275c4f4e5d9815abf7",
+  "status": "Independently calculated synthetic test expectations; no engineering sign-off.",
+  "assumptions": "UI coordinates measured from left end, all G=1, uniform EI, no self-weight, no redistribution, pinned / roller exterior supports. Equal continuous spans under full uniform load. Forces in kN and moments in kN·m.",
+  "point": {
+    "overrides": {
+      "pointLoadGk": 60,
+      "pointLoadPosM": 3
+    },
+    "RLeft": 60.0,
+    "RRight": 60.0,
+    "x": 3.0,
+    "Mleft": 135.0,
+    "Mright": 135.0,
+    "Vleft": 30.0,
+    "Vright": -30.0,
+    "jump": -60.0,
+    "axialCompression": 100,
+    "method": "R=(wL+P)/2; M=Rx−wx²/2; V−=R−wx; V+=V−−P."
+  },
+  "twoSpan": {
+    "overrides": {
+      "supportType": "continuous",
+      "spanM": 6,
+      "spanCount": 2,
+      "spanLengthsM": [
+        6,
+        6
+      ]
+    },
+    "endReactions": [
+      22.5,
+      22.5
+    ],
+    "middleReaction": 75.0,
+    "x": 6.0,
+    "Mleft": -45.0,
+    "Mright": -45.0,
+    "Vleft": -37.5,
+    "Vright": 37.5,
+    "method": "Two equal prismatic spans, uniform load on both. Three-moment equation gives MB=−wL²/8; RA=wL/2+MB/L; V−=RA−wL; V+=−V− by symmetry."
+  }
+}

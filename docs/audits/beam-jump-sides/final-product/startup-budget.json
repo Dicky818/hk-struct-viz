@@ -1,0 +1,21 @@
+{
+  "directory": "/home/ubuntu/hksv-jump-fix/dist",
+  "startupFiles": [
+    "assets/index-BA6C29Sw.js",
+    "assets/vendor-react-BAUgXVYr.js",
+    "assets/vendor-katex-CQhXSTMp.js",
+    "assets/vendor-icons-DmLTzpkn.js",
+    "assets/BeamWorkspace-BVYQ4FFq.js",
+    "assets/DeferredViewport-CzPTd4fQ.js",
+    "assets/beamSolver-DIzOFaKD.js",
+    "assets/geometryValidation-qSOytJQl.js",
+    "assets/useBeamStore-VxUuMzOl.js",
+    "assets/deferredLocalStorage-CRuCRTo8.js",
+    "assets/CopDrawer-CNDQOMZh.js",
+    "assets/MathBlock-oAbqdPVr.js",
+    "assets/BlockedSectionGeometry-DWQIfQ2K.js"
+  ],
+  "rawBytes": 674558,
+  "gzipBytes": 214828,
+  "refinementBoot": "assets/bootRefinementExample-nr1_aPQj.js"
+}

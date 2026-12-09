@@ -1,0 +1,4 @@
+Same section /            同一截面
+                        · QA-JUMP · #33 / right · x=3.00 m
+ M=135.00 kN·m · V=-30.00 kN · N=100.00 kN (+C/−T)
+

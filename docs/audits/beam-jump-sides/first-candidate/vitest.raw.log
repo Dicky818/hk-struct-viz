@@ -1,0 +1,5 @@
+
+> hk-struct-viz@0.16.6 test
+> vitest run --reporter=json --outputFile=/tmp/d5-now/final-product/vitest.json
+
+JSON report written to /tmp/d5-now/final-product/vitest.json

@@ -1,0 +1,20 @@
+{
+  "w4-ordinary.pdf": "e6ede26e6e1f6d49239ffffd86bf4e1710fe5c6d5c6503cfb7cb305ce8b6bb67",
+  "w4-ordinary.txt": "60c3153ab496d5f0cee16545c9fe2994e96eb3001fc90b7bb9a95c3c3c41fb6a",
+  "w4-ordinary.bound.txt": "bc27ea231fa9a5904cf77ba8663387ebd05b6baf92f76769dd1c786feb4f9177",
+  "point-solver-observation.json": "f8eb028d50bcc37e7ae5dd054bddc5046e20ced416a7f60368aba7156515f09c",
+  "point-right.pdf": "8e8cf398dd1dc121e157011a5a123491503852eba22a726000309a367a3dc749",
+  "point-right.txt": "db42896d47a8184d180e7d81ab0c2defb5f2745d831d9e264620b0f0b7275e0b",
+  "point-right.bound.txt": "26bd94a594057ce3cc756d3b3f294ad916814d723f115b8025ad1edf2ddb8248",
+  "point-left.pdf": "0a8ce42896777f31477394cf9ea61a667b33f054d8f0bf4fbc7f82e60b472373",
+  "point-left.txt": "098446e32c59b4ff4e7d32f56d356016f9e0edcb312cbdd073d3d7a79552abf9",
+  "point-left.bound.txt": "7aff5410aa1ab201f3b24fa6605b85fa0422e47e17ad72a2d6ed954e30bb574e",
+  "continuous-solver-observation.json": "cf48e98c1e387779397ade82473e302c6cda174e85256102b376aa827821da97",
+  "continuous-right.pdf": "5771fee68eedd368d6235c2970d13af4cca19da25bdc0709ba437f54e0b73e5b",
+  "continuous-right.txt": "f5cdd71185a327d3650fbce539392579d74e44d8056445a4990ef8e08a08159d",
+  "continuous-right.bound.txt": "f04077ce2b54c9e4974a423b561f936d4d34fa5f7be87f26e09f10d99601fd48",
+  "continuous-left.pdf": "7c602a025d73b4f99a09db4aa4c72f7604a9e60717adb003fed3ef7c9151276a",
+  "continuous-left.txt": "0ed43558e65f316538959e5b797ccd14957835629cf96bb9b467a0a7f083f669",
+  "continuous-left.bound.txt": "3ec1aca16d8002732ef124f5bf0d1197017373b1b3b79fa6304e63baaff584d1",
+  "evidence.json": "f1c95da203536334bafbe3f2c10947d1d7b09b5841e46d12fdd87f40bcdf1953"
+}

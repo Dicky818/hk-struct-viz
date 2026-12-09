@@ -1,5 +1,5 @@
 import { useMemo, type MouseEvent } from 'react';
-import { emitBeamSelection, selectBeamSection } from '../engine/beamSectionSelection';
+import { adjacentBeamSection, beamSideAvailability, beamSideLabel, emitBeamSelection, parseBeamStationCoordinate, resolveBeamSection, selectBeamSection, type BeamSectionIdentity } from '../engine/beamSectionSelection';
 import type {
   BeamAnalysisResult,
   BeamEndSupport,
@@ -14,6 +14,8 @@ interface ForceDiagramsProps {
   result: BeamAnalysisResult;
   hoverX: number | null;
   onHoverX: (x: number | null) => void;
+  selectedSection?: BeamSectionIdentity | null;
+  onSelectSection?: (section: NonNullable<ReturnType<typeof selectBeamSection>>) => void;
   onSelectLoadCase: (id: 'envelope' | string) => void;
 }
 
@@ -31,6 +33,8 @@ export function ForceDiagrams({
   hoverX,
   onHoverX,
   onSelectLoadCase,
+  selectedSection,
+  onSelectSection,
 }: ForceDiagramsProps) {
   const t = UI_STRINGS[lang];
   const L = result.totalLengthM;
@@ -49,7 +53,7 @@ export function ForceDiagrams({
     const xVal = ((relX - PAD_L) / plotW) * L;
     const selected = selectBeamSection(result, xVal);
     if (selected) {
-      if (selected.sample.x !== hoverX) emitBeamSelection('svg', result, hoverX, selected.sample.x, { diagram: e.currentTarget.dataset.diagram, client: [e.clientX, e.clientY] });
+      if (selected.stationId !== section?.stationId) emitBeamSelection('svg', result, hoverX, selected.sample.x, { diagram: e.currentTarget.dataset.diagram, client: [e.clientX, e.clientY] }, selectedSection);
       onHoverX(selected.sample.x);
     }
   };
@@ -102,7 +106,14 @@ export function ForceDiagrams({
     p14: buildArea((s) => nToPx(s.N)),
   }), [result, maxM, maxV, maxN, L]);
 
-  const section = selectBeamSection(result, hoverX);
+  const section = resolveBeamSection(result, hoverX, selectedSection);
+  const navigate = (direction: -1 | 1) => {
+    const next = section && adjacentBeamSection(result, section, direction);
+    if (!next) return;
+    emitBeamSelection('control', result, hoverX, next.sample.x, { direction }, selectedSection, next);
+    if (onSelectSection) onSelectSection(next);
+    else onHoverX(next.sample.x);
+  };
   const hovered = section?.sample ?? null;
   const d_m = result.d_mm / 1000;
   const V_vc_kN = (result.shear.vc_MPa * inputs.widthMm * result.d_mm) / 1e3;
@@ -212,7 +223,10 @@ export function ForceDiagrams({
         <div className="font-mono text-[11px] text-slate-300 flex flex-wrap items-center gap-2.5">
           {hovered ? (
             <>
-              <span data-testid="beam-same-station" data-x-m={hovered.x} data-station-id={section?.stationId} data-case-id={section?.caseId} className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m · {section?.caseId} · #{section?.index} / {section?.side}</span>
+              <span data-testid="beam-same-station" data-x-m={hovered.x} data-station-id={section?.stationId} data-case-id={section?.caseId} data-revision={section?.revision} data-index={section?.index} data-side={section?.side} className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m · {section?.caseId} · #{section?.index} / {section?.side}</span>
+              <span data-testid="beam-station-side" data-side={section?.side}>{beamSideLabel(section!.side)}</span>
+              {beamSideAvailability(result, hovered.x) && <span data-testid="beam-station-side-availability">{beamSideAvailability(result, hovered.x)}</span>}
+              {isEnvelopeMode && <span data-testid="beam-station-mode">獨立包絡，非同工況同時作用 · Independent envelopes, not a same-case simultaneous action set</span>}
               <span className="text-rose-400">
                 <span data-testid="beam-action-M" data-value={hovered.M}>M={hovered.M.toFixed(2)} kN·m{isEnvelopeMode ? " (independent envelope)" : ""}</span>
                 {isEnvelopeMode && <> · range=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}] kN·m (independent envelope)</>}
@@ -241,11 +255,11 @@ export function ForceDiagrams({
       </div>
 
       <div className="flex items-center flex-wrap gap-2 text-xs" data-testid="beam-station-controls">
-        <label>截面 Station x (m) <input aria-label="Station x (m)" type="number" min={0} max={L} step={L / 60} value={hovered?.x ?? ''} onChange={e => { const v = Number(e.target.value); const s = selectBeamSection(result, v); if (s) { emitBeamSelection('control', result, hoverX, s.sample.x); onHoverX(s.sample.x); } }} className="w-20 bg-slate-900 border border-slate-700" /></label>
+        <label>截面 Station x (m) <input aria-label="Station x (m)" type="number" min={0} max={L} step={L / 60} value={hovered?.x ?? ''} onChange={e => { const v = parseBeamStationCoordinate(e.target.value); const s = selectBeamSection(result, v); if (s) { emitBeamSelection('control', result, hoverX, s.sample.x, undefined, selectedSection); onHoverX(s.sample.x); } }} className="w-20 bg-slate-900 border border-slate-700" /></label>
         <input aria-label="Station slider" type="range" min={0} max={L} step={L / 600} value={hovered?.x ?? 0} onChange={e => onHoverX(selectBeamSection(result, Number(e.target.value))?.sample.x ?? null)} />
         {[0, L / 2, L].map(x => <button key={x} onClick={() => onHoverX(selectBeamSection(result, x)?.sample.x ?? null)} className="border border-slate-700 px-2 py-1">{x.toFixed(2)} m</button>)}
-        <button onClick={() => onHoverX(result.stations[Math.max(0, (section?.index ?? 0) - 1)]?.x ?? null)}>← Previous sample</button>
-        <button onClick={() => onHoverX(result.stations[Math.min(result.stations.length - 1, (section?.index ?? 0) + 1)]?.x ?? null)}>Next sample →</button>
+        <button data-testid="beam-station-previous" disabled={!section} onClick={() => navigate(-1)}>← Previous sample</button>
+        <button data-testid="beam-station-next" disabled={!section} onClick={() => navigate(1)}>Next sample →</button>
       </div>
 
       {/* 3 Diagrams Grid */}
@@ -327,11 +341,11 @@ export function ForceDiagrams({
               </>
             )}
 
-            {hoverX !== null && (
+            {section && (
               <line
-                x1={xToPx(hovered?.x ?? hoverX)}
+                x1={xToPx(section!.sample.x)}
                 y1={PAD_T}
-                x2={xToPx(hovered?.x ?? hoverX)}
+                x2={xToPx(section!.sample.x)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}
@@ -442,11 +456,11 @@ export function ForceDiagrams({
               </>
             )}
 
-            {hoverX !== null && (
+            {section && (
               <line
-                x1={xToPx(hovered?.x ?? hoverX)}
+                x1={xToPx(section!.sample.x)}
                 y1={PAD_T}
-                x2={xToPx(hovered?.x ?? hoverX)}
+                x2={xToPx(section!.sample.x)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}
@@ -519,11 +533,11 @@ export function ForceDiagrams({
                 <path d={paths.p13} fill="none" stroke="#F59E0B" strokeWidth={2} />
               </>
             )}
-            {hoverX !== null && (
+            {section && (
               <line
-                x1={xToPx(hovered?.x ?? hoverX)}
+                x1={xToPx(section!.sample.x)}
                 y1={PAD_T}
-                x2={xToPx(hovered?.x ?? hoverX)}
+                x2={xToPx(section!.sample.x)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}

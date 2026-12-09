@@ -1,0 +1,69 @@
+{
+  "scope": "Product issue #8 only; no current D5 matrix acceptance. QA issue #7 owns latest matrix and incident closure.",
+  "copies": [
+    {
+      "destination": "final-browser/w4-ordinary.pdf",
+      "source": "/tmp/d5-now/pinned-green-jump/results/w4-ordinary.pdf",
+      "sha256": "e6ede26e6e1f6d49239ffffd86bf4e1710fe5c6d5c6503cfb7cb305ce8b6bb67"
+    },
+    {
+      "destination": "final-browser/source-sha256.json",
+      "source": "/tmp/d5-now/pinned-green-jump/results/sha256.json",
+      "sha256": "db39d95b3dbff643e26beee5a11398b6284c73e03b6c7d189045c9bd0503b49f"
+    },
+    {
+      "destination": "final-product/vitest.raw.json",
+      "source": "/tmp/d5-now/final-product-b/vitest.json",
+      "sha256": "8afc697718a020a7a6be4147991066fdb70f53de6308e4fae203e1fd33d637b3"
+    },
+    {
+      "destination": "final-product/vitest.raw.log",
+      "source": "/tmp/d5-now/final-product-b/vitest.log",
+      "sha256": "88a911eef4f248d0c14e91225fb4fe08af88b01d62c4fe205c91ad800a931568"
+    },
+    {
+      "destination": "final-product/w4.raw.json",
+      "source": "/tmp/d5-now/final-product-b/old-w4/results.json",
+      "sha256": "20d7b2054e5f6d9195e88d31efd9eeb710c1e5afd22066dbb975b475359d296b"
+    },
+    {
+      "destination": "final-product/w4-source-sha256.json",
+      "source": "/tmp/d5-now/final-product-b/old-w4/evidence-sha256.json",
+      "sha256": "ec965752137fde3a282650f2a56042dff7ace1754c1bbc96c643c7f53f4f48ac"
+    },
+    {
+      "destination": "final-product/d3.raw.json",
+      "source": "/tmp/d5-now/final-product-b/d3/result.json",
+      "sha256": "871e7575b0abfb26b3c2bbd7b62873c01ef8fd405b7648ab8fa4925c314df540"
+    },
+    {
+      "destination": "final-product/d4.raw.json",
+      "source": "/tmp/d5-now/final-product-b/d4/result.json",
+      "sha256": "89876c9722d5e0eaa2e522328f40953fb2a36a8b8d1d5f369cd01c1c4f2a762a"
+    },
+    {
+      "destination": "first-candidate/tested-product-sha.txt",
+      "source": "/tmp/d5-now/final-product/product-sha",
+      "sha256": "76cc9f08659cb22311692d26d2591fc4450206fc409f947d88d0e6c543047ae6"
+    },
+    {
+      "destination": "first-candidate/vitest.raw.json",
+      "source": "/tmp/d5-now/final-product/vitest.json",
+      "sha256": "232e9afe56cfe08420afb24969d75503ce2de188307e4ec033cb09e1d1f105b5"
+    },
+    {
+      "destination": "first-candidate/vitest.raw.log",
+      "source": "/tmp/d5-now/final-product/vitest.log",
+      "sha256": "cad1cb4190e1a396184684072e276e79ff91340cb97234b973838e29c6c6b2ec"
+    },
+    {
+      "destination": "browser/run_jump_e2e.red-production.py",
+      "source": "/tmp/d5-jumpe2e/run_jump_e2e.py",
+      "sha256": "38c455fb7c0bfa7f7ad8ea708930bd18889a493a17f3a18aee330b48e50496e9"
+    }
+  ],
+  "notes": [
+    "Original source-sha256 manifests are preserved byte-for-byte; entries may name historical files not included in this pack. SHA256SUMS is the portable inventory of present files.",
+    "No existing evidence file deleted or rewritten."
+  ]
+}

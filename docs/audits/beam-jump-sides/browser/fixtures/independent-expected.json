@@ -1,0 +1,41 @@
+{
+  "method": "Unfactored linear elastic statics; constant EI, ext rotations free, vertical support translations restrained; zero moment redistribution. No design-code constants used.",
+  "point": {
+    "case": "QA-JUMP",
+    "L": 6.0,
+    "x": 3.0,
+    "M": 135.0,
+    "Vleft": 30.0,
+    "Vright": -30.0,
+    "N": 100,
+    "reactions": [
+      60.0,
+      60.0
+    ],
+    "jump": -60.0
+  },
+  "continuous": {
+    "case": "QA-SUPPORT",
+    "L": 12.0,
+    "x": 6.0,
+    "M": -45.0,
+    "Vleft": -37.5,
+    "Vright": 37.5,
+    "N": 100,
+    "reactions": [
+      22.5,
+      75.0,
+      22.5
+    ],
+    "jump": 75.0
+  },
+  "checks": {
+    "point_force_balance": true,
+    "continuous_force_balance": true,
+    "continuous_inner_moment": true,
+    "continuous_shear_jump": true
+  },
+  "raw_tolerance": 0.0001,
+  "display_tolerance": 0.0051,
+  "world_tolerance_m": 1e-05
+}

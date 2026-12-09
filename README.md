@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.5-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.6-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,12 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.6 (2026-12-09)
+> 梁的選站與 A4 可分辨集中荷載及內支座的左、右截面。Beam station navigation and A4 distinguish the two sides of point loads and internal supports.
+
+- **優化與更新 (Changed)**：截面讀數註明所選側，不把同座標的左右剪力當作同一站。Section readouts identify the selected side, using solved values only.
+- **錯誤修正 (Fixed)**：由右側按「上一站」可選回同位置的左限；修正截面讀數及報表，不更改設計內力或承載力公式。Previous sample can reach the left limit at the same coordinate; design actions and resistance formulas are unchanged.
+
 ### v0.16.5 (2026-12-09) `CoP 計算變動`
 > 基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.
 
@@ -149,12 +155,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 > 梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.
 
 - **錯誤修正 (Fixed)**：匯入及分享缺欄不再借用示範尺寸。Missing dimensions stay invalid.；移除舊結果、內力圖、截面選擇及 Project 受影響的報告；保留輸入供修正。No stale report or diagrams.
-
-### v0.16.1 (2026-12-09) `CoP 計算變動`
-> 基腳匯入不再擅自補上 250 kPa 或示例岩土依據。缺少有效承壓值或來源，畫面與 A4 均封鎖判定。Pad footing imports require an explicit allowable pressure and its source; bearing formulas are unchanged.
-
-- **優化與更新 (Changed)**：基腳分享連結重開時，從該連結還原基腳資料，不載入示範值。Pad footing share links restore the supplied inputs.
-- **錯誤修正 (Fixed)**：舊基腳檔省略 soilBearingKPa 時保留缺值；不從示例繼承土力資料。Missing or malformed bearing inputs no longer inherit a passing example value or GI note.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

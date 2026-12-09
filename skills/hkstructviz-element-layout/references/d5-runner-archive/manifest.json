@@ -1,0 +1,13 @@
+{
+  "qaSourceGitSHA": "2ce6a522241947d141c7664c40ef3e959125112f",
+  "originalDenominator": 44,
+  "additionalDenominator": 117,
+  "filesSHA256": {
+    "run_d5_browser_qa-v1.py": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+    "station-expected.json": "8d734d050e86493059c481f882cdd1c581c9dc2481e306af5737ad1c0a67995b",
+    "station.hkstruct.json": "7897b16740a2ce8fc86a0ae20bdbf374d45168267c3c99543993b461d0d26e73",
+    "additional-results.json": "e62f4c5f5e60c57d5374570bb277865ed0ce2221910ed44488b6a25e0331d995",
+    "execution.json": "e10e691c221b046b75fbe5efedf167c4ec0e3600aab0bf79072d4313d440508c",
+    "matrix-frozen.json": "f161bbe969d1eea43fe1b2c4ac26bf0b88340eb3204dd8be2f6bc03507b75c5e"
+  }
+}

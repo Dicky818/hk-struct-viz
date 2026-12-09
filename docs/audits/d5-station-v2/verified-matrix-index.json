@@ -1,0 +1,160 @@
+{
+  "verified-release": {
+    "testedProductSHA": "feaca59b2ebf4692f223f446b721a80baf58b581",
+    "testedQaSHA": "bb3a83f87818ca054ea125ddb1aef0680edc011e",
+    "summary": {
+      "originalPass": 44,
+      "originalExecuted": 44,
+      "originalDenominator": 44,
+      "additionalCounts": {
+        "PASS": 116,
+        "MANUAL_REQUIRED": 1
+      },
+      "additionalDenominator": 117,
+      "executionExceptions": 0,
+      "deviceCounts": {
+        "desktop-chromium-1440x900": {
+          "PASS": 32
+        },
+        "chromium-360x800": {
+          "PASS": 21
+        },
+        "chromium-390x844": {
+          "PASS": 21
+        },
+        "webkit-360x800": {
+          "PASS": 21
+        },
+        "webkit-390x844": {
+          "PASS": 21
+        },
+        "physical-iPhone-Safari": {
+          "MANUAL_REQUIRED": 1
+        }
+      }
+    },
+    "runnerSHA256": "7c974278dafdc2808c8a3d9b9b37044bd90740d3d1f65efbc935e2408d0247d8",
+    "helperSHA256": "e0aecd7db1df948bb1ead1e02a3572630700ac951a75975431adc3b6495bd213",
+    "originalMatrixRowsUnchanged": true,
+    "originalStationFixtureAndExpectedByteIdentical": true,
+    "d1RebindingReversesExactly": true,
+    "browserVersions": {
+      "chromium": "156.0.8078.73",
+      "webkit": "27.2"
+    },
+    "stationPDFs": [
+      {
+        "case": "QA-UDL",
+        "xM": 1.5,
+        "identity": "6:QA-UDL:16:sample",
+        "heading": "Same section / 同一截面 · QA-UDL · #16 / sample · x=1.50 m",
+        "actions": "M=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-UDL-1.5.pdf"
+      },
+      {
+        "case": "QA-UDL",
+        "xM": 4.5,
+        "identity": "6:QA-UDL:48:sample",
+        "heading": "Same section / 同一截面 · QA-UDL · #48 / sample · x=4.50 m",
+        "actions": "M=33.75 kN·m · V=-15.00 kN · N=100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-UDL-4.5.pdf"
+      },
+      {
+        "case": "QA-HALF",
+        "xM": 1.5,
+        "identity": "7:QA-HALF:16:sample",
+        "heading": "Same section / 同一截面 · QA-HALF · #16 / sample · x=1.50 m",
+        "actions": "M=16.88 kN·m · V=7.50 kN · N=-100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-HALF-1.5.pdf"
+      }
+    ],
+    "stationRows": {
+      "D5-STATION-3D": "PASS",
+      "D5-STATION-VALUES": "PASS",
+      "D5-STATION-UNITS": "PASS",
+      "D5-STATION-REVERSE": "PASS"
+    }
+  },
+  "verified-product": {
+    "testedProductSHA": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+    "testedQaSHA": "bb3a83f87818ca054ea125ddb1aef0680edc011e",
+    "summary": {
+      "originalPass": 44,
+      "originalExecuted": 44,
+      "originalDenominator": 44,
+      "additionalCounts": {
+        "PASS": 116,
+        "MANUAL_REQUIRED": 1
+      },
+      "additionalDenominator": 117,
+      "executionExceptions": 0,
+      "deviceCounts": {
+        "desktop-chromium-1440x900": {
+          "PASS": 32
+        },
+        "chromium-360x800": {
+          "PASS": 21
+        },
+        "chromium-390x844": {
+          "PASS": 21
+        },
+        "webkit-360x800": {
+          "PASS": 21
+        },
+        "webkit-390x844": {
+          "PASS": 21
+        },
+        "physical-iPhone-Safari": {
+          "MANUAL_REQUIRED": 1
+        }
+      }
+    },
+    "runnerSHA256": "7c974278dafdc2808c8a3d9b9b37044bd90740d3d1f65efbc935e2408d0247d8",
+    "helperSHA256": "e0aecd7db1df948bb1ead1e02a3572630700ac951a75975431adc3b6495bd213",
+    "originalMatrixRowsUnchanged": true,
+    "originalStationFixtureAndExpectedByteIdentical": true,
+    "d1RebindingReversesExactly": true,
+    "browserVersions": {
+      "chromium": "156.0.8078.73",
+      "webkit": "27.2"
+    },
+    "stationPDFs": [
+      {
+        "case": "QA-UDL",
+        "xM": 1.5,
+        "identity": "6:QA-UDL:16:sample",
+        "heading": "Same section · QA-UDL · #16 / sample · x=1.50 m",
+        "actions": "M=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-UDL-1.5.pdf"
+      },
+      {
+        "case": "QA-UDL",
+        "xM": 4.5,
+        "identity": "6:QA-UDL:48:sample",
+        "heading": "Same section · QA-UDL · #48 / sample · x=4.50 m",
+        "actions": "M=33.75 kN·m · V=-15.00 kN · N=100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-UDL-4.5.pdf"
+      },
+      {
+        "case": "QA-HALF",
+        "xM": 1.5,
+        "identity": "7:QA-HALF:16:sample",
+        "heading": "Same section · QA-HALF · #16 / sample · x=1.50 m",
+        "actions": "M=16.88 kN·m · V=7.50 kN · N=-100.00 kN (+C/−T)",
+        "uniqueMatches": 1,
+        "pdf": "pdf/station-QA-HALF-1.5.pdf"
+      }
+    ],
+    "stationRows": {
+      "D5-STATION-3D": "PASS",
+      "D5-STATION-VALUES": "PASS",
+      "D5-STATION-UNITS": "PASS",
+      "D5-STATION-REVERSE": "PASS"
+    }
+  }
+}

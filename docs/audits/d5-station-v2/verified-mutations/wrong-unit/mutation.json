@@ -1,0 +1,14 @@
+{
+  "fault": "wrong-unit",
+  "assertion": "D5-STATION-UNITS",
+  "path": "src/components/ForceDiagrams.tsx",
+  "originalSHA256": "b8197529fc33e1157cbcaf2c5948e65731513a329d0bda93efe670d1402d787c",
+  "mutantSHA256": "8b33b664417875635b4a754737881aaae4ff242ceb3e0ef0066e479cc9601597",
+  "edits": [
+    {
+      "before": "data-testid=\"beam-action-V\" data-value={hovered.V}>V={hovered.V.toFixed(2)} kN{isEnvelopeMode",
+      "after": "data-testid=\"beam-action-V\" data-value={hovered.V}>V={hovered.V.toFixed(2)} kN/m{isEnvelopeMode"
+    }
+  ],
+  "description": "Visible selected V uses force per length, not force; raw numerical value unchanged."
+}

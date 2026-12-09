@@ -1,0 +1,1994 @@
+[
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=1.5:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-2:requested=1.5:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=4.5:snapped=4.5",
+    "stationId": "1:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.52:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=4.5:snapped=4.5",
+    "stationId": "1:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=1.52:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-2:requested=4.5:snapped=4.5",
+    "stationId": "1:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-2:requested=1.52:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "1:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=4.5:snapped=4.5",
+    "stationId": "1:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "3:QA-HALF:16:sample",
+    "caseId": "QA-HALF",
+    "x": 1.5,
+    "text": "x=1.50m · QA-HALF · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 16.875,
+        "rawText": "16.875",
+        "visible": {
+          "ok": true,
+          "value": 16.88,
+          "unit": "kN·m",
+          "text": "M=16.88 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 7.5,
+        "rawText": "7.5",
+        "visible": {
+          "ok": true,
+          "value": 7.5,
+          "unit": "kN",
+          "text": "V=7.50 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": -100.0,
+        "rawText": "-100",
+        "visible": {
+          "ok": true,
+          "value": -100.0,
+          "unit": "kN",
+          "text": "N=-100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=4.5:snapped=4.5",
+    "stationId": "3:QA-HALF:48:sample",
+    "caseId": "QA-HALF",
+    "x": 4.5,
+    "text": "x=4.50m · QA-HALF · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 16.875,
+        "rawText": "16.875",
+        "visible": {
+          "ok": true,
+          "value": 16.88,
+          "unit": "kN·m",
+          "text": "M=16.88 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -7.5,
+        "rawText": "-7.5",
+        "visible": {
+          "ok": true,
+          "value": -7.5,
+          "unit": "kN",
+          "text": "V=-7.50 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": -100.0,
+        "rawText": "-100",
+        "visible": {
+          "ok": true,
+          "value": -100.0,
+          "unit": "kN",
+          "text": "N=-100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "4:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "5:envelope:16:sample",
+    "caseId": "envelope",
+    "x": 1.5,
+    "text": "x=1.50m · envelope · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": false,
+          "text": "M=33.75 kN·m (independent envelope)",
+          "error": "not an anchored signed action/value/complete-unit field"
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": false,
+          "text": "V=15.00 kN (independent envelope)",
+          "error": "not an anchored signed action/value/complete-unit field"
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": false,
+          "text": "N=100.00 kN (+C/-T) (independent envelope)",
+          "error": "not an anchored signed action/value/complete-unit field"
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "6:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "6:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=4.5:snapped=4.5",
+    "stationId": "6:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "7:QA-HALF:16:sample",
+    "caseId": "QA-HALF",
+    "x": 1.5,
+    "text": "x=1.50m · QA-HALF · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 16.875,
+        "rawText": "16.875",
+        "visible": {
+          "ok": true,
+          "value": 16.88,
+          "unit": "kN·m",
+          "text": "M=16.88 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 7.5,
+        "rawText": "7.5",
+        "visible": {
+          "ok": true,
+          "value": 7.5,
+          "unit": "kN",
+          "text": "V=7.50 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": -100.0,
+        "rawText": "-100",
+        "visible": {
+          "ok": true,
+          "value": -100.0,
+          "unit": "kN",
+          "text": "N=-100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-0:requested=1.5:snapped=1.5",
+    "stationId": "8:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=1.5:snapped=1.5",
+    "stationId": "8:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "canvas-hover-only",
+    "stationId": "8:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "actual-canvas-click",
+    "stationId": "8:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "canvas-miss",
+    "stationId": "8:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "canvas-drag-return",
+    "stationId": "8:QA-UDL:48:sample",
+    "caseId": "QA-UDL",
+    "x": 4.5,
+    "text": "x=4.50m · QA-UDL · #48 / sample",
+    "index": 48,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": -15.0,
+        "rawText": "-15",
+        "visible": {
+          "ok": true,
+          "value": -15.0,
+          "unit": "kN",
+          "text": "V=-15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 390.5,
+            "x2": 390.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "SVG-1:requested=1.5:snapped=1.5",
+    "stationId": "8:QA-UDL:16:sample",
+    "caseId": "QA-UDL",
+    "x": 1.5,
+    "text": "x=1.50m · QA-UDL · #16 / sample",
+    "index": 16,
+    "side": "sample",
+    "identityConsistent": true,
+    "actions": {
+      "M": {
+        "raw": 33.75,
+        "rawText": "33.75",
+        "visible": {
+          "ok": true,
+          "value": 33.75,
+          "unit": "kN·m",
+          "text": "M=33.75 kN·m",
+          "error": null
+        }
+      },
+      "V": {
+        "raw": 15.0,
+        "rawText": "15",
+        "visible": {
+          "ok": true,
+          "value": 15.0,
+          "unit": "kN",
+          "text": "V=15.00 kN",
+          "error": null
+        }
+      },
+      "N": {
+        "raw": 100.0,
+        "rawText": "100",
+        "visible": {
+          "ok": true,
+          "value": 100.0,
+          "unit": "kN",
+          "text": "N=100.00 kN (+C/-T)",
+          "error": null
+        }
+      }
+    },
+    "cursors": [
+      {
+        "diagram": "BMD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "SFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      },
+      {
+        "diagram": "AFD",
+        "lines": [
+          {
+            "x1": 163.5,
+            "x2": 163.5
+          }
+        ]
+      }
+    ]
+  }
+]

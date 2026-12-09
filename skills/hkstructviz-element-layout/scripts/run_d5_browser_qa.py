@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""CI D5 technical rehearsal. Never edits product or D1; builds git HEAD in a temp copy.
+"""CI D5 technical rehearsal. Builds an exact separate product SHA in a temp copy.
+Use --qa QA_TREE --product PRODUCT_REPO --product-sha SHA --out NEW_DIR.
+Add --station-only for the same formal station() used by the full matrix; optionally --base URL.
+D1 UI-version strings are narrowly rebound with exact reversal and AST evidence.
 python3 skills/hkstructviz-element-layout/scripts/run_d5_browser_qa.py --root . --expected-sha $(git rev-parse HEAD) --out docs/audits/phase-1-d5/rehearsal --port 4295
 Requires Node/npm, candidate node_modules, Python Playwright, Chromium, WebKit,
 Pillow and pdftotext. Exit 0 ONLY if every frozen automated row passes and no exceptions;
@@ -135,7 +138,7 @@ class QA:
         dump(self.out/f'{name}-print-binding.json',evidence)
         return evidence
     def mobile(self,p,engine,w,h):
-        browser=(p.chromium.launch(executable_path=CHROMIUM,headless=True,args=['--no-sandbox']) if engine=='chromium' else p.webkit.launch(headless=True))
+        browser=(p.chromium.launch(executable_path=CHROMIUM,headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader']) if engine=='chromium' else p.webkit.launch(headless=True))
         self.browser_versions[engine]=browser.version; allerrs=[]; dev=f'{engine}-{w}x{h}'
         for el,case in [('beam','TB-ENV-AB'),('slab','TP-M800')]:
             prefix=f'D5-{dev}-{el}-'; ctx,page,errs,requests,responses=self.setup(browser,w,h,True,engine=='chromium')
@@ -192,7 +195,7 @@ class QA:
                 allerrs.extend(errs); ctx.close()
         self.record(f'D5-{dev}-console',not allerrs,allerrs); browser.close()
     def desktop(self,p):
-        browser=p.chromium.launch(executable_path=CHROMIUM,headless=True,args=['--no-sandbox']); self.browser_versions['chromium']=browser.version
+        browser=p.chromium.launch(executable_path=CHROMIUM,headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader']); self.browser_versions['chromium']=browser.version
         ctx,page,errs,requests,responses=self.setup(browser,1440,900)
         try:
             for case,el in CASES:
@@ -247,35 +250,35 @@ class QA:
         finally:
             self.record('D5-DESKTOP-CONSOLE',not errs,errs); ctx.close(); browser.close()
     def station(self,page):
-        self.goto(page); page.locator('input[type="file"]').set_input_files(str(self.out/'station.hkstruct.json')); page.wait_for_timeout(600)
-        # Use real pointer input on all three existing diagrams, not store injection.
-        svgs=page.locator('svg.cursor-crosshair'); svgs.first.scroll_into_view_if_needed()
-        evidence=[]
-        for i in range(3):
-            svg=svgs.nth(i); svg.scroll_into_view_if_needed(); r=svg.bounding_box(); x=r['x']+r['width']*(50+454*.25)/520
-            page.mouse.move(x,r['y']+r['height']*.5); page.wait_for_timeout(300)
-            lines=svgs.evaluate_all("es=>es.map(e=>Array.from(e.querySelectorAll('line[stroke=\"#38BDF8\"]')).map(l=>({x1:+l.getAttribute('x1'),x2:+l.getAttribute('x2')})))")
-            evidence.append({'pickedDiagram':i,'lines':lines,'text':page.locator('#beam-results-pane').inner_text()})
-        self.record('D5-STATION-CURSORS',all(len(e['lines'])==3 and all(len(l)==1 and abs(l[0]['x1']-163.5)<.3 for l in e['lines']) for e in evidence),evidence)
-        text=evidence[-1]['text']; self.record('D5-STATION-VALUES','x=1.50m' in norm(text) and 'M=[33.8,33.8]' in norm(text) and 'V=[15.0,15.0]' in norm(text) and bool(re.search(r'Nd=100\.0+kN',norm(text))),{'expected':{'M':33.75,'V':15,'N':100},'observed':text,'displayTolerance':0.051})
-        slot=page.locator('[data-testid="beam-viewport-slot"]'); slottext=slot.inner_text()
-        source=self.product/'src/components/BeamViewport3D.tsx'; src=source.read_text()
-        self.record('D5-STATION-3D','x = 1.50 m' in slottext and 'position={[hoverX - L / 2, 0, 0]}' in src,{'slotText':slottext,'worldX':-1.5,'sourceSHA256':sha(src.encode()),'sourcePlacement':'hoverX - L / 2','evidenceKind':'DOM cut label plus source mapping; no GPU scene-position telemetry'})
-        self.record('D5-STATION-UNITS',bool(re.search(r'M=\[33\.8, 33\.8\].*kNm',text)) and bool(re.search(r'V=\[15\.0, 15\.0\].*kN',text)) and 'Nd=100.0 kN' in text,{'text':text,'requirement':'units on selected M/V/N values, not unrelated global text'})
-        self.record('D5-STATION-REVERSE',False,{'observed':'Existing 3D viewport has OrbitControls but no station-picking handler; SVG pointer -> cut only. No product code changed.'},'product-missing-capability')
-        independent=json.loads((self.out/'station-expected.json').read_text()); self.record('D5-STATION-EVIDENCE',True,independent)
-        page.screenshot(path=str(self.out/'desktop-same-station.png'))
+        from d5_station_checks import station
+        station(self,page)
+    def dump_station(self,snapshots):
+        dump(self.out/'station-observations.json',snapshots)
+    def focused(self,p):
+        browser=p.chromium.launch(executable_path=CHROMIUM,headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader'])
+        self.browser_versions['chromium']=browser.version
+        ctx,page,errs,_,_=self.setup(browser,1440,900)
+        try: self.station(page)
+        finally:
+            self.record('D5-DESKTOP-CONSOLE',not errs,errs)
+            ctx.close();browser.close()
 
 CHROMIUM=os.environ.get('D5_CHROMIUM','/usr/bin/chromium')
 def main():
-    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--root',type=Path,required=True); ap.add_argument('--expected-sha',required=True); ap.add_argument('--out',type=Path,required=True); ap.add_argument('--port',type=int,default=4295); ap.add_argument('--node-modules',type=Path); args=ap.parse_args()
-    root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
-    if any(out.iterdir()): raise SystemExit('Output directory must be empty; preserve earlier runs')
-    candidate=run(['git','-C',str(root),'rev-parse','HEAD']).strip()
-    if candidate!=args.expected_sha: raise SystemExit('Expected SHA does not match candidate HEAD')
-    dirty=run(['git','-C',str(root),'status','--porcelain','--untracked-files=all'])
-    product_dirty=[x for x in dirty.splitlines() if not x[3:].startswith(('skills/','docs/'))]
-    if product_dirty: raise SystemExit('Uncommitted product files; commit candidate before CI build: '+str(product_dirty))
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--root','--qa',dest='root',type=Path,required=True,help='QA source tree; never built as product')
+    ap.add_argument('--product',type=Path,help='Separate product Git repository (default: QA tree)')
+    ap.add_argument('--expected-sha','--product-sha',dest='expected_sha',required=True,help='Exact product commit to archive/build')
+    ap.add_argument('--out',type=Path,required=True);ap.add_argument('--port',type=int,default=4295)
+    ap.add_argument('--node-modules',type=Path);ap.add_argument('--station-only',action='store_true')
+    ap.add_argument('--base',help='Existing preview; focused only, requires SHA-tagged fingerprint')
+    args=ap.parse_args()
+    root=args.root.resolve(); product_repo=(args.product or root).resolve();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
+    if any(out.iterdir()):raise SystemExit('Output directory must be empty; preserve earlier runs')
+    if args.base and not args.station_only:raise SystemExit('--base is only supported with --station-only')
+    candidate=run(['git','-C',str(product_repo),'rev-parse',args.expected_sha+'^{commit}']).strip()
+    (out/'runner-source.py').write_bytes(Path(__file__).read_bytes())
+    (out/'station-source.py').write_bytes((Path(__file__).parent/'d5_station_checks.py').read_bytes())
     matrix=freeze(); matrix['frozenUTC']=utc(); matrix['candidateSHA']=candidate
     dump(out/'matrix-frozen.json',matrix); matrixhash=sha((out/'matrix-frozen.json').read_bytes())
     print(f'FROZEN original=44 additional={matrix["additionalDenominator"]} devices={matrix["deviceDenominators"]}',flush=True)
@@ -285,53 +288,80 @@ def main():
     inputs.update(supportType='simply-supported',spanCount=1,spanM=6,spanMode='equal',spanLengthsM=[6],leftSupport='pinned',rightSupport='roller',isTransferBeam=False,includeSelfWeight=False,gkExtra=10,qk=0,pointLoadGk=0,pointLoadQk=0,pointLoadPosM=3,axialNk=100,redistributionPct=0,activeLoadCaseId='QA-UDL',loadCases=[dict(id='QA-UDL',name='Independent uniform load fixture',enabled=True,gammaG=1,gammaGMin=1,gammaQ=0,patternMode='all-spans',extraPoint_kN=0,extraUdl_kNm=0,axialScale=1)])
     dump(out/'station.hkstruct.json',payload)
     dump(out/'station-expected.json',{'kind':'independent-mechanics-not-D3-engineering-signoff','inputSHA256':sha((out/'station.hkstruct.json').read_bytes()),'case':'QA-UDL','spanM':6,'stationM':1.5,'M_kNm':33.75,'V_kN':15,'N_kN':100,'formula':'R=wL/2=30kN; M=Rx-wx²/2=33.75kNm; V=R-wx=15kN; compression N=100kN','toleranceRaw':0.0001,'toleranceDisplayed':0.051,'BMDConvention':'positive sagging below tension face; +SVG y down','worldX_m':-1.5,'independentChecker':'not signed'})
-    with socket.socket() as s: s.bind(('127.0.0.1',args.port))
-    meta={'kind':'technical rehearsal; not signed D5 gate','harnessSHA256':sha(Path(__file__).read_bytes()),'candidateSHA':candidate,'candidateTree':run(['git','-C',str(root),'rev-parse','HEAD^{tree}']).strip(),'matrixSHA256':matrixhash,'startedUTC':utc(),'environment':{'python':sys.version.split()[0],'node':run(['node','--version']).strip(),'npm':run(['npm','--version']).strip(),'platform':platform.system()+' '+platform.release(),'playwright':run([sys.executable,'-m','pip','show','playwright']).split('Version: ')[1].splitlines()[0],'chromium':run([CHROMIUM,'--version']).strip(),'webkit':'installed Playwright Linux WebKit; not physical Safari'},'sourceSnapshot':'git archive HEAD; uncommitted skill/docs excluded; no shared dist writes','fixturesSHA256':{p.name:sha(p.read_bytes()) for p in fixtures.glob('*.json')},'scopeHold':['D3 named independent engineering review not supplied','D4 signed release gate not supplied','Physical iPhone Safari not executed','Known D2 slab engineering restrictions remain; parity is not correctness']}
-    qa=QA(out,f'http://127.0.0.1:{args.port}/hk-struct-viz/',fixtures,matrix); server=None; log=None; d1={}; rc=1
+    half=json.loads((out/'station.hkstruct.json').read_text())
+    half['inputs']['loadCases'].append(dict(id='QA-HALF',name='Half UDL tensile independent control',enabled=True,gammaG=.5,gammaGMin=.5,gammaQ=0,patternMode='all-spans',extraPoint_kN=0,extraUdl_kNm=0,axialScale=-1))
+    dump(out/'station-half-control.hkstruct.json',half)
+    from d5_station_checks import RAW_TOL, DISPLAY_TOL, WORLD_TOL, SVG_TOL, expected
+    dump(out/'station-migration-expected.json',{'kind':'independent first-principles equilibrium, not engineering signoff','stations':[expected(c,x) for c in ['QA-UDL','QA-HALF'] for x in [1.5,4.5]],'rawTolerance':RAW_TOL,'visibleTolerance':DISPLAY_TOL,'worldToleranceM':WORLD_TOL,'svgTolerancePx':SVG_TOL,'controlSHA256':sha((out/'station-half-control.hkstruct.json').read_bytes())})
+    if not args.base:
+        with socket.socket() as s:s.bind(('127.0.0.1',args.port))
+    meta={'kind':'technical rehearsal; not signed D5 gate','harnessSHA256':sha((out/'runner-source.py').read_bytes()),'candidateSHA':candidate,'candidateTree':run(['git','-C',str(product_repo),'rev-parse',candidate+'^{tree}']).strip(),'matrixSHA256':matrixhash,'startedUTC':utc(),'environment':{'python':sys.version.split()[0],'node':run(['node','--version']).strip(),'npm':run(['npm','--version']).strip(),'platform':platform.system()+' '+platform.release(),'playwright':run([sys.executable,'-m','pip','show','playwright']).split('Version: ')[1].splitlines()[0],'chromium':run([CHROMIUM,'--version']).strip(),'webkit':'installed Playwright Linux WebKit; not physical Safari'},'sourceSnapshot':'git archive exact selected product SHA; QA executable source frozen separately; no shared dist writes','fixturesSHA256':{p.name:sha(p.read_bytes()) for p in fixtures.glob('*.json')},'scopeHold':['D3 named independent engineering review not supplied','D4 signed release gate not supplied','Physical iPhone Safari not executed','Known D2 slab engineering restrictions remain; parity is not correctness']}
+    qa=QA(out,args.base or f'http://127.0.0.1:{args.port}/hk-struct-viz/',fixtures,matrix); server=None; log=None; d1={}; rc=1
     try:
         with tempfile.TemporaryDirectory(prefix='hksv-d5-') as tmp:
             product=Path(tmp)/'candidate'; product.mkdir(); qa.product=product
-            archive=subprocess.check_output(['git','-C',str(root),'archive','HEAD']); tarfile.open(fileobj=io.BytesIO(archive)).extractall(product,filter='data')
-            modules=(args.node_modules or root/'node_modules').resolve()
+            archive=subprocess.check_output(['git','-C',str(product_repo),'archive',candidate]); tarfile.open(fileobj=io.BytesIO(archive)).extractall(product,filter='data')
+            modules=(args.node_modules or product_repo/'node_modules').resolve()
             if not (modules/'.bin/vite').exists(): raise RuntimeError('Provide installed candidate dependencies via --node-modules')
             (product/'node_modules').symlink_to(modules,target_is_directory=True)
             meta['dependencyReuse']={'strategy':'read-only existing Node dependency cache symlink','packageLockSHA256':sha((product/'package-lock.json').read_bytes()) if (product/'package-lock.json').exists() else None,'installedLockSHA256':sha((modules/'.package-lock.json').read_bytes()) if (modules/'.package-lock.json').exists() else None}
-            print('Building isolated committed candidate...',flush=True)
-            env=dict(os.environ,VITE_GIT_SHA=candidate)
-            build=run(['npm','run','build'],cwd=product,env=env); (out/'build.log').write_text(build.replace(str(product),'<isolated-candidate>'))
-            artifacts={str(p.relative_to(product/'dist')):sha(p.read_bytes()) for p in (product/'dist').rglob('*') if p.is_file()}
-            dump(out/'production-artifacts-sha256.json',artifacts)
-            fingerprint={'candidateSHA':candidate,'artifactsSHA256':sha(json.dumps(artifacts,sort_keys=True).encode()),'matrixSHA256':matrixhash}
-            dump(product/'dist/d5-build-fingerprint.json',fingerprint)
-            qa.attempt('D5-BUDGET',lambda: (True,json.loads(run(['node','scripts/check_startup_budget.mjs','dist'],cwd=product))))
-            log=(out/'preview.log').open('w'); server=subprocess.Popen([str(modules/'.bin/vite'),'preview','--host','127.0.0.1','--port',str(args.port),'--strictPort'],cwd=product,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            for _ in range(100):
-                if server.poll() is not None: raise RuntimeError('Owned preview process exited')
-                try:
-                    with urllib.request.urlopen(qa.base,timeout=1) as r: body=r.read()
-                    break
-                except OSError: time.sleep(.2)
-            else: raise RuntimeError('Owned preview startup timeout')
-            served=json.load(urllib.request.urlopen(qa.base+'d5-build-fingerprint.json')); targetok=server.poll() is None and served==fingerprint and body==(product/'dist/index.html').read_bytes()
-            meta['preview']={'port':args.port,'ownedPID':server.pid,'ownedProcessGroup':os.getpgid(server.pid),'strictPort':True,'fingerprint':served,'servedIndexSHA256':sha(body),'basePath':'/hk-struct-viz/'}
-            qa.record('D5-TARGET',targetok,meta['preview'])
-            original=(root/'docs/audits/phase-1-d1/browser/original/runner-v0.16.0-exact.py').read_text()
-            start=original.index('proc = subprocess.Popen('); end=original.index('results = {',start); code=original[:start]+original[end:]
-            for old,new in [('/home/ubuntu/transfer-audit151/envelope/',str(fixtures)+'/'),('/home/ubuntu/transfer-audit151/small-moment/',str(fixtures)+'/'),('/home/ubuntu/transfer-audit151/plate/',str(fixtures)+'/'),('/tmp/v016_',str(out/'pdf')+'/v016_')]: code=code.replace(old,new)
-            code=code.replace('    proc.terminate()\n    proc.wait()','    pass  # isolated outer CLI owns server')
-            same=calls(original)==calls(code); qa.record('D5-AST',same,{'originalRunnerSHA256':sha(original.encode()),'originalAssertCalls':len(calls(original)),'assertASTSHA256':sha(json.dumps(calls(original)).encode()),'ASTUnchanged':same})
-            assert same
-            (out/'pdf').mkdir(exist_ok=True); (out/'d1-adapted-executable.py').write_text(code)
-            ns={'BASE_URL':qa.base,'__name__':'__main__'}
-            try: exec(compile(code,'D1-original-I-O-adapted','exec'),ns)
-            except BaseException as e: meta['d1Exception']=f'{type(e).__name__}: {e}'
-            d1=ns.get('results',{'checks':[],'errors':[]}); d1['denominator']=44; dump(out/'d1-results.json',d1)
-            for pdf in (out/'pdf').glob('v016_*.pdf'): pdf.with_suffix('.txt').write_text(run(['pdftotext','-layout',str(pdf),'-']))
+            if not args.base:
+                print('Building isolated committed candidate...',flush=True)
+                env=dict(os.environ,VITE_GIT_SHA=candidate)
+                build=run(['npm','run','build'],cwd=product,env=env); (out/'build.log').write_text(build.replace(str(product),'<isolated-candidate>'))
+                artifacts={str(p.relative_to(product/'dist')):sha(p.read_bytes()) for p in (product/'dist').rglob('*') if p.is_file()}
+                dump(out/'production-artifacts-sha256.json',artifacts)
+                fingerprint={'candidateSHA':candidate,'artifactsSHA256':sha(json.dumps(artifacts,sort_keys=True).encode()),'matrixSHA256':matrixhash}
+                dump(product/'dist/d5-build-fingerprint.json',fingerprint)
+                qa.attempt('D5-BUDGET',lambda: (True,json.loads(run(['node','scripts/check_startup_budget.mjs','dist'],cwd=product))))
+                log=(out/'preview.log').open('w'); server=subprocess.Popen([str(modules/'.bin/vite'),'preview','--host','127.0.0.1','--port',str(args.port),'--strictPort'],cwd=product,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                for _ in range(100):
+                    if server.poll() is not None: raise RuntimeError('Owned preview process exited')
+                    try:
+                        with urllib.request.urlopen(qa.base,timeout=1) as r: body=r.read()
+                        break
+                    except OSError: time.sleep(.2)
+                else: raise RuntimeError('Owned preview startup timeout')
+                served=json.load(urllib.request.urlopen(qa.base+'d5-build-fingerprint.json')); targetok=server.poll() is None and served==fingerprint and body==(product/'dist/index.html').read_bytes()
+                meta['preview']={'port':args.port,'ownedPID':server.pid,'ownedProcessGroup':os.getpgid(server.pid),'strictPort':True,'fingerprint':served,'servedIndexSHA256':sha(body),'basePath':'/hk-struct-viz/'}
+                qa.record('D5-TARGET',targetok,meta['preview'])
+            else:
+                served=json.load(urllib.request.urlopen(qa.base+'d5-build-fingerprint.json'))
+                if served.get('candidateSHA')!=candidate:raise RuntimeError('Existing preview product SHA fingerprint mismatch')
+                meta['preview']={'base':qa.base,'owned':False,'fingerprint':served}
+                qa.record('D5-TARGET',True,meta['preview'])
+            meta.update(qaSource=str(root),productRepository=str(product_repo),mode='station-only' if args.station_only else 'full',qaGitSHA=run(['git','-C',str(root),'rev-parse','HEAD']).strip(),stationImplementationSHA256=sha((out/'station-source.py').read_bytes()),stationFixtureSHA256=sha((out/'station.hkstruct.json').read_bytes()),stationExpectedSHA256=sha((out/'station-expected.json').read_bytes()))
+            if not args.station_only:
+                original=(root/'docs/audits/phase-1-d1/browser/original/runner-v0.16.0-exact.py').read_text()
+                start=original.index('proc = subprocess.Popen('); end=original.index('results = {',start); code=original[:start]+original[end:]
+                for old,new in [('/home/ubuntu/transfer-audit151/envelope/',str(fixtures)+'/'),('/home/ubuntu/transfer-audit151/small-moment/',str(fixtures)+'/'),('/home/ubuntu/transfer-audit151/plate/',str(fixtures)+'/'),('/tmp/v016_',str(out/'pdf')+'/v016_')]: code=code.replace(old,new)
+                code=code.replace('    proc.terminate()\n    proc.wait()','    pass  # isolated outer CLI owns server')
+                version='v'+json.loads((product/'package.json').read_text())['version']
+                before_version=code
+                code=code.replace('v0.16.0',version)
+                restored=code.replace(version,'v0.16.0')
+                if restored!=before_version:raise RuntimeError('D1 version rebinding is not reversible')
+                dump(out/'d1-version-rebinding.json',{'old':'v0.16.0','new':version,'occurrences':before_version.count('v0.16.0'),'beforeSHA256':sha(before_version.encode()),'afterSHA256':sha(code.encode()),'reversedSHA256':sha(restored.encode()),'reversedExact':restored==before_version})
+                same=calls(original)==calls(restored); qa.record('D5-AST',same,{'originalRunnerSHA256':sha(original.encode()),'originalAssertCalls':len(calls(original)),'assertASTSHA256':sha(json.dumps(calls(original)).encode()),'ASTUnchanged':same})
+                assert same
+                (out/'pdf').mkdir(exist_ok=True); (out/'d1-adapted-executable.py').write_text(code)
+                ns={'BASE_URL':qa.base,'__name__':'__main__'}
+                try: exec(compile(code,'D1-original-I-O-adapted','exec'),ns)
+                except BaseException as e: meta['d1Exception']=f'{type(e).__name__}: {e}'
+                d1=ns.get('results',{'checks':[],'errors':[]}); d1['denominator']=44; dump(out/'d1-results.json',d1)
+                for pdf in (out/'pdf').glob('v016_*.pdf'): pdf.with_suffix('.txt').write_text(run(['pdftotext','-layout',str(pdf),'-']))
             with sync_playwright() as p:
-                qa.desktop(p)
-                for engine,w,h in MOBILES: qa.mobile(p,engine,w,h)
+                if args.station_only:qa.focused(p)
+                else:
+                    qa.desktop(p)
+                    for engine,w,h in MOBILES:qa.mobile(p,engine,w,h)
             qa.results['D5-IPHONE-SAFARI'].update(status='MANUAL_REQUIRED',classification='manual-not-executed',detail='No physical iPhone available. Linux WebKit is a separate automated denominator.')
-            rc=0 if all(r['status']=='PASS' for r in qa.results.values() if not r.get('manual')) and len(d1['checks'])==44 and all(r['status']=='PASS' for r in d1['checks']) and not qa.exceptions and not meta.get('d1Exception') else 1
+            if args.station_only:
+                focused_ids=[r for r in qa.results if r.startswith('D5-STATION-')]+['D5-DESKTOP-CONSOLE','D5-TARGET']
+                rc=0 if all(qa.results[k]['status']=='PASS' for k in focused_ids) and not qa.exceptions else 1
+            else:
+                rc=0 if all(r['status']=='PASS' for r in qa.results.values() if not r.get('manual')) and len(d1['checks'])==44 and all(r['status']=='PASS' for r in d1['checks']) and not qa.exceptions and not meta.get('d1Exception') else 1
+
     except BaseException as e:
         meta['executionException']=f'{type(e).__name__}: {e}'; traceback.print_exc(); rc=2
     finally:

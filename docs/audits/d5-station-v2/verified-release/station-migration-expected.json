@@ -1,0 +1,70 @@
+{
+  "kind": "independent first-principles equilibrium, not engineering signoff",
+  "stations": [
+    {
+      "caseId": "QA-UDL",
+      "x": 1.5,
+      "index": 16,
+      "side": "sample",
+      "M": 33.75,
+      "V": 15.0,
+      "N": 100,
+      "world": [
+        -1.5,
+        0,
+        0
+      ],
+      "cursor": 163.5
+    },
+    {
+      "caseId": "QA-UDL",
+      "x": 4.5,
+      "index": 48,
+      "side": "sample",
+      "M": 33.75,
+      "V": -15.0,
+      "N": 100,
+      "world": [
+        1.5,
+        0,
+        0
+      ],
+      "cursor": 390.5
+    },
+    {
+      "caseId": "QA-HALF",
+      "x": 1.5,
+      "index": 16,
+      "side": "sample",
+      "M": 16.875,
+      "V": 7.5,
+      "N": -100,
+      "world": [
+        -1.5,
+        0,
+        0
+      ],
+      "cursor": 163.5
+    },
+    {
+      "caseId": "QA-HALF",
+      "x": 4.5,
+      "index": 48,
+      "side": "sample",
+      "M": 16.875,
+      "V": -7.5,
+      "N": -100,
+      "world": [
+        1.5,
+        0,
+        0
+      ],
+      "cursor": 390.5
+    }
+  ],
+  "rawTolerance": 0.0001,
+  "visibleTolerance": 0.005000001,
+  "worldToleranceM": 0.0001,
+  "svgTolerancePx": 0.0001,
+  "controlSHA256": "856cb012ab15bc7e057484d49afd871663d1e3066cfe0de14537ebb67cd84020"
+}

@@ -1,0 +1,53 @@
+{
+  "outcome": "BLOCKED_BASELINE",
+  "productSHA": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "qaSHA": "6498fde2b38510af7784b64d3389a4803c673db7",
+  "mutantsExecuted": 0,
+  "restorationsExecuted": 0,
+  "buildExitCode": 0,
+  "httpStatus": 200,
+  "exceptions": [],
+  "targetStatuses": {
+    "D5-STATION-3D": "PASS",
+    "D5-STATION-VALUES": "PASS",
+    "D5-STATION-UNITS": "FAIL",
+    "D5-STATION-REVERSE": "PASS"
+  },
+  "reason": "Exact pinned helper PDF binding requires stripped line to start Same section /; corrected product prints Same section \u00b7. All three native PDF headers have headerMatches=0.",
+  "pdfObservations": [
+    {
+      "ok": false,
+      "stationId": "6:QA-UDL:16:sample",
+      "header": "Same section \u00b7 QA-UDL \u00b7 #16 / sample \u00b7 x=1.50 m",
+      "headerMatches": 0,
+      "boundLineIndex": null,
+      "boundActions": "",
+      "parsedActions": {},
+      "printDOM": "Same section \u00b7 QA-UDL \u00b7 #16 / sample \u00b7 x=1.50 m\nM=33.75 kN\u00b7m \u00b7 V=15.00 kN \u00b7 N=100.00 kN (+C/\u2212T)\n\u540c\u4e00\u622a\u9762 \u00b7 \u666e\u901a\u622a\u9762\uff08\u975e\u8df3\u9ede\uff09\u00b7 Regular sample (no jump)",
+      "pdf": "/tmp/d5-mutwork/final-harness/evidence-final-product/baseline/qa/pdf/station-QA-UDL-1.5.pdf"
+    },
+    {
+      "ok": false,
+      "stationId": "6:QA-UDL:48:sample",
+      "header": "Same section \u00b7 QA-UDL \u00b7 #48 / sample \u00b7 x=4.50 m",
+      "headerMatches": 0,
+      "boundLineIndex": null,
+      "boundActions": "",
+      "parsedActions": {},
+      "printDOM": "Same section \u00b7 QA-UDL \u00b7 #48 / sample \u00b7 x=4.50 m\nM=33.75 kN\u00b7m \u00b7 V=-15.00 kN \u00b7 N=100.00 kN (+C/\u2212T)\n\u540c\u4e00\u622a\u9762 \u00b7 \u666e\u901a\u622a\u9762\uff08\u975e\u8df3\u9ede\uff09\u00b7 Regular sample (no jump)",
+      "pdf": "/tmp/d5-mutwork/final-harness/evidence-final-product/baseline/qa/pdf/station-QA-UDL-4.5.pdf"
+    },
+    {
+      "ok": false,
+      "stationId": "7:QA-HALF:16:sample",
+      "header": "Same section \u00b7 QA-HALF \u00b7 #16 / sample \u00b7 x=1.50 m",
+      "headerMatches": 0,
+      "boundLineIndex": null,
+      "boundActions": "",
+      "parsedActions": {},
+      "printDOM": "Same section \u00b7 QA-HALF \u00b7 #16 / sample \u00b7 x=1.50 m\nM=16.88 kN\u00b7m \u00b7 V=7.50 kN \u00b7 N=-100.00 kN (+C/\u2212T)\n\u540c\u4e00\u622a\u9762 \u00b7 \u666e\u901a\u622a\u9762\uff08\u975e\u8df3\u9ede\uff09\u00b7 Regular sample (no jump)",
+      "pdf": "/tmp/d5-mutwork/final-harness/evidence-final-product/baseline/qa/pdf/station-QA-HALF-1.5.pdf"
+    }
+  ],
+  "evidencePath": "/tmp/d5-mutwork/final-harness/evidence-final-product"
+}

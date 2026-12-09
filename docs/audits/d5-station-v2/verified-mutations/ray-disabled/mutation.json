@@ -1,0 +1,14 @@
+{
+  "fault": "ray-disabled",
+  "assertion": "D5-STATION-REVERSE",
+  "path": "src/components/BeamStationScene.tsx",
+  "originalSHA256": "fd78c340a85a67b89fccbd4150bd88f331f983e216f285040b3126efd74ccbb8",
+  "mutantSHA256": "0bc11c024f20997e656b7297d76b9488392640a2048ee30d42c7ab0e7d0ce8ac",
+  "edits": [
+    {
+      "before": "const hit = ray.intersectObject(mesh.current, false)[0];",
+      "after": "const hit = ([] as THREE.Intersection[])[0];"
+    }
+  ],
+  "description": "Real pointer handler still runs but ray hit is disabled, preventing station selection."
+}

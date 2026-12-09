@@ -1,0 +1,14 @@
+{
+  "fault": "signed-shear",
+  "assertion": "D5-STATION-VALUES",
+  "path": "src/components/ForceDiagrams.tsx",
+  "originalSHA256": "b8197529fc33e1157cbcaf2c5948e65731513a329d0bda93efe670d1402d787c",
+  "mutantSHA256": "f87c8c0f0b661612da7efbc18fb681058b34af9fd7cfaef38274917a70ef1241",
+  "edits": [
+    {
+      "before": "data-testid=\"beam-action-V\" data-value={hovered.V}>V={hovered.V.toFixed(2)}",
+      "after": "data-testid=\"beam-action-V\" data-value={-hovered.V}>V={(-hovered.V).toFixed(2)}"
+    }
+  ],
+  "description": "Both raw and visible selected shear have the wrong sign; case/station unchanged."
+}

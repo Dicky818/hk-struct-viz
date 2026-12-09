@@ -1,0 +1,208 @@
+{
+  "schema": "d5-mutations-v1",
+  "startedUTC": "2026-12-09T11:28:44.474210+00:00",
+  "productPath": "/tmp/d5-mutwork/final-pinned/product-corrected",
+  "productSHA": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "shaVerification": "caller-declared; content pinned by SHA256, no Git access",
+  "productContentSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+  "qaPath": "/tmp/d5-mutwork/final-pinned/qa-final-reviewed",
+  "qaSHA": "bb3a83f87818ca054ea125ddb1aef0680edc011e",
+  "qaContentSHA256": "284df9522e201ab648197f06eb4121de285f071c7ff5189f8e2b75c64c721c12",
+  "harnessSHA256": "7ba05a3867f4fa46da25656657c88ff837d1c95d01d9cdc274cea153b8ddcb78",
+  "execution": "serial; isolated copy rebuilt for every run",
+  "levels": {
+    "rule": "NOT_EXECUTED",
+    "integration": "NOT_EXECUTED",
+    "E2E": "focused runner only"
+  },
+  "detectedSpecificCause": 5,
+  "faultsTried": 5,
+  "outcome": "VERIFIED",
+  "originalProductUnchanged": true,
+  "originalQaUnchanged": true,
+  "runs": [
+    {
+      "name": "baseline",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    },
+    {
+      "name": "cut-offset",
+      "state": "DETECTED_SPECIFIC_CAUSE",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "e132cd6e128c9b74336e7a8e6954f4c64096046a376c8ff2b3dd3f9a1d3e2d7c",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "FAIL",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "FAIL"
+      },
+      "exceptions": [],
+      "target": "D5-STATION-3D",
+      "verifiedCause": "Actual Three.js cut group world X is +0.01 m; label remains unchanged.",
+      "mutatedFile": "src/components/BeamStationScene.tsx"
+    },
+    {
+      "name": "cut-offset-restored",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    },
+    {
+      "name": "signed-shear",
+      "state": "DETECTED_SPECIFIC_CAUSE",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "4a433b5db0dcbb0762ef3b9d2f76adb4df014c5967881010fa5378a4b59ad3c0",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "FAIL",
+        "D5-STATION-UNITS": "FAIL",
+        "D5-STATION-REVERSE": "FAIL"
+      },
+      "exceptions": [],
+      "target": "D5-STATION-VALUES",
+      "verifiedCause": "Both raw and visible selected shear have the wrong sign; case/station unchanged.",
+      "mutatedFile": "src/components/ForceDiagrams.tsx"
+    },
+    {
+      "name": "signed-shear-restored",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    },
+    {
+      "name": "wrong-unit",
+      "state": "DETECTED_SPECIFIC_CAUSE",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "349464c4ee91b139e3696df5bfbd6b67cd30aba6194a877668413e11aa4393c4",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "FAIL",
+        "D5-STATION-UNITS": "FAIL",
+        "D5-STATION-REVERSE": "FAIL"
+      },
+      "exceptions": [],
+      "target": "D5-STATION-UNITS",
+      "verifiedCause": "Visible selected V uses force per length, not force; raw numerical value unchanged.",
+      "mutatedFile": "src/components/ForceDiagrams.tsx"
+    },
+    {
+      "name": "wrong-unit-restored",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    },
+    {
+      "name": "ray-disabled",
+      "state": "DETECTED_SPECIFIC_CAUSE",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "9ba1ab6f1b944fc8b568d08ef1b4cd7b40a84c9f4707929ceefebd2e7c2f7d08",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "FAIL"
+      },
+      "exceptions": [],
+      "target": "D5-STATION-REVERSE",
+      "verifiedCause": "Real pointer handler still runs but ray hit is disabled, preventing station selection.",
+      "mutatedFile": "src/components/BeamStationScene.tsx"
+    },
+    {
+      "name": "ray-disabled-restored",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    },
+    {
+      "name": "event-no-select",
+      "state": "DETECTED_SPECIFIC_CAUSE",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "eb190dac516d11f28cb3151a79044b919d7a919fb9995438e247e474342fa3c5",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "FAIL"
+      },
+      "exceptions": [],
+      "target": "D5-STATION-REVERSE",
+      "verifiedCause": "Real ray hit and emitBeamSelection remain; onSelect state update is omitted.",
+      "mutatedFile": "src/components/BeamStationScene.tsx"
+    },
+    {
+      "name": "event-no-select-restored",
+      "state": "PASS",
+      "buildExit": 0,
+      "httpStatus": 200,
+      "distSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+      "sourceSeedSHA256": "e761dc45dea1ba494776baf54dfcb5bc04124ea13c7faee8c6aa0d7925f39eba",
+      "targetRows": {
+        "D5-STATION-3D": "PASS",
+        "D5-STATION-VALUES": "PASS",
+        "D5-STATION-UNITS": "PASS",
+        "D5-STATION-REVERSE": "PASS"
+      },
+      "exceptions": []
+    }
+  ],
+  "restorationsPassed": 5,
+  "nativePDFFilesGenerated": 33,
+  "evidenceNote": "Each run retains the focused results including inspection details, native PDF-bound fields, execution and built-asset hashes. Matrix snapshots contain representative original PDFs; the 33 mutation PDF binaries are not duplicated here."
+}

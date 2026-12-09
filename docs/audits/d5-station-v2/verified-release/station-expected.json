@@ -1,0 +1,16 @@
+{
+  "kind": "independent-mechanics-not-D3-engineering-signoff",
+  "inputSHA256": "7897b16740a2ce8fc86a0ae20bdbf374d45168267c3c99543993b461d0d26e73",
+  "case": "QA-UDL",
+  "spanM": 6,
+  "stationM": 1.5,
+  "M_kNm": 33.75,
+  "V_kN": 15,
+  "N_kN": 100,
+  "formula": "R=wL/2=30kN; M=Rx-wx²/2=33.75kNm; V=R-wx=15kN; compression N=100kN",
+  "toleranceRaw": 0.0001,
+  "toleranceDisplayed": 0.051,
+  "BMDConvention": "positive sagging below tension face; +SVG y down",
+  "worldX_m": -1.5,
+  "independentChecker": "not signed"
+}

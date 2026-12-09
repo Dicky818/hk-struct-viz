@@ -1,0 +1,88 @@
+{
+  "kind": "technical rehearsal; not signed D5 gate",
+  "harnessSHA256": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+  "candidateSHA": "feaca59b2ebf4692f223f446b721a80baf58b581",
+  "candidateTree": "137203c4fb2f99bc4133ec661d0d44afeaf0f0bb",
+  "matrixSHA256": "344103b1597aa87b1f269c639667cdcb634edd20c6831da0feb6dd3c4b549101",
+  "startedUTC": "2026-12-09T10:59:21Z",
+  "environment": {
+    "python": "3.12.3",
+    "node": "v22.23.4",
+    "npm": "10.9.9",
+    "platform": "Linux 6.18.38+",
+    "playwright": "1.64.1",
+    "chromium": "Chromium 156.0.8078.73 built on Ubuntu 24.04.5 LTS",
+    "webkit": "installed Playwright Linux WebKit; not physical Safari"
+  },
+  "sourceSnapshot": "git archive HEAD; uncommitted skill/docs excluded; no shared dist writes",
+  "fixturesSHA256": {
+    "TB-ENV-AB.hkstruct.json": "98366719916dbd179e1f062fef5de7af4ecde3e3ddebed8dc26a2f77f8d0b591",
+    "TP-M800.hkstruct.json": "d80439af835a731df88ed5e0f3e98089a0f4cab0ad6de751bdb31b9613bf2127",
+    "TP04-corner.hkstruct.json": "eba2730e5e96cb76cb1edb94457a076ede76c5ea2fbed31c4567c350a9418ed5",
+    "TP08-opening.hkstruct.json": "8966ebc43f88b041aa2be3c4bd24881bf44a63a9f1e41d6ec4ce4f831ee3bcd0"
+  },
+  "scopeHold": [
+    "D3 named independent engineering review not supplied",
+    "D4 signed release gate not supplied",
+    "Physical iPhone Safari not executed",
+    "Known D2 slab engineering restrictions remain; parity is not correctness"
+  ],
+  "dependencyReuse": {
+    "strategy": "read-only existing Node dependency cache symlink",
+    "packageLockSHA256": "81bf1c06449bd5de0e6fc66345c23f8d7df97775d20a4d8d66381e5df34adeef",
+    "installedLockSHA256": "96f5bfdd6c240e6c20bad813b43a1808b512329b3ec87277464cb159a4f46132"
+  },
+  "preview": {
+    "port": 5611,
+    "ownedPID": 250737,
+    "ownedProcessGroup": 250737,
+    "strictPort": true,
+    "fingerprint": {
+      "candidateSHA": "feaca59b2ebf4692f223f446b721a80baf58b581",
+      "artifactsSHA256": "5735daf8174e805b588a297eeee4f7ca253f70a75edf9c05acf7e07ec7922fb4",
+      "matrixSHA256": "344103b1597aa87b1f269c639667cdcb634edd20c6831da0feb6dd3c4b549101"
+    },
+    "servedIndexSHA256": "8c7b234d0d2ea10c13a9e8e9dede3830bb6f703be478eec3f8e1ec489b019590",
+    "basePath": "/hk-struct-viz/"
+  },
+  "finishedUTC": "2026-12-09T11:03:47Z",
+  "serverStopped": true,
+  "browserVersions": {
+    "chromium": "156.0.8078.73",
+    "webkit": "27.2"
+  },
+  "exitCode": 1,
+  "summary": {
+    "originalPass": 44,
+    "originalExecuted": 44,
+    "originalDenominator": 44,
+    "additionalCounts": {
+      "PASS": 112,
+      "FAIL": 4,
+      "MANUAL_REQUIRED": 1
+    },
+    "additionalDenominator": 117,
+    "executionExceptions": 0,
+    "deviceCounts": {
+      "desktop-chromium-1440x900": {
+        "PASS": 28,
+        "FAIL": 4
+      },
+      "chromium-360x800": {
+        "PASS": 21
+      },
+      "chromium-390x844": {
+        "PASS": 21
+      },
+      "webkit-360x800": {
+        "PASS": 21
+      },
+      "webkit-390x844": {
+        "PASS": 21
+      },
+      "physical-iPhone-Safari": {
+        "MANUAL_REQUIRED": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[MUTATION DETECTED] M1: Omit beam self-weight
+  Target : src/engine/beamSolver.ts
+  Mutant : 'const gkTotal = selfWeight_kNm + gkExtra;' -> 'const gkTotal = 0 + gkExtra; // MUTANT M1'
+  Caught : [DISCREPANCY] PILOT-A (A2 SW=ON, extra=7, SW=3): SW=3.0000 (exp 3), Extra=7.0000 (exp 7), Total=7.0000, RL=21.0000, RR=21.0000, M_mid=31.5000 kN·m
+[MUTATION DETECTED] M2: Change column strict < 15 to <= 15
+  Target : src/engine/columnSolver.ts
+  Mutant : 'const isSlenderX = slenderRatioX >= slenderLimit;\n  const isSlenderY = slenderRatioY >= slenderLimit;' -> 'const isSlenderX = slenderRatioX > slenderLimit;\n  const isSlenderY = slenderRatioY > slenderLimit; // MUTANT M2'
+  Caught : [DISCREPANCY] PILOT-B ((15.00, 14.99) -> SLENDER X): ratios=(15.0000, 14.9900), isSlender=false (X=false, Y=false), MaddX=0.000, MaddY=0.000 kN·m
+[MUTATION DETECTED] M3: Change column either-axis (||) to both-axes (&&)
+  Target : src/engine/columnSolver.ts
+  Mutant : 'const isSlender = isSlenderX || isSlenderY;' -> 'const isSlender = isSlenderX && isSlenderY; // MUTANT M3'
+  Caught : [DISCREPANCY] PILOT-B ((15.00, 14.99) -> SLENDER X): ratios=(15.0000, 14.9900), isSlender=false (X=true, Y=false), MaddX=54.000, MaddY=0.000 kN·m
+[MUTATION DETECTED] M4: Make column report select last case instead of max DCR
+  Target : src/engine/columnSolver.ts
+  Mutant : "const governingCaseResult = pool.reduce((best, c) => {\n    const cFail = c.status === 'FAIL';\n    const bFail = best.status === 'FAIL';\n    if (cFail !== bFail) return cFail ? c : best;\n    return c.dcrExact > best.dcrExact ? c : best;\n  }, pool[0]);" -> 'const governingCaseResult = pool[pool.length - 1]; // MUTANT M4'
+  Caught : [DISCREPANCY] PILOT-C (Combined Case C governs & order-invariant): DCRs: A=0.1414, B=0.6672, C=0.8503; gov([A,B,C])=LC-C, gov([C,B,A])=LC-A, gov([B,A,C])=LC-C; signs preserved=true
+
+MUTATION RESULT: 4 / 4 detected

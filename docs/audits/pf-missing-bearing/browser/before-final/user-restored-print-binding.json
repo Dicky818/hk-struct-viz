@@ -1,0 +1,62 @@
+{
+  "matrix": {
+    "start": 601,
+    "end": 799,
+    "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+  },
+  "header": {
+    "start": 0,
+    "end": 140,
+    "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+  },
+  "bearingRow": {
+    "start": 929,
+    "end": 1446,
+    "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+  },
+  "statuses": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "NOT_ASSESSED",
+    "NOT_ASSESSED"
+  ],
+  "nativeRows": [
+    {
+      "label": "SLS 地基承壓 Bearing",
+      "status": "PASS"
+    },
+    {
+      "label": "ULS X向抗彎 Flexure X",
+      "status": "PASS"
+    },
+    {
+      "label": "ULS Y向抗彎 Flexure Y",
+      "status": "PASS"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 X",
+      "status": "PASS"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 Y",
+      "status": "PASS"
+    },
+    {
+      "label": "ULS 1.5d 沖切 Punching",
+      "status": "PASS"
+    },
+    {
+      "label": "沉降 / 差異沉降 Cl.4.4.1",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+      "status": "NOT_ASSESSED"
+    }
+  ],
+  "pdfSHA256": "90f904b0f9fff0d1c1e4f4602a4ac6e48f983811953fdf8655639ca0ac837968"
+}

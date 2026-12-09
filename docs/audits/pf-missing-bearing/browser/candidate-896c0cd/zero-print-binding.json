@@ -1,0 +1,62 @@
+{
+  "matrix": {
+    "start": 707,
+    "end": 906,
+    "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+  },
+  "header": {
+    "start": 0,
+    "end": 251,
+    "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet896c0cdPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=0kPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+  },
+  "bearingRow": {
+    "start": 1037,
+    "end": 1556,
+    "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+  },
+  "statuses": [
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "NOT_ASSESSED",
+    "NOT_ASSESSED"
+  ],
+  "nativeRows": [
+    {
+      "label": "SLS 地基承壓 Bearing",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS X向抗彎 Flexure X",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS Y向抗彎 Flexure Y",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 X",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 Y",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.5d 沖切 Punching",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "沉降 / 差異沉降 Cl.4.4.1",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+      "status": "NOT_ASSESSED"
+    }
+  ],
+  "pdfSHA256": "9d92b798c50393c7cfb1133b4ea4c94c450ef6852d70a065d4608bc15fc7fee3"
+}

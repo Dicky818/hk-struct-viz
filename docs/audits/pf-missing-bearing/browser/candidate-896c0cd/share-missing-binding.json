@@ -1,0 +1,43 @@
+{
+  "qaInput": "",
+  "matrixRows": [
+    {
+      "label": "SLS 地基承壓 Bearing",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS X向抗彎 Flexure X",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS Y向抗彎 Flexure Y",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 X",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 Y",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "ULS 1.5d 沖切 Punching",
+      "status": "BLOCKED"
+    },
+    {
+      "label": "沉降 / 差異沉降 Cl.4.4.1",
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+      "status": "NOT_ASSESSED"
+    }
+  ],
+  "blocked": true,
+  "sourceBearing": null,
+  "reopenedBearing": null,
+  "allInputsEqual": true,
+  "actualUIURLSHA256": "56bb5a8409dcc14720261eef754b2b0b58a7b7327dc5d24e1ddc145d098064a5",
+  "freshPage": true
+}

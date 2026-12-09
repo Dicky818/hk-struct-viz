@@ -1,0 +1,2493 @@
+[
+  {
+    "run": "before-v0.16.0",
+    "execution": {
+      "startedUTC": "2026-12-09T08:34:17Z",
+      "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "candidateTree": "29454591cf38916437c8d8fb50303616956110a3",
+      "buildKind": "immutable git archive production build",
+      "runnerSHA256": "62436dcf9e67846d5e4dc7b21f9e1bb37fc766438fade18086557086625dca19",
+      "port": 4398,
+      "humanSignatureCount": 0,
+      "historicalProjectCasesTested": 0,
+      "syntheticStateCount": 7,
+      "expectedDenominator": 29,
+      "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit",
+      "buildArtifactIdentity": "fc7251c55511aa49ceaf60c4d46bcbe9f8efe5669acc29a0609a2977fd9fb81d",
+      "ownedServerPID": 192505,
+      "chromiumVersion": "156.0.8078.73",
+      "finishedUTC": "2026-12-09T08:35:10Z",
+      "serverStopped": true,
+      "counts": {
+        "PASS": 16,
+        "FAIL": 13
+      },
+      "executedDenominator": 29,
+      "browserErrors": {
+        "desktop": [],
+        "mobile": []
+      }
+    },
+    "results": [
+      {
+        "id": "desktop-valid-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "valid-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "6c2a7032bb1a0d8ca64106e414f9ecdcbf99abaa043fa541a52dfe8e6676d9f8"
+        }
+      },
+      {
+        "id": "desktop-omitted-screen",
+        "status": "FAIL",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "omitted-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "a24c7a3c2bfa4564ab25c0993f5876104b2711f5c79c95eeaef6cc659ab44d24"
+        }
+      },
+      {
+        "id": "desktop-omitted-export",
+        "status": "FAIL",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "7ebe2280812d8fc6856c1d4a687c13d42fd96d611b3776518bc76436905247cb"
+        }
+      },
+      {
+        "id": "desktop-null-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "null-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 713,
+            "end": 912,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 257,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1043,
+            "end": 1562,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "abd2ceb2a8f76f8a4f0bb2842956e996c83227ad832d6835be13a6b394478b3a"
+        }
+      },
+      {
+        "id": "desktop-zero-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "0",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "zero-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 707,
+            "end": 906,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 251,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=0kPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1037,
+            "end": 1556,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "3fff09af525adc17df5f9a11c1a979762ae0e5e0583830e432ee34ed1d0c42bd"
+        }
+      },
+      {
+        "id": "desktop-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "restored-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "aa904140369bdd2174de737328a71725a8b39763d95a338191068a60004fdf2a"
+        }
+      },
+      {
+        "id": "desktop-reopened-missing-screen",
+        "status": "FAIL",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "reopened-missing-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "6e0fa2e1cced392e98114bd6d1bec9dab9f390f451b29cec88ee4e17ccd021f6"
+        }
+      },
+      {
+        "id": "desktop-user-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "user-restored-A4",
+        "status": "FAIL",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "b83d17f406035efc1c6bb7ea0423e16c56a19e5673bd448652793f66ddf1f1bb"
+        }
+      },
+      {
+        "id": "desktop-user-restored-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "51a4168249a1c0bb42eb3f9e1ba754f1fb04a1cfde7416f9ed84e3353c04113c"
+        }
+      },
+      {
+        "id": "desktop-overflow",
+        "status": "PASS",
+        "detail": {
+          "horizontalOverflowPx": 0
+        }
+      },
+      {
+        "id": "desktop-runtime",
+        "status": "PASS",
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "id": "mobile-valid-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-omitted-screen",
+        "status": "FAIL",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-omitted-export",
+        "status": "FAIL",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "cf5c513a1a213b8d5edad036d7cc1e373c33c9a69c6e64cc4a26c35bd79fea5d"
+        }
+      },
+      {
+        "id": "mobile-null-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-zero-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "0",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-reopened-missing-screen",
+        "status": "FAIL",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-user-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-user-restored-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "868bde80457f5b32b9690c1e03b4f10dbab75ac43ee56fd8c04e87afc34d575c"
+        }
+      },
+      {
+        "id": "mobile-overflow",
+        "status": "PASS",
+        "detail": {
+          "horizontalOverflowPx": 0
+        }
+      },
+      {
+        "id": "mobile-runtime",
+        "status": "PASS",
+        "detail": {
+          "errors": []
+        }
+      }
+    ],
+    "disposition": "superseded instrumentation/preliminary evidence; duplicate PDFs/screens removed; not final gate"
+  },
+  {
+    "run": "before-v0.16.0-fixed-runner",
+    "execution": {
+      "startedUTC": "2026-12-09T08:35:47Z",
+      "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "candidateTree": "29454591cf38916437c8d8fb50303616956110a3",
+      "buildKind": "immutable git archive production build",
+      "runnerSHA256": "61e61adfd3af14831474e0caa63cf1e4f9cd4084aa2e3df02749928a18924dd8",
+      "port": 4398,
+      "humanSignatureCount": 0,
+      "historicalProjectCasesTested": 0,
+      "syntheticStateCount": 7,
+      "expectedDenominator": 29,
+      "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit",
+      "executionFault": "[Errno 98] Address already in use",
+      "finishedUTC": "2026-12-09T08:35:47Z",
+      "serverStopped": true,
+      "counts": {},
+      "executedDenominator": 0,
+      "browserErrors": {}
+    },
+    "results": [],
+    "disposition": "superseded instrumentation/preliminary evidence; duplicate PDFs/screens removed; not final gate"
+  },
+  {
+    "run": "preliminary",
+    "execution": {
+      "startedUTC": "2026-12-09T08:38:49Z",
+      "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "candidateTree": "29454591cf38916437c8d8fb50303616956110a3",
+      "buildKind": "PRELIMINARY uncommitted snapshot",
+      "runnerSHA256": "dfeb2a03893b8bb7dc82588a2b9f4b371ad6d9c52f5fa5396d2f345428ca5d1c",
+      "port": 4398,
+      "humanSignatureCount": 0,
+      "historicalProjectCasesTested": 0,
+      "syntheticStateCount": 7,
+      "expectedDenominator": 31,
+      "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit",
+      "executionFault": "Command '['npm', 'run', 'build']' returned non-zero exit status 1.",
+      "finishedUTC": "2026-12-09T08:39:08Z",
+      "serverStopped": true,
+      "counts": {},
+      "executedDenominator": 0,
+      "browserErrors": {}
+    },
+    "results": [],
+    "disposition": "superseded instrumentation/preliminary evidence; duplicate PDFs/screens removed; not final gate"
+  },
+  {
+    "run": "preliminary-fixed",
+    "execution": {
+      "startedUTC": "2026-12-09T08:39:55Z",
+      "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "candidateTree": "29454591cf38916437c8d8fb50303616956110a3",
+      "buildKind": "PRELIMINARY uncommitted snapshot",
+      "runnerSHA256": "46b992eb46ade44cd89d0a4c4b8b1c4c49244d1496bcd6647550a7e6aa5b94b6",
+      "port": 4398,
+      "humanSignatureCount": 0,
+      "historicalProjectCasesTested": 0,
+      "syntheticStateCount": 7,
+      "expectedDenominator": 31,
+      "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit",
+      "buildArtifactIdentity": "f2d820b461b642755de813e6f3c90a048f7e611e7b01531454875d2ac9ba54a1",
+      "ownedServerPID": 196939,
+      "chromiumVersion": "156.0.8078.73",
+      "finishedUTC": "2026-12-09T08:40:57Z",
+      "serverStopped": true,
+      "counts": {
+        "PASS": 31
+      },
+      "executedDenominator": 31,
+      "browserErrors": {
+        "desktop": [],
+        "mobile": []
+      }
+    },
+    "results": [
+      {
+        "id": "desktop-valid-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "valid-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "3f9d0bd9ac757bcb3820d6d77a479d138a1002eceb5c72b1b2ccbc02fc7fdffc"
+        }
+      },
+      {
+        "id": "desktop-omitted-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "omitted-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 713,
+            "end": 912,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 257,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1043,
+            "end": 1562,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "ba0fcb325c0607ea12864fb50951e67f248168735fd9f7cd54495e84c27d4f13"
+        }
+      },
+      {
+        "id": "desktop-omitted-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": null,
+          "keyPresent": true,
+          "exportSHA256": "c8f2c2d9d866e3b3136936e16e28ccdc6d11cafd64f0117c11949d48ac16e441"
+        }
+      },
+      {
+        "id": "desktop-null-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "null-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 713,
+            "end": 912,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 257,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1043,
+            "end": 1562,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "fc4c60bbea52761bdfd24d14324b4b9aa88e52fca3ad2cd2d429ceee3cd56281"
+        }
+      },
+      {
+        "id": "desktop-zero-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "0",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "zero-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 707,
+            "end": 906,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 251,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=0kPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1037,
+            "end": 1556,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "9b281157e7bd5110be2408db4f0982c35829e4c455ee24d59f6b5acab77cb403"
+        }
+      },
+      {
+        "id": "desktop-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "restored-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "ab457fd7b1356175b73a1c500a42926ed548dae3ed3fdfdb1097cce56e7b9056"
+        }
+      },
+      {
+        "id": "desktop-reopened-missing-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "reopened-missing-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 713,
+            "end": 912,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B…BLOCKEDULSX向抗彎Fl…BLOCKEDULSY向抗彎Fl…BLOCKEDULS1.0d單向…BLOCKEDULS1.0d單向…BLOCKEDULS1.5d沖切…BLOCKED沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 257,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+          },
+          "bearingRow": {
+            "start": 1043,
+            "end": 1562,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x​±Lxy,SLS​L2y​,​​​​​​​​​6∣ex∣Lx​+6∣e​Ly​y∣≤1.0​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "BLOCKED",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "76bfde397146292555bfb9e12e4eb9c094f0e69a2b1ddcd177411888692a6cce"
+        }
+      },
+      {
+        "id": "desktop-user-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "user-restored-A4",
+        "status": "PASS",
+        "detail": {
+          "matrix": {
+            "start": 601,
+            "end": 799,
+            "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari…PASSULSX向抗彎Flexur…PASSULSY向抗彎Flexur…PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun…PASS沉降/差…NOT_ASSESSED滑移/傾…NOT_ASSESSED"
+          },
+          "header": {
+            "start": 0,
+            "end": 140,
+            "text": "HKStructVizv0.16.1—獨立基礎計算書RCPadFootingCalculationSheet5efa71bPad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+          },
+          "bearingRow": {
+            "start": 929,
+            "end": 1446,
+            "text": "SLSGeotechnicalBearing&KernCheck(Unfactored)NSLS,tot6Mx,SLS6My,SLS6∣ex∣6∣ey∣q(x,y)=LxLy±LyL2x±LxL2y,Lx+Ly≤1.0​​​​​​​​​​​​​​​​​​N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=250.0kPa積分平衡校核：∫∫qdA殘差=0.000000kN；∫∫xqdA殘差=0.000000kNm。依據：SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。全基底受壓接觸，最大總壓應力≤容許承載力qa。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·PDF官方↗ULS淨基底反力（僅柱分項荷載，與SLS嚴格分開）PASS"
+          },
+          "statuses": [
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "PASS",
+            "NOT_ASSESSED",
+            "NOT_ASSESSED"
+          ],
+          "nativeRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "pdfSHA256": "5655ee2eaefb240f256db430ea085d34a475f74fe4a8ff087bd0eb0b435e6ff2"
+        }
+      },
+      {
+        "id": "desktop-user-restored-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "79d021aea3257653b49c3dd3c6a8ea676debdd647132159aafb5a7d1de706831"
+        }
+      },
+      {
+        "id": "desktop-overflow",
+        "status": "PASS",
+        "detail": {
+          "horizontalOverflowPx": 0
+        }
+      },
+      {
+        "id": "share-missing-fresh-page",
+        "status": "PASS",
+        "detail": {
+          "qaInput": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "blocked": true,
+          "sourceBearing": null,
+          "reopenedBearing": null,
+          "allInputsEqual": true,
+          "actualUIURLSHA256": "56bb5a8409dcc14720261eef754b2b0b58a7b7327dc5d24e1ddc145d098064a5",
+          "freshPage": true
+        }
+      },
+      {
+        "id": "share-explicit-nondefault-fresh-page",
+        "status": "PASS",
+        "detail": {
+          "qaInput": "275",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "blocked": false,
+          "sourceBearing": 275,
+          "reopenedBearing": 275,
+          "allInputsEqual": true,
+          "actualUIURLSHA256": "3c3bc259ad512a3ccbbe803d2f691ea6f478515d43b9a7b9bab1da496cb09d5c",
+          "freshPage": true
+        }
+      },
+      {
+        "id": "desktop-runtime",
+        "status": "PASS",
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "id": "mobile-valid-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-omitted-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-omitted-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": null,
+          "keyPresent": true,
+          "exportSHA256": "d2953683baafdf95c9b6df486963f816a10005ffa5d45e8cb0da3376c63bb71a"
+        }
+      },
+      {
+        "id": "mobile-null-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-zero-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "0",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-reopened-missing-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "BLOCKED"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。"
+        }
+      },
+      {
+        "id": "mobile-user-restored-screen",
+        "status": "PASS",
+        "detail": {
+          "input": "250",
+          "matrixRows": [
+            {
+              "label": "SLS 地基承壓 Bearing",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS X向抗彎 Flexure X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS Y向抗彎 Flexure Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 X",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.0d 單向剪 Y",
+              "status": "PASS"
+            },
+            {
+              "label": "ULS 1.5d 沖切 Punching",
+              "status": "PASS"
+            },
+            {
+              "label": "沉降 / 差異沉降 Cl.4.4.1",
+              "status": "NOT_ASSESSED"
+            },
+            {
+              "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+              "status": "NOT_ASSESSED"
+            }
+          ],
+          "KPIText": "SLS 地基承壓 Bearing (gross)\n176.9 / 250 kPa\nq_min=176.9 kPa · PASS\nULS 柱面彎矩 Flexure X / Y\n261.4 / 261.4 kNm\nT16@150 · PASS/PASS\n1.0d 單向剪 One-Way v/vc\n0.240 / 0.435 MPa\nX:PASS · Y:PASS\n1.5d 沖切剪應力 Punching v1/vc\n0.133 / 0.439 MPa\nPASS · d_avg=484mm",
+          "bearingRow": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nPASS\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+          "alert": ""
+        }
+      },
+      {
+        "id": "mobile-user-restored-export",
+        "status": "PASS",
+        "detail": {
+          "soilBearingKPa": 250,
+          "keyPresent": true,
+          "exportSHA256": "202153fab8c9a5bb26263a8c0529f652799e6be869e853935b7c9f90bd213c59"
+        }
+      },
+      {
+        "id": "mobile-overflow",
+        "status": "PASS",
+        "detail": {
+          "horizontalOverflowPx": 0
+        }
+      },
+      {
+        "id": "mobile-runtime",
+        "status": "PASS",
+        "detail": {
+          "errors": []
+        }
+      }
+    ],
+    "disposition": "superseded instrumentation/preliminary evidence; duplicate PDFs/screens removed; not final gate"
+  }
+]

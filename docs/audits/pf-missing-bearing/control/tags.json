@@ -1,0 +1,54 @@
+{
+  "method": "static tag/path git blob comparison; functional before/after evidence separately. Not a count of affected projects. An unlisted tag is not certified safe.",
+  "tagsWithParser": [
+    {
+      "tag": "v0.11.0",
+      "sha": "28debde52d67b63406e95fc428f7ffa7c875fc00",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.11.1",
+      "sha": "cc621908a0562ab70d1dd489fba81261467e44af",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.12.0",
+      "sha": "7d6f50e3179875729291eebe80f896c505f66e66",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.13.0",
+      "sha": "8602e01875bb80d2bbe4b356d088dd4eec081542",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.14.0",
+      "sha": "bb10e3344a86fb90cd785c18ffb8d7a6220a955b",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.15.0",
+      "sha": "bb89b1f20fa5d5729b6d28792218a6e901c152e8",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.15.1",
+      "sha": "7377333ac3e3ece53b9acd77e1cb4e498b469531",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    },
+    {
+      "tag": "v0.16.0",
+      "sha": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "storeGitBlob": "afdc64da69672737f9b9308fa773fa4de681f56c",
+      "identicalStoreTo016": true
+    }
+  ],
+  "historicalProjectFilesReviewed": 0
+}

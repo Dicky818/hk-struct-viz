@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,12 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.1 (2026-12-09) `CoP 計算變動`
+> 基腳匯入不再擅自補上 250 kPa 或示例岩土依據。缺少有效承壓值或來源，畫面與 A4 均封鎖判定。Pad footing imports require an explicit allowable pressure and its source; bearing formulas are unchanged.
+
+- **優化與更新 (Changed)**：基腳分享連結重開時，從該連結還原基腳資料，不載入示範值。Pad footing share links restore the supplied inputs.
+- **錯誤修正 (Fixed)**：舊基腳檔省略 soilBearingKPa 時保留缺值；不從示例繼承土力資料。Missing or malformed bearing inputs no longer inherit a passing example value or GI note.
+
 ### v0.16.0 (2026-12-09) `CoP 計算變動`
 > P0–P2 轉換梁／轉換板計算準確度、誠實範圍判定與手機首屏驗收升級：全面停止轉換梁及轉換板在畫面、舊檔匯入及 A4 列印中發出無條件全局 PASS（改為誠實 FAIL／BLOCKED／NOT ASSESSED）；修正多工況同源包絡與排序不變性、左右雙斜壓桿檢核、移除 1e-6 閾值平移、獨立上下層有效高度、Eq. 6.40/6.41 柱端彎矩傳遞、Fig. 6.15 邊／角柱截斷周界與重疊受力區檢出、Fig. 6.14 開孔精確放射扣減、上柱同向面載與官方 PDF 頁碼；同時瘦身手機頁頂至 105 px、首屏零捲動顯示工程結果與 44 px 快速跳轉且不觸發 3D。
 
@@ -156,12 +162,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 
 - **新增 (Added)**：新增多層框架與風荷載引擎 src/engine/projectWindMultiStorey.ts：支援 1–10 層樓層重力累積、DIL 2011 Table 3.12 多層活載折減（0%–40%）、CoP Wind 2019 Table 3.1 Q_z 分段線性插值、Eq. 2-1 層風力與 Cl. 2.2.2 ±0.05B 偏心扭轉放大，以及 HKCP Table 2.1 同時重力＋風載極限組合。；新增跨構件整套 A4 屋宇署計算書聯打視窗 src/components/CombinedProjectReportModal.tsx（動態懶載入），一鍵彙整全域重力平衡、多層風荷載總表與六大構件即時驗算結果並列印為 A4 PDF。；新增 Phase 3 獨立基準測試套件 src/engine/__tests__/phase3ProjectPadStability.test.ts（涵蓋單向／雙向開裂基底重分布、抗傾覆／抗滑移 FOS、Wind 2019 Table 3.1 及 5 層風載基準）。
 - **優化與更新 (Changed)**：升級 src/engine/padFootingSolver.ts 與 PadFootingWorkspace.tsx：新增可選開裂基底無拉力壓力重分布（單向解析三角塊＋雙向 24×24 阻尼牛頓求解，預設維持 Fail-Closed 不破壞既有 PF4 守衛）及 BD CoP Foundations Cl. 2.5.4 / 4.3 整體抗傾覆（FOS ≥ 2.0）與抗滑移（FOS ≥ 1.5）檢核。；升級 ProjectWorkspace.tsx 與 App.tsx：補齊多層與 Wind 2019 參數面板及樓層風力表，並打通全閉環一鍵傳力按鈕（S1→Slab、B1/B2→Beam、C1–C4→Column 與 C1–C4→Pad Footing 連同風彎矩與水平剪力）。
-
-### v0.13.0 (2026-12-09) `CoP 計算變動`
-> Phase 2 構件工程深度拉齊與 3D 視覺升級：為結構牆補齊 HKCP-2020 Cl. 6.2.2 短牆／長細軸壓、24 層面內壓彎應變協調、面內抗剪、Cl. 9.6.3 水平筋、Cl. 9.9.3.1 軸壓比及多工況包絡；為樓梯補齊可選上下平台分段靜力、Eq. 6.70 整體有效跨、Table 6.3 抗剪、Table 7.3–7.4 + Cl. 6.6.2.1 撓度與陰角開裂配筋檢核；並全面升級牆／樓梯／基腳 Three.js InstancedMesh 3D 鋼筋籠。
-
-- **新增 (Added)**：新增牆承載力引擎 src/engine/wallCapacity.ts：支援多工況包絡（LC-1/2/3，全停用時 Fail-Closed）、Table 6.15 長細限值、Eq. 6.59 與 Cl. 6.2.1.3 平面外長細附加彎矩、24 層纖維面內 N–M 應變協調、Table 6.3 + 水平筋面內抗剪及 Eq. 9.8 延性軸壓比檢核。；新增樓梯進階設計引擎 src/engine/stairDesign.ts：支援可選上下平台、Eq. 6.70 整體現澆有效跨度、分段均布荷載平衡、Table 6.3 無箍筋腰板抗剪（下限 0.67、fcu 上限 80 MPa）、Table 7.3–7.4 + Cl. 6.6.2.1 撓度及 Cl. 8.4.4 陰角交叉錨固長計算。；新增基準測試 src/engine/__tests__/phase2WallStair.test.ts 並通過獨立 Python 手算驗證。
-- **優化與更新 (Changed)**：WallVisuals.tsx、StairVisuals.tsx 與 PadFootingVisuals.tsx 全面採用 THREE.InstancedMesh 繪製雙面／雙向 3D 鋼筋籠（符合 60 FPS 與 threejs-engineering-viz 色票標準），樓梯 3D 並即時同步上下平台幾何。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

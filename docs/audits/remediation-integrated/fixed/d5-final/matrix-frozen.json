@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "kind": "technical-rehearsal-not-signed-gate",
+  "originalD1Denominator": 44,
+  "additionalDenominator": 117,
+  "deviceDenominators": {
+    "desktop-chromium-1440x900": 32,
+    "chromium-360x800": 21,
+    "chromium-390x844": 21,
+    "webkit-360x800": 21,
+    "webkit-390x844": 21,
+    "physical-iPhone-Safari": 1
+  },
+  "rows": [
+    {
+      "id": "D5-AST",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Original D1 assert_ok call AST list unchanged"
+    },
+    {
+      "id": "D5-TARGET",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Owned isolated production preview serves SHA-tagged fingerprint and exact built index"
+    },
+    {
+      "id": "D5-BUDGET",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Existing startup closure budget script passes <800000 raw / <260000 gzip"
+    },
+    {
+      "id": "D5-DESKTOP-CONSOLE",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Zero desktop unexpected console/page errors"
+    },
+    {
+      "id": "D5-STATION-3D",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Nonmidspan x=1.50m cut label and centered world placement evidence"
+    },
+    {
+      "id": "D5-STATION-CURSORS",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "BMD/SFD/AFD cursor lines all at physical x=1.50m"
+    },
+    {
+      "id": "D5-STATION-VALUES",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Independent simple UDL fixture M=+33.75 kNm V=+15 kN N=+100 kN at x=1.5m"
+    },
+    {
+      "id": "D5-STATION-UNITS",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Selected same-case M/V/N all carry explicit matching units"
+    },
+    {
+      "id": "D5-STATION-REVERSE",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "3D picking changes same station in SVG (bidirectional)"
+    },
+    {
+      "id": "D5-STATION-EVIDENCE",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Available independent mechanics evidence is recorded with input SHA and tolerances"
+    },
+    {
+      "id": "D5-beam-preset-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-beam-preset-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-beam-preset-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-slab-preset-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-slab-preset-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-slab-preset-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-TB-ENV-AB-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-TB-ENV-AB-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-TB-ENV-AB-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-TP-M800-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-TP-M800-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-TP-M800-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-TP04-corner-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-TP04-corner-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-TP04-corner-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-TP08-opening-roundtrip",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Edit depth +100mm -> recalculate -> actual Export download -> fresh reopen/import -> exact inputs and engineering text"
+    },
+    {
+      "id": "D5-TP08-opening-status",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Native A4 bound status and local/global scope agree with screen"
+    },
+    {
+      "id": "D5-TP08-opening-row",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Specified engineering row is bound in screen, print DOM and extracted PDF; case/value/unit parity"
+    },
+    {
+      "id": "D5-INVALID-beam-screen",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on screen"
+    },
+    {
+      "id": "D5-INVALID-beam-print",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on print"
+    },
+    {
+      "id": "D5-INVALID-slab-screen",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on screen"
+    },
+    {
+      "id": "D5-INVALID-slab-print",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on print"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-header",
+      "device": "chromium-360x800",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-summary",
+      "device": "chromium-360x800",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-overflow",
+      "device": "chromium-360x800",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-targets",
+      "device": "chromium-360x800",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-jump-inputs",
+      "device": "chromium-360x800",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-jump-results",
+      "device": "chromium-360x800",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-jump-workings",
+      "device": "chromium-360x800",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-share",
+      "device": "chromium-360x800",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-initial-renderer",
+      "device": "chromium-360x800",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-chromium-360x800-beam-activation",
+      "device": "chromium-360x800",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-header",
+      "device": "chromium-360x800",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-summary",
+      "device": "chromium-360x800",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-overflow",
+      "device": "chromium-360x800",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-targets",
+      "device": "chromium-360x800",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-jump-inputs",
+      "device": "chromium-360x800",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-jump-results",
+      "device": "chromium-360x800",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-jump-workings",
+      "device": "chromium-360x800",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-share",
+      "device": "chromium-360x800",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-initial-renderer",
+      "device": "chromium-360x800",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-chromium-360x800-slab-activation",
+      "device": "chromium-360x800",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-chromium-360x800-console",
+      "device": "chromium-360x800",
+      "predicate": "Zero unexpected console/page errors across fresh Beam/Slab sessions"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-header",
+      "device": "chromium-390x844",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-summary",
+      "device": "chromium-390x844",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-overflow",
+      "device": "chromium-390x844",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-targets",
+      "device": "chromium-390x844",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-jump-inputs",
+      "device": "chromium-390x844",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-jump-results",
+      "device": "chromium-390x844",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-jump-workings",
+      "device": "chromium-390x844",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-share",
+      "device": "chromium-390x844",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-initial-renderer",
+      "device": "chromium-390x844",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-chromium-390x844-beam-activation",
+      "device": "chromium-390x844",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-header",
+      "device": "chromium-390x844",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-summary",
+      "device": "chromium-390x844",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-overflow",
+      "device": "chromium-390x844",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-targets",
+      "device": "chromium-390x844",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-jump-inputs",
+      "device": "chromium-390x844",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-jump-results",
+      "device": "chromium-390x844",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-jump-workings",
+      "device": "chromium-390x844",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-share",
+      "device": "chromium-390x844",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-initial-renderer",
+      "device": "chromium-390x844",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-chromium-390x844-slab-activation",
+      "device": "chromium-390x844",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-chromium-390x844-console",
+      "device": "chromium-390x844",
+      "predicate": "Zero unexpected console/page errors across fresh Beam/Slab sessions"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-header",
+      "device": "webkit-360x800",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-summary",
+      "device": "webkit-360x800",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-overflow",
+      "device": "webkit-360x800",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-targets",
+      "device": "webkit-360x800",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-jump-inputs",
+      "device": "webkit-360x800",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-jump-results",
+      "device": "webkit-360x800",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-jump-workings",
+      "device": "webkit-360x800",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-share",
+      "device": "webkit-360x800",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-initial-renderer",
+      "device": "webkit-360x800",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-webkit-360x800-beam-activation",
+      "device": "webkit-360x800",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-header",
+      "device": "webkit-360x800",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-summary",
+      "device": "webkit-360x800",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-overflow",
+      "device": "webkit-360x800",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-targets",
+      "device": "webkit-360x800",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-jump-inputs",
+      "device": "webkit-360x800",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-jump-results",
+      "device": "webkit-360x800",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-jump-workings",
+      "device": "webkit-360x800",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-share",
+      "device": "webkit-360x800",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-initial-renderer",
+      "device": "webkit-360x800",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-webkit-360x800-slab-activation",
+      "device": "webkit-360x800",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-webkit-360x800-console",
+      "device": "webkit-360x800",
+      "predicate": "Zero unexpected console/page errors across fresh Beam/Slab sessions"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-header",
+      "device": "webkit-390x844",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-summary",
+      "device": "webkit-390x844",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-overflow",
+      "device": "webkit-390x844",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-targets",
+      "device": "webkit-390x844",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-jump-inputs",
+      "device": "webkit-390x844",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-jump-results",
+      "device": "webkit-390x844",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-jump-workings",
+      "device": "webkit-390x844",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-share",
+      "device": "webkit-390x844",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-initial-renderer",
+      "device": "webkit-390x844",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-webkit-390x844-beam-activation",
+      "device": "webkit-390x844",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-header",
+      "device": "webkit-390x844",
+      "predicate": "Unscrolled sticky header <=110 px"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-summary",
+      "device": "webkit-390x844",
+      "predicate": "Entire summary and all displayed units below header and within first viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-overflow",
+      "device": "webkit-390x844",
+      "predicate": "Exactly zero page horizontal overflow"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-targets",
+      "device": "webkit-390x844",
+      "predicate": "Every header/summary action has width AND height >=44 px"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-jump-inputs",
+      "device": "webkit-390x844",
+      "predicate": "Touch Inputs target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-jump-results",
+      "device": "webkit-390x844",
+      "predicate": "Touch Results target heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-jump-workings",
+      "device": "webkit-390x844",
+      "predicate": "Touch Workings heading below sticky header and in viewport"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-share",
+      "device": "webkit-390x844",
+      "predicate": "Genuine app-produced share URL survives all touch jumps, fresh reopen and input export equality"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-initial-renderer",
+      "device": "webkit-390x844",
+      "predicate": "Fresh first viewport has zero canvas and no Three/R3F network requests"
+    },
+    {
+      "id": "D5-webkit-390x844-slab-activation",
+      "device": "webkit-390x844",
+      "predicate": "Activate actual 3D: successful renderer requests and nonblank canvas"
+    },
+    {
+      "id": "D5-webkit-390x844-console",
+      "device": "webkit-390x844",
+      "predicate": "Zero unexpected console/page errors across fresh Beam/Slab sessions"
+    },
+    {
+      "id": "D5-IPHONE-SAFARI",
+      "device": "physical-iPhone-Safari",
+      "predicate": "Named physical-device signoff; Linux WebKit cannot substitute",
+      "manual": true
+    }
+  ],
+  "frozenUTC": "2026-12-09T09:57:07Z",
+  "candidateSHA": "e86a471bf02aac02c93dd025cba1b032c9ceb7e1"
+}

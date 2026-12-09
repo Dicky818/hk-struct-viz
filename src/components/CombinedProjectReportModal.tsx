@@ -1,3 +1,5 @@
+import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
+import { SlabShearHoldNotice } from './SlabShearHold';
 import { Printer, X } from 'lucide-react';
 import type { ProjectEvaluationResult, ProjectModelState } from '../engine/projectTransferSolver';
 import type { MultiStoreyWindResult } from '../engine/projectWindMultiStorey';
@@ -35,7 +37,9 @@ export function CombinedProjectReportModal({
 
   const beamRes = analyzeBeam(useBeamStore.getState().inputs);
   const colRes = analyzeColumn(useColumnStore.getState().inputs);
-  const slabRes = analyzeSlab(useSlabStore.getState().inputs);
+  const slabInputs = useSlabStore.getState().inputs;
+  const slabRes = analyzeSlab(slabInputs);
+  const slabHeld = isSlabShearRelianceHeld(slabInputs);
   const wallState = useWallStore.getState();
   const wallCap = analyzeWallDesign(wallState.inputs, wallState.bars, wallState.designOptions);
   const stairState = useStairStore.getState();
@@ -49,9 +53,9 @@ export function CombinedProjectReportModal({
       code: 'S1',
       name: '樓板 Slab',
       cop: 'HKCP-2020 Cl. 6.1.3 / 7.3.4',
-      demand: `gk+qk=${(slabRes.gkTotalKPa + slabRes.qkKPa).toFixed(2)} kPa · M=${slabRes.maxMomentKNmPerM.toFixed(1)} kNm/m`,
-      capacity: `l/d=${slabRes.deflection.actualSpanOverD.toFixed(1)}/${slabRes.deflection.allowableSpanOverD.toFixed(1)}`,
-      status: slabRes.overallStatus,
+      demand: slabHeld ? 'D2-SLAB-01 · 禁止工程依賴' : `gk+qk=${(slabRes.gkTotalKPa + slabRes.qkKPa).toFixed(2)} kPa · M=${slabRes.maxMomentKNmPerM.toFixed(1)} kNm/m`,
+      capacity: slabHeld ? 'ENGINEERING RELIANCE PROHIBITED' : `l/d=${slabRes.deflection.actualSpanOverD.toFixed(1)}/${slabRes.deflection.allowableSpanOverD.toFixed(1)}`,
+      status: slabHeld ? 'NOT_ASSESSED' : slabRes.overallStatus,
     },
     {
       code: 'B1/B2',
@@ -172,6 +176,8 @@ export function CombinedProjectReportModal({
               </div>
             </div>
           </section>
+
+          {slabHeld && <SlabShearHoldNotice />}
 
           {/* Section 2: Multi-Storey Ground-Floor Column Summary */}
           <section className="space-y-1.5">

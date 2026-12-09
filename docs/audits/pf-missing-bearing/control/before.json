@@ -1,0 +1,77 @@
+{
+  "tag": "v0.16.0",
+  "rows": [
+    {
+      "kind": "omitted",
+      "storedQa": 250,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": 250,
+      "utilization": 0.7077,
+      "blocked": false,
+      "bearingVerdict": "PASS"
+    },
+    {
+      "kind": "null",
+      "storedQa": null,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": null,
+      "utilization": null,
+      "blocked": true,
+      "bearingVerdict": "BLOCKED"
+    },
+    {
+      "kind": "zero",
+      "storedQa": 0,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": null,
+      "utilization": null,
+      "blocked": true,
+      "bearingVerdict": "BLOCKED"
+    },
+    {
+      "kind": "negative",
+      "storedQa": -10,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": null,
+      "utilization": null,
+      "blocked": true,
+      "bearingVerdict": "BLOCKED"
+    },
+    {
+      "kind": "explicit-250",
+      "storedQa": 250,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": 250,
+      "utilization": 0.7077,
+      "blocked": false,
+      "bearingVerdict": "PASS"
+    },
+    {
+      "kind": "explicit-100",
+      "storedQa": 100,
+      "storedNote": "SYNTHETIC test only",
+      "qMaxKPa": 176.925,
+      "allowableKPa": 100,
+      "utilization": 1.7692500000000002,
+      "blocked": false,
+      "bearingVerdict": "FAIL"
+    },
+    {
+      "kind": "omitted-provenance",
+      "storedQa": 250,
+      "storedNote": "BD CoP Foundations 2017 Table 2.1 Category 3(b) Dense CDG (GI Verified)",
+      "qMaxKPa": 176.925,
+      "allowableKPa": 250,
+      "utilization": 0.7077,
+      "blocked": false,
+      "bearingVerdict": "PASS"
+    }
+  ],
+  "tagObjectSHA": "2fced6328546bf18a2671597a2f025b049adea39",
+  "sourceCommit": "5efa71b9a3e90575374740369bba9a6964091b3f"
+}

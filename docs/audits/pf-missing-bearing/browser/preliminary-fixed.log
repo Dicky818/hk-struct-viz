@@ -1,0 +1,33 @@
+Building PRELIMINARY uncommitted snapshot 5efa71b9a3e90575374740369bba9a6964091b3f
+PASS desktop-valid-screen
+PASS valid-A4
+PASS desktop-omitted-screen
+PASS omitted-A4
+PASS desktop-omitted-export
+PASS desktop-null-screen
+PASS null-A4
+PASS desktop-zero-screen
+PASS zero-A4
+PASS desktop-restored-screen
+PASS restored-A4
+PASS desktop-reopened-missing-screen
+PASS reopened-missing-A4
+PASS desktop-user-restored-screen
+PASS user-restored-A4
+PASS desktop-user-restored-export
+PASS desktop-overflow
+PASS share-missing-fresh-page
+PASS share-explicit-nondefault-fresh-page
+PASS desktop-runtime
+PASS mobile-valid-screen
+PASS mobile-omitted-screen
+PASS mobile-omitted-export
+PASS mobile-null-screen
+PASS mobile-zero-screen
+PASS mobile-restored-screen
+PASS mobile-reopened-missing-screen
+PASS mobile-user-restored-screen
+PASS mobile-user-restored-export
+PASS mobile-overflow
+PASS mobile-runtime
+{"startedUTC": "2026-12-09T08:39:55Z", "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f", "candidateTree": "29454591cf38916437c8d8fb50303616956110a3", "buildKind": "PRELIMINARY uncommitted snapshot", "runnerSHA256": "46b992eb46ade44cd89d0a4c4b8b1c4c49244d1496bcd6647550a7e6aa5b94b6", "port": 4398, "humanSignatureCount": 0, "historicalProjectCasesTested": 0, "syntheticStateCount": 7, "expectedDenominator": 31, "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit", "buildArtifactIdentity": "f2d820b461b642755de813e6f3c90a048f7e611e7b01531454875d2ac9ba54a1", "ownedServerPID": 196939, "chromiumVersion": "156.0.8078.73", "finishedUTC": "2026-12-09T08:40:57Z", "serverStopped": true, "counts": {"PASS": 31}, "executedDenominator": 31, "browserErrors": {"desktop": [], "mobile": []}}

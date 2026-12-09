@@ -1,3 +1,4 @@
+import { assertSectionGeometry } from './geometryValidation';
 import type {
   BeamInputs,
   BeamLoadCaseSummary,
@@ -89,6 +90,7 @@ function pickGoverningCase<T extends { caseId: string }>(
  * Cl. 6.9 Strut-and-Tie System (Eq. 6.74 – 6.81), and Cl. 9.9.1.3(b) Ductility.
  */
 export function evaluateTransferBeam(params: TransferBeamAnalysisParams): TransferBeamEvaluation {
+  assertSectionGeometry('beam', params.inputs);
   const {
     inputs,
     governingSpanM,

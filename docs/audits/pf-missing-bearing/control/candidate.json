@@ -1,0 +1,208 @@
+{
+  "testedProductCommit": "896c0cd896febac66f8c064d084b0cdf0b862894",
+  "productBase": "5efa71b9a3e90575374740369bba9a6964091b3f",
+  "totalTests": 649,
+  "passed": 649,
+  "skipped": 0,
+  "failing": 0,
+  "focusedTests": [
+    {
+      "test": "wrapped: 'omitted' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'explicit null' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'zero' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'negative' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'numeric string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'blank string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'whitespace string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'boolean' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'object' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "wrapped: 'array' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'omitted' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'explicit null' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'zero' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'negative' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'numeric string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'blank string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'whitespace string' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'boolean' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'object' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "raw: 'array' is not a usable preset bearing value",
+      "status": "passed"
+    },
+    {
+      "test": "explicit synthetic qa=250 survives import and produces 'PASS', not preset substitution",
+      "status": "passed"
+    },
+    {
+      "test": "explicit synthetic qa=300 survives import and produces 'PASS', not preset substitution",
+      "status": "passed"
+    },
+    {
+      "test": "explicit synthetic qa=100 survives import and produces 'FAIL', not preset substitution",
+      "status": "passed"
+    },
+    {
+      "test": "raw utilization=0.9999 decides 'PASS' even when both display 1.00",
+      "status": "passed"
+    },
+    {
+      "test": "raw utilization=1.0001 decides 'FAIL' even when both display 1.00",
+      "status": "passed"
+    },
+    {
+      "test": "bounded PASS → missing BLOCKED → low-q FAIL → null BLOCKED → restored PASS has no stale verdicts",
+      "status": "passed"
+    },
+    {
+      "test": "actual export → reimport keeps an originally omitted qa explicitly null and BLOCKED",
+      "status": "passed"
+    },
+    {
+      "test": "valid qa with omitted GI source/note must not inherit preset geotechnical provenance",
+      "status": "passed"
+    },
+    {
+      "test": "valid qa with empty GI source/note must not inherit preset geotechnical provenance",
+      "status": "passed"
+    },
+    {
+      "test": "valid qa with whitespace GI source/note must not inherit preset geotechnical provenance",
+      "status": "passed"
+    },
+    {
+      "test": "import does not mutate fresh preset; reset still restores the explicit original example",
+      "status": "passed"
+    },
+    {
+      "test": "share 'omitted' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share 'null' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share 'zero' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share 'negative' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share 'numeric string' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share 'blank' bearing cannot restore the 250 kPa preset",
+      "status": "passed"
+    },
+    {
+      "test": "share restores actual qa=250, provenance and 'PASS'",
+      "status": "passed"
+    },
+    {
+      "test": "share restores actual qa=100, provenance and 'FAIL'",
+      "status": "passed"
+    },
+    {
+      "test": "share missing GI source/note blocks even with explicit positive qa",
+      "status": "passed"
+    },
+    {
+      "test": "corrupt or invalid pad share supplies no geotechnical evidence (#state=%%%not-base64%%%)",
+      "status": "passed"
+    },
+    {
+      "test": "corrupt or invalid pad share supplies no geotechnical evidence (#state=JTdCJTIyZWxlbWVudCUyMiUzQSUyMnBhZC1mb290aW5nJTIyJTJDJTIyaW5wdXRzJTIyJTNBJTdCJTIybHhNJTIyJTNBJTIyaW52YWxpZCUyMiUyQyUyMmx5TSUyMiUzQTIuNCUyQyUyMnRoaWNrbmVzc01tJTIyJTNBNTUwJTdEJTdE)",
+      "status": "passed"
+    },
+    {
+      "test": "fresh/no-share and reset retain original preset without shared object mutation",
+      "status": "passed"
+    }
+  ],
+  "typeCheck": {
+    "command": "tsc --noEmit",
+    "exit": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "exit": 0
+  },
+  "startup": {
+    "rawBytes": 661689,
+    "gzipBytes": 209836,
+    "startupFiles": [
+      "assets/index-Cwvg93D9.js",
+      "assets/vendor-react-BAUgXVYr.js",
+      "assets/vendor-katex-CQhXSTMp.js",
+      "assets/vendor-icons-DmLTzpkn.js",
+      "assets/BeamWorkspace-CBZqcKbx.js",
+      "assets/DeferredViewport-CzPTd4fQ.js",
+      "assets/beamSolver-BTHKJhRU.js",
+      "assets/useBeamStore-Cd_d5AeH.js",
+      "assets/deferredLocalStorage-CRuCRTo8.js",
+      "assets/CopDrawer-Bd9UzYgq.js",
+      "assets/MathBlock-oAbqdPVr.js"
+    ]
+  },
+  "scope": "technical verification only; not design return-to-use approval"
+}

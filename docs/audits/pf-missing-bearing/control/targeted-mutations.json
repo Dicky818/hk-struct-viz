@@ -1,0 +1,20 @@
+[
+  {
+    "mutant": "qa",
+    "change": "restore only the example fallback for an omitted key",
+    "executed": 43,
+    "failures": 5,
+    "target": "wrapped: 'omitted' is not a usable preset bearing value",
+    "reason": "AssertionError: expected 250 to be null // Object.is equality",
+    "exit": 1
+  },
+  {
+    "mutant": "note",
+    "change": "restore only the example fallback for an omitted key",
+    "executed": 43,
+    "failures": 2,
+    "target": "valid qa with omitted GI source/note must not inherit preset geotechnical provenance",
+    "reason": "AssertionError: expected 'BD CoP Foundations 2017 Table 2.1 Cat…' to be '' // Object.is equality",
+    "exit": 1
+  }
+]

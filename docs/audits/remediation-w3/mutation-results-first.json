@@ -1,0 +1,34 @@
+[
+  {
+    "id": "M1-zero-accepted",
+    "target": "beam/ordinary/direct/zero",
+    "expectedAssertion": "expected [Function] to throw an error",
+    "exitCode": 1,
+    "detectedForExpectedReason": true,
+    "originalSHA256": "1a8a5c73de45f20827d49df229df4303371bb910d9a0b27a04c9c6ac50039e12"
+  },
+  {
+    "id": "M2-missing-height-borrowed",
+    "target": "beam/ordinary/raw import/missing",
+    "expectedAssertion": "expected [Function] to throw an error",
+    "exitCode": 1,
+    "detectedForExpectedReason": true,
+    "originalSHA256": "128b2436a9490e6abbefbb16f51e926df38a624218a33ff910b184f179d61ab8"
+  },
+  {
+    "id": "M3-stale-design-title",
+    "target": "D5-INVALID-beam-screen and print",
+    "expectedAssertion": "not to match",
+    "exitCode": 1,
+    "detectedForExpectedReason": true,
+    "originalSHA256": "9ea80acca4816dbd46b0e9c9a21320c3d1eb32bdd529437081d056c4845a969f"
+  },
+  {
+    "id": "M4-project-bypass",
+    "target": "Project invalid beam height/zero",
+    "expectedAssertion": "expected true to be false",
+    "exitCode": 1,
+    "detectedForExpectedReason": false,
+    "originalSHA256": "7c7725fae9681245cd2383462022d316ea0949f862f1f126620e60e58275c338"
+  }
+]

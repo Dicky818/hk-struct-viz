@@ -1,0 +1,150 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5
+
+ ❯ src/engine/__tests__/remediationW5.test.ts (31 tests | 13 failed) 68ms
+   × W5 independently sealed capacity boundaries > flexure-1.0000005 11ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 independently sealed capacity boundaries > onewayX-1.0000005 2ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 independently sealed capacity boundaries > onewayY-1.0000005 1ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 independently sealed capacity boundaries > punching-1.0000005 3ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 independently sealed capacity boundaries > face-5e-07 1ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 adjacent-touching 6ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 independent 1ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 300 adjacent-touching 11ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 300 independent 2ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > uses h not d for width eligibility but does not credit unknown adjacency 2ms
+     → expected undefined to be defined
+   × W5 Fig6.14 conservative exception guards and D3 controls > declared multiple holes cannot borrow the single-hole exemption 1ms
+     → expected true to be false // Object.is equality
+   × W5 source split product workings > PF exact source per equation/table/interface 1ms
+     → Cannot read properties of undefined (reading 'source')
+   × W5 source split product workings > TP separates widths, radial algorithm, face and outer source 1ms
+     → Cannot read properties of undefined (reading 'copSource')
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > flexure-1.0000005
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > onewayX-1.0000005
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > onewayY-1.0000005
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > punching-1.0000005
+AssertionError: expected 'PASS' to be 'FAIL' // Object.is equality
+
+Expected: "FAIL"
+Received: "PASS"
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:18:33
+     16|     near(c.kind==='face' ? r.uls.punching.vMaxMPa : actual.utilRatio,c…
+     17|     if(c.kind==='face') expect(r.uls.punching.faceVerdict).toBe(c.verd…
+     18|     else expect(actual.verdict).toBe(c.verdict);
+       |                                 ^
+     19|     if(c.kind==='flexure') expect(r.uls.flexureY.verdict).toBe(c.verdi…
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > face-5e-07
+AssertionError: expected 'PASS' to be 'FAIL' // Object.is equality
+
+Expected: "FAIL"
+Received: "PASS"
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:17:60
+     15|     const actual = c.kind==='flexure' ? r.uls.flexureX : c.kind==='one…
+     16|     near(c.kind==='face' ? r.uls.punching.vMaxMPa : actual.utilRatio,c…
+     17|     if(c.kind==='face') expect(r.uls.punching.faceVerdict).toBe(c.verd…
+       |                                                            ^
+     18|     else expect(actual.verdict).toBe(c.verdict);
+     19|     if(c.kind==='flexure') expect(r.uls.flexureY.verdict).toBe(c.verdi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 adjacent-touching
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 independent
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 300 adjacent-touching
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 300 independent
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:40:48
+     38|   for(const c of frozen.openings) it(`hole ${c.width} ${c.position}`,(…
+     39|     const r=evaluateTransferSlab({...fixture('TP08-opening'),openingWi…
+     40|     expect(r.transferSlab.openingIgnoredSmall).toBe(false);
+       |                                                ^
+     41|     near(r.transferSlab.openingDeductMm,c.deduct);
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > uses h not d for width eligibility but does not credit unknown adjacency
+AssertionError: expected undefined to be defined
+ ❯ src/engine/__tests__/remediationW5.test.ts:47:18
+     45|     const r=evaluateTransferSlab({...fixture('TP08-opening'),thickness…
+     46|     const step=r.steps.find(s=>s.stepId==='slab.transfer.opening.width…
+     47|     expect(step).toBeDefined();
+       |                  ^
+     48|     expect(step.substitutionLatex).toContain('600');
+     49|     expect(step.substitutionLatex).toContain('300');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > declared multiple holes cannot borrow the single-hole exemption
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:62:48
+     60|     const inp={...fixture('TP08-opening'),openingCount:2,openingWidthX…
+     61|     const r=evaluateTransferSlab(inp as SlabInputs);
+     62|     expect(r.transferSlab.openingIgnoredSmall).toBe(false);
+       |                                                ^
+     63|     expect(r.transferSlab.lowerPunching.status).toBe('NOT_ASSESSED');
+     64|     expect(r.transferSlab.lowerPunching.notAssessedReasonEn).toContain…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 source split product workings > PF exact source per equation/table/interface
+TypeError: Cannot read properties of undefined (reading 'source')
+ ❯ src/engine/__tests__/remediationW5.test.ts:87:36
+     85|     const r=analyzePadFooting(fixture('PF1-valid'));
+     86|     const byId=(id:string)=>r.steps.find(s=>s.id===id)!;
+     87|     expect(byId('pf.sls.settlement').source.pdfPage).toBe(57);
+       |                                    ^
+     88|     expect(byId('pf.uls.minimum_steel.x').source.pdfPage).toBe(150);
+     89|     expect(byId('pf.uls.punching.face').source.equationNo).toBe('Eq. 6…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 source split product workings > TP separates widths, radial algorithm, face and outer source
+TypeError: Cannot read properties of undefined (reading 'copSource')
+ ❯ src/engine/__tests__/remediationW5.test.ts:97:52
+     95|     const r=evaluateTransferSlab(fixture('TP08-opening'));
+     96|     const byId=(id:string)=>r.steps.find(s=>s.stepId===id)!;
+     97|     expect(byId('slab.transfer.opening.width_guard').copSource.pdfPage…
+       |                                                    ^
+     98|     expect(byId('slab.transfer.opening.radial').copSource.pdfPage).toB…
+     99|     expect(byId('slab.transfer.opening.radial').formulaKind).toBe('num…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 18 passed (31)
+   Start at  09:32:54
+   Duration  996ms (transform 435ms, setup 0ms, collect 464ms, tests 68ms, environment 0ms, prepare 85ms)
+

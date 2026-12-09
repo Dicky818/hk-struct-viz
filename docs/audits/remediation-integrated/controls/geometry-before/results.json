@@ -1,0 +1,155 @@
+{
+  "browser": "156.0.8078.73",
+  "base": "http://127.0.0.1:5396/hk-struct-viz/",
+  "scriptSHA256": "dd8bc2cf35daacaeacde3007336083cf0fe489681d0298be2a4e2f4f923523c0",
+  "passed": 4,
+  "executed": 21,
+  "results": [
+    {
+      "id": "beam-valid",
+      "ok": true,
+      "badge": "TB FAIL",
+      "inputHash": "648cec45d4c82f3181c5b076db2a649bcf58faa57c6ab48093e78e44d88d2276"
+    },
+    {
+      "id": "D5-INVALID-beam-screen",
+      "ok": false,
+      "alerts": [],
+      "stale": 5,
+      "blocked": false
+    },
+    {
+      "id": "D5-INVALID-beam-print",
+      "ok": false,
+      "header": "Version: v0.16.1 (cc21fbb) HKStructViz — Reinforced Concrete Beam Design Date: 2026-12-09 Calculation Sheet Status: FAIL Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.) Section: RECTANGULAR bw=1000×h=0 mm | Supports: PINNED–ROLLER | Spans: [6.00m] | C50 | Main: Grade 500B (12T40) | Links: Grade 500B (FAIL (peak v > vmax)) Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL]) Governing STM Case(s): top=LC-B, strut=LC-B, sup=LC-B, tie=LC-B | Governing Strut Side: LEFT (σ_s=62.36/16.00 MPa) | Bearing Top=26.67/20.00 ",
+      "sha256": "6b402362345436807d5ad98224709ecfe0a626d341c86ba258551f82fc4c2e3e"
+    },
+    {
+      "id": "beam-zero-export-reopen",
+      "ok": false,
+      "stored": 0,
+      "alerts": [],
+      "stale": 5,
+      "blocked": false
+    },
+    {
+      "id": "beam-zero-fresh-share",
+      "ok": false,
+      "alerts": [],
+      "stale": 5,
+      "blocked": false
+    },
+    {
+      "id": "beam-omitted",
+      "ok": false,
+      "alerts": [],
+      "stale": 5,
+      "blocked": false
+    },
+    {
+      "id": "beam-null",
+      "ok": false,
+      "alerts": [
+        "模組載入失敗 · Workspace render error\n\nCannot read properties of null (reading 'toFixed')\n\n重新載入頁面 / Reload App"
+      ],
+      "stale": 0,
+      "blocked": false
+    },
+    {
+      "id": "beam-negative",
+      "ok": false,
+      "alerts": [
+        "模組載入失敗 · Workspace render error\n\nCannot read properties of null (reading 'toFixed')\n\n重新載入頁面 / Reload App"
+      ],
+      "stale": 0,
+      "blocked": false
+    },
+    {
+      "id": "beam-string",
+      "ok": false,
+      "alerts": [
+        "模組載入失敗 · Workspace render error\n\nCannot read properties of null (reading 'toFixed')\n\n重新載入頁面 / Reload App"
+      ],
+      "stale": 0,
+      "blocked": false
+    },
+    {
+      "id": "beam-instrumentation",
+      "ok": false,
+      "error": "Locator.wait_for: Timeout 7000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-testid=\\\"transfer-beam-verdict-badge\\\"]\") to be visible\n"
+    },
+    {
+      "id": "slab-valid",
+      "ok": true,
+      "badge": "TP FAIL",
+      "inputHash": "8b77dc19ef7aa478652d6dddd5d1332a6af53356856c672a777246b198d57164"
+    },
+    {
+      "id": "D5-INVALID-slab-screen",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "D5-INVALID-slab-print",
+      "ok": false,
+      "header": "Version: v0.16.1 (cc21fbb) HKStructViz — Reinforced Concrete Slab Design Date: 2026-12-09 Calculation Sheet (TRANSFER-SLAB) Status: FAIL Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.) Panel: 5.00m × 5.00m | h=0mm | Cover=50mm | C60 | n_ULS=35.58 kPa | Rebar X: 2L-T32@150 | Rebar Y: 2L-T32@150 Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL]) d_bot=477.0 mm · d_top=477.0 mm | Upper v0/v1=1.51/0.628 MPa [PASS] | Lower (internal) v0/v1=8.50/1.152 MPa [FAIL] | Mt=800.0 kNm 未評估項目 Unassessed (RSE verificatio",
+      "sha256": "a00bc2f6b325f5bc3a0c9931877183d7bd3562c187a3f51e609949aeb6fb0375"
+    },
+    {
+      "id": "slab-zero-export-reopen",
+      "ok": false,
+      "stored": 0,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-zero-fresh-share",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-omitted",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-null",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-negative",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-string",
+      "ok": false,
+      "alerts": [],
+      "stale": 4,
+      "blocked": false
+    },
+    {
+      "id": "slab-restore",
+      "ok": true,
+      "badge": "TP FAIL",
+      "sha256": "b81441f4688a5d767e66dfb8a4a59a5ac435bdb76ace209e6f26e20750a3bd38"
+    },
+    {
+      "id": "page-errors",
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

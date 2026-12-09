@@ -1,0 +1,34 @@
+{
+  "src/engine/beamSolver.ts": {
+    "byteIdenticalToBase": true,
+    "sha256": "b3bdfa215d2889f2b907bf66cf99860d66234aa473ea7d93059817b77c154db2"
+  },
+  "src/engine/columnSolver.ts": {
+    "byteIdenticalToBase": true,
+    "sha256": "dc9f4c17a78e1b52066d78cdf19ba65634c9df168f93f847b02495a942619d56"
+  },
+  "src/engine/slabShear.ts": {
+    "byteIdenticalToBase": true,
+    "sha256": "97e2c330df11f5cf97cd080ccb647bd72ccb64e3c4542bbf56bb6322dfc66d83"
+  },
+  "src/engine/transferSlabDesign.ts": {
+    "byteIdenticalToBase": true,
+    "sha256": "6982082b8cf1505d8e8d8d58e8872c6e306f58b5a1744a38a6e7700fa352a275"
+  },
+  "src/engine/wallCapacity.ts": {
+    "byteIdenticalToBase": true,
+    "sha256": "60faca8972bd8b396a5b6073b5ce46668f978d800e5a097d9b9d6d2570367f97"
+  },
+  "README.md": {
+    "byteIdenticalToBase": true,
+    "sha256": "ece370855b73274cc76b3f7a675db4ca9e38e28af0ac20859cfa781252a976b6"
+  },
+  "package.json": {
+    "byteIdenticalToBase": true,
+    "sha256": "880df4530113684ffce764a34ecf87d0dab2ea75959ca9ee97d244fc921462ff"
+  },
+  "src/data/changelog.json": {
+    "byteIdenticalToBase": true,
+    "sha256": "9037c9f419772cb0363b796ab3dc2d3d4021d0d7f49d027584981f8cdac29cc4"
+  }
+}

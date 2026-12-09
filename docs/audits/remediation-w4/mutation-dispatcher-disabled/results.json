@@ -1,0 +1,1405 @@
+{
+  "exitCode": 1,
+  "rows": [
+    {
+      "id": "W4-SVG-0",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-0-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-SVG-1",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-1-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-SVG-2",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-2-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "D5-STATION-CURSORS",
+      "status": "PASS",
+      "detail": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "id": "D5-STATION-UNITS",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-2-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "D5-STATION-3D",
+      "status": "PASS",
+      "detail": {
+        "stationId": "1:QA-UDL:16:sample",
+        "actualCutWorld": [
+          -1.5,
+          0,
+          0
+        ],
+        "targets": [
+          {
+            "x": 0,
+            "world": [
+              -3,
+              0,
+              0.5
+            ],
+            "client": [
+              371.6853433515987,
+              466.97282485932857
+            ]
+          },
+          {
+            "x": 1.5,
+            "world": [
+              -1.5,
+              0,
+              0.5
+            ],
+            "client": [
+              492.51159385828583,
+              494.08871449057176
+            ]
+          },
+          {
+            "x": 4.5,
+            "world": [
+              1.5,
+              0,
+              0.5
+            ],
+            "client": [
+              860.4881405992436,
+              576.6702014312889
+            ]
+          },
+          {
+            "x": 6,
+            "world": [
+              3,
+              0,
+              0.5
+            ],
+            "client": [
+              1160.952411634135,
+              644.1005485400335
+            ]
+          }
+        ],
+        "camera": [
+          2.7039999999999997,
+          1.7680000000000007,
+          4.367999999999999
+        ]
+      }
+    },
+    {
+      "id": "D5-STATION-REVERSE",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "before-canvas",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "after": {
+          "label": "after-canvas",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "events": [
+          {
+            "type": "beam-station-selection",
+            "source": "canvas",
+            "before": {
+              "sample": {
+                "x": 1.5,
+                "M": 33.75,
+                "V": 15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": 15,
+                "V_envMin": 7.5,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870345,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 16,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:16:sample",
+              "worldX": -1.5
+            },
+            "after": {
+              "sample": {
+                "x": 4.5,
+                "M": 33.75,
+                "V": -15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": -7.5,
+                "V_envMin": -15,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870344,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 48,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:48:sample",
+              "worldX": 1.5
+            },
+            "hit": {
+              "point": [
+                1.5000001230211253,
+                -1.3455220848612726e-07,
+                0.5
+              ],
+              "distance": 4.420052508686042,
+              "object": "beam-analytical-picking-envelope",
+              "travel": 0,
+              "client": [
+                860.4881591796875,
+                576.6702270507812
+              ]
+            }
+          }
+        ],
+        "scene": {
+          "stationId": "1:QA-UDL:16:sample",
+          "actualCutWorld": [
+            -1.5,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                466.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                494.08871449057176
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                576.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                644.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "id": "W4-ORBIT-NO-SELECT",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "label": "after-canvas",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "after": {
+          "label": "after-drag",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "events": [
+          {
+            "type": "beam-station-selection",
+            "source": "canvas",
+            "before": {
+              "sample": {
+                "x": 1.5,
+                "M": 33.75,
+                "V": 15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": 15,
+                "V_envMin": 7.5,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870345,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 16,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:16:sample",
+              "worldX": -1.5
+            },
+            "after": {
+              "sample": {
+                "x": 4.5,
+                "M": 33.75,
+                "V": -15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": -7.5,
+                "V_envMin": -15,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870344,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 48,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:48:sample",
+              "worldX": 1.5
+            },
+            "hit": {
+              "point": [
+                1.5000001230211253,
+                -1.3455220848612726e-07,
+                0.5
+              ],
+              "distance": 4.420052508686042,
+              "object": "beam-analytical-picking-envelope",
+              "travel": 0,
+              "client": [
+                860.4881591796875,
+                576.6702270507812
+              ]
+            }
+          },
+          {
+            "type": "beam-station-gesture",
+            "selected": false,
+            "travel": 69.6419413859206
+          }
+        ]
+      }
+    },
+    {
+      "id": "W4-ROUNDTRIP",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-1-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-CASE-NEGATIVE",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "label": "before-case",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "after": {
+          "label": "half-case",
+          "x": 1.5,
+          "stationId": "2:QA-HALF:16:sample",
+          "caseId": "QA-HALF",
+          "M": 16.875,
+          "MText": "M=16.88 kN·m",
+          "V": 7.5,
+          "VText": "V=7.50 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "W4-ENDPOINT-0",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-2-0",
+        "x": 0.0,
+        "stationId": "3:QA-UDL:1:right",
+        "caseId": "QA-UDL",
+        "M": 0.0,
+        "MText": "M=0.00 kN·m",
+        "V": 30.0,
+        "VText": "V=30.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            50
+          ],
+          [
+            50
+          ],
+          [
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-ENDPOINT-6",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-2-6",
+        "x": 6.0,
+        "stationId": "3:QA-UDL:64:right",
+        "caseId": "QA-UDL",
+        "M": 0.0,
+        "MText": "M=0.00 kN·m",
+        "V": -30.0,
+        "VText": "V=-30.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            504
+          ],
+          [
+            504
+          ],
+          [
+            504
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-A4-SAME-STATION",
+      "status": "PASS",
+      "detail": "Same section / 同一截面 · QA-UDL · #16 / sample · x=1.50 m\nM=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)"
+    },
+    {
+      "id": "W4-SAVE-REOPEN",
+      "status": "PASS",
+      "detail": {
+        "label": "svg-0-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          [
+            163.5
+          ],
+          [
+            163.5
+          ],
+          [
+            163.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "W4-IMPORT-CLEAR",
+      "status": "PASS",
+      "detail": {
+        "previousStation": {
+          "label": "before-geometry",
+          "x": 1.5,
+          "stationId": "3:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "W4-GEOMETRY-REVISION",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "label": "before-geometry",
+          "x": 1.5,
+          "stationId": "3:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        },
+        "after": {
+          "label": "svg-0-1.5",
+          "x": 0.75,
+          "stationId": "4:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "M": 8.4375,
+          "MText": "M=8.44 kN·m",
+          "V": 7.5,
+          "VText": "V=7.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            [
+              163.5
+            ],
+            [
+              163.5
+            ],
+            [
+              163.5
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "W4-CONSOLE",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "events": [
+    {
+      "type": "beam-station-selection",
+      "source": "svg",
+      "before": null,
+      "after": {
+        "sample": {
+          "x": 1.5,
+          "M": 33.75,
+          "V": 15,
+          "N": 100,
+          "M_envMax": 33.75,
+          "M_envMin": 16.875,
+          "V_envMax": 15,
+          "V_envMin": 7.5,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.005929457400870345,
+          "utilFlexure": 0.002154291815541164,
+          "utilShear": 0.0010547535518892414
+        },
+        "index": 16,
+        "side": "sample",
+        "revision": 1,
+        "caseId": "QA-UDL",
+        "stationId": "1:QA-UDL:16:sample",
+        "worldX": -1.5
+      },
+      "hit": {
+        "client": [
+          420,
+          970
+        ]
+      }
+    },
+    {
+      "type": "beam-station-selection",
+      "source": "canvas",
+      "before": {
+        "sample": {
+          "x": 1.5,
+          "M": 33.75,
+          "V": 15,
+          "N": 100,
+          "M_envMax": 33.75,
+          "M_envMin": 16.875,
+          "V_envMax": 15,
+          "V_envMin": 7.5,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.005929457400870345,
+          "utilFlexure": 0.002154291815541164,
+          "utilShear": 0.0010547535518892414
+        },
+        "index": 16,
+        "side": "sample",
+        "revision": 1,
+        "caseId": "QA-UDL",
+        "stationId": "1:QA-UDL:16:sample",
+        "worldX": -1.5
+      },
+      "after": {
+        "sample": {
+          "x": 4.5,
+          "M": 33.75,
+          "V": -15,
+          "N": 100,
+          "M_envMax": 33.75,
+          "M_envMin": 16.875,
+          "V_envMax": -7.5,
+          "V_envMin": -15,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.005929457400870344,
+          "utilFlexure": 0.002154291815541164,
+          "utilShear": 0.0010547535518892414
+        },
+        "index": 48,
+        "side": "sample",
+        "revision": 1,
+        "caseId": "QA-UDL",
+        "stationId": "1:QA-UDL:48:sample",
+        "worldX": 1.5
+      },
+      "hit": {
+        "point": [
+          1.5000001230211253,
+          -1.3455220848612726e-07,
+          0.5
+        ],
+        "distance": 4.420052508686042,
+        "object": "beam-analytical-picking-envelope",
+        "travel": 0,
+        "client": [
+          860.4881591796875,
+          576.6702270507812
+        ]
+      }
+    },
+    {
+      "type": "beam-station-gesture",
+      "selected": false,
+      "travel": 69.6419413859206
+    },
+    {
+      "type": "beam-station-selection",
+      "source": "svg",
+      "before": {
+        "sample": {
+          "x": 1.5,
+          "M": 33.75,
+          "V": 15,
+          "N": 100,
+          "M_envMax": 33.75,
+          "M_envMin": 16.875,
+          "V_envMax": 15,
+          "V_envMin": 7.5,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.005929457400870345,
+          "utilFlexure": 0.002154291815541164,
+          "utilShear": 0.0010547535518892414
+        },
+        "index": 16,
+        "side": "sample",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:16:sample",
+        "worldX": -1.5
+      },
+      "after": {
+        "sample": {
+          "x": 0,
+          "M": 0,
+          "V": 30,
+          "N": 100,
+          "M_envMax": 0,
+          "M_envMin": 0,
+          "V_envMax": 30,
+          "V_envMin": 15,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0,
+          "utilFlexure": 0,
+          "utilShear": 0.002109507103778483
+        },
+        "index": 1,
+        "side": "right",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:1:right",
+        "worldX": -3
+      },
+      "hit": {
+        "client": [
+          834,
+          970
+        ]
+      }
+    },
+    {
+      "type": "beam-station-selection",
+      "source": "svg",
+      "before": {
+        "sample": {
+          "x": 0,
+          "M": 0,
+          "V": 30,
+          "N": 100,
+          "M_envMax": 0,
+          "M_envMin": 0,
+          "V_envMax": 30,
+          "V_envMin": 15,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0,
+          "utilFlexure": 0,
+          "utilShear": 0.002109507103778483
+        },
+        "index": 1,
+        "side": "right",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:1:right",
+        "worldX": -3
+      },
+      "after": {
+        "sample": {
+          "x": 6,
+          "M": 0,
+          "V": -30,
+          "N": 100,
+          "M_envMax": 0,
+          "M_envMin": 0,
+          "V_envMax": -15,
+          "V_envMin": -30,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0,
+          "utilFlexure": 0,
+          "utilShear": 0.002109507103778483
+        },
+        "index": 64,
+        "side": "right",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:64:right",
+        "worldX": 3
+      },
+      "hit": {
+        "client": [
+          1012,
+          970
+        ]
+      }
+    },
+    {
+      "type": "beam-station-selection",
+      "source": "svg",
+      "before": {
+        "sample": {
+          "x": 6,
+          "M": 0,
+          "V": -30,
+          "N": 100,
+          "M_envMax": 0,
+          "M_envMin": 0,
+          "V_envMax": -15,
+          "V_envMin": -30,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0,
+          "utilFlexure": 0,
+          "utilShear": 0.002109507103778483
+        },
+        "index": 64,
+        "side": "right",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:64:right",
+        "worldX": 3
+      },
+      "after": {
+        "sample": {
+          "x": 1.5,
+          "M": 33.75,
+          "V": 15,
+          "N": 100,
+          "M_envMax": 33.75,
+          "M_envMin": 16.875,
+          "V_envMax": 15,
+          "V_envMin": 7.5,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.005929457400870345,
+          "utilFlexure": 0.002154291815541164,
+          "utilShear": 0.0010547535518892414
+        },
+        "index": 16,
+        "side": "sample",
+        "revision": 3,
+        "caseId": "QA-UDL",
+        "stationId": "3:QA-UDL:16:sample",
+        "worldX": -1.5
+      },
+      "hit": {
+        "client": [
+          420,
+          970
+        ]
+      }
+    },
+    {
+      "type": "beam-station-selection",
+      "source": "svg",
+      "before": null,
+      "after": {
+        "sample": {
+          "x": 0.75,
+          "M": 8.4375,
+          "V": 7.5,
+          "N": 100,
+          "M_envMax": 8.4375,
+          "M_envMin": 4.21875,
+          "V_envMax": 7.5,
+          "V_envMin": 3.75,
+          "N_envMax": 100,
+          "N_envMin": -100,
+          "deltaMm": 0.00037059108755439654,
+          "utilFlexure": 0.000538572953885291,
+          "utilShear": 0.0005273767759446207
+        },
+        "index": 16,
+        "side": "sample",
+        "revision": 4,
+        "caseId": "QA-UDL",
+        "stationId": "4:QA-UDL:16:sample",
+        "worldX": -0.75
+      },
+      "hit": {
+        "client": [
+          420,
+          970
+        ]
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "svg-0-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-1-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-2-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "before-canvas",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "after-canvas",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "after-drag",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-1-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "before-case",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "half-case",
+      "x": 1.5,
+      "stationId": "2:QA-HALF:16:sample",
+      "caseId": "QA-HALF",
+      "M": 16.875,
+      "MText": "M=16.88 kN·m",
+      "V": 7.5,
+      "VText": "V=7.50 kN",
+      "N": -100.0,
+      "NText": "N=-100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-2-0",
+      "x": 0.0,
+      "stationId": "3:QA-UDL:1:right",
+      "caseId": "QA-UDL",
+      "M": 0.0,
+      "MText": "M=0.00 kN·m",
+      "V": 30.0,
+      "VText": "V=30.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          50
+        ],
+        [
+          50
+        ],
+        [
+          50
+        ]
+      ]
+    },
+    {
+      "label": "svg-2-6",
+      "x": 6.0,
+      "stationId": "3:QA-UDL:64:right",
+      "caseId": "QA-UDL",
+      "M": 0.0,
+      "MText": "M=0.00 kN·m",
+      "V": -30.0,
+      "VText": "V=-30.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          504
+        ],
+        [
+          504
+        ],
+        [
+          504
+        ]
+      ]
+    },
+    {
+      "label": "svg-0-1.5",
+      "x": 1.5,
+      "stationId": "3:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-0-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "before-geometry",
+      "x": 1.5,
+      "stationId": "3:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    },
+    {
+      "label": "svg-0-1.5",
+      "x": 0.75,
+      "stationId": "4:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "M": 8.4375,
+      "MText": "M=8.44 kN·m",
+      "V": 7.5,
+      "VText": "V=7.50 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        [
+          163.5
+        ],
+        [
+          163.5
+        ],
+        [
+          163.5
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

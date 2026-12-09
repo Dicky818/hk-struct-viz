@@ -1,0 +1,4 @@
+8c28500611b4966fe59a6a1577f7aa786a018f9014faa9010983007bb245ec83  src/engine/hkcpMaterials.ts
+db4c18b84d9e0c31e75fa503ce7a13f8df2020fb4416d8f4242834ae2e6c2c38  src/engine/slabSolver.ts
+6e602f71e4e4b741fdcded17aabe809edd80728c0c40e87be3fedc332ee2bfee  src/components/SlabWorkspace.tsx
+cdf08baf02ad18ec0409b744c9ecf2d0fe25e180dbfa8d2b9aa13d72045fb33b  src/engine/__tests__/slabRemediationW2.test.tsx

@@ -1,3 +1,4 @@
+import { assertSectionGeometry } from './geometryValidation';
 import type {
   BeamAnalysisResult,
   BeamEndSupport,
@@ -1299,6 +1300,7 @@ function solveSingleBeamLoadCase(params: {
  * strictly per HK BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (24.5 kN/m³).
  */
 export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
+  assertSectionGeometry('beam', inputs);
   const {
     supportType,
     spanCount: requestedSpans,

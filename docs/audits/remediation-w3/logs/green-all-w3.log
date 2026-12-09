@@ -1,0 +1,16 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3Entries.test.tsx src/engine/__tests__/remediationW3.test.tsx
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ✓ src/engine/__tests__/remediationW3.test.tsx (90 tests) 513ms
+ ✓ src/engine/__tests__/remediationW3Entries.test.tsx (80 tests) 3106ms
+   ✓ Project invalid SSR unmounts combined report, SVG and action values 310ms
+
+ Test Files  2 passed (2)
+      Tests  170 passed (170)
+   Start at  09:38:28
+   Duration  4.57s (transform 1.67s, setup 0ms, collect 3.14s, tests 3.62s, environment 0ms, prepare 219ms)
+

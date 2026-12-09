@@ -1,0 +1,57 @@
+{
+  "source": "/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-results/d5/additional-results.json",
+  "sha256": "e62f4c5f5e60c57d5374570bb277865ed0ce2221910ed44488b6a25e0331d995",
+  "rows": [
+    {
+      "id": "D5-INVALID-beam-screen",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on screen",
+      "status": "FAIL",
+      "classification": "product-failure",
+      "detail": {
+        "alerts": [],
+        "staleCanvasDiagramVerdictCount": 5,
+        "bodyExcerpt": "HKStructViz\n\n香港屋宇署 CoP 互動式 3D 結構分析平台 · HK BD CoP 3D Structural Platform\n\n匯入 JSON · Import\n匯出 Export\n分享 Share\n列印 Print BD\n算例庫 Examples\n說明書 Manual PDF\nv0.16.0\n· 更新日誌 Changelog\n梁 Beam\n柱 Column\n樓板 Slab\n剪力牆 Wall\n樓梯 Staircase\n獨立基礎 Pad Footing\n工程模型 Project\n梁 Beam · v0.6.1 驗算 / Audit\n載入固定算例 / Open example\n手算及修正前後 / Worked comparison ↗\n香港工程預設 HK PRESETS\n住宅矩形單跨梁 · Residential Rect. (C35 · UDL+TDL)\n6.00m Pinned–Roller 矩形次梁，含雙向板對稱 TDL 與 24.5 kN/m³ 自重\n商廈不等跨連續 T 梁 · Office 3-Span Unequal T-Beam (C45)\n6.5+8.5+"
+      }
+    },
+    {
+      "id": "D5-INVALID-beam-print",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on print",
+      "status": "FAIL",
+      "classification": "product-failure",
+      "detail": {
+        "statusLines": [
+          "Status: FAIL",
+          "Status: FAIL_WEB_CRUSHING; vc guards are shown in the preceding step. As,prov ="
+        ],
+        "blockedOrInvalid": true
+      }
+    },
+    {
+      "id": "D5-INVALID-slab-screen",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on screen",
+      "status": "FAIL",
+      "classification": "product-failure",
+      "detail": {
+        "alerts": [],
+        "staleCanvasDiagramVerdictCount": 4,
+        "bodyExcerpt": "HKStructViz\n\n香港屋宇署 CoP 互動式 3D 結構分析平台 · HK BD CoP 3D Structural Platform\n\n匯入 JSON · Import\n匯出 Export\n分享 Share\n列印 Print BD\n算例庫 Examples\n說明書 Manual PDF\nv0.16.0\n· 更新日誌 Changelog\n梁 Beam\n柱 Column\n樓板 Slab\n剪力牆 Wall\n樓梯 Staircase\n獨立基礎 Pad Footing\n工程模型 Project\n樓板 Slab · v0.6.1 驗算 / Audit\n載入固定算例 / Open example\n手算及修正前後 / Worked comparison ↗\n香港樓板工程預設 (PRESETS)\n標準住宅雙向連續板 (5.4m × 6.6m)\nTable 6.6 兩鄰邊連續 (Case 4)、Table 6.7 梁傳荷與 Cl. 9.3.1.1 裂縫控制\n商廈無梁樓蓋連開孔沖切 (8.0m × 8.0m)\nTable 6.10 柱／跨中帶、Drop Panel、Fig. 6.14 開孔扣減與 "
+      }
+    },
+    {
+      "id": "D5-INVALID-slab-print",
+      "device": "desktop-chromium-1440x900",
+      "predicate": "Invalid imported geometry clears previous capacity verdicts, diagrams/canvas and actions on print",
+      "status": "FAIL",
+      "classification": "product-failure",
+      "detail": {
+        "statusLines": [
+          "Status: FAIL"
+        ],
+        "blockedOrInvalid": false
+      }
+    }
+  ]
+}

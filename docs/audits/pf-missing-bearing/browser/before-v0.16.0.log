@@ -1,0 +1,31 @@
+Building immutable git archive production build 5efa71b9a3e90575374740369bba9a6964091b3f
+PASS desktop-valid-screen
+FAIL valid-A4
+FAIL desktop-omitted-screen
+FAIL omitted-A4
+FAIL desktop-omitted-export
+PASS desktop-null-screen
+FAIL null-A4
+PASS desktop-zero-screen
+FAIL zero-A4
+PASS desktop-restored-screen
+FAIL restored-A4
+FAIL desktop-reopened-missing-screen
+FAIL reopened-missing-A4
+PASS desktop-user-restored-screen
+FAIL user-restored-A4
+PASS desktop-user-restored-export
+PASS desktop-overflow
+PASS desktop-runtime
+PASS mobile-valid-screen
+FAIL mobile-omitted-screen
+FAIL mobile-omitted-export
+PASS mobile-null-screen
+PASS mobile-zero-screen
+PASS mobile-restored-screen
+FAIL mobile-reopened-missing-screen
+PASS mobile-user-restored-screen
+PASS mobile-user-restored-export
+PASS mobile-overflow
+PASS mobile-runtime
+{"startedUTC": "2026-12-09T08:34:17Z", "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f", "candidateTree": "29454591cf38916437c8d8fb50303616956110a3", "buildKind": "immutable git archive production build", "runnerSHA256": "62436dcf9e67846d5e4dc7b21f9e1bb37fc766438fade18086557086625dca19", "port": 4398, "humanSignatureCount": 0, "historicalProjectCasesTested": 0, "syntheticStateCount": 7, "expectedDenominator": 29, "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit", "buildArtifactIdentity": "fc7251c55511aa49ceaf60c4d46bcbe9f8efe5669acc29a0609a2977fd9fb81d", "ownedServerPID": 192505, "chromiumVersion": "156.0.8078.73", "finishedUTC": "2026-12-09T08:35:10Z", "serverStopped": true, "counts": {"PASS": 16, "FAIL": 13}, "executedDenominator": 29, "browserErrors": {"desktop": [], "mobile": []}}

@@ -1,0 +1,37 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3.test.tsx -t beam/ordinary/raw import/missing
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx (90 tests | 1 failed | 89 skipped) 37ms
+   × beam/ordinary/raw import/missing 35ms
+     → expected [Function] to throw an error
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 89 skipped (90)
+   Start at  09:40:41
+   Duration  2.50s (transform 1.34s, setup 0ms, collect 1.97s, tests 37ms, environment 0ms, prepare 142ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW3.test.tsx > beam/ordinary/raw import/missing
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx:53:56
+     51|           const before = solve(store().inputs as never);
+     52|           expect(await importElementJsonPayload(payload, () => {})).to…
+     53|           expect(() => solve(store().inputs as never)).toThrow(/BLOCKE…
+       |                                                        ^
+     54|           expect(await importElementJsonPayload(wrapped ? { element: e…
+     55|           expect(solve(store().inputs as never)).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

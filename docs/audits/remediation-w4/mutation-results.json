@@ -1,0 +1,315 @@
+{
+  "rows": [
+    {
+      "name": "picking-disabled",
+      "buildExit": 0,
+      "runnerExit": 1,
+      "detectedForStationUnchanged": true,
+      "reverse": {
+        "id": "D5-STATION-REVERSE",
+        "status": "FAIL",
+        "detail": {
+          "before": {
+            "label": "before-canvas",
+            "x": 1.5,
+            "stationId": "1:QA-UDL:16:sample",
+            "caseId": "QA-UDL",
+            "M": 33.75,
+            "MText": "M=33.75 kN\u00b7m",
+            "V": 15.0,
+            "VText": "V=15.00 kN",
+            "N": 100.0,
+            "NText": "N=100.00 kN (+C/\u2212T)",
+            "cursors": [
+              [
+                163.5
+              ],
+              [
+                163.5
+              ],
+              [
+                163.5
+              ]
+            ]
+          },
+          "after": {
+            "label": "after-canvas",
+            "x": 1.5,
+            "stationId": "1:QA-UDL:16:sample",
+            "caseId": "QA-UDL",
+            "M": 33.75,
+            "MText": "M=33.75 kN\u00b7m",
+            "V": 15.0,
+            "VText": "V=15.00 kN",
+            "N": 100.0,
+            "NText": "N=100.00 kN (+C/\u2212T)",
+            "cursors": [
+              [
+                163.5
+              ],
+              [
+                163.5
+              ],
+              [
+                163.5
+              ]
+            ]
+          },
+          "events": [],
+          "scene": {
+            "stationId": "1:QA-UDL:16:sample",
+            "actualCutWorld": [
+              -1.5,
+              0,
+              0
+            ],
+            "targets": [
+              {
+                "x": 0,
+                "world": [
+                  -3,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  371.6853433515987,
+                  466.97282485932857
+                ]
+              },
+              {
+                "x": 1.5,
+                "world": [
+                  -1.5,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  492.51159385828583,
+                  494.08871449057176
+                ]
+              },
+              {
+                "x": 4.5,
+                "world": [
+                  1.5,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  860.4881405992436,
+                  576.6702014312889
+                ]
+              },
+              {
+                "x": 6,
+                "world": [
+                  3,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  1160.952411634135,
+                  644.1005485400335
+                ]
+              }
+            ],
+            "camera": [
+              2.7039999999999997,
+              1.7680000000000007,
+              4.367999999999999
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "dispatcher-disabled",
+      "buildExit": 0,
+      "runnerExit": 1,
+      "detectedForStationUnchanged": true,
+      "reverse": {
+        "id": "D5-STATION-REVERSE",
+        "status": "FAIL",
+        "detail": {
+          "before": {
+            "label": "before-canvas",
+            "x": 1.5,
+            "stationId": "1:QA-UDL:16:sample",
+            "caseId": "QA-UDL",
+            "M": 33.75,
+            "MText": "M=33.75 kN\u00b7m",
+            "V": 15.0,
+            "VText": "V=15.00 kN",
+            "N": 100.0,
+            "NText": "N=100.00 kN (+C/\u2212T)",
+            "cursors": [
+              [
+                163.5
+              ],
+              [
+                163.5
+              ],
+              [
+                163.5
+              ]
+            ]
+          },
+          "after": {
+            "label": "after-canvas",
+            "x": 1.5,
+            "stationId": "1:QA-UDL:16:sample",
+            "caseId": "QA-UDL",
+            "M": 33.75,
+            "MText": "M=33.75 kN\u00b7m",
+            "V": 15.0,
+            "VText": "V=15.00 kN",
+            "N": 100.0,
+            "NText": "N=100.00 kN (+C/\u2212T)",
+            "cursors": [
+              [
+                163.5
+              ],
+              [
+                163.5
+              ],
+              [
+                163.5
+              ]
+            ]
+          },
+          "events": [
+            {
+              "type": "beam-station-selection",
+              "source": "canvas",
+              "before": {
+                "sample": {
+                  "x": 1.5,
+                  "M": 33.75,
+                  "V": 15,
+                  "N": 100,
+                  "M_envMax": 33.75,
+                  "M_envMin": 16.875,
+                  "V_envMax": 15,
+                  "V_envMin": 7.5,
+                  "N_envMax": 100,
+                  "N_envMin": -100,
+                  "deltaMm": 0.005929457400870345,
+                  "utilFlexure": 0.002154291815541164,
+                  "utilShear": 0.0010547535518892414
+                },
+                "index": 16,
+                "side": "sample",
+                "revision": 1,
+                "caseId": "QA-UDL",
+                "stationId": "1:QA-UDL:16:sample",
+                "worldX": -1.5
+              },
+              "after": {
+                "sample": {
+                  "x": 4.5,
+                  "M": 33.75,
+                  "V": -15,
+                  "N": 100,
+                  "M_envMax": 33.75,
+                  "M_envMin": 16.875,
+                  "V_envMax": -7.5,
+                  "V_envMin": -15,
+                  "N_envMax": 100,
+                  "N_envMin": -100,
+                  "deltaMm": 0.005929457400870344,
+                  "utilFlexure": 0.002154291815541164,
+                  "utilShear": 0.0010547535518892414
+                },
+                "index": 48,
+                "side": "sample",
+                "revision": 1,
+                "caseId": "QA-UDL",
+                "stationId": "1:QA-UDL:48:sample",
+                "worldX": 1.5
+              },
+              "hit": {
+                "point": [
+                  1.5000001230211253,
+                  -1.3455220848612726e-07,
+                  0.5
+                ],
+                "distance": 4.420052508686042,
+                "object": "beam-analytical-picking-envelope",
+                "travel": 0,
+                "client": [
+                  860.4881591796875,
+                  576.6702270507812
+                ]
+              }
+            }
+          ],
+          "scene": {
+            "stationId": "1:QA-UDL:16:sample",
+            "actualCutWorld": [
+              -1.5,
+              0,
+              0
+            ],
+            "targets": [
+              {
+                "x": 0,
+                "world": [
+                  -3,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  371.6853433515987,
+                  466.97282485932857
+                ]
+              },
+              {
+                "x": 1.5,
+                "world": [
+                  -1.5,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  492.51159385828583,
+                  494.08871449057176
+                ]
+              },
+              {
+                "x": 4.5,
+                "world": [
+                  1.5,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  860.4881405992436,
+                  576.6702014312889
+                ]
+              },
+              {
+                "x": 6,
+                "world": [
+                  3,
+                  0,
+                  0.5
+                ],
+                "client": [
+                  1160.952411634135,
+                  644.1005485400335
+                ]
+              }
+            ],
+            "camera": [
+              2.7039999999999997,
+              1.7680000000000007,
+              4.367999999999999
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "sourceRestoredSHA256": "33b259b2317a3d5c62b4500a6162ec4b42e4df3d6e36f01dfe55de8f6c24c763",
+  "restoreBuildExit": 0
+}

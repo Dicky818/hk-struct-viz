@@ -1,0 +1,37 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3.test.tsx -t beam/ordinary/direct/zero
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx (90 tests | 1 failed | 89 skipped) 37ms
+   × beam/ordinary/direct/zero: valid → invalid → restored 35ms
+     → expected [Function] to throw an error
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 89 skipped (90)
+   Start at  09:40:38
+   Duration  2.57s (transform 1.43s, setup 0ms, collect 2.00s, tests 37ms, environment 0ms, prepare 136ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW3.test.tsx > beam/ordinary/direct/zero: valid → invalid → restored
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx:37:34
+     35|         const before = solve(valid);
+     36|         const bad = { ...valid, [key]: value }; if (label === 'missing…
+     37|         expect(() => solve(bad)).toThrow(/BLOCKED/);
+       |                                  ^
+     38|         if (el === 'beam' && transfer) expect(() => evaluateTransferBe…
+     39|         if (el === 'slab') {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,3 +1,5 @@
+import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
+import { SlabShearHoldNotice, SlabShearHoldPrint } from './SlabShearHold';
 import { Fragment, lazy, Suspense, useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { usePrintSheet } from './usePrintSheet';
@@ -17,6 +19,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
 import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
+import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
+import { BlockedSectionGeometry } from './BlockedSectionGeometry';
 
 const SlabViewport3D = lazy(() =>
   import('./SlabViewport3D').then((m) => ({ default: m.SlabViewport3D }))
@@ -29,6 +33,15 @@ interface SlabWorkspaceProps {
 }
 
 export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
+  const inputs = useSlabStore(state => state.inputs);
+  const blocked = invalidSectionGeometry('slab', inputs);
+  if (blocked) return <BlockedSectionGeometry element="slab" inputs={inputs} message={blocked} version={version} sha={sha}
+    onRepair={value => useSlabStore.getState().setInput('thicknessMm', value)}
+    onReset={() => useSlabStore.getState().applyPreset('commercial_flat_slab')} />;
+  return <SolvedSlabWorkspace lang={lang} version={version} sha={sha} />;
+}
+
+function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
   // Cursor changes belong only to the diagrams and cutting-plane bridge.
   const slabStore = useSlabStore(useShallow((state) => {
     const { hoverPosX: _hover, ...workspace } = state;
@@ -215,10 +228,30 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
       </section>
   ), [printing, slabStore.inputs, slabResult, version, sha, refinement]);
 
+  // A mode-based gate, independent of utilisation and persisted result status.
+  // Unmount all engineering outputs (including local badges and suggested links)
+  // rather than leaving apparent safety behind an explanatory warning.
+  if (isSlabShearRelianceHeld(slabStore.inputs)) {
+    return <>
+      <main data-testid="slab-workspace" className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
+        <div id="slab-inputs-pane">
+          <SlabParamSidebar lang={lang} inputs={slabStore.inputs} result={slabResult}
+            activePresetId={slabStore.activePresetId} onChange={slabStore.setInput} onApplyPreset={slabStore.applyPreset} />
+        </div>
+        <section id="slab-results-pane" className="p-3 lg:col-span-2 min-w-0">
+          <SlabShearHoldNotice />
+          <p className="mt-3 text-sm text-slate-300">僅保留原輸入供修正；KPI、局部判定、配筋建議、3D 與計算書結果已停止顯示。Original inputs remain editable; engineering outputs are not displayed.</p>
+        </section>
+      </main>
+      <SlabShearHoldPrint inputs={slabStore.inputs} version={version} sha={sha} />
+    </>;
+  }
+
   return (
     <>
       <main
         data-testid="slab-workspace"
+        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(slabStore.inputs)} data-result-revision={geometryInputRevision(slabStore.inputs)}
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0"
       >
         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}

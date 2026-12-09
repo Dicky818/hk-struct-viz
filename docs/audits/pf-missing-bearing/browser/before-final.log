@@ -1,0 +1,33 @@
+Building immutable git archive production build 5efa71b9a3e90575374740369bba9a6964091b3f
+PASS desktop-valid-screen
+PASS valid-A4
+FAIL desktop-omitted-screen
+FAIL omitted-A4
+FAIL desktop-omitted-export
+PASS desktop-null-screen
+PASS null-A4
+PASS desktop-zero-screen
+PASS zero-A4
+PASS desktop-restored-screen
+PASS restored-A4
+FAIL desktop-reopened-missing-screen
+FAIL reopened-missing-A4
+PASS desktop-user-restored-screen
+PASS user-restored-A4
+PASS desktop-user-restored-export
+PASS desktop-overflow
+FAIL share-missing-fresh-page
+FAIL share-explicit-nondefault-fresh-page
+PASS desktop-runtime
+PASS mobile-valid-screen
+FAIL mobile-omitted-screen
+FAIL mobile-omitted-export
+PASS mobile-null-screen
+PASS mobile-zero-screen
+PASS mobile-restored-screen
+FAIL mobile-reopened-missing-screen
+PASS mobile-user-restored-screen
+PASS mobile-user-restored-export
+PASS mobile-overflow
+PASS mobile-runtime
+{"startedUTC": "2026-12-09T08:37:22Z", "candidateSHA": "5efa71b9a3e90575374740369bba9a6964091b3f", "candidateTree": "29454591cf38916437c8d8fb50303616956110a3", "buildKind": "immutable git archive production build", "runnerSHA256": "dfeb2a03893b8bb7dc82588a2b9f4b371ad6d9c52f5fa5396d2f345428ca5d1c", "port": 4398, "humanSignatureCount": 0, "historicalProjectCasesTested": 0, "syntheticStateCount": 7, "expectedDenominator": 31, "scope": "PF bearing input integrity only; no release signoff; no full structural or mutation audit", "buildArtifactIdentity": "fc7251c55511aa49ceaf60c4d46bcbe9f8efe5669acc29a0609a2977fd9fb81d", "ownedServerPID": 195052, "chromiumVersion": "156.0.8078.73", "finishedUTC": "2026-12-09T08:38:25Z", "serverStopped": true, "counts": {"PASS": 21, "FAIL": 10}, "executedDenominator": 31, "browserErrors": {"desktop": [], "mobile": []}}

@@ -1,0 +1,27 @@
+[
+  {
+    "case": "normal",
+    "ok": true,
+    "exit": 0
+  },
+  {
+    "case": "missing-workspace",
+    "ok": true,
+    "exit": 1
+  },
+  {
+    "case": "ambiguous-workspace",
+    "ok": true,
+    "exit": 1
+  },
+  {
+    "case": "eager-3d",
+    "ok": true,
+    "exit": 1
+  },
+  {
+    "case": "oversize",
+    "ok": true,
+    "exit": 1
+  }
+]

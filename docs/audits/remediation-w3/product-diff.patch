@@ -1,0 +1,328 @@
+diff --git a/src/components/BeamWorkspace.tsx b/src/components/BeamWorkspace.tsx
+index a4a85fe..4786ffe 100644
+--- a/src/components/BeamWorkspace.tsx
++++ b/src/components/BeamWorkspace.tsx
+@@ -24,6 +24,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
+ import { UI_STRINGS } from '../i18n/translations';
+ import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
+ import type { Language, ViewMode3D } from '../types/structural';
++import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
++import { BlockedSectionGeometry } from './BlockedSectionGeometry';
+ 
+ const BeamViewport3D = lazy(() =>
+   import('./BeamViewport3D').then((m) => ({ default: m.BeamViewport3D }))
+@@ -36,6 +38,15 @@ interface BeamWorkspaceProps {
+ }
+ 
+ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
++  const inputs = useBeamStore(state => state.inputs);
++  const blocked = invalidSectionGeometry('beam', inputs);
++  if (blocked) return <BlockedSectionGeometry element="beam" inputs={inputs} message={blocked} version={version} sha={sha}
++    onRepair={value => useBeamStore.getState().updateInput('depthMm', value)}
++    onReset={() => useBeamStore.getState().applyPreset('residential')} />;
++  return <SolvedBeamWorkspace lang={lang} version={version} sha={sha} />;
++}
++
++function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+   // Cursor changes belong only to the diagrams and cutting-plane bridge.
+   const beamStore = useBeamStore(useShallow((state) => {
+     const { hoverX: _hover, ...workspace } = state;
+@@ -223,6 +234,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+     <>
+       <main
+         data-testid="beam-workspace"
++        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(beamStore.inputs)} data-result-revision={geometryInputRevision(beamStore.inputs)}
+         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0"
+       >
+         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}
+diff --git a/src/components/ProjectWorkspace.tsx b/src/components/ProjectWorkspace.tsx
+index 05d47d1..e8b07dd 100644
+--- a/src/components/ProjectWorkspace.tsx
++++ b/src/components/ProjectWorkspace.tsx
+@@ -28,6 +28,8 @@ import {
+   type MultiStoreyWindOptions,
+ } from '../engine/projectWindMultiStorey';
+ import { useProjectStore } from '../store/useProjectStore';
++import { invalidSectionGeometry } from '../engine/geometryValidation';
++import { BlockedSectionGeometry } from './BlockedSectionGeometry';
+ 
+ const CombinedProjectReportModal = lazy(() =>
+   import('./CombinedProjectReportModal').then((m) => ({ default: m.CombinedProjectReportModal }))
+@@ -96,7 +98,17 @@ function DualInput({
+   );
+ }
+ 
+-export function ProjectWorkspace({
++export function ProjectWorkspace(props: ProjectWorkspaceProps) {
++  const model = useProjectStore(state => state.model);
++  const beam = model.beams.find(node => invalidSectionGeometry('beam', node));
++  if (beam) return <BlockedSectionGeometry scope="project" element="beam" inputs={model}
++    message={`${beam.id}: ${invalidSectionGeometry('beam', beam)}`} version={props.version} sha={props.sha}
++    onRepair={value => useProjectStore.getState().updateBeam(beam.id, { depthMm: value })}
++    onReset={() => useProjectStore.getState().resetBenchmark()} />;
++  return <SolvedProjectWorkspace {...props} />;
++}
++
++function SolvedProjectWorkspace({
+   version,
+   sha,
+   onSendSlabToSlab,
+diff --git a/src/components/SlabWorkspace.tsx b/src/components/SlabWorkspace.tsx
+index c3d4a40..4c39e84 100644
+--- a/src/components/SlabWorkspace.tsx
++++ b/src/components/SlabWorkspace.tsx
+@@ -17,6 +17,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
+ import { UI_STRINGS } from '../i18n/translations';
+ import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
+ import type { Language, ViewMode3D } from '../types/structural';
++import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
++import { BlockedSectionGeometry } from './BlockedSectionGeometry';
+ 
+ const SlabViewport3D = lazy(() =>
+   import('./SlabViewport3D').then((m) => ({ default: m.SlabViewport3D }))
+@@ -29,6 +31,15 @@ interface SlabWorkspaceProps {
+ }
+ 
+ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
++  const inputs = useSlabStore(state => state.inputs);
++  const blocked = invalidSectionGeometry('slab', inputs);
++  if (blocked) return <BlockedSectionGeometry element="slab" inputs={inputs} message={blocked} version={version} sha={sha}
++    onRepair={value => useSlabStore.getState().setInput('thicknessMm', value)}
++    onReset={() => useSlabStore.getState().applyPreset('commercial_flat_slab')} />;
++  return <SolvedSlabWorkspace lang={lang} version={version} sha={sha} />;
++}
++
++function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
+   // Cursor changes belong only to the diagrams and cutting-plane bridge.
+   const slabStore = useSlabStore(useShallow((state) => {
+     const { hoverPosX: _hover, ...workspace } = state;
+@@ -219,6 +230,7 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
+     <>
+       <main
+         data-testid="slab-workspace"
++        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(slabStore.inputs)} data-result-revision={geometryInputRevision(slabStore.inputs)}
+         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0"
+       >
+         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}
+diff --git a/src/engine/beamSolver.ts b/src/engine/beamSolver.ts
+index 72fbd25..01ef591 100644
+--- a/src/engine/beamSolver.ts
++++ b/src/engine/beamSolver.ts
+@@ -1,3 +1,4 @@
++import { assertSectionGeometry } from './geometryValidation';
+ import type {
+   BeamAnalysisResult,
+   BeamEndSupport,
+@@ -1299,6 +1300,7 @@ function solveSingleBeamLoadCase(params: {
+  * strictly per HK BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (24.5 kN/m³).
+  */
+ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
++  assertSectionGeometry('beam', inputs);
+   const {
+     supportType,
+     spanCount: requestedSpans,
+diff --git a/src/engine/projectTransferSolver.ts b/src/engine/projectTransferSolver.ts
+index f069b5e..21e8089 100644
+--- a/src/engine/projectTransferSolver.ts
++++ b/src/engine/projectTransferSolver.ts
+@@ -7,6 +7,8 @@
+  * no two-way averaging onto 4 beams, no envelope sent downstream as a single action.
+  */
+ 
++import { invalidSectionGeometry } from './geometryValidation';
++
+ export const PROJECT_SCHEMA_VERSION = '1.0.0';
+ export const CONCRETE_UNIT_WEIGHT_KNM3 = 24.5;
+ 
+@@ -174,7 +176,8 @@ export interface ProjectValidationError {
+     | 'LOCKED_ULS_REVERSE_SLS'
+     | 'MISSING_NODE'
+     | 'ENVELOPE_DOWNSTREAM_FORBIDDEN'
+-    | 'UPSTREAM_DELETE_BLOCKED';
++    | 'UPSTREAM_DELETE_BLOCKED'
++    | 'INVALID_SECTION_GEOMETRY';
+   messageZh: string;
+   messageEn: string;
+ }
+@@ -562,6 +565,15 @@ export function validateTransferProposal(
+  */
+ export function evaluateProjectModel(model: ProjectModelState): ProjectEvaluationResult {
+   const errors: ProjectValidationError[] = [];
++  // No transfer actions from invalid beam geometry, even when self-weight is OFF.
++  for (const beam of model.beams) {
++    const blocked = invalidSectionGeometry('beam', beam);
++    if (blocked) errors.push({ code: 'INVALID_SECTION_GEOMETRY', messageZh: `${beam.id}: ${blocked}`, messageEn: `${beam.id}: ${blocked}` });
++  }
++  if (errors.length) return {
++    valid: false, errors, hasStaleDownstream: false, staleNodeIds: [], printBlocked: true,
++    transferRecords: [], beamSummaries: {}, columnSummaries: {}, equilibriumByCase: [],
++  };
+ 
+   // Validate load case name/id collisions (same name with different factors or duplicate IDs)
+   const seenNames = new Map<string, ProjectLoadCase>();
+diff --git a/src/engine/slabSolver.ts b/src/engine/slabSolver.ts
+index 5557bcc..fd15e11 100644
+--- a/src/engine/slabSolver.ts
++++ b/src/engine/slabSolver.ts
+@@ -1,3 +1,4 @@
++import { assertSectionGeometry } from './geometryValidation';
+ import {
+   barAreaMm2,
+   calcTable63Vc,
+@@ -43,6 +44,7 @@ const ES_MPA = 200_000;
+ 
+ /** Preserve the existing solver's geometry normalization and signed load inputs. */
+ export function calculateSlabLoadWorkings(inputs: SlabInputs): SlabLoadWorkings {
++  assertSectionGeometry('slab', inputs);
+   const isWaffle = inputs.slabType === 'waffle';
+   const toppingMm = isWaffle ? Math.min(inputs.thicknessMm - 20, inputs.toppingMm) : inputs.thicknessMm;
+   const ribDepthMm = isWaffle ? Math.max(0, inputs.thicknessMm - toppingMm) : 0;
+@@ -692,6 +694,7 @@ function buildStripStations(
+ // ============================================================
+ 
+ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
++  assertSectionGeometry('slab', inputs);
+   const fy = gradeToFy(inputs.mainSteelGrade);
+   const fyv = gradeToFy(inputs.linkSteelGrade);
+   const mainPrefix = gradeToPrefix(inputs.mainSteelGrade);
+diff --git a/src/engine/transferBeamDesign.ts b/src/engine/transferBeamDesign.ts
+index bcab932..13b8163 100644
+--- a/src/engine/transferBeamDesign.ts
++++ b/src/engine/transferBeamDesign.ts
+@@ -1,3 +1,4 @@
++import { assertSectionGeometry } from './geometryValidation';
+ import type {
+   BeamInputs,
+   BeamLoadCaseSummary,
+@@ -89,6 +90,7 @@ function pickGoverningCase<T extends { caseId: string }>(
+  * Cl. 6.9 Strut-and-Tie System (Eq. 6.74 – 6.81), and Cl. 9.9.1.3(b) Ductility.
+  */
+ export function evaluateTransferBeam(params: TransferBeamAnalysisParams): TransferBeamEvaluation {
++  assertSectionGeometry('beam', params.inputs);
+   const {
+     inputs,
+     governingSpanM,
+diff --git a/src/engine/transferSlabDesign.ts b/src/engine/transferSlabDesign.ts
+index 85d1984..8fdd8c3 100644
+--- a/src/engine/transferSlabDesign.ts
++++ b/src/engine/transferSlabDesign.ts
+@@ -1,3 +1,4 @@
++import { assertSectionGeometry } from './geometryValidation';
+ import type { CopSourceRef, TraceableStep } from '../types/structural';
+ import type {
+   ColumnLocationType,
+@@ -462,6 +463,7 @@ export interface TransferSlabEvaluation {
+  * (Eq. 6.74–6.81), Table 9.1 Minimum Steel, and Cl. 7.2.4 Early Thermal Cracking.
+  */
+ export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation {
++  assertSectionGeometry('slab', inputs);
+   const lx = Math.max(inputs.lxM, 2.0);
+   const ly = Math.max(inputs.lyM, 2.0);
+   const h = Math.max(inputs.thicknessMm, 600);
+diff --git a/src/store/useBeamStore.ts b/src/store/useBeamStore.ts
+index 0101d9a..ec10ecd 100644
+--- a/src/store/useBeamStore.ts
++++ b/src/store/useBeamStore.ts
+@@ -12,6 +12,7 @@ import {
+ } from '../engine/beamSolver';
+ import { useAppUiStore } from './useAppUiStore';
+ import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
++import { invalidSectionGeometry, preserveSectionDimension } from '../engine/geometryValidation';
+ 
+ const STORAGE_KEY = 'hkstructviz_beam_inputs_v050';
+ 
+@@ -30,6 +31,7 @@ function getEffectiveTotalLength(inputs: BeamInputs): number {
+ function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
+   const base = { ...HK_BEAM_PRESETS.residential.inputs };
+   const merged = { ...base, ...raw } as Record<string, unknown>;
++  merged.depthMm = preserveSectionDimension(raw, 'depthMm');
+ 
+   // Missing / null means a provisional legacy assumption, never preset geometry.
+   // Preserve explicit numeric values (including invalid geometry) for engine fallback + UI warning.
+@@ -122,8 +124,9 @@ function loadInitialInputs(): BeamInputs {
+     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
+       const encoded = window.location.hash.slice('#state='.length);
+       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+-      if (parsed && typeof parsed.spanM === 'number' && typeof parsed.fcu === 'number') {
+-        return migrateLegacyInputs(parsed);
++      const inputs = parsed?.inputs ?? parsed;
++      if ((!parsed?.element || parsed.element === 'beam') && inputs && typeof inputs.spanM === 'number' && typeof inputs.fcu === 'number') {
++        return migrateLegacyInputs(inputs);
+       }
+     }
+   } catch {
+@@ -158,6 +161,8 @@ function loadInitialActiveElement(): ActiveElement {
+       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+       if (parsed?.element === 'staircase') return 'staircase';
+       if (parsed?.element === 'wall') return 'wall';
++      if (parsed?.element === 'beam') return 'beam';
++      if (typeof parsed?.lxM === 'number') return 'slab';
+       if (typeof parsed?.spanM === 'number') return 'beam';
+       if (parsed && parsed.element === 'column') return 'column';
+       if (parsed && parsed.element === 'slab') return 'slab';
+@@ -436,7 +441,10 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
+ 
+ const beamPersistence = createDeferredLocalStorage(STORAGE_KEY, () => useBeamStore.getState().inputs);
+ useBeamStore.subscribe((state, prev) => {
+-  if (state.inputs !== prev.inputs) beamPersistence.schedule();
++  if (state.inputs !== prev.inputs) {
++    if (invalidSectionGeometry('beam', state.inputs)) useBeamStore.setState({ hoverX: null, selectedStepId: null });
++    beamPersistence.schedule();
++  }
+ });
+ if (import.meta.hot) import.meta.hot.dispose(() => beamPersistence.dispose());
+ 
+diff --git a/src/store/useSlabStore.ts b/src/store/useSlabStore.ts
+index 272bbc1..56f1bd8 100644
+--- a/src/store/useSlabStore.ts
++++ b/src/store/useSlabStore.ts
+@@ -2,6 +2,7 @@ import { create } from 'zustand';
+ import type { ViewMode3D } from '../types/structural';
+ import type { SlabInputs, SlabPreset } from '../types/slab';
+ import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
++import { invalidSectionGeometry, preserveSectionDimension } from '../engine/geometryValidation';
+ 
+ const SLAB_STORAGE_KEY = 'hkstructviz_slab_state_v040';
+ 
+@@ -293,8 +294,9 @@ function loadInitialSlabInputs(): SlabInputs {
+     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
+       const encoded = window.location.hash.slice('#state='.length);
+       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
+-      if (parsed?.element === 'slab' && parsed?.inputs && typeof parsed.inputs.lxM === 'number') {
+-        return { ...fallback, ...parsed.inputs };
++      const inputs = parsed?.inputs ?? parsed;
++      if ((!parsed?.element || parsed.element === 'slab') && inputs && typeof inputs.lxM === 'number') {
++        return { ...fallback, ...inputs, thicknessMm: preserveSectionDimension(inputs, 'thicknessMm') } as SlabInputs;
+       }
+     }
+     if (typeof window !== 'undefined') {
+@@ -302,7 +304,7 @@ function loadInitialSlabInputs(): SlabInputs {
+       if (raw) {
+         const parsed = JSON.parse(raw);
+         if (parsed && typeof parsed.lxM === 'number') {
+-          return { ...fallback, ...parsed };
++          return { ...fallback, ...parsed, thicknessMm: preserveSectionDimension(parsed, 'thicknessMm') } as SlabInputs;
+         }
+       }
+     }
+@@ -349,7 +351,8 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
+     }),
+ 
+   setInputs: (next, presetId = null) => {
+-    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next };
++    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next,
++      thicknessMm: preserveSectionDimension(next as unknown as Record<string, unknown>, 'thicknessMm') } as SlabInputs;
+     const state = get();
+     const inputs = inputValuesEqual(state.inputs, merged) ? state.inputs : merged;
+     if (inputs !== state.inputs || presetId !== state.activePresetId) {
+@@ -390,6 +393,9 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
+ 
+ const slabPersistence = createDeferredLocalStorage(SLAB_STORAGE_KEY, () => useSlabStore.getState().inputs);
+ useSlabStore.subscribe((state, prev) => {
+-  if (state.inputs !== prev.inputs) slabPersistence.schedule();
++  if (state.inputs !== prev.inputs) {
++    if (invalidSectionGeometry('slab', state.inputs)) useSlabStore.setState({ hoverPosX: null, selectedStepId: null });
++    slabPersistence.schedule();
++  }
+ });
+ if (import.meta.hot) import.meta.hot.dispose(() => slabPersistence.dispose());

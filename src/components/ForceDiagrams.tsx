@@ -1,4 +1,5 @@
 import { useMemo, type MouseEvent } from 'react';
+import { emitBeamSelection, selectBeamSection } from '../engine/beamSectionSelection';
 import type {
   BeamAnalysisResult,
   BeamEndSupport,
@@ -23,21 +24,6 @@ const PAD_R = 16;
 const PAD_T = 18;
 const PAD_B = 26;
 
-function getStationAtX(result: BeamAnalysisResult, x: number) {
-  const s = result.stations;
-  if (s.length === 0) return null;
-  let best = s[0];
-  let bestDist = Math.abs(s[0].x - x);
-  for (let i = 1; i < s.length; i++) {
-    const dist = Math.abs(s[i].x - x);
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = s[i];
-    }
-  }
-  return best;
-}
-
 export function ForceDiagrams({
   lang,
   inputs,
@@ -61,10 +47,10 @@ export function ForceDiagrams({
     const rect = e.currentTarget.getBoundingClientRect();
     const relX = ((e.clientX - rect.left) / rect.width) * W;
     const xVal = ((relX - PAD_L) / plotW) * L;
-    if (xVal >= 0 && xVal <= L) {
-      onHoverX(xVal);
-    } else {
-      onHoverX(null);
+    const selected = selectBeamSection(result, xVal);
+    if (selected) {
+      if (selected.sample.x !== hoverX) emitBeamSelection('svg', result, hoverX, selected.sample.x, { diagram: e.currentTarget.dataset.diagram, client: [e.clientX, e.clientY] });
+      onHoverX(selected.sample.x);
     }
   };
 
@@ -116,7 +102,8 @@ export function ForceDiagrams({
     p14: buildArea((s) => nToPx(s.N)),
   }), [result, maxM, maxV, maxN, L]);
 
-  const hovered = hoverX !== null ? getStationAtX(result, hoverX) : null;
+  const section = selectBeamSection(result, hoverX);
+  const hovered = section?.sample ?? null;
   const d_m = result.d_mm / 1000;
   const V_vc_kN = (result.shear.vc_MPa * inputs.widthMm * result.d_mm) / 1e3;
   const V_vcvr_kN =
@@ -225,13 +212,16 @@ export function ForceDiagrams({
         <div className="font-mono text-[11px] text-slate-300 flex flex-wrap items-center gap-2.5">
           {hovered ? (
             <>
-              <span className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m</span>
+              <span data-testid="beam-same-station" data-x-m={hovered.x} data-station-id={section?.stationId} data-case-id={section?.caseId} className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m · {section?.caseId} · #{section?.index} / {section?.side}</span>
               <span className="text-rose-400">
-                M=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}]
+                <span data-testid="beam-action-M" data-value={hovered.M}>M={hovered.M.toFixed(2)} kN·m{isEnvelopeMode ? " (independent envelope)" : ""}</span>
+                {isEnvelopeMode && <> · range=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}] kN·m (independent envelope)</>}
               </span>
               <span className="text-emerald-400">
-                V=[{hovered.V_envMin.toFixed(1)}, {hovered.V_envMax.toFixed(1)}]
+                <span data-testid="beam-action-V" data-value={hovered.V}>V={hovered.V.toFixed(2)} kN{isEnvelopeMode ? " (independent envelope)" : ""}</span>
+                {isEnvelopeMode && <> · range=[{hovered.V_envMin.toFixed(1)}, {hovered.V_envMax.toFixed(1)}] kN (independent envelope)</>}
               </span>
+              <span data-testid="beam-action-N" data-value={hovered.N}>N={hovered.N.toFixed(2)} kN (+C/−T){isEnvelopeMode ? " (independent envelope)" : ""}</span>
               <span className="text-sky-300">δ={hovered.deltaMm.toFixed(2)}mm</span>
             </>
           ) : (
@@ -250,6 +240,14 @@ export function ForceDiagrams({
         </div>
       </div>
 
+      <div className="flex items-center flex-wrap gap-2 text-xs" data-testid="beam-station-controls">
+        <label>截面 Station x (m) <input aria-label="Station x (m)" type="number" min={0} max={L} step={L / 60} value={hovered?.x ?? ''} onChange={e => { const v = Number(e.target.value); const s = selectBeamSection(result, v); if (s) { emitBeamSelection('control', result, hoverX, s.sample.x); onHoverX(s.sample.x); } }} className="w-20 bg-slate-900 border border-slate-700" /></label>
+        <input aria-label="Station slider" type="range" min={0} max={L} step={L / 600} value={hovered?.x ?? 0} onChange={e => onHoverX(selectBeamSection(result, Number(e.target.value))?.sample.x ?? null)} />
+        {[0, L / 2, L].map(x => <button key={x} onClick={() => onHoverX(selectBeamSection(result, x)?.sample.x ?? null)} className="border border-slate-700 px-2 py-1">{x.toFixed(2)} m</button>)}
+        <button onClick={() => onHoverX(result.stations[Math.max(0, (section?.index ?? 0) - 1)]?.x ?? null)}>← Previous sample</button>
+        <button onClick={() => onHoverX(result.stations[Math.min(result.stations.length - 1, (section?.index ?? 0) + 1)]?.x ?? null)}>Next sample →</button>
+      </div>
+
       {/* 3 Diagrams Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-2">
         {/* 1. BMD */}
@@ -259,10 +257,11 @@ export function ForceDiagrams({
             <span className="font-mono text-slate-400">Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(1)}</span>
           </div>
           <svg
+            data-diagram="BMD"
             viewBox={`0 0 ${W} ${H}`}
             className="w-full h-auto cursor-crosshair select-none"
             onMouseMove={handleMouseMove}
-            onMouseLeave={() => onHoverX(null)}
+            onClick={handleMouseMove}
           >
             {renderSupportTicks()}
             {renderPointLoadMarker()}
@@ -330,9 +329,9 @@ export function ForceDiagrams({
 
             {hoverX !== null && (
               <line
-                x1={xToPx(hoverX)}
+                x1={xToPx(hovered?.x ?? hoverX)}
                 y1={PAD_T}
-                x2={xToPx(hoverX)}
+                x2={xToPx(hovered?.x ?? hoverX)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}
@@ -366,10 +365,11 @@ export function ForceDiagrams({
             </span>
           </div>
           <svg
+            data-diagram="SFD"
             viewBox={`0 0 ${W} ${H}`}
             className="w-full h-auto cursor-crosshair select-none"
             onMouseMove={handleMouseMove}
-            onMouseLeave={() => onHoverX(null)}
+            onClick={handleMouseMove}
           >
             {renderSupportTicks()}
             {renderPointLoadMarker()}
@@ -444,9 +444,9 @@ export function ForceDiagrams({
 
             {hoverX !== null && (
               <line
-                x1={xToPx(hoverX)}
+                x1={xToPx(hovered?.x ?? hoverX)}
                 y1={PAD_T}
-                x2={xToPx(hoverX)}
+                x2={xToPx(hovered?.x ?? hoverX)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}
@@ -480,10 +480,11 @@ export function ForceDiagrams({
             </span>
           </div>
           <svg
+            data-diagram="AFD"
             viewBox={`0 0 ${W} ${H}`}
             className="w-full h-auto cursor-crosshair select-none"
             onMouseMove={handleMouseMove}
-            onMouseLeave={() => onHoverX(null)}
+            onClick={handleMouseMove}
           >
             {renderSupportTicks()}
             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
@@ -520,9 +521,9 @@ export function ForceDiagrams({
             )}
             {hoverX !== null && (
               <line
-                x1={xToPx(hoverX)}
+                x1={xToPx(hovered?.x ?? hoverX)}
                 y1={PAD_T}
-                x2={xToPx(hoverX)}
+                x2={xToPx(hovered?.x ?? hoverX)}
                 y2={H - PAD_B}
                 stroke="#38BDF8"
                 strokeWidth={1.5}

@@ -1,0 +1,69 @@
+{
+  "states": [
+    "valid",
+    "omitted",
+    "null",
+    "zero",
+    "restored",
+    "reopened-missing",
+    "user-restored"
+  ],
+  "viewports": [
+    "desktop-1440x900",
+    "mobile-390x844"
+  ],
+  "pdfStates": [
+    "valid",
+    "omitted",
+    "null",
+    "zero",
+    "restored",
+    "reopened-missing",
+    "user-restored"
+  ],
+  "validExpected": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "NOT_ASSESSED",
+    "NOT_ASSESSED"
+  ],
+  "invalidExpected": [
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "BLOCKED",
+    "NOT_ASSESSED",
+    "NOT_ASSESSED"
+  ],
+  "labelsInOrder": [
+    "SLS 地基承壓 Bearing",
+    "ULS X向抗彎 Flexure X",
+    "ULS Y向抗彎 Flexure Y",
+    "ULS 1.0d 單向剪 X",
+    "ULS 1.0d 單向剪 Y",
+    "ULS 1.5d 沖切 Punching",
+    "沉降 / 差異沉降 Cl.4.4.1",
+    "滑移 / 傾覆穩定 Cl.2.5.4"
+  ],
+  "qMaxKPa": 176.92499999999998,
+  "qMaxDisplayToleranceKPa": 0.005000001,
+  "verifiedUserSample": "250 kPa from frozen synthetic D3 PF1; not site GI verification",
+  "fixturesSHA256": {
+    "valid.hkstruct.json": "0781ce37c0ee515cbb48800e653e3e6529656a3d0b78839da1019d7343c1ec40",
+    "omitted.hkstruct.json": "1f088fac3aa9273b1484e7f0453214b491892f077c3e6a45c0b8b105cd104b62",
+    "null.hkstruct.json": "d11ea3b75166b692ad50b0c933a2c84ab6196042e4f380111ab1e98a21aa4695",
+    "zero.hkstruct.json": "aaedf5691abe3e22cbca47b13e0eacd5a92ca10a4a52722adec0b01280dfc707",
+    "restored.hkstruct.json": "9cafd40440e409a189d012f5ae24dded22a7d8729451098192de77116edf3746"
+  },
+  "shareCases": [
+    "missing",
+    "explicit-nondefault-275"
+  ],
+  "denominator": 31
+}

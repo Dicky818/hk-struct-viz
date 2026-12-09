@@ -10,8 +10,13 @@ import { gzipSync } from 'node:zlib';
 const directory = resolve(process.argv[2] || 'dist');
 const manifest = JSON.parse(readFileSync(resolve(directory, '.vite/manifest.json'), 'utf8'));
 const entry = Object.keys(manifest).find(key => manifest[key].isEntry);
-const beam = 'src/components/BeamWorkspace.tsx';
-assert(entry && manifest[beam], 'Entry and Beam workspace must exist in build manifest');
+assert(entry, 'HTML entry must exist in build manifest');
+// Rollup may emit the lazy workspace as a shared chunk (e.g. _BeamWorkspace-HASH.js).
+// Start at the HTML entry, not an arbitrary manifest item matching a filename.
+const workspaceRoots = [...new Set(manifest[entry].dynamicImports || [])].filter(key =>
+  manifest[key]?.name === 'BeamWorkspace' || key === 'src/components/BeamWorkspace.tsx');
+assert.equal(workspaceRoots.length, 1, 'Exactly one lazy Beam workspace is required from the entry');
+const [beam] = workspaceRoots;
 function closure(roots) {
   const seen = new Set();
   const visit = key => {

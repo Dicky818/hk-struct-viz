@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w4
+
+ ✓ src/engine/__tests__/beamSectionSelection.test.ts (12 tests) 24ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  09:47:05
+   Duration  818ms (transform 324ms, setup 0ms, collect 367ms, tests 24ms, environment 0ms, prepare 98ms)
+

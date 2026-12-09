@@ -1,0 +1,5 @@
+080aa32f8360eb53dd28fa624b4e3138a44f67a79081517ddcc2816971ccf178  src/engine/__tests__/remediationW3.test.tsx
+98366719916dbd179e1f062fef5de7af4ecde3e3ddebed8dc26a2f77f8d0b591  docs/audits/remediation-w3/fixtures/TB-ENV-AB.hkstruct.json
+d80439af835a731df88ed5e0f3e98089a0f4cab0ad6de751bdb31b9613bf2127  docs/audits/remediation-w3/fixtures/TP-M800.hkstruct.json
+933ee6093c67121f79a52922eb677322763957eb69980268114d6029421ab80a  docs/audits/remediation-w3/fixtures/invalid-beam.hkstruct.json
+09527d7cd13c4400c54e3a7b22ce4c697a413034d76ec330d76539b83b60405b  docs/audits/remediation-w3/fixtures/invalid-slab.hkstruct.json

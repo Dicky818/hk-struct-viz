@@ -1,0 +1,11 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5
+
+ ✓ src/engine/__tests__/remediationW5.test.ts (31 tests) 60ms
+ ✓ src/engine/__tests__/remediationW5Presentation.test.tsx (4 tests) 449ms
+
+ Test Files  2 passed (2)
+      Tests  35 passed (35)
+   Start at  09:42:50
+   Duration  2.66s (transform 1.43s, setup 0ms, collect 2.34s, tests 509ms, environment 0ms, prepare 298ms)
+

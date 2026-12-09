@@ -1,0 +1,30 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5/docs/audits/remediation-w5/mutation-work
+
+ ❯ src/engine/__tests__/remediationW5.test.ts (31 tests | 1 failed) 67ms
+   × W5 Fig6.14 conservative exception guards and D3 controls > uses h not d for width eligibility but does not credit unknown adjacency 17ms
+     → expected '\max(275,275)=275\text{ mm},\quad \mi…' to contain '300'
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  09:46:10
+   Duration  1.01s (transform 437ms, setup 0ms, collect 483ms, tests 67ms, environment 0ms, prepare 88ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > uses h not d for width eligibility but does not credit unknown adjacency
+AssertionError: expected '\max(275,275)=275\text{ mm},\quad \mi…' to contain '300'
+
+Expected: "300"
+Received: "\max(275,275)=275\text{ mm},\quad \min(1200/4,1200/4,600/2)=238.5\text{ mm};\quad d_{top}=477\text{ mm}"
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:49:36
+     47|     expect(step).toBeDefined();
+     48|     expect(step.substitutionLatex).toContain('600');
+     49|     expect(step.substitutionLatex).toContain('300');
+       |                                    ^
+     50|     expect(step.noteEn).toContain('eligible');
+     51|     expect(r.transferSlab.openingIgnoredSmall).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

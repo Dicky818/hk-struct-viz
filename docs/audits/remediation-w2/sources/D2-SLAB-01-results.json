@@ -1,0 +1,553 @@
+{
+  "sha": "fb20e044d92899b7af4e8c4acc94c5d4745a411d",
+  "sourceHashes": {
+    "src/engine/slabSolver.ts": "db4c18b84d9e0c31e75fa503ce7a13f8df2020fb4416d8f4242834ae2e6c2c38",
+    "src/engine/hkcpMaterials.ts": "8c28500611b4966fe59a6a1577f7aa786a018f9014faa9010983007bb245ec83",
+    "src/engine/slabShear.ts": "97e2c330df11f5cf97cd080ccb647bd72ccb64e3c4542bbf56bb6322dfc66d83",
+    "src/store/useSlabStore.ts": "1d356269d3b06b29bbb242f24508ee4e474405060f3e98641c49101374aefe7f"
+  },
+  "label": "Original solver outputs plus independent Table 6.3 same-section comparison; no corrected solver or E2E verdict claimed",
+  "helperOnlyLinkedDiagnostic": {
+    "original": 0.3935311867511898,
+    "independent": {
+      "rho": 0.3,
+      "kd": 1,
+      "kf": 1.1696070952851465,
+      "vc": 0.4948392698437444
+    },
+    "note": "No tracked shared caller passes true; intermediate diagnostic only"
+  },
+  "results": [
+    {
+      "id": "flat-C40-deep",
+      "inputs": {
+        "slabType": "flat-slab",
+        "lxM": 10,
+        "lyM": 10,
+        "thicknessMm": 800,
+        "coverMm": 30,
+        "oneWaySupport": "continuous",
+        "oneWaySpanCount": 3,
+        "twoWayCase": "case1_interior",
+        "columnLocation": "internal",
+        "colWidthXmm": 700,
+        "colWidthYmm": 700,
+        "hasDropPanel": false,
+        "dropSizeXmm": 2800,
+        "dropSizeYmm": 2800,
+        "dropExtraDepthMm": 125,
+        "hasColumnHead": false,
+        "columnHeadDiaMm": 1400,
+        "useExactMomentTransfer": true,
+        "mtTransferKNm": 0,
+        "applyFlatSlab09Factor": true,
+        "hasOpening": false,
+        "openingOffsetXmm": 750,
+        "openingOffsetYmm": 150,
+        "openingWidthXmm": 400,
+        "openingWidthYmm": 400,
+        "waffleDirection": "two-way",
+        "toppingMm": 100,
+        "ribWidthMm": 175,
+        "ribSpacingMm": 900,
+        "solidHeadSizeMm": 2700,
+        "fcu": 40,
+        "mainSteelGrade": "500B",
+        "linkSteelGrade": "500B",
+        "barDiaX": 25,
+        "barSpacingXmm": 100,
+        "barDiaY": 25,
+        "barSpacingYmm": 100,
+        "topBarDia": 25,
+        "topBarSpacingMm": 150,
+        "waffleBarsPerRib": 2,
+        "punchLinkDia": 10,
+        "includeSelfWeight": true,
+        "gkFinishesKPa": 12,
+        "qkImposedKPa": 2,
+        "crackLimitMm": 0.3
+      },
+      "original": {
+        "overall": "WARN",
+        "nUlsKPa": 47.440000000000005,
+        "line": {
+          "d": 757.5,
+          "As": 3272.492347489368,
+          "v": 0.3444488448844885,
+          "vc": 0.5587991540728293,
+          "status": "PASS",
+          "usesShared": true
+        },
+        "punching": {
+          "d": 745,
+          "As": 3272.492347489368,
+          "vc": 0.5619071109475648,
+          "vFace": 2.2742090124640466,
+          "vmax": 5.059644256269408,
+          "status": "PASS",
+          "linksRequired": false,
+          "totalAsv": 0,
+          "rings": [
+            {
+              "ringIndex": 0,
+              "distanceOverD": 0,
+              "distanceMm": 0,
+              "rectWidthXmm": 700,
+              "rectWidthYmm": 700,
+              "uGrossMm": 2800,
+              "uOpeningDeductMm": 0,
+              "uEffMm": 2800,
+              "vMPa": 2.2742090124640466,
+              "vcMPa": 5.059644256269408,
+              "vOverVc": 0.4494800221667903,
+              "regime": "CRUSHING_FACE",
+              "sumAsvReqMm2": 0,
+              "numLegsSuggested": 0,
+              "status": "PASS"
+            },
+            {
+              "ringIndex": 1,
+              "distanceOverD": 1.5,
+              "distanceMm": 1117.5,
+              "rectWidthXmm": 2935,
+              "rectWidthYmm": 2935,
+              "uGrossMm": 11740,
+              "uOpeningDeductMm": 0,
+              "uEffMm": 11740,
+              "vMPa": 0.5424007866183416,
+              "vcMPa": 0.5619071109475648,
+              "vOverVc": 0.9652855001312779,
+              "regime": "SAFE_NO_LINKS",
+              "sumAsvReqMm2": 0,
+              "numLegsSuggested": 0,
+              "status": "PASS"
+            }
+          ]
+        },
+        "rib": null,
+        "otherDecisions": {
+          "flexure": [
+            {
+              "id": "fs_col_neg",
+              "status": "PASS",
+              "AsReq": 1365.2926991428726
+            },
+            {
+              "id": "fs_col_pos",
+              "status": "PASS",
+              "AsReq": 1001.2146460381065
+            },
+            {
+              "id": "fs_mid_pos",
+              "status": "PASS",
+              "AsReq": 847.1338317548609
+            },
+            {
+              "id": "fs_mid_neg",
+              "status": "PASS",
+              "AsReq": 455.0975663809575
+            }
+          ],
+          "deflection": "PASS",
+          "cracking": "PASS"
+        },
+        "warningCount": 1
+      },
+      "independentSameSection": {
+        "line": {
+          "rho": 0.43201219108770533,
+          "kd": 0.8524508311408697,
+          "kf": 1.1696070952851465,
+          "vc": 0.47634880333019824,
+          "statusUsingExistingLineClassifier": "PASS"
+        },
+        "punching": {
+          "rho": 0.43926071778380776,
+          "kd": 0.8560042671898965,
+          "kf": 1.1696070952851465,
+          "vc": 0.4809948847354622,
+          "firstRingNoLinksSafe": false,
+          "firstRingDemandOverVc": 1.1276643553426797,
+          "firstRingExistingRegimeWithIndependentVc": "EQ_6_44",
+          "firstRingAsvUsingExistingFormula": 8042.574712643678
+        },
+        "rib": null
+      }
+    },
+    {
+      "id": "flat-C80-shallow",
+      "inputs": {
+        "slabType": "flat-slab",
+        "lxM": 8,
+        "lyM": 8,
+        "thicknessMm": 275,
+        "coverMm": 30,
+        "oneWaySupport": "continuous",
+        "oneWaySpanCount": 3,
+        "twoWayCase": "case1_interior",
+        "columnLocation": "internal",
+        "colWidthXmm": 700,
+        "colWidthYmm": 700,
+        "hasDropPanel": false,
+        "dropSizeXmm": 2800,
+        "dropSizeYmm": 2800,
+        "dropExtraDepthMm": 125,
+        "hasColumnHead": false,
+        "columnHeadDiaMm": 1400,
+        "useExactMomentTransfer": true,
+        "mtTransferKNm": 0,
+        "applyFlatSlab09Factor": true,
+        "hasOpening": false,
+        "openingOffsetXmm": 750,
+        "openingOffsetYmm": 150,
+        "openingWidthXmm": 400,
+        "openingWidthYmm": 400,
+        "waffleDirection": "two-way",
+        "toppingMm": 100,
+        "ribWidthMm": 175,
+        "ribSpacingMm": 900,
+        "solidHeadSizeMm": 2700,
+        "fcu": 80,
+        "mainSteelGrade": "500B",
+        "linkSteelGrade": "500B",
+        "barDiaX": 16,
+        "barSpacingXmm": 150,
+        "barDiaY": 16,
+        "barSpacingYmm": 175,
+        "topBarDia": 20,
+        "topBarSpacingMm": 150,
+        "waffleBarsPerRib": 2,
+        "punchLinkDia": 10,
+        "includeSelfWeight": true,
+        "gkFinishesKPa": 2.5,
+        "qkImposedKPa": 4,
+        "crackLimitMm": 0.3
+      },
+      "original": {
+        "overall": "WARN",
+        "nUlsKPa": 19.332500000000003,
+        "line": {
+          "d": 237,
+          "As": 2094.3951023931954,
+          "v": 0.35891561181434606,
+          "vc": 0.8085156046610721,
+          "status": "PASS",
+          "usesShared": true
+        },
+        "punching": {
+          "d": 225,
+          "As": 2094.3951023931954,
+          "vc": 0.8333967566701501,
+          "vFace": 1.9639365079365083,
+          "vmax": 7,
+          "status": "WARN",
+          "linksRequired": true,
+          "totalAsv": 1806.3529212051924,
+          "rings": [
+            {
+              "ringIndex": 0,
+              "distanceOverD": 0,
+              "distanceMm": 0,
+              "rectWidthXmm": 700,
+              "rectWidthYmm": 700,
+              "uGrossMm": 2800,
+              "uOpeningDeductMm": 0,
+              "uEffMm": 2800,
+              "vMPa": 1.9639365079365083,
+              "vcMPa": 7,
+              "vOverVc": 0.28056235827664405,
+              "regime": "CRUSHING_FACE",
+              "sumAsvReqMm2": 0,
+              "numLegsSuggested": 0,
+              "status": "PASS"
+            },
+            {
+              "ringIndex": 1,
+              "distanceOverD": 1.5,
+              "distanceMm": 337.5,
+              "rectWidthXmm": 1375,
+              "rectWidthYmm": 1375,
+              "uGrossMm": 5500,
+              "uOpeningDeductMm": 0,
+              "uEffMm": 5500,
+              "vMPa": 0.9998222222222224,
+              "vcMPa": 0.8333967566701501,
+              "vOverVc": 1.1996953602471743,
+              "regime": "EQ_6_44",
+              "sumAsvReqMm2": 1806.3529212051924,
+              "numLegsSuggested": 23,
+              "status": "WARN"
+            },
+            {
+              "ringIndex": 2,
+              "distanceOverD": 2.25,
+              "distanceMm": 506.25,
+              "rectWidthXmm": 1712.5,
+              "rectWidthYmm": 1712.5,
+              "uGrossMm": 6850,
+              "uOpeningDeductMm": 0,
+              "uEffMm": 6850,
+              "vMPa": 0.8027769667477698,
+              "vcMPa": 0.8333967566701501,
+              "vOverVc": 0.9632590483736435,
+              "regime": "SAFE_NO_LINKS",
+              "sumAsvReqMm2": 0,
+              "numLegsSuggested": 0,
+              "status": "PASS"
+            }
+          ]
+        },
+        "rib": null,
+        "otherDecisions": {
+          "flexure": [
+            {
+              "id": "fs_col_neg",
+              "status": "PASS",
+              "AsReq": 1133.7473220836393
+            },
+            {
+              "id": "fs_col_pos",
+              "status": "PASS",
+              "AsReq": 824.3985450312822
+            },
+            {
+              "id": "fs_mid_pos",
+              "status": "PASS",
+              "AsReq": 723.3410516461228
+            },
+            {
+              "id": "fs_mid_neg",
+              "status": "PASS",
+              "AsReq": 377.91577402787976
+            }
+          ],
+          "deflection": "WARN",
+          "cracking": "PASS"
+        },
+        "warningCount": 1
+      },
+      "independentSameSection": {
+        "line": {
+          "rho": 0.883711013668015,
+          "kd": 1.1397980544479192,
+          "kf": 1.4736125994561546,
+          "vc": 1.018665829480966,
+          "statusUsingExistingLineClassifier": "PASS"
+        },
+        "punching": {
+          "rho": 0.9308422677303091,
+          "kd": 1.1547005383792515,
+          "kf": 1.4736125994561546,
+          "vc": 1.0500141166428376,
+          "firstRingNoLinksSafe": true,
+          "firstRingDemandOverVc": 0.9521988384488663,
+          "firstRingExistingRegimeWithIndependentVc": "SAFE_NO_LINKS",
+          "firstRingAsvUsingExistingFormula": 0
+        },
+        "rib": null
+      }
+    },
+    {
+      "id": "waffle-C40-deep-one-way",
+      "inputs": {
+        "slabType": "waffle",
+        "lxM": 6,
+        "lyM": 6,
+        "thicknessMm": 600,
+        "coverMm": 30,
+        "oneWaySupport": "continuous",
+        "oneWaySpanCount": 3,
+        "twoWayCase": "case1_interior",
+        "columnLocation": "internal",
+        "colWidthXmm": 750,
+        "colWidthYmm": 750,
+        "hasDropPanel": false,
+        "dropSizeXmm": 2700,
+        "dropSizeYmm": 2700,
+        "dropExtraDepthMm": 0,
+        "hasColumnHead": false,
+        "columnHeadDiaMm": 1200,
+        "useExactMomentTransfer": false,
+        "mtTransferKNm": 140,
+        "applyFlatSlab09Factor": true,
+        "hasOpening": false,
+        "openingOffsetXmm": 850,
+        "openingOffsetYmm": 0,
+        "openingWidthXmm": 350,
+        "openingWidthYmm": 350,
+        "waffleDirection": "one-way",
+        "toppingMm": 100,
+        "ribWidthMm": 175,
+        "ribSpacingMm": 900,
+        "solidHeadSizeMm": 2700,
+        "fcu": 40,
+        "mainSteelGrade": "500B",
+        "linkSteelGrade": "500B",
+        "barDiaX": 25,
+        "barSpacingXmm": 900,
+        "barDiaY": 20,
+        "barSpacingYmm": 900,
+        "topBarDia": 20,
+        "topBarSpacingMm": 150,
+        "waffleBarsPerRib": 2,
+        "punchLinkDia": 10,
+        "includeSelfWeight": true,
+        "gkFinishesKPa": 12,
+        "qkImposedKPa": 10,
+        "crackLimitMm": 0.3
+      },
+      "original": {
+        "overall": "WARN",
+        "nUlsKPa": 39.56472222222222,
+        "line": {
+          "d": 557.5,
+          "As": 1090.830782496456,
+          "v": 0.13838781763826608,
+          "vc": 0.42913563252009146,
+          "status": "PASS",
+          "usesShared": true
+        },
+        "punching": null,
+        "rib": {
+          "d": 557.5,
+          "As": 981.7477042468104,
+          "v": 0.7117087764253685,
+          "vc": 0.7407347693690246,
+          "status": "PASS"
+        },
+        "otherDecisions": {
+          "flexure": [
+            {
+              "id": "waf_rib_pos",
+              "status": "PASS",
+              "AsReq": 531.6812426923192
+            },
+            {
+              "id": "waf_solid_neg",
+              "status": "PASS",
+              "AsReq": 529.3076657160142
+            }
+          ],
+          "deflection": "PASS",
+          "cracking": "PASS"
+        },
+        "warningCount": 1
+      },
+      "independentSameSection": {
+        "line": {
+          "rho": 0.1956647143491401,
+          "kd": 0.9203516174676141,
+          "kf": 1.1696070952851465,
+          "vc": 0.39495567350285377,
+          "statusUsingExistingLineClassifier": "PASS"
+        },
+        "punching": null,
+        "rib": {
+          "rho": 1.0062756737955776,
+          "kd": 0.9203516174676141,
+          "kf": 1.1696070952851465,
+          "vc": 0.6817364431032819,
+          "statusUsingExistingRibClassifier": "WARN"
+        }
+      }
+    },
+    {
+      "id": "ordinary-one-way-C80",
+      "inputs": {
+        "slabType": "one-way",
+        "lxM": 3.6,
+        "lyM": 7.5,
+        "thicknessMm": 600,
+        "coverMm": 25,
+        "oneWaySupport": "continuous",
+        "oneWaySpanCount": 3,
+        "twoWayCase": "case1_interior",
+        "columnLocation": "internal",
+        "colWidthXmm": 500,
+        "colWidthYmm": 500,
+        "hasDropPanel": false,
+        "dropSizeXmm": 2000,
+        "dropSizeYmm": 2000,
+        "dropExtraDepthMm": 100,
+        "hasColumnHead": false,
+        "columnHeadDiaMm": 1000,
+        "useExactMomentTransfer": false,
+        "mtTransferKNm": 80,
+        "applyFlatSlab09Factor": true,
+        "hasOpening": false,
+        "openingOffsetXmm": 600,
+        "openingOffsetYmm": 0,
+        "openingWidthXmm": 300,
+        "openingWidthYmm": 300,
+        "waffleDirection": "one-way",
+        "toppingMm": 80,
+        "ribWidthMm": 150,
+        "ribSpacingMm": 900,
+        "solidHeadSizeMm": 1800,
+        "fcu": 80,
+        "mainSteelGrade": "500B",
+        "linkSteelGrade": "500B",
+        "barDiaX": 20,
+        "barSpacingXmm": 100,
+        "barDiaY": 20,
+        "barSpacingYmm": 100,
+        "topBarDia": 20,
+        "topBarSpacingMm": 100,
+        "waffleBarsPerRib": 2,
+        "punchLinkDia": 10,
+        "includeSelfWeight": true,
+        "gkFinishesKPa": 2,
+        "qkImposedKPa": 3,
+        "crackLimitMm": 0.3,
+        "slabShearAnchorageConfirmed": true
+      },
+      "original": {
+        "overall": "WARN",
+        "nUlsKPa": 28.18,
+        "line": {
+          "d": 565,
+          "As": 3141.5926535897934,
+          "v": 0.10773238938053098,
+          "vc": 0.7024850699928341,
+          "status": "PASS",
+          "usesShared": false
+        },
+        "punching": null,
+        "rib": null,
+        "otherDecisions": {
+          "flexure": [
+            {
+              "id": "ow_cont_end",
+              "status": "PASS",
+              "AsReq": 134.5188455422964
+            },
+            {
+              "id": "ow_cont_sup",
+              "status": "PASS",
+              "AsReq": 134.5188455422964
+            },
+            {
+              "id": "ow_cont_int",
+              "status": "PASS",
+              "AsReq": 98.54287522284504
+            }
+          ],
+          "deflection": "PASS",
+          "cracking": "PASS"
+        },
+        "warningCount": 1
+      },
+      "independentSameSection": {
+        "line": {
+          "rho": 0.5560340979804944,
+          "kd": 0.9172820306881316,
+          "kf": 1.4736125994561546,
+          "vc": 0.7024850699928341,
+          "statusUsingExistingLineClassifier": "PASS"
+        },
+        "punching": null,
+        "rib": null
+      }
+    }
+  ]
+}

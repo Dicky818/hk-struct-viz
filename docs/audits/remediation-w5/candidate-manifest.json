@@ -1,0 +1,25 @@
+{
+  "baseGitSha": "cc21fbbe7b3aec2baf1988dd3b724b864e8d033f",
+  "dirtyCandidate": true,
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "vitest": "2.1.9",
+  "arch": "aarch64",
+  "humanSignoff": false,
+  "browserUsed": false,
+  "published": false,
+  "files": {
+    "package-lock.json": "0bd027f225d25061406b24e86a8ecfd393c3944c81de993bd1246a302756041c",
+    "package.json": "880df4530113684ffce764a34ecf87d0dab2ea75959ca9ee97d244fc921462ff",
+    "src/engine/padFootingSolver.ts": "afbe5f7076f11e0020c5a2ceb66f8ec9f04ae3fd5a3c255ac04cfff807041108",
+    "src/engine/transferSlabDesign.ts": "e68f5ddeb1e3b36b7818b235665cda07bf77c0e0a27631c52580497235e25c72",
+    "src/types/slab.ts": "eba2e180586a73f38f64a4dd3c46c0c2fc57d6a1c428e7dc42406b6035ec4248",
+    "src/engine/__tests__/remediationW5.test.ts": "5778da0d0020d30157e80d76eed040b065a5846d88671a99d9e2befe2d87aa12",
+    "src/engine/__tests__/remediationW5ExactEquality.test.ts": "1c9c679ac968fea032b79cab5b50dc53c0e9bd19783f2213dc2a7a541db9db06",
+    "src/engine/__tests__/remediationW5Presentation.test.tsx": "9db2c8c4b6cb5865ab83de6a71370e9b9c769e31b55bc6d2aa4fe033ef27d7f3"
+  },
+  "primarySources": {
+    "/tmp/hk_cop/CoP_SUC2013e.pdf": "2af81851e1db0a7ce9bdd96d6714885d7d6fc408861060aeec247935da1e5664",
+    "/tmp/FoundationCode2017.pdf": "a3c1721c6d95d045ad9d188cd60aac71840fd26f0a8a0044d57485d196ec306d"
+  }
+}

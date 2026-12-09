@@ -666,7 +666,8 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       );
     }
 
-    let verdict: CheckVerdict = overKPrime || utilRatio > 1.0 + 1e-6 ? 'FAIL' : 'PASS';
+    // Capacity decisions use raw values; numerical geometry tolerances do not pad resistance.
+    let verdict: CheckVerdict = overKPrime || utilRatio > 1.0 ? 'FAIL' : 'PASS';
     if (blockReasons.length > 0) verdict = 'BLOCKED';
 
     return {
@@ -780,7 +781,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       vMPa,
       vcMPa,
       utilRatio,
-      verdict: utilRatio > 1.0 + 1e-6 ? 'FAIL' : 'PASS',
+      verdict: utilRatio > 1.0 ? 'FAIL' : 'PASS',
       note: `按 Cl. 6.7.2.4(a) 於柱面外 1.0d (${(dM * 1000).toFixed(0)} mm) 全寬驗算（無抗剪箍筋，深度因子下限 0.67）。`,
     };
   };
@@ -793,7 +794,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
   const vMaxLimitMPa = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);
   const vMaxMPa = (inputs.nUlsKN * 1000) / (u0Mm * dAvgMm);
   const faceVerdict: CheckVerdict =
-    blockReasons.length > 0 ? 'BLOCKED' : vMaxMPa > vMaxLimitMPa + 1e-6 ? 'FAIL' : 'PASS';
+    blockReasons.length > 0 ? 'BLOCKED' : vMaxMPa > vMaxLimitMPa ? 'FAIL' : 'PASS';
 
   const hxM = cxM / 2 + (1.5 * dAvgMm) / 1000;
   const hyM = cyM / 2 + (1.5 * dAvgMm) / 1000;
@@ -816,7 +817,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
     punchVerdict = 'NOT_ASSESSED';
     punchNote = `1.5d 沖切臨界周長半寬 (hx=${hxM.toFixed(3)}m, hy=${hyM.toFixed(3)}m) 超出基礎半邊長 (${(lxM / 2).toFixed(3)}m, ${(lyM / 2).toFixed(3)}m)，標記為「不適用 / Not Assessed」（由柱面壓剪與單向剪主控）。`;
     warnings.push(punchNote);
-  } else if (faceVerdict === 'FAIL' || punchUtil > 1.0 + 1e-6) {
+  } else if (faceVerdict === 'FAIL' || punchUtil > 1.0) {
     punchVerdict = 'FAIL';
     punchNote = `沖切剪應力超出無抗剪筋限值（v1=${v1MPa.toFixed(3)} vs vc=${vcPunchMPa.toFixed(3)} MPa，或柱面 vmax=${vMaxMPa.toFixed(2)} > ${vMaxLimitMPa.toFixed(2)} MPa），請增加基礎厚度 h。`;
   } else if (eccentricityWarning) {
@@ -843,7 +844,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       source: {
         ...COP_FOUND_2017_BASE,
         section: 'Section 4 — Shallow Foundations',
-        clause: 'Cl. 4.2 & Cl. 4.4.1',
+        clause: 'Cl. 4.2 (printed p.47 / PDF p.55)',
         pdfPage: 55,
         applicabilityGuard: '僅核對容許承壓；總沉降與差異沉降（Cl. 2.3.1–2.3.2）標記為 NOT ASSESSED。',
       },
@@ -875,7 +876,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       source: {
         ...COP_CONC_2013_BASE,
         section: 'Section 6.7 — Foundations',
-        clause: 'Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 & Table 9.1',
+        clause: 'Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)',
         pdfPage: 111,
       },
     },
@@ -890,7 +891,7 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
       source: {
         ...COP_CONC_2013_BASE,
         section: 'Section 6.7 — Foundations',
-        clause: 'Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 & Table 9.1',
+        clause: 'Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)',
         pdfPage: 111,
       },
     },
@@ -913,7 +914,6 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
         ...COP_CONC_2013_BASE,
         section: 'Section 6.7 — Foundations',
         clause: 'Cl. 6.7.2.3–6.7.2.4(a) & Cl. 6.1.3.5',
-        tableOrFigure: 'Table 6.3',
         pdfPage: 111,
       },
     },
@@ -929,13 +929,84 @@ export function analyzePadFooting(inputs: PadFootingInputs): PadFootingResult {
         ...COP_CONC_2013_BASE,
         section: 'Section 6.7 — Foundations',
         clause: 'Cl. 6.7.2.4(b), Cl. 6.1.5.6–6.1.5.7',
-        equationNo: 'Eq. 6.42',
-        tableOrFigure: 'Table 6.3',
         pdfPage: 111,
         applicabilityGuard: '若 1.5d 周長越界則標記 NOT ASSESSED；不將無梁樓板 β 係數直接照抄至獨立基礎。',
       },
     },
   ];
+
+  // Stable summary IDs are retained; each code formula now has its own source.
+  // Raw precision is intentional: display rounding never drives a verdict.
+  steps.push({
+    id: 'pf.sls.settlement', titleZh: '非岩上獨立基腳沉降接口（未評估）',
+    titleEn: 'Pad Footing Settlement Interface (Not Assessed)',
+    formula: String.raw`\text{Settlement: NOT ASSESSED}`,
+    values: '真實 GI、總沉降及差異沉降計算未提供。',
+    derivation: 'Foundations Cl.4.4.1（印刷49／PDF57）沉降句限 not founded on rock；本程式沒有判定岩／土或完成沉降計算。',
+    verdict: 'NOT_ASSESSED', source: { ...COP_FOUND_2017_BASE, section: 'Section 4 — Shallow Foundations',
+      clause: 'Cl. 4.3 / Cl. 4.4.1', pdfPage: 57,
+      applicabilityGuard: '4.4.1 settlement requirement: pad footings not founded on rock; GI required.' },
+  });
+  for (const f of [flexureX, flexureY]) {
+    const axis = f.direction.toLowerCase();
+    steps.push({
+      id: `pf.uls.minimum_steel.${axis}`, titleZh: `${f.direction}向最低拉筋（Table 9.1）`,
+      titleEn: `${f.direction} Minimum Tension Steel (Table 9.1)`,
+      formula: String.raw`\alpha_{min}=\max(40 f_{cu}^{2/3}/f_y,1),\quad A_{s,min}=\rho_{min}bh/100`,
+      values: `fcu=${inputs.fcu} MPa, fy=${fy} MPa, h=${inputs.thicknessMm} mm, b=${f.stripWidthM*1000} mm, rho_min=${minRhoPct}%, As,min=${f.asMinTotalMm2} mm²`,
+      derivation: '原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。',
+      verdict: blocked ? 'BLOCKED' : f.asProvTotalMm2 < f.asMinTotalMm2 ? 'FAIL' : 'PASS',
+      source: { ...COP_CONC_2013_BASE, section: 'Section 9 — Detailing', clause: 'Cl. 9.2.1.1 / Table 9.1 Note 2',
+        tableOrFigure: 'Table 9.1', pdfPage: 150, applicabilityGuard: 'Rectangular flexural section; selected reinforcement grade; ductility minima separately.' },
+    }, {
+      id: `pf.uls.flexure.steel.${axis}`, titleZh: `${f.direction}向簡化抗彎原式（不含最低筋）`,
+      titleEn: `${f.direction} Flexural Steel Equation (Before Minimum Steel)`,
+      formula: String.raw`K=M/(f_{cu}bd^2),\quad z\le0.95d,\quad A_s=M/(0.87f_yz)`,
+      values: `M=${f.momentKNm} kN·m, d=${f.dMm} mm, K=${f.kValue}, K'=${f.kPrime}, z=${f.zMm} mm, As,req=${f.asReqTotalMm2} mm², util=${f.utilRatio}`,
+      derivation: '柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。',
+      verdict: f.verdict, source: { ...COP_CONC_2013_BASE, section: 'Section 6 — ULS',
+        clause: 'Cl. 6.1.2.4(c)', equationNo: 'Eq. 6.7–6.12', pdfPage: 61,
+        applicabilityGuard: 'Singly reinforced branch K <= Kprime; grade-specific Kprime, z <= 0.95d; no redistribution.' },
+    });
+  }
+  const shearValues = [
+    { id: 'x', d: dXMm, rho: flexureX.rhoPct, vc: oneWayShearX.vcMPa },
+    { id: 'y', d: dYMm, rho: flexureY.rhoPct, vc: oneWayShearY.vcMPa },
+    { id: 'punching', d: dAvgMm, rho: rhoAvgPct, vc: vcPunchMPa },
+  ];
+  for (const s of shearValues) steps.push({
+    id: `pf.uls.vc.${s.id}`, titleZh: `${s.id} 無箍筋混凝土抗剪（Table 6.3）`,
+    titleEn: `${s.id} Concrete Shear Without Links (Table 6.3)`,
+    formula: String.raw`v_c=(0.79/1.25)\rho_{eff}^{1/3}\max[(400/d)^{1/4},0.67](\min(f_{cu},80)/25)^{1/3}`,
+    values: `rho_input=${s.rho}%, rho_eff=${Math.min(3, Math.max(.15,s.rho))}%, d=${s.d} mm, depth_raw=${Math.pow(400/s.d,.25)}, fcu=${inputs.fcu} MPa, vc=${s.vc} MPa`,
+    derivation: 'Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。',
+    verdict: blocked ? 'BLOCKED' : 'NOT_ASSESSED',
+    source: { ...COP_CONC_2013_BASE, section: 'Section 6 — ULS', clause: 'Cl. 6.1.2.5 / Table 6.3 Notes 2–3',
+      tableOrFigure: 'Table 6.3', pdfPage: 63, applicabilityGuard: 'No links; eligible tension steel continuing >= d beyond section or verified support anchorage required.' },
+  });
+  steps.push({
+    id: 'pf.uls.punching.face', titleZh: '柱面剪應力（Eq.6.42，u0）', titleEn: 'Column-Face Shear Stress (Eq.6.42, u0)',
+    formula: String.raw`v_{max}=1000N_{ULS}/(u_0d_{avg})\le\min(0.8\sqrt{f_{cu}},7)`,
+    values: `N=${inputs.nUlsKN} kN, u0=${u0Mm} mm, d_avg=${dAvgMm} mm, v_face=${vMaxMPa} MPa, limit=${vMaxLimitMPa} MPa`,
+    derivation: 'Eq6.42／Cl.6.1.5.7(b)（印刷73／PDF87）。不得超過上限：等號允許，原值比較，無容量padding。',
+    verdict: faceVerdict, source: { ...COP_CONC_2013_BASE, section: 'Section 6 — ULS Punching', clause: 'Cl. 6.1.5.7(b)',
+      equationNo: 'Eq. 6.42', pdfPage: 87, applicabilityGuard: 'Loaded-area perimeter u0; centered nominal stress, eccentric transfer separately verified.' },
+  }, {
+    id: 'pf.uls.punching.outer', titleZh: '外周剪應力（Eq.6.43，u1）', titleEn: 'Outer-Perimeter Shear Stress (Eq.6.43, u1)',
+    formula: String.raw`V_{p}=\max(0,N_{ULS}-p_{avg}A_{in}),\quad v_1=1000V_p/(u_1d_{avg})`,
+    values: `p_avg=${ulsNetCorners.qAvg} kPa, A_in=${areaInsideM2} m², Vp=${vPunchKN} kN, u1=${u1Mm} mm, d_avg=${dAvgMm} mm, v1=${v1MPa} MPa, vc=${vcPunchMPa} MPa, ratio=${punchUtil}`,
+    derivation: '反力相減是Cl.6.7.2.3下的自由體力學；應力式為Eq6.43（印刷73／PDF87）。既有等號採Cl.6.1.5.7(f) does not exceed；Cl.6.7.2.4(b)另寫v<vc，等號適用解釋待具名覆核，未作工程放行。',
+    verdict: punchVerdict, source: { ...COP_CONC_2013_BASE, section: 'Section 6 — ULS Punching', clause: 'Cl. 6.1.5.7(c)',
+      equationNo: 'Eq. 6.43', pdfPage: 87, applicabilityGuard: 'Complete 1.5d perimeter inside footing; coexistent net actions; equality interpretation pending named checker.' },
+  }, {
+    id: 'pf.uls.punching.perimeter', titleZh: '1.5d周長幾何及越界guard', titleEn: '1.5d Perimeter Geometry and Edge Guard',
+    formula: String.raw`u_1=2(c_x+c_y)+12d_{avg},\quad h_x=c_x/2+1.5d_{avg},\quad h_y=c_y/2+1.5d_{avg}`,
+    values: `cx=${inputs.colCxMm} mm, cy=${inputs.colCyMm} mm, d_avg=${dAvgMm} mm, u1=${u1Mm} mm, hx=${hxM} m, hy=${hyM} m, inside=${perimeterInsideFooting}`,
+    derivation: 'Cl.6.1.5.7(f)（印刷74／PDF88）要求首圈距柱面1.5d。矩形周長為幾何推導；邊緣1e-6 m安全間隔為數值模型，與容量比較無關。',
+    verdict: blocked ? 'BLOCKED' : perimeterInsideFooting ? 'PASS' : 'NOT_ASSESSED',
+    source: { ...COP_CONC_2013_BASE, section: 'Section 6 — ULS Punching', clause: 'Cl. 6.1.5.7(f)', pdfPage: 88,
+      applicabilityGuard: 'Single centered rectangular loaded area; free-edge/overlap models not supported by this footing perimeter.' },
+  });
 
   // Phase 3: BD CoP Foundations 2017 Cl. 2.5.4 & Cl. 4.3 Overturning & Sliding Stability Checks
   const hxSlsKN = inputs.hxSlsKN ?? 0;

@@ -1,0 +1,19 @@
+{
+  "contract": "nearest solved station; clamp endpoints; ties and duplicate x choose rightmost index; no interpolation; x measured from left support; worldX=x-L/2",
+  "caseId": "QA-UDL",
+  "spanM": 6,
+  "w_kNm": 10,
+  "N_kN": 100,
+  "formula": "R=wL/2; M=Rx-wx*x/2; V=R-wx; N=compression positive",
+  "stations": [
+    {"x":0,"worldX":-3,"M":0,"V":30,"N":100},
+    {"x":1.5,"worldX":-1.5,"M":33.75,"V":15,"N":100},
+    {"x":4.5,"worldX":1.5,"M":33.75,"V":-15,"N":100},
+    {"x":6,"worldX":3,"M":0,"V":-30,"N":100}
+  ],
+  "rawTolerance":0.0001,
+  "svgTolerancePx":0.0001,
+  "dragThresholdPx":5,
+  "reviewStatus":"proposed-contract; independent human signoff pending",
+  "legacyExpected":"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-results/d5/station-expected.json"
+}

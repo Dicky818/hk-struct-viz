@@ -1,0 +1,63 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5/docs/audits/remediation-w5/mutation-work
+
+ ❯ src/engine/__tests__/remediationW5.test.ts (31 tests | 5 failed) 79ms
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 adjacent-touching 22ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 independent 2ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 300 adjacent-touching 13ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > hole 300 independent 8ms
+     → expected true to be false // Object.is equality
+   × W5 Fig6.14 conservative exception guards and D3 controls > declared multiple holes cannot borrow the single-hole exemption 2ms
+     → expected true to be false // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 26 passed (31)
+   Start at  09:40:00
+   Duration  1.23s (transform 515ms, setup 0ms, collect 572ms, tests 79ms, environment 0ms, prepare 122ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 adjacent-touching
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 299.999 independent
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 300 adjacent-touching
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > hole 300 independent
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:40:48
+     38|   for(const c of frozen.openings) it(`hole ${c.width} ${c.position}`,(…
+     39|     const r=evaluateTransferSlab({...fixture('TP08-opening'),openingWi…
+     40|     expect(r.transferSlab.openingIgnoredSmall).toBe(false);
+       |                                                ^
+     41|     near(r.transferSlab.openingDeductMm,c.deduct);
+     42|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 Fig6.14 conservative exception guards and D3 controls > declared multiple holes cannot borrow the single-hole exemption
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:62:48
+     60|     const inp={...fixture('TP08-opening'),openingCount:2,openingWidthX…
+     61|     const r=evaluateTransferSlab(inp as SlabInputs);
+     62|     expect(r.transferSlab.openingIgnoredSmall).toBe(false);
+       |                                                ^
+     63|     expect(r.transferSlab.lowerPunching.status).toBe('NOT_ASSESSED');
+     64|     expect(r.transferSlab.lowerPunching.notAssessedReasonEn).toContain…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+

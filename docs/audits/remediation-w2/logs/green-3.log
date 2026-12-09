@@ -1,0 +1,38 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w2
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold +0
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 1
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 2
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 3
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 4
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 5
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > ordinary one-way is not inadvertently blocked by the W2 hold
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:46:26)
+
+ ✓ src/engine/__tests__/slabRemediationW2.test.tsx (65 tests) 202ms
+
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+   Start at  09:36:10
+   Duration  2.07s (transform 918ms, setup 0ms, collect 1.39s, tests 202ms, environment 0ms, prepare 95ms)
+

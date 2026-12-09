@@ -1,0 +1,50 @@
+[
+  {
+    "id": "flat-C40-deep-screen",
+    "ok": true,
+    "holds": 1,
+    "canvasOrOutput": 0
+  },
+  {
+    "id": "flat-C40-deep-native-A4",
+    "ok": true,
+    "sha256": "a56e7a4ef3b279ac37769175da8b44c98284f89f95ca37b28715d42730011d10"
+  },
+  {
+    "id": "waffle-C40-deep-one-way-screen",
+    "ok": true,
+    "holds": 1,
+    "canvasOrOutput": 0
+  },
+  {
+    "id": "waffle-C40-deep-one-way-native-A4",
+    "ok": true,
+    "sha256": "7b0c539635a3ad3622ace69ef1bd50bdeeb5cdc4c7391f7f25133abaa6ba2470"
+  },
+  {
+    "id": "ordinary-one-way-C80-screen",
+    "ok": true,
+    "holds": 0,
+    "canvasOrOutput": 3
+  },
+  {
+    "id": "pf-above-native-A4",
+    "ok": false,
+    "sample": "FAIL/FAIL                                                                                                    PASS · d_avg=484mm; SLS   地基承壓 Beari… PASS                              ULS X   向抗彎 Flexur… FAIL                                       ULS Y      向抗彎 Flexur… FAIL                ULS 1.0d    單向剪 X       PASS; X   向柱面抗彎配筋（無彎矩重分佈）                                                                                                                                                                                 FAIL; Y   向柱面抗彎配筋（無彎矩重分佈）            "
+  },
+  {
+    "id": "multiple-openings-native-A4",
+    "ok": true,
+    "sha256": "86af889c67cd2c487a5c91a9d96d046d5d5bb3e98e7c0dba365244cffe08d9eb"
+  },
+  {
+    "id": "multiple-openings-fresh-share",
+    "ok": true,
+    "sha256": "9c795a68af23ba0521d1bbd93647d31a4158e07a9c71a60fbc44e2e28a16cec2"
+  },
+  {
+    "id": "runtime",
+    "ok": true,
+    "errors": []
+  }
+]

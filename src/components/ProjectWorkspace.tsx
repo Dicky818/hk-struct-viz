@@ -28,6 +28,8 @@ import {
   type MultiStoreyWindOptions,
 } from '../engine/projectWindMultiStorey';
 import { useProjectStore } from '../store/useProjectStore';
+import { invalidSectionGeometry } from '../engine/geometryValidation';
+import { BlockedSectionGeometry } from './BlockedSectionGeometry';
 
 const CombinedProjectReportModal = lazy(() =>
   import('./CombinedProjectReportModal').then((m) => ({ default: m.CombinedProjectReportModal }))
@@ -96,7 +98,17 @@ function DualInput({
   );
 }
 
-export function ProjectWorkspace({
+export function ProjectWorkspace(props: ProjectWorkspaceProps) {
+  const model = useProjectStore(state => state.model);
+  const beam = model.beams.find(node => invalidSectionGeometry('beam', node));
+  if (beam) return <BlockedSectionGeometry scope="project" element="beam" inputs={model}
+    message={`${beam.id}: ${invalidSectionGeometry('beam', beam)}`} version={props.version} sha={props.sha}
+    onRepair={value => useProjectStore.getState().updateBeam(beam.id, { depthMm: value })}
+    onReset={() => useProjectStore.getState().resetBenchmark()} />;
+  return <SolvedProjectWorkspace {...props} />;
+}
+
+function SolvedProjectWorkspace({
   version,
   sha,
   onSendSlabToSlab,

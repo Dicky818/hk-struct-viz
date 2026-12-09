@@ -1,3 +1,4 @@
+import { assertSectionGeometry } from './geometryValidation';
 import type { CopSourceRef, TraceableStep } from '../types/structural';
 import type {
   ColumnLocationType,
@@ -209,12 +210,11 @@ function calcExactRectOpeningDeduction(params: {
     return { within6d: false, ignoredSmall: false, angleDeg: 0, deductMm: 0 };
   }
 
-  // Cl. 6.1.5.7(g): small openings <= min(cx/4, cy/4, d/2) may be ignored
-  const maxOpenDim = Math.max(widthXmm, widthYmm);
-  const smallLimit = Math.min(cxMm / 4, cyMm / 4, dAvgMm / 2);
-  if (maxOpenDim <= smallLimit) {
-    return { within6d: true, ignoredSmall: true, angleDeg: 0, deductMm: 0 };
-  }
+  // Cl. 6.1.5.7(g), printed p.75 / PDF p.89: exception is ONLY for a single
+  // hole adjacent to the column, greatest width < min(column side/4, slab depth h/2).
+  // This input model supplies no verified adjacency contract/evidence. Do not infer
+  // adjacency from being within 6d, touching a face, or being the only entered rectangle.
+  // Conservatively project every supported rectangle; width eligibility is traced separately.
 
   const refAngle = Math.atan2(offsetYmm, offsetXmm);
   const corners = [
@@ -320,6 +320,7 @@ function evalPunchingZone(params: {
   AsEffMm2PerM: number;
   openingDeductMm: number;
   overlappingLoadedFootprint: boolean;
+  unsupportedOpeningModel?: boolean;
   notAssessedReason?: string;
   notAssessedReasonEn?: string;
 }): TransferPlatePunchingZone {
@@ -342,6 +343,7 @@ function evalPunchingZone(params: {
     AsEffMm2PerM,
     openingDeductMm,
     overlappingLoadedFootprint,
+    unsupportedOpeningModel,
     notAssessedReason,
     notAssessedReasonEn,
   } = params;
@@ -399,7 +401,7 @@ function evalPunchingZone(params: {
   let status: TransferPlatePunchingZone['status'] = 'PASS';
   if (v0FaceMPa > vMaxLimitMPa || v1MPa > 2.0 * vcWithLinksMPa) {
     status = 'FAIL';
-  } else if (overlappingLoadedFootprint) {
+  } else if (overlappingLoadedFootprint || unsupportedOpeningModel) {
     status = 'NOT_ASSESSED';
   } else if (linksRequired) {
     status = 'WARN';
@@ -462,6 +464,7 @@ export interface TransferSlabEvaluation {
  * (Eq. 6.74–6.81), Table 9.1 Minimum Steel, and Cl. 7.2.4 Early Thermal Cracking.
  */
 export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation {
+  assertSectionGeometry('slab', inputs);
   const lx = Math.max(inputs.lxM, 2.0);
   const ly = Math.max(inputs.lyM, 2.0);
   const h = Math.max(inputs.thicknessMm, 600);
@@ -654,6 +657,12 @@ export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation
   }
   const overlappingFootprints = lowerFootprintOverlap || upperFootprintOverlap;
 
+  // Only one rectangular opening is modelled. A declared multi-hole/invalid count
+  // cannot silently become a single-hole PASS or an unverified projection-union algorithm.
+  const openingCount = inputs.openingCount ?? 1;
+  const unsupportedOpenings = inputs.hasOpening &&
+    (!Number.isInteger(openingCount) || openingCount !== 1);
+
   // Cl. 6.1.5.7(g) Fig. 6.14 Opening radial shadow deduction around lower column (fixes TP08)
   const openingEval = calcExactRectOpeningDeduction({
     location: inputs.columnLocation,
@@ -718,10 +727,15 @@ export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation
     AsEffMm2PerM: AsProvTop,
     openingDeductMm: openingEval.deductMm,
     overlappingLoadedFootprint: lowerFootprintOverlap,
-    notAssessedReason: lowerFootprintOverlap
+    unsupportedOpeningModel: unsupportedOpenings,
+    notAssessedReason: unsupportedOpenings
+      ? '多孔／無效孔數：只有一個矩形孔模型；未評估多孔射線聯集，NOT ASSESSED'
+      : lowerFootprintOverlap
       ? '下柱 1.5d 沖切區與上柱受力區相交，不可按單柱內柱假設發出 PASS（NOT ASSESSED）'
       : undefined,
-    notAssessedReasonEn: lowerFootprintOverlap
+    notAssessedReasonEn: unsupportedOpenings
+      ? 'Declared multiple openings or invalid count: multi-hole radial union is NOT ASSESSED'
+      : lowerFootprintOverlap
       ? 'Lower 1.5d punching zone overlaps upper column footprint; cannot issue single-column PASS (NOT ASSESSED)'
       : undefined,
   });
@@ -924,6 +938,11 @@ export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation
 
   const warnings: string[] = [];
   const warningsEn: string[] = [];
+
+  if (unsupportedOpenings) {
+    warnings.push('多孔／無效孔數未評估：單一矩形孔扣減只作診斷，不輸出多孔局部 PASS。');
+    warningsEn.push('Multiple openings / invalid count NOT ASSESSED; one-rectangle deduction is diagnostic only.');
+  }
 
   if (upperPunching.status === 'FAIL') {
     warnings.push(
@@ -1190,6 +1209,65 @@ export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation
       ),
     },
   ];
+
+  const greatestOpeningWidthMm = Math.max(inputs.openingWidthXmm, inputs.openingWidthYmm);
+  const smallOpeningLimitMm = Math.min(cxLow / 4, cyLow / 4, h / 2);
+  const widthEligible = greatestOpeningWidthMm < smallOpeningLimitMm;
+  const clearXmm = Math.max(0, Math.abs(inputs.openingOffsetXmm) - cxLow/2 - inputs.openingWidthXmm/2);
+  const clearYmm = Math.max(0, Math.abs(inputs.openingOffsetYmm) - cyLow/2 - inputs.openingWidthYmm/2);
+  const nearestOpeningDistanceMm = Math.hypot(clearXmm, clearYmm);
+  steps.push({
+    stepId: 'slab.transfer.opening.width_guard', category: 'SHEAR',
+    title: '單孔例外寬度條件：h≠d，未核實鄰柱不豁免',
+    titleEn: 'Single-Hole Width Condition: h Is Not d; Unverified Adjacency Is Not Exempt',
+    symbol: 'w_max < min(c/4,h/2)', value: greatestOpeningWidthMm, unit: 'mm',
+    sourcePages: [75],
+    formulaLatex: String.raw`w_{max}=\max(w_x,w_y)<\min(c_x/4,c_y/4,h/2)`,
+    substitutionLatex: String.raw`\max(${inputs.openingWidthXmm},${inputs.openingWidthYmm})=${greatestOpeningWidthMm}\text{ mm},\quad \min(${cxLow}/4,${cyLow}/4,${h}/2)=${smallOpeningLimitMm}\text{ mm};\quad d_{top}=${dTopAvgMm}\text{ mm}`,
+    status: 'INFO',
+    note: `原文為單孔、鄰柱、strict <、總厚h。寬度條件=${widthEligible}；孔數宣告=${openingCount}。本模型沒有經核實的鄰柱定義／證據，寬度符合也不採豁免；多孔聯集未評估。`,
+    noteEn: `Width ${widthEligible ? 'eligible' : 'ineligible'} under strict < and overall h, not effective d. Single hole AND adjacent to column are also required. No verified adjacency contract/evidence: exception NOT CREDITED. Declared count=${openingCount}; multiple-hole union not assessed.`,
+    copSource: { ...makeTpCopRef('Section 6 — Punching Openings', 'Cl. 6.1.5.7(g)', 89),
+      applicabilityGuard: 'Single hole adjacent to column; greatest width strictly less than min(column side/4, slab overall depth/2). No exception without verified conditions.' },
+  }, {
+    stepId: 'slab.transfer.opening.radial', category: 'SHEAR',
+    title: '孔洞最近邊距及徑向扣減（幾何數值算法）',
+    titleEn: 'Nearest-Edge Opening Distance and Radial Deduction (Numerical Geometry)',
+    symbol: 'Delta u', value: openingEval.deductMm, unit: 'mm', formulaKind: 'numerical', sourcePages: [76],
+    formulaLatex: String.raw`r_{clear}<6d_{top},\quad u_{1,eff}=u_{1,gross}-\Delta u_{radial}`,
+    substitutionLatex: String.raw`r_{clear}=\sqrt{${clearXmm}^2+${clearYmm}^2}=${nearestOpeningDistanceMm}\text{ mm};\quad 6d=${6*dTopAvgMm}\text{ mm};\quad u_{1,eff}=${lowerPunching.u1GrossMm}-${lowerPunching.u1OpeningDeductMm}=${lowerPunching.u1Mm}\text{ mm}`,
+    workingGroups: [{ id: 'tp-opening-method', title: 'CoP trigger versus software geometry', lines: [
+      String.raw`O=(0,0):\ \text{loaded-area centroid; rays to rectangle corners}`,
+      String.raw`\text{nearest edge-to-edge distance, not centroid distance; trigger is strict }<6d`,
+    ] }],
+    status: unsupportedOpenings ? 'NOT_ASSESSED' : 'INFO',
+    note: `${unsupportedOpenings ? lowerPunching.notAssessedReason + '。' : ''}觸發條文Cl.(g)在印刷75／PDF89；Fig6.14在印刷76／PDF90。射線與矩形周界交段是軟件數值算法，非BD提供的通用polygon／多孔重疊原式。6d等號不觸發。未扣面荷載孔洞空洞。`,
+    noteEn: `${unsupportedOpenings ? lowerPunching.notAssessedReasonEn + '. ' : ''}Cl.(g): printed75/PDF89; Fig6.14: printed76/PDF90. Rectangle ray/segment clipping is a software algorithm. Strict <6d from nearest loaded-area edge; equality is outside trigger. No multi-hole union or area-load void subtraction is verified.`,
+    copSource: { ...makeTpCopRef('Section 6 — Punching Openings', 'Cl. 6.1.5.7(g)', 90, undefined, 'Fig. 6.14'),
+      applicabilityGuard: 'One rectangular opening; rays originate at loaded-area centroid; trigger from nearest edge-to-edge distance <6d. Multiple openings NOT_ASSESSED.' },
+  }, {
+    stepId: 'slab.transfer.punching.face', category: 'SHEAR',
+    title: '上／下柱面應力原式（Eq.6.42，u0）', titleEn: 'Upper/Lower Face Stress Equation (Eq.6.42, u0)',
+    symbol: 'v0', value: lowerPunching.v0FaceMPa, unit: 'MPa', sourcePages: [73],
+    formulaLatex: String.raw`v_0=1000V_{eff,face}/(u_0d)\le\min(0.8\sqrt{f_{cu}},7)`,
+    substitutionLatex: String.raw`v_{0,up}=1000(${upperPunching.VeffFace_kN})/(${upperPunching.u0Mm}\times${dBotAvgMm})=${upperPunching.v0FaceMPa};\quad v_{0,low}=1000(${lowerPunching.VeffFace_kN})/(${lowerPunching.u0Mm}\times${dTopAvgMm})=${lowerPunching.v0FaceMPa}\text{ MPa}`,
+    status: upperPunching.v0FaceMPa > upperPunching.vMaxLimitMPa || lowerPunching.v0FaceMPa > lowerPunching.vMaxLimitMPa ? 'FAIL' : 'PASS',
+    note: 'Eq6.42（印刷73／PDF87）只綁柱面周長u0；Veff彎矩傳遞需求另依Cl.6.1.5.6，孔洞扣減另行顯示。',
+    noteEn: 'Eq6.42 is face u0 stress only; moment-transfer demand and opening geometry have separate provenance.',
+    copSource: { ...makeTpCopRef('Section 6 — ULS Punching', 'Cl. 6.1.5.7(b)', 87, 'Eq. 6.42'),
+      applicabilityGuard: 'Column-face perimeter; appropriate coexistent Veff from Cl.6.1.5.6; no capacity padding.' },
+  }, {
+    stepId: 'slab.transfer.punching.outer', category: 'SHEAR',
+    title: '上／下外周應力原式（Eq.6.43，u1,eff）', titleEn: 'Upper/Lower Outer Stress Equation (Eq.6.43, u1,eff)',
+    symbol: 'v1', value: lowerPunching.v1MPa, unit: 'MPa', sourcePages: [73],
+    formulaLatex: String.raw`v_1=1000V_{eff,1.5d}/(u_{1,eff}d)`,
+    substitutionLatex: String.raw`v_{1,up}=1000(${upperPunching.Veff15d_kN})/(${upperPunching.u1Mm}\times${dBotAvgMm})=${upperPunching.v1MPa};\quad v_{1,low}=1000(${lowerPunching.Veff15d_kN})/(${lowerPunching.u1Mm}\times${dTopAvgMm})=${lowerPunching.v1MPa}\text{ MPa}`,
+    status: punchingStatus,
+    note: 'Eq6.43（印刷73／PDF87）只綁有效外周應力；vc在Table6.3／PDF63，1.5d在Cl.(f)／PDF88，孔洞／PDF89–90另行。上下受載區重疊是模型guard，不是Fig6.15算法。',
+    noteEn: 'Eq6.43 is outer effective-perimeter stress. Table6.3 vc: PDF63; first 1.5d: PDF88; openings: PDF89–90. Loaded-area overlap is a model guard, not Fig6.15.',
+    copSource: { ...makeTpCopRef('Section 6 — ULS Punching', 'Cl. 6.1.5.7(c)', 87, 'Eq. 6.43'),
+      applicabilityGuard: 'Supported single-column free body; distinct top/bottom depths and opposing/same-sign surface load; multi-hole or loaded-area overlap NOT_ASSESSED.' },
+  });
 
   const transferSlab: TransferSlabResult = {
     applicable: true,

@@ -7,6 +7,8 @@
  * no two-way averaging onto 4 beams, no envelope sent downstream as a single action.
  */
 
+import { invalidSectionGeometry } from './geometryValidation';
+
 export const PROJECT_SCHEMA_VERSION = '1.0.0';
 export const CONCRETE_UNIT_WEIGHT_KNM3 = 24.5;
 
@@ -174,7 +176,8 @@ export interface ProjectValidationError {
     | 'LOCKED_ULS_REVERSE_SLS'
     | 'MISSING_NODE'
     | 'ENVELOPE_DOWNSTREAM_FORBIDDEN'
-    | 'UPSTREAM_DELETE_BLOCKED';
+    | 'UPSTREAM_DELETE_BLOCKED'
+    | 'INVALID_SECTION_GEOMETRY';
   messageZh: string;
   messageEn: string;
 }
@@ -562,6 +565,15 @@ export function validateTransferProposal(
  */
 export function evaluateProjectModel(model: ProjectModelState): ProjectEvaluationResult {
   const errors: ProjectValidationError[] = [];
+  // No transfer actions from invalid beam geometry, even when self-weight is OFF.
+  for (const beam of model.beams) {
+    const blocked = invalidSectionGeometry('beam', beam);
+    if (blocked) errors.push({ code: 'INVALID_SECTION_GEOMETRY', messageZh: `${beam.id}: ${blocked}`, messageEn: `${beam.id}: ${blocked}` });
+  }
+  if (errors.length) return {
+    valid: false, errors, hasStaleDownstream: false, staleNodeIds: [], printBlocked: true,
+    transferRecords: [], beamSummaries: {}, columnSummaries: {}, equilibriumByCase: [],
+  };
 
   // Validate load case name/id collisions (same name with different factors or duplicate IDs)
   const seenNames = new Map<string, ProjectLoadCase>();

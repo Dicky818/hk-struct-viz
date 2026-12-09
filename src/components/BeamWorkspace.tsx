@@ -6,6 +6,7 @@ import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeBeam } from '../engine/beamSolver';
 import { useBeamStore } from '../store/useBeamStore';
 import { ParamSidebar } from './ParamSidebar';
+import { BeamSectionPrint } from './BeamSectionPrint';
 import { ForceDiagrams } from './ForceDiagrams';
 import { CopDrawer } from './CopDrawer';
 import {
@@ -24,6 +25,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
 import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
+import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
+import { BlockedSectionGeometry } from './BlockedSectionGeometry';
 
 const BeamViewport3D = lazy(() =>
   import('./BeamViewport3D').then((m) => ({ default: m.BeamViewport3D }))
@@ -36,6 +39,15 @@ interface BeamWorkspaceProps {
 }
 
 export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+  const inputs = useBeamStore(state => state.inputs);
+  const blocked = invalidSectionGeometry('beam', inputs);
+  if (blocked) return <BlockedSectionGeometry element="beam" inputs={inputs} message={blocked} version={version} sha={sha}
+    onRepair={value => useBeamStore.getState().updateInput('depthMm', value)}
+    onReset={() => useBeamStore.getState().applyPreset('residential')} />;
+  return <SolvedBeamWorkspace lang={lang} version={version} sha={sha} />;
+}
+
+function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   // Cursor changes belong only to the diagrams and cutting-plane bridge.
   const beamStore = useBeamStore(useShallow((state) => {
     const { hoverX: _hover, ...workspace } = state;
@@ -102,6 +114,8 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             <div data-testid="beam-print-status">Status: {beamResult.overallStatus.replace('_', ' ')}</div>
           </div>
         </div>
+
+        <BeamSectionPrint result={beamResult} />
 
         {beamResult.transferBeam && (
           <div data-testid="transfer-beam-print-scope" className="border border-slate-800 bg-slate-50 p-2.5 mb-3 text-[10px] space-y-1">
@@ -223,6 +237,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
     <>
       <main
         data-testid="beam-workspace"
+        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(beamStore.inputs)} data-result-revision={geometryInputRevision(beamStore.inputs)}
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0"
       >
         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}
@@ -548,10 +563,11 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
 
 function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
-  return <BeamViewport3D {...props} hoverX={hoverX} />;
+  return <BeamViewport3D {...props} hoverX={hoverX} onSelectStation={useBeamStore.getState().setHoverX} />;
 }
 
 function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
+  useEffect(() => { useBeamStore.getState().setHoverX(null); }, [props.result.totalLengthM, props.inputs.widthMm, props.inputs.depthMm]);
   return <ForceDiagrams {...props} hoverX={hoverX} />;
 }

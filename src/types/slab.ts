@@ -60,6 +60,9 @@ export interface SlabInputs {
 
   // Slab Opening near column (Cl. 6.1.5.7(g) Fig. 6.14) — applies to Flat Slab & Waffle Solid Head
   hasOpening: boolean;
+  /** Transfer-plate guard only: one rectangle is supported; any other declared count is NOT_ASSESSED.
+   * Omission retains the existing one-entered-rectangle model, never proves single-hole exception eligibility. */
+  openingCount?: number;
   openingOffsetXmm: number; // Centre offset from column centre along X (mm)
   openingOffsetYmm: number; // Centre offset from column centre along Y (mm)
   openingWidthXmm: number;  // Opening width along X (mm)
@@ -410,6 +413,15 @@ export interface SlabLoadWorkings {
 
 export interface SlabAnalysisResult extends TraceableResultLike {
   slabType: SlabType;
+  /** Held modes expose numbers only for incident diagnosis, not engineering use.
+   * Input-mode product gates must not depend on this optional runtime field.
+   */
+  shearRelianceHold?: {
+    incidentId: 'D2-SLAB-01';
+    status: 'NOT_ASSESSED';
+    diagnosticOnly: true;
+    engineeringReliancePermitted: false;
+  };
   // Loading summary
   loadWorkings: SlabLoadWorkings;
   selfWeightKPa: number;

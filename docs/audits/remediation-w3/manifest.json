@@ -1,0 +1,220 @@
+{
+  "kind": "W3 developer execution, not release approval",
+  "baselineSHA": "cc21fbbe7b3aec2baf1988dd3b724b864e8d033f",
+  "dirtyCandidate": true,
+  "generatedUTC": "2026-12-09T09:42:48.442713+00:00",
+  "node": "v22.23.4",
+  "npm": "10.9.9",
+  "typescript": "Version 5.9.3",
+  "vitest": "2.1.9",
+  "CoPBaseline": "Concrete 2013 (2020 Edition), Feb 2022 / Jun 2023 / Apr 2024 amendments; input validation only, no formula change",
+  "governance": {
+    "independentChecker": "not assigned/signed",
+    "nativePDF": "not executed per delegation",
+    "browser": "not executed per delegation",
+    "releaseApproval": false
+  },
+  "testTotals": {
+    "w3Core": 90,
+    "w3Entries": 80,
+    "w3Passed": 170,
+    "fullSuitePassed": 819,
+    "fullSuiteFiles": 55,
+    "mutationDetected": 4,
+    "mutationAttempted": 4,
+    "originalD5BrowserExecuted": 0,
+    "originalD5BrowserInventoried": 4,
+    "generatedAdditionalFixtureFiles": 64
+  },
+  "candidateFiles": [
+    {
+      "path": "src/components/BeamWorkspace.tsx",
+      "sha256": "30fbb60fa14763f5fafc6d35febd47a82cdde95558c957ea231c159df5fa42f7"
+    },
+    {
+      "path": "src/components/ProjectWorkspace.tsx",
+      "sha256": "dac58cb49c29c68294b4eab580f05e13e6145df85abc9dfb9567f0299658fed9"
+    },
+    {
+      "path": "src/components/SlabWorkspace.tsx",
+      "sha256": "022f114c59945ef0b5f25f5d1638d50ccfacc35fc6fd87396de769b6cdc592fd"
+    },
+    {
+      "path": "src/engine/beamSolver.ts",
+      "sha256": "1890d7f35914104a035cf199f426a0d3e453b213f370f1a2535ecfbcd9ed6124"
+    },
+    {
+      "path": "src/engine/projectTransferSolver.ts",
+      "sha256": "7c7725fae9681245cd2383462022d316ea0949f862f1f126620e60e58275c338"
+    },
+    {
+      "path": "src/engine/slabSolver.ts",
+      "sha256": "210a405026d6c755e7465617cba202e3aafc9ee4c4a34ab2ff4092f91377c8b8"
+    },
+    {
+      "path": "src/engine/transferBeamDesign.ts",
+      "sha256": "957e68dea1b5f8eba0a05100d704ef01b865506cfb06c201f3c00d9b345b6354"
+    },
+    {
+      "path": "src/engine/transferSlabDesign.ts",
+      "sha256": "c3bb4e8791cdfde6a79719cb3ab59227ea52c63927c56b84957b90d952dde605"
+    },
+    {
+      "path": "src/store/useBeamStore.ts",
+      "sha256": "128b2436a9490e6abbefbb16f51e926df38a624218a33ff910b184f179d61ab8"
+    },
+    {
+      "path": "src/store/useSlabStore.ts",
+      "sha256": "454280a7fcfdce030add97d5dd7f066d64b3b6a7a3a43ce5dff8d061670989d4"
+    },
+    {
+      "path": "src/components/BlockedSectionGeometry.tsx",
+      "sha256": "9ea80acca4816dbd46b0e9c9a21320c3d1eb32bdd529437081d056c4845a969f"
+    },
+    {
+      "path": "src/engine/__tests__/remediationW3.test.tsx",
+      "sha256": "ef75d1febc81974684c5df767ebaca41d4286cfd1f58712fbec5259046e86031"
+    },
+    {
+      "path": "src/engine/__tests__/remediationW3Entries.test.tsx",
+      "sha256": "1f9ca03a45addedfa4b4cb2bc7e830219447d379154d072923dd6aaf7481787b"
+    },
+    {
+      "path": "src/engine/geometryValidation.ts",
+      "sha256": "1a8a5c73de45f20827d49df229df4303371bb910d9a0b27a04c9c6ac50039e12"
+    },
+    {
+      "path": "package.json",
+      "sha256": "880df4530113684ffce764a34ecf87d0dab2ea75959ca9ee97d244fc921462ff"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0bd027f225d25061406b24e86a8ecfd393c3944c81de993bd1246a302756041c"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "17a749e90007ce1b12b2eccb9b4bdc203a8c30eebac0bc27eb981526947ed5dd"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "323f7b5d328ba6f05bb3afb521fdce056929bb830667189093b2074470d06715"
+    }
+  ],
+  "evidenceSHA256": {
+    "docs/audits/remediation-w3/baseline-sha.txt": "e511be32cbf7bdfe97b305add4078c3818bd0b701490bc0fd08d816da3e7e3dc",
+    "docs/audits/remediation-w3/frozen-sha256.txt": "82a008f6bb86a656b4f30e9df602a46bc728ac7527b04e3c7a6a7fe0aace42cd",
+    "docs/audits/remediation-w3/frozen-ssr-correction-sha256.txt": "bd85b360e713d47fa102c8e1027ac58c39cc1d46aaacc07186847fca6029cca1",
+    "docs/audits/remediation-w3/frozen-entries-sha256.txt": "109f5fdb269f90439b9ae5f0b8879d239c66267f6c0db7d9dbab086b8d32935c",
+    "docs/audits/remediation-w3/frozen-entries-correction-sha256.txt": "adb6ca6ff873fcdafca355f2106b5c308daedc3e12a7713e1158d12d4c533218",
+    "docs/audits/remediation-w3/run-mutations.py": "4b65c98dc4152a6c20ad5ad7c98a8abca8c6bd94f3bbac41d1a34aadb9ed1cb2",
+    "docs/audits/remediation-w3/mutation-results.json": "7c2c59c01d3861f8033e643f305eb90bfc2795734bee589bcbd113d426a9477c",
+    "docs/audits/remediation-w3/mutation-results-first.json": "0a966dd8bfd48ad3cb9257fc5c43737a29b2b425a981d93eaf301a9e75f35ae1",
+    "docs/audits/remediation-w3/fixture-index.json": "b65e21425354725471e51c0d4394442dc3bb309945e6ed3933cd944ed1f80982",
+    "docs/audits/remediation-w3/original-d5-invalid-evidence.json": "f3e1bcf19f68a302096a6bdd99eeda54cafb211dae71889aeecaaefb1b34e21f",
+    "docs/audits/remediation-w3/local-scope-review.diff": "75c905fe00e4d8b37ca444ac4402d2dcaed0d4ce8c9b3abce8b1eed2588a6d88",
+    "docs/audits/remediation-w3/REPORT.md": "b8f3ba6163387ce11ffa603a1f1d02d6635d1bc3fe0abd1fd3a9ba29e1ea54cc",
+    "docs/audits/remediation-w3/product-diff.patch": "6c65f8ca2ce4216df6bea6abae91f76547e61105ff7911f71c8e09e420879884",
+    "docs/audits/remediation-w3/fixtures/invalid-beam.hkstruct.json": "933ee6093c67121f79a52922eb677322763957eb69980268114d6029421ab80a",
+    "docs/audits/remediation-w3/fixtures/invalid-slab.hkstruct.json": "09527d7cd13c4400c54e3a7b22ce4c697a413034d76ec330d76539b83b60405b",
+    "docs/audits/remediation-w3/fixtures/TB-ENV-AB.hkstruct.json": "98366719916dbd179e1f062fef5de7af4ecde3e3ddebed8dc26a2f77f8d0b591",
+    "docs/audits/remediation-w3/fixtures/TP-M800.hkstruct.json": "d80439af835a731df88ed5e0f3e98089a0f4cab0ad6de751bdb31b9613bf2127",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-valid-raw.hkstruct.json": "a8a1ce8930b3d6c86acb061ee979563c9aba1ff8d40390577a20416483c2b7b0",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-valid-wrapped.hkstruct.json": "43ddc0f497634887983510a4535021d26b0f79ccdcbcbe78deb7d5810649ed90",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-missing-raw.hkstruct.json": "2125ac40b3bfc5f48c7f3d4739376615798d19af89d05f88eee438ea15d4e9d0",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-missing-wrapped.hkstruct.json": "82f357e8c0b78a4771aa2183aca3d3796fdb04c211738f4eb32e818e02ff4884",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-null-raw.hkstruct.json": "a7837fedd183c047f0eb99f2c78b1aaf041215bf4cca027f64091f4a490d01da",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-null-wrapped.hkstruct.json": "03eeac68703092f2424d8431d37a9529b7c9a08d5342d9b842d8aa1d58951281",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-text-raw.hkstruct.json": "f751d0560cfe70d961d66bd1e73c9ce361d10c8173ebd5a26fa706f45d311bd6",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-text-wrapped.hkstruct.json": "c7b1b4992aa928ca31cd0fc42aba2630b28ad45962491d5112cd59b58faa96ea",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-numeric-text-raw.hkstruct.json": "7e4ea59a0031a53124adfd8b30766cd384961c66f1413a30f0e4e8e9c7ef4e37",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-numeric-text-wrapped.hkstruct.json": "ae03769eac59af2d6f15deb52310ad7fe5c34e475b0d62e545dc6fa5830d022c",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-zero-raw.hkstruct.json": "3cf310479a45c188a53b13f685a1c42a18a336d048461a0e0896ca6470fe7f3b",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-zero-wrapped.hkstruct.json": "e268a8f397a433ccd9f1061746b31bdcd08617ac7ac88ff3e24d72eeb6502e79",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-negative-raw.hkstruct.json": "2b1ad66aa9627d5bc5da887f34e9b183bf6b92e89ba1cb4115b44783293df701",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-negative-wrapped.hkstruct.json": "8b56932c5f63b80b8fbd451044f810ca7a3dd886c3c19e2839f024b5de0e0c1c",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-restored-raw.hkstruct.json": "a8a1ce8930b3d6c86acb061ee979563c9aba1ff8d40390577a20416483c2b7b0",
+    "docs/audits/remediation-w3/fixtures/W3-beam-ordinary-restored-wrapped.hkstruct.json": "43ddc0f497634887983510a4535021d26b0f79ccdcbcbe78deb7d5810649ed90",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-valid-raw.hkstruct.json": "29ae71f48dba921c6b70fe700b6046066f64d8b69ce695bc327a81e0c3a5cd98",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-valid-wrapped.hkstruct.json": "bed4ed64cb6918a75b1712a890e2003e1fd240601951fad24ca5289ec37253f8",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-missing-raw.hkstruct.json": "0fbc0a4f0032aca294ad30e28593cdc7e2f6bc08ebe0f3cff5e686479379b102",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-missing-wrapped.hkstruct.json": "07b4357e6941b8de7ce0d5cf194af6a403ffdde8917450c3dbc8967d3b01cfdd",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-null-raw.hkstruct.json": "c2ae100918fd6b4ec6cbdbdefe9a01e20be543673b37c8a5ed7ee6ca579ba89b",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-null-wrapped.hkstruct.json": "ed87434e54064b97e9a6d0a2c25b847ccca2cda1ac28d7104580db2828f5c14c",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-text-raw.hkstruct.json": "37d28fff2b8ed9cbab0204416313ef9fb54fd335b7f4d270e1d7f7aaa9893546",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-text-wrapped.hkstruct.json": "fa6da00cc8de2b7dd11185cb9e3605811b41b77686cb44b8ccddd9d4223bf4f9",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-numeric-text-raw.hkstruct.json": "bb79d5e3c222ed6212c65db5b6c0b0e6c1f10e3d16f3058090936c1684ddb161",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-numeric-text-wrapped.hkstruct.json": "d79e2549a84b7dd8793b5b40730e4fccacb4f03091317341032640ca465aa193",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-zero-raw.hkstruct.json": "f24089d2762d5a0cdede3ef22a9709f9998fdaf552a4dad55dfad2a1113d9864",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-zero-wrapped.hkstruct.json": "0d41daee07c29282ecfbac42cba5237ceb99a3554692b1fd267896895f1b66e4",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-negative-raw.hkstruct.json": "0089933ec68d07a78346c87ee19a9f00c1ae924dc98fa44901224f30ea6641b2",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-negative-wrapped.hkstruct.json": "e736ef08a61864743a30e1853316f273032948b44cb7cde226c64c4f1895d9d9",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-restored-raw.hkstruct.json": "29ae71f48dba921c6b70fe700b6046066f64d8b69ce695bc327a81e0c3a5cd98",
+    "docs/audits/remediation-w3/fixtures/W3-beam-transfer-restored-wrapped.hkstruct.json": "bed4ed64cb6918a75b1712a890e2003e1fd240601951fad24ca5289ec37253f8",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-valid-raw.hkstruct.json": "3af66a0f3b19f7ad9af072ca760fd18c76fb04246527ea19becb1228c5c5ce1a",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-valid-wrapped.hkstruct.json": "d377bd9743ceba48f6513a0584f377dca974e0917e1984ad8a0e3bb106453196",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-missing-raw.hkstruct.json": "fbadc222f8043454a3ce1cf0a9e22c020ea75032ae840b5a4bfa04457624b200",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-missing-wrapped.hkstruct.json": "231846ca3736243253a58da12a492e8f401f3a94bff0fb61a64e006ac145a210",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-null-raw.hkstruct.json": "f586031cc28772624b490e639ccd90fa0576e0febe56cdd32f5e22153149a7b3",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-null-wrapped.hkstruct.json": "9c710186f1bd76eaed5c127377423601a7a9e943ace1cf4d3f61428f479c561e",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-text-raw.hkstruct.json": "3d93aea6cc89f395d0b788e360f89499a4bf5354f74a5045590ec5159145a6f5",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-text-wrapped.hkstruct.json": "5b979e20bfb5e3a053edd825fc2a9aea4957e4459c5438bf2891fe456786858b",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-numeric-text-raw.hkstruct.json": "5b89b0c96a5c873acde9799a4a2990e48a37cc2c3fbf07c976b8250d9d4a37e8",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-numeric-text-wrapped.hkstruct.json": "71a1657efc9e1ff2a93b5371700e183dc1493a3095a8408b3979b55aa3af564b",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-zero-raw.hkstruct.json": "a9b1e6f14400c15842e7f289b2d33387da0700230589c7de60024a23dcdf22b7",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-zero-wrapped.hkstruct.json": "78f4d03f19ec3e5a5e46ef755787ba4c5d175d2cd37cb112ec75ef0d6c39f62d",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-negative-raw.hkstruct.json": "677941a78c1bd6f322f2f6a0fbe63d9c3c804e679fefef11cab2a894f4b4b3f2",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-negative-wrapped.hkstruct.json": "cac88925ff4aa8246bd7e4eec8f691e2e69d158f05d3ead1853fe2a022a10c4a",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-restored-raw.hkstruct.json": "3af66a0f3b19f7ad9af072ca760fd18c76fb04246527ea19becb1228c5c5ce1a",
+    "docs/audits/remediation-w3/fixtures/W3-slab-ordinary-restored-wrapped.hkstruct.json": "d377bd9743ceba48f6513a0584f377dca974e0917e1984ad8a0e3bb106453196",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-valid-raw.hkstruct.json": "1f8492798cced7fa876086024409b80abbb9befbbabcb24e7a60f14435886a32",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-valid-wrapped.hkstruct.json": "e46163af629eae19d116aaddfd6c6be33d5cabb41fe40f4f2ded371af57f5445",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-missing-raw.hkstruct.json": "c2910e639232d47f84aa2875b7f893fad4d272f751bb1026b8eb4f0bfb7a41cb",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-missing-wrapped.hkstruct.json": "cd06d24ac9022f63c1895bc3db7ec39194e47ecd38b322247f91ebb09c87cc46",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-null-raw.hkstruct.json": "fda938a868a85e049eb24822dd09d6bb9895e0c1cdd598379cd87d99733610bc",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-null-wrapped.hkstruct.json": "93d2acdf9bd51ee4e5370cfdec9386426a2ad09b86eb5eeeb14762a0218b3d29",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-text-raw.hkstruct.json": "018eed026d39c118cb8a77bbd81968dafffa91d58fa9e58484ffcbc517c8ea10",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-text-wrapped.hkstruct.json": "3efc3c799f67860d59da91207b17127c0a4cdb28c0c2d751d4cb35e7b637bae9",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-numeric-text-raw.hkstruct.json": "b27f0426cadeeaa1d37206925ffb049561615979f7eb289a2304ead93ca73239",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-numeric-text-wrapped.hkstruct.json": "21dfb10aa4e6dabedef2e5ca18e0ef3f15a9fad60d7e4ea2403f956beacd0654",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-zero-raw.hkstruct.json": "8eb74feed7c3363b38e6a0d9c3667b2ea385ab2967480026f354c9b55fe06973",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-zero-wrapped.hkstruct.json": "26c609abcdc0d4e491353c9a8b577ce0cab867e01325b087cbab37abdac60c7f",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-negative-raw.hkstruct.json": "fbb5c72241d3da9e7258d46ee5b20a0f5b22f4b811ccfd381af46faef81c0720",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-negative-wrapped.hkstruct.json": "ef40ebc0a6bff2ba5883422a9f85b99349378b7c885080deb9164a91542c2fdc",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-restored-raw.hkstruct.json": "1f8492798cced7fa876086024409b80abbb9befbbabcb24e7a60f14435886a32",
+    "docs/audits/remediation-w3/fixtures/W3-slab-transfer-restored-wrapped.hkstruct.json": "e46163af629eae19d116aaddfd6c6be33d5cabb41fe40f4f2ded371af57f5445",
+    "docs/audits/remediation-w3/logs/red.log": "19da63220bbafd86f8fdaef0838ec1f4091010e13eeaa0facbdff0ab760796ce",
+    "docs/audits/remediation-w3/logs/red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/red-corrected.log": "3b23e70e7fc6dc104bf9dc1ed89684378323dbae521adf14b56a7bc7f5dde361",
+    "docs/audits/remediation-w3/logs/red-corrected.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/green.log": "15c4b63dafccc82adaf7f3fff626b3fbf88e1edd51c47346623a324817d6e8f7",
+    "docs/audits/remediation-w3/logs/green.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/audits/remediation-w3/logs/typecheck.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/full-suite.log": "37a81ddfcc5d3c2630a80991cfea2648401d79a396c7972c06811f3f27b2ddb8",
+    "docs/audits/remediation-w3/logs/full-suite.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/green-ssr.log": "d7677bb7e63f0675db515d98f75a581298b6f3a6f3eff05c7a07625faf5e5980",
+    "docs/audits/remediation-w3/logs/green-ssr.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/green-final-core.log": "2555b66e7de3a0779f1786cea423f586d78b31e5e6a3c449c44c67f7bcb273da",
+    "docs/audits/remediation-w3/logs/green-final-core.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/entries.log": "2501e0b1228af6c1f10738e80b461dfcc3abbd93d48bd83c26d19c221c19c4bf",
+    "docs/audits/remediation-w3/logs/entries.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "docs/audits/remediation-w3/logs/green-all-w3.log": "cbb96abde6351ecc1eca3afb308bf367c5f8794ff751df225d8b9de4c0694c19",
+    "docs/audits/remediation-w3/logs/green-all-w3.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/mutations.log": "484688445ae3e96e7dab1a8b4d69d03717da686339c89e11614f1fb43c49eca9",
+    "docs/audits/remediation-w3/logs/M1-zero-accepted.log": "ee293f3bdf880dfedcf5b01913647ced7305afab89c6844072cf7b8dec81b58c",
+    "docs/audits/remediation-w3/logs/M2-missing-height-borrowed.log": "06600c0d13a4dd86b07cc33612abd282a8e85846cb1192d3ceed1b41f5f6474a",
+    "docs/audits/remediation-w3/logs/M3-stale-design-title.log": "26f66840f3868a279e1fd228cf500c04c37396998a3d10e04a64b696fb9e8db6",
+    "docs/audits/remediation-w3/logs/M4-project-bypass.log": "340fae824cf8852a776a4f4507a175242eea94585763f14e8595a2ad1cade5b8",
+    "docs/audits/remediation-w3/logs/mutations.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/full-final.log": "05bdaed7c13a3961dd03aba6a5bddfc0d4039723a8e39024ce35d1777e0022b7",
+    "docs/audits/remediation-w3/logs/full-final.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/build.log": "3fcfeb9f0591acb1d7d701feb56752761ec2c850908cf4d1242db8d031c98039",
+    "docs/audits/remediation-w3/logs/build.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/mutations-first.log": "308f88b738c95f110468747604db8888a3b987b54930b61d311357871c9d5656",
+    "docs/audits/remediation-w3/logs/post-mutation-restored.log": "37f9909266e077fd89539c3de5605922dcabad483d11f171b997aaaed7d99333",
+    "docs/audits/remediation-w3/logs/post-mutation-restored.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/logs/diff-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/audits/remediation-w3/logs/diff-check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "docs/audits/remediation-w3/selectors.json": "eb1fb63a4f02082e9d409495ef37760694be58ca46b1ce677224a05164da9e05"
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "track": "D2 independent analytical fixed examples",
+  "operational_status": "pending human checker",
+  "professional_signoff": false,
+  "repo_branch_at_start": "migration/phase-1-core-skills",
+  "repo_HEAD_at_start": "5b858a886713cda39aa2e1a2c910b2574eb93a9d",
+  "frozen_at_utc": "2026-12-09T07:18:47.327509+00:00",
+  "freeze_sha256": "74cce32c07f7e9605d39c1b4d4f8bfe5091bb6af5ee991a219b3b7be5fed80eb",
+  "independent_frozen": {
+    "sources": {
+      "code": {
+        "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+        "edition": "2013, 2020 Edition; revision December 2020",
+        "sha256_local_pdf": "2af81851e1db0a7ce9bdd96d6714885d7d6fc408861060aeec247935da1e5664",
+        "clause": "6.1.2.5(a)-(d), Eq.6.19, Tables 6.2 and 6.3 Notes 1-3",
+        "printed_pages": [
+          48,
+          49
+        ],
+        "pdf_pages_one_based": [
+          62,
+          63
+        ]
+      },
+      "amendment202202": {
+        "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e_amendment202202.pdf",
+        "sha256_local_pdf": "a824ca1fa850faae8eb390e66f246eb19970449a7f72a93528114b7433338edb",
+        "printed_pages_reviewed": "1-9",
+        "pdf_pages_reviewed": "1-9"
+      },
+      "amendment202306": {
+        "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e_amendment202306.pdf",
+        "sha256_local_pdf": "84e1254130abbc70a3d36e316750e712389ebaa875e353c8a86b6e9780620bdd",
+        "printed_pages_reviewed": "1-4",
+        "pdf_pages_reviewed": "1-4"
+      },
+      "amendment202404": {
+        "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e_amendment202404.pdf",
+        "sha256_local_pdf": "19835165b297115767c08c2b57ae4acfbbebdbbec41c0b7501e315640a713e7e",
+        "printed_pages_reviewed": "1-15",
+        "pdf_pages_reviewed": "1-15"
+      },
+      "live_index": {
+        "url": "https://www.bd.gov.hk/en/resources/codes-and-references/codes-and-design-manuals/index.html",
+        "verified_date_HKT": "2026-12-09"
+      }
+    },
+    "results": [
+      {
+        "inputs": {
+          "id": "D2-C35-control",
+          "V_kN": 260,
+          "bv_mm": 300,
+          "d_mm": 535,
+          "As_mm2": 1520,
+          "fcu_MPa": 35,
+          "fyv_MPa": 500
+        },
+        "section_bv_d_mm2": 160500,
+        "rho_percent_raw": 0.9470404984423676,
+        "rho_percent_used": 0.9470404984423676,
+        "depth_factor_raw": 0.9298792407265762,
+        "strength_factor": 1.1186889420813968,
+        "v_MPa": 1.6199376947040498,
+        "vmax_MPa": 4.732863826479693,
+        "v_over_vmax": 0.34227430876855813,
+        "Vmax_kN": 759.6246441499907,
+        "max_shear_verdict": "PASS",
+        "vr_MPa": 0.4,
+        "max_link_spacing_span_mm": 401.25,
+        "actual_link_provision_verdict": "NOT_ASSESSED_NO_ASV_OR_SPACING_INPUT",
+        "scenarios": {
+          "no_links": {
+            "depth_factor_floor": 0.67,
+            "depth_factor_used": 0.9298792407265762,
+            "vc_MPa": 0.645618291533842,
+            "half_vc_MPa": 0.322809145766921,
+            "vc_plus_vr_MPa": 1.0456182915338421,
+            "v_minus_vc_MPa": 0.9743194031702078,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.27586206896551724,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 0.6719444159794536,
+            "required_Asv_over_sv_mm2_per_mm": 0.6719444159794536,
+            "credit_assumption": "no shear reinforcement"
+          },
+          "qualifying_minimum_links": {
+            "depth_factor_floor": 1.0,
+            "depth_factor_used": 1.0,
+            "vc_MPa": 0.6943033710800744,
+            "half_vc_MPa": 0.3471516855400372,
+            "vc_plus_vr_MPa": 1.0943033710800745,
+            "v_minus_vc_MPa": 0.9256343236239754,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.27586206896551724,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 0.6383684990510176,
+            "required_Asv_over_sv_mm2_per_mm": 0.6383684990510176,
+            "credit_assumption": "links are assumed to satisfy Table 6.2 Note 2 AND anchorage/spacing; not demonstrated by case inputs"
+          }
+        }
+      },
+      {
+        "inputs": {
+          "id": "D2-C60",
+          "V_kN": 170,
+          "bv_mm": 300,
+          "d_mm": 535,
+          "As_mm2": 1520,
+          "fcu_MPa": 60,
+          "fyv_MPa": 500
+        },
+        "section_bv_d_mm2": 160500,
+        "rho_percent_raw": 0.9470404984423676,
+        "rho_percent_used": 0.9470404984423676,
+        "depth_factor_raw": 0.9298792407265762,
+        "strength_factor": 1.338865900164339,
+        "v_MPa": 1.0591900311526479,
+        "vmax_MPa": 6.196773353931867,
+        "v_over_vmax": 0.17092605629679666,
+        "Vmax_kN": 994.5821233060647,
+        "max_shear_verdict": "PASS",
+        "vr_MPa": 0.5241482788417793,
+        "max_link_spacing_span_mm": 401.25,
+        "actual_link_provision_verdict": "NOT_ASSESSED_NO_ASV_OR_SPACING_INPUT",
+        "scenarios": {
+          "no_links": {
+            "depth_factor_floor": 0.67,
+            "depth_factor_used": 0.9298792407265762,
+            "vc_MPa": 0.7726869217539166,
+            "half_vc_MPa": 0.3863434608769583,
+            "vc_plus_vr_MPa": 1.2968352005956958,
+            "v_minus_vc_MPa": 0.28650310939873125,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.36148157161502015,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 0.1975883513094698,
+            "required_Asv_over_sv_mm2_per_mm": 0.36148157161502015,
+            "credit_assumption": "no shear reinforcement"
+          },
+          "qualifying_minimum_links": {
+            "depth_factor_floor": 1.0,
+            "depth_factor_used": 1.0,
+            "vc_MPa": 0.8309540507111064,
+            "half_vc_MPa": 0.4154770253555532,
+            "vc_plus_vr_MPa": 1.3551023295528857,
+            "v_minus_vc_MPa": 0.22823598044154148,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.36148157161502015,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 0.1574041244424424,
+            "required_Asv_over_sv_mm2_per_mm": 0.36148157161502015,
+            "credit_assumption": "links are assumed to satisfy Table 6.2 Note 2 AND anchorage/spacing; not demonstrated by case inputs"
+          }
+        }
+      },
+      {
+        "inputs": {
+          "id": "D2-C80",
+          "V_kN": 1200,
+          "bv_mm": 300,
+          "d_mm": 535,
+          "As_mm2": 2450,
+          "fcu_MPa": 80,
+          "fyv_MPa": 500
+        },
+        "section_bv_d_mm2": 160500,
+        "rho_percent_raw": 1.5264797507788161,
+        "rho_percent_used": 1.5264797507788161,
+        "depth_factor_raw": 0.9298792407265762,
+        "strength_factor": 1.4736125994561546,
+        "v_MPa": 7.4766355140186915,
+        "vmax_MPa": 7.0,
+        "v_over_vmax": 1.0680907877169559,
+        "Vmax_kN": 1123.5,
+        "max_shear_verdict": "FAIL",
+        "vr_MPa": 0.6349604207872798,
+        "max_link_spacing_span_mm": 401.25,
+        "actual_link_provision_verdict": "NOT_ASSESSED_NO_ASV_OR_SPACING_INPUT",
+        "scenarios": {
+          "no_links": {
+            "depth_factor_floor": 0.67,
+            "depth_factor_used": 0.9298792407265762,
+            "vc_MPa": 0.9971426810728967,
+            "half_vc_MPa": 0.49857134053644836,
+            "vc_plus_vr_MPa": 1.6321031018601766,
+            "v_minus_vc_MPa": 6.479492832945795,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "FAIL_MAX_SHEAR",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.437903738473986,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 4.468615746859169,
+            "required_Asv_over_sv_mm2_per_mm": null,
+            "credit_assumption": "no shear reinforcement"
+          },
+          "qualifying_minimum_links": {
+            "depth_factor_floor": 1.0,
+            "depth_factor_used": 1.0,
+            "vc_MPa": 1.0723356726339681,
+            "half_vc_MPa": 0.5361678363169841,
+            "vc_plus_vr_MPa": 1.707296093421248,
+            "v_minus_vc_MPa": 6.404299841384724,
+            "concrete_only_stress_check": "FAIL",
+            "beam_link_demand_verdict": "FAIL_MAX_SHEAR",
+            "minimum_Asv_over_sv_mm2_per_mm": 0.437903738473986,
+            "formal_demand_Asv_over_sv_mm2_per_mm": 4.416758511299809,
+            "required_Asv_over_sv_mm2_per_mm": null,
+            "credit_assumption": "links are assumed to satisfy Table 6.2 Note 2 AND anchorage/spacing; not demonstrated by case inputs"
+          }
+        }
+      }
+    ],
+    "assumptions": {
+      "As": "all supplied As is longitudinal tension steel continuing >=d beyond section, or fully anchored at support under 6.1.2.5(c)",
+      "beam": "normal-proportion structural-important beam; no near-support enhancement, axial shear enhancement, torsion or bent-up bars",
+      "links": "two conditional scenarios; no provided link area, spacing or anchorage in the six inputs",
+      "longitudinal_minimum": "not checked: total h and longitudinal fy are absent; fyv is shear-steel strength only",
+      "floor": "0.67 without links; 1.0 only with qualifying minimum links",
+      "boundary": "conservative upper row at equality half-vc or vc+vr; ceiling v<=vmax; numerical tolerances never pad verdicts"
+    }
+  },
+  "comparison": {
+    "compared_at_utc": "2026-12-09T07:19:30.990881+00:00",
+    "source_path": "/home/ubuntu/hksv-phase1/docs/audits/phase-1-d1/shear-crosscheck.json",
+    "source_sha256": "468663c8f174f3db498733b5695e3d681e36861adc8be5e424aad6a3c1f71c49",
+    "numeric_relative_tolerance": 0.005,
+    "tolerance_affects_verdict": false,
+    "records": [
+      {
+        "D2_id": "D2-C35-control",
+        "D1_record": {
+          "id": "SH-01-C35-DESIGN-LINKS",
+          "inputs": {
+            "V_kN": 260,
+            "bv": 300,
+            "d": 535,
+            "As_prov": 1520,
+            "fcu": 35,
+            "fyv": 500
+          },
+          "legacy_vc_MPa": 0.6943,
+          "engine_vc_MPa": 0.6943033710800744,
+          "legacy_status": "DESIGN_LINKS",
+          "engine_status": "DESIGN_LINKS",
+          "legacy_Asv_over_sv": 0.6384,
+          "engine_Asv_over_sv": 0.6383684990510176,
+          "vc_within_legacy_tolerance": true
+        },
+        "differences": {
+          "no_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": 0.04868170846615805,
+              "vc_relative_error_abs": 0.07540323609868828,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": -0.03354441597945368,
+              "required_Asv_over_sv_D1_minus_D2": -0.03354441597945368,
+              "D1_status": "DESIGN_LINKS",
+              "D2_beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.04868507954623247,
+              "vc_relative_error_abs": 0.07540845757416167,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": -0.03357591692843609,
+              "required_Asv_over_sv_D1_minus_D2": -0.03357591692843609,
+              "D1_status": "DESIGN_LINKS",
+              "D2_beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED"
+            }
+          },
+          "qualifying_minimum_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": -3.3710800744213287e-06,
+              "vc_relative_error_abs": 4.8553416486761375e-06,
+              "vc_within_0_5_percent": true,
+              "formal_Asv_over_sv_D1_minus_D2": 3.150094898241029e-05,
+              "required_Asv_over_sv_D1_minus_D2": 3.150094898241029e-05,
+              "D1_status": "DESIGN_LINKS",
+              "D2_beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.0,
+              "vc_relative_error_abs": 0.0,
+              "vc_within_0_5_percent": true,
+              "formal_Asv_over_sv_D1_minus_D2": 0.0,
+              "required_Asv_over_sv_D1_minus_D2": 0.0,
+              "D1_status": "DESIGN_LINKS",
+              "D2_beam_link_demand_verdict": "DESIGN_LINKS_REQUIRED"
+            }
+          }
+        },
+        "D1_absent_metrics": [
+          "v",
+          "vmax",
+          "vr",
+          "actual provided Asv and sv"
+        ],
+        "status_normalized_matches": {
+          "legacy": true,
+          "engine": true
+        },
+        "postfreeze_legacy_cap40_diagnostic_vc_MPa": 0.6943033710800744,
+        "status_comparison_limit": "Matching demand categories do not demonstrate installed-link area, spacing or anchorage; no actual-provision PASS is asserted"
+      },
+      {
+        "D2_id": "D2-C60",
+        "D1_record": {
+          "id": "SH-02-C60-VR-SCALING",
+          "inputs": {
+            "V_kN": 170,
+            "bv": 300,
+            "d": 535,
+            "As_prov": 1520,
+            "fcu": 60,
+            "fyv": 500
+          },
+          "legacy_vc_MPa": 0.7259,
+          "engine_vc_MPa": 0.8309540507111064,
+          "legacy_status": "MIN_LINKS",
+          "engine_status": "MIN_LINKS",
+          "legacy_Asv_over_sv": 0.3615,
+          "engine_Asv_over_sv": 0.36148157161502015,
+          "vc_within_legacy_tolerance": false
+        },
+        "differences": {
+          "no_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": -0.04678692175391663,
+              "vc_relative_error_abs": 0.06055094299734662,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": 0.16391164869053018,
+              "required_Asv_over_sv_D1_minus_D2": 1.8428384979840562e-05,
+              "D1_status": "MIN_LINKS",
+              "D2_beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.05826712895718977,
+              "vc_relative_error_abs": 0.07540845757416163,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": 0.16389322030555034,
+              "required_Asv_over_sv_D1_minus_D2": 0.0,
+              "D1_status": "MIN_LINKS",
+              "D2_beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED"
+            }
+          },
+          "qualifying_minimum_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": -0.1050540507111064,
+              "vc_relative_error_abs": 0.12642582417307455,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": 0.2040958755575576,
+              "required_Asv_over_sv_D1_minus_D2": 1.8428384979840562e-05,
+              "D1_status": "MIN_LINKS",
+              "D2_beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.0,
+              "vc_relative_error_abs": 0.0,
+              "vc_within_0_5_percent": true,
+              "formal_Asv_over_sv_D1_minus_D2": 0.20407744717257775,
+              "required_Asv_over_sv_D1_minus_D2": 0.0,
+              "D1_status": "MIN_LINKS",
+              "D2_beam_link_demand_verdict": "MINIMUM_LINKS_REQUIRED"
+            }
+          }
+        },
+        "D1_absent_metrics": [
+          "v",
+          "vmax",
+          "vr",
+          "actual provided Asv and sv"
+        ],
+        "status_normalized_matches": {
+          "legacy": true,
+          "engine": true
+        },
+        "postfreeze_legacy_cap40_diagnostic_vc_MPa": 0.7259052257947184,
+        "status_comparison_limit": "Matching demand categories do not demonstrate installed-link area, spacing or anchorage; no actual-provision PASS is asserted"
+      },
+      {
+        "D2_id": "D2-C80",
+        "D1_record": {
+          "id": "SH-03-C80-VMAX-7MPA",
+          "inputs": {
+            "V_kN": 1200,
+            "bv": 300,
+            "d": 535,
+            "As_prov": 2450,
+            "fcu": 80,
+            "fyv": 500
+          },
+          "legacy_vc_MPa": 0.8511,
+          "engine_vc_MPa": 1.0723356726339681,
+          "legacy_status": "FAIL_WEB_CRUSHING",
+          "engine_status": "FAIL_WEB_CRUSHING",
+          "legacy_Asv_over_sv": null,
+          "engine_Asv_over_sv": null,
+          "vc_within_legacy_tolerance": false
+        },
+        "differences": {
+          "no_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": -0.14604268107289675,
+              "vc_relative_error_abs": 0.14646116733841846,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": null,
+              "required_Asv_over_sv_D1_minus_D2": null,
+              "D1_status": "FAIL_WEB_CRUSHING",
+              "D2_beam_link_demand_verdict": "FAIL_MAX_SHEAR"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.0751929915610714,
+              "vc_relative_error_abs": 0.07540845757416172,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": null,
+              "required_Asv_over_sv_D1_minus_D2": null,
+              "D1_status": "FAIL_WEB_CRUSHING",
+              "D2_beam_link_demand_verdict": "FAIL_MAX_SHEAR"
+            }
+          },
+          "qualifying_minimum_links": {
+            "legacy": {
+              "vc_D1_minus_D2_MPa": -0.22123567263396815,
+              "vc_relative_error_abs": 0.20631195835400032,
+              "vc_within_0_5_percent": false,
+              "formal_Asv_over_sv_D1_minus_D2": null,
+              "required_Asv_over_sv_D1_minus_D2": null,
+              "D1_status": "FAIL_WEB_CRUSHING",
+              "D2_beam_link_demand_verdict": "FAIL_MAX_SHEAR"
+            },
+            "engine": {
+              "vc_D1_minus_D2_MPa": 0.0,
+              "vc_relative_error_abs": 0.0,
+              "vc_within_0_5_percent": true,
+              "formal_Asv_over_sv_D1_minus_D2": null,
+              "required_Asv_over_sv_D1_minus_D2": null,
+              "D1_status": "FAIL_WEB_CRUSHING",
+              "D2_beam_link_demand_verdict": "FAIL_MAX_SHEAR"
+            }
+          }
+        },
+        "D1_absent_metrics": [
+          "v",
+          "vmax",
+          "vr",
+          "actual provided Asv and sv"
+        ],
+        "status_normalized_matches": {
+          "legacy": true,
+          "engine": true
+        },
+        "postfreeze_legacy_cap40_diagnostic_vc_MPa": 0.851113387401094,
+        "status_comparison_limit": "Matching demand categories do not demonstrate installed-link area, spacing or anchorage; no actual-provision PASS is asserted"
+      }
+    ]
+  }
+}

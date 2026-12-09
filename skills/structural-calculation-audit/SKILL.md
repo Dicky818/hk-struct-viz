@@ -17,6 +17,8 @@ Agreement between two releases proves nothing if both inherited the same error. 
 - `scripts/run_mutation_check.py`: Disposable-sandbox mutation harness ("Test the Tests") injecting four canonical faults (`M1`–`M4`) into a `/tmp` copy without modifying the repository.
 - `references/v0.11.0-audit-baseline.md`: Complete baseline audit record for `HKStructViz v0.11.0` (`28debde`), including the dual-direction rule inventory, exact Pilot A/B/C traces, 4/4 mutation proofs, and open discrepancies (`DISC-01`–`DISC-05`).
 - `templates/audit-evidence-register.md`: Reusable per-release evidence pack template (rule inventory, defect register, historical impact dispositions, and progress denominators).
+- `references/benchmark-cases.json` and `scripts/verify_benchmarks.py`: frozen v0.16.0 legacy fixtures and writer (four beam-flexure and three beam-shear cases). Use these to reproduce the old data, **not as evidence that a solver or a design complies**. The writer replaces its sibling `references/benchmark-cases.json`; run only in a temporary copy. In an HKStructViz Phase-1 checkout, run `python3 docs/audits/phase-1-d2/replay-migration.py` from the repository root for a non-destructive old/new comparison.
+- **D1-SHEAR-01 hold:** Do not use legacy `vc_MPa` from `SH-02-C60-VR-SCALING` or `SH-03-C80-VMAX-7MPA` as engineering acceptance values. The generator caps concrete strength at 40 for this term. Preserve historical bytes; review Table 6.3 Notes 2–3, reinforcement assumptions and the independent calculation. Passing a file comparison never clears this hold. A corrected engineering dataset must be a separately reviewed change, not an edit to the historical fixture.
 
 ## Mandatory 7-Step Post-Update Audit Workflow
 

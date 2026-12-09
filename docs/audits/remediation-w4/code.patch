@@ -1,0 +1,489 @@
+diff --git a/src/components/BeamViewport3D.tsx b/src/components/BeamViewport3D.tsx
+index adfd104..22192a1 100644
+--- a/src/components/BeamViewport3D.tsx
++++ b/src/components/BeamViewport3D.tsx
+@@ -12,6 +12,8 @@ import type {
+ } from '../types/structural';
+ import { tdlIntensityAt, type BeamShearDesignOutput } from '../engine/beamSolver';
+ import { sampleBeamStations } from '../engine/beamStationSampling';
++import { BeamStationScene } from './BeamStationScene';
++import { selectBeamSection } from '../engine/beamSectionSelection';
+ import { UI_STRINGS } from '../i18n/translations';
+ 
+ interface BeamViewport3DProps {
+@@ -23,6 +25,7 @@ interface BeamViewport3DProps {
+   showNeutralAxis: boolean;
+   showLoadArrows: boolean;
+   hoverX: number | null;
++  onSelectStation?: (x: number) => void;
+ }
+ 
+ function utilToColor(u: number): THREE.Color {
+@@ -594,8 +597,11 @@ export function BeamViewport3D({
+   showNeutralAxis,
+   showLoadArrows,
+   hoverX,
++  onSelectStation = () => {},
+ }: BeamViewport3DProps) {
+   const t = UI_STRINGS[lang];
++  const telemetry = useRef<HTMLDivElement>(null);
++  const section = selectBeamSection(result, hoverX);
+   const L = result.totalLengthM;
+   const h = inputs.depthMm / 1000;
+   const bw = inputs.widthMm / 1000;
+@@ -641,25 +647,12 @@ export function BeamViewport3D({
+           </mesh>
+         )}
+ 
+-        {/* Synchronized Hover Cutting Plane (#38BDF8) */}
+-        {hoverX !== null && (
+-          <group position={[hoverX - L / 2, 0, 0]}>
+-            <mesh rotation={[0, Math.PI / 2, 0]}>
+-              <planeGeometry args={[Math.max(bw, beff) * 1.4, h * 1.6]} />
+-              <meshBasicMaterial
+-                color="#38BDF8"
+-                transparent
+-                opacity={0.32}
+-                side={THREE.DoubleSide}
+-              />
+-            </mesh>
+-            <Html position={[0, h * 0.95, 0]} center distanceFactor={10}>
+-              <div className="pointer-events-none whitespace-nowrap rounded bg-sky-500/95 px-2 py-0.5 text-[10px] font-mono font-semibold text-slate-950 shadow">
+-                x = {hoverX.toFixed(2)} m
+-              </div>
+-            </Html>
+-          </group>
+-        )}
++        <BeamStationScene result={result} x={hoverX} width={Math.max(bw, beff)} height={h} onSelect={onSelectStation} telemetry={telemetry} />
++        {section && <Html position={[section.worldX, h * 0.95, 0]} center distanceFactor={10}>
++          <div className="pointer-events-none whitespace-nowrap rounded bg-sky-500/95 px-2 py-0.5 text-[10px] font-mono text-slate-950">
++            x = {section.sample.x.toFixed(2)} m
++          </div>
++        </Html>}
+ 
+         <Grid
+           position={[0, -h / 2 - 0.5, 0]}
+@@ -673,6 +666,8 @@ export function BeamViewport3D({
+         <OrbitControls makeDefault enabled={visible} enableDamping dampingFactor={0.08} />
+       </Canvas>
+ 
++      <div ref={telemetry} data-testid="beam-scene-telemetry" className="hidden" />
++
+       {/* Top-Left Section & Supports HUD Badge */}
+       <div data-testid="beam-design-section-hud" className="pointer-events-none absolute top-2.5 left-3 right-3 flex flex-wrap items-center gap-2 rounded-lg bg-slate-900/85 px-2.5 py-1 text-[11px] font-mono text-slate-200 backdrop-blur border border-slate-800">
+         <span className="font-bold text-amber-300">
+diff --git a/src/components/BeamWorkspace.tsx b/src/components/BeamWorkspace.tsx
+index a4a85fe..38e183f 100644
+--- a/src/components/BeamWorkspace.tsx
++++ b/src/components/BeamWorkspace.tsx
+@@ -6,6 +6,7 @@ import { Eye, Activity, Flame } from 'lucide-react';
+ import { analyzeBeam } from '../engine/beamSolver';
+ import { useBeamStore } from '../store/useBeamStore';
+ import { ParamSidebar } from './ParamSidebar';
++import { BeamSectionPrint } from './BeamSectionPrint';
+ import { ForceDiagrams } from './ForceDiagrams';
+ import { CopDrawer } from './CopDrawer';
+ import {
+@@ -103,6 +104,8 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+           </div>
+         </div>
+ 
++        <BeamSectionPrint result={beamResult} />
++
+         {beamResult.transferBeam && (
+           <div data-testid="transfer-beam-print-scope" className="border border-slate-800 bg-slate-50 p-2.5 mb-3 text-[10px] space-y-1">
+             <div className="font-bold">
+@@ -548,10 +551,11 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+ 
+ function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX'>) {
+   const hoverX = useBeamStore((state) => state.hoverX);
+-  return <BeamViewport3D {...props} hoverX={hoverX} />;
++  return <BeamViewport3D {...props} hoverX={hoverX} onSelectStation={useBeamStore.getState().setHoverX} />;
+ }
+ 
+ function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX'>) {
+   const hoverX = useBeamStore((state) => state.hoverX);
++  useEffect(() => { useBeamStore.getState().setHoverX(null); }, [props.result.totalLengthM, props.inputs.widthMm, props.inputs.depthMm]);
+   return <ForceDiagrams {...props} hoverX={hoverX} />;
+ }
+diff --git a/src/components/ForceDiagrams.tsx b/src/components/ForceDiagrams.tsx
+index 83ec171..b956d42 100644
+--- a/src/components/ForceDiagrams.tsx
++++ b/src/components/ForceDiagrams.tsx
+@@ -1,4 +1,5 @@
+ import { useMemo, type MouseEvent } from 'react';
++import { emitBeamSelection, selectBeamSection } from '../engine/beamSectionSelection';
+ import type {
+   BeamAnalysisResult,
+   BeamEndSupport,
+@@ -23,21 +24,6 @@ const PAD_R = 16;
+ const PAD_T = 18;
+ const PAD_B = 26;
+ 
+-function getStationAtX(result: BeamAnalysisResult, x: number) {
+-  const s = result.stations;
+-  if (s.length === 0) return null;
+-  let best = s[0];
+-  let bestDist = Math.abs(s[0].x - x);
+-  for (let i = 1; i < s.length; i++) {
+-    const dist = Math.abs(s[i].x - x);
+-    if (dist < bestDist) {
+-      bestDist = dist;
+-      best = s[i];
+-    }
+-  }
+-  return best;
+-}
+-
+ export function ForceDiagrams({
+   lang,
+   inputs,
+@@ -61,10 +47,10 @@ export function ForceDiagrams({
+     const rect = e.currentTarget.getBoundingClientRect();
+     const relX = ((e.clientX - rect.left) / rect.width) * W;
+     const xVal = ((relX - PAD_L) / plotW) * L;
+-    if (xVal >= 0 && xVal <= L) {
+-      onHoverX(xVal);
+-    } else {
+-      onHoverX(null);
++    const selected = selectBeamSection(result, xVal);
++    if (selected) {
++      if (selected.sample.x !== hoverX) emitBeamSelection('svg', result, hoverX, selected.sample.x, { diagram: e.currentTarget.dataset.diagram, client: [e.clientX, e.clientY] });
++      onHoverX(selected.sample.x);
+     }
+   };
+ 
+@@ -116,7 +102,8 @@ export function ForceDiagrams({
+     p14: buildArea((s) => nToPx(s.N)),
+   }), [result, maxM, maxV, maxN, L]);
+ 
+-  const hovered = hoverX !== null ? getStationAtX(result, hoverX) : null;
++  const section = selectBeamSection(result, hoverX);
++  const hovered = section?.sample ?? null;
+   const d_m = result.d_mm / 1000;
+   const V_vc_kN = (result.shear.vc_MPa * inputs.widthMm * result.d_mm) / 1e3;
+   const V_vcvr_kN =
+@@ -225,13 +212,16 @@ export function ForceDiagrams({
+         <div className="font-mono text-[11px] text-slate-300 flex flex-wrap items-center gap-2.5">
+           {hovered ? (
+             <>
+-              <span className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m</span>
++              <span data-testid="beam-same-station" data-x-m={hovered.x} data-station-id={section?.stationId} data-case-id={section?.caseId} className="text-sky-400 font-bold">x={hovered.x.toFixed(2)}m · {section?.caseId} · #{section?.index} / {section?.side}</span>
+               <span className="text-rose-400">
+-                M=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}]
++                <span data-testid="beam-action-M" data-value={hovered.M}>M={hovered.M.toFixed(2)} kN·m{isEnvelopeMode ? " (independent envelope)" : ""}</span>
++                {isEnvelopeMode && <> · range=[{hovered.M_envMin.toFixed(1)}, {hovered.M_envMax.toFixed(1)}] kN·m (independent envelope)</>}
+               </span>
+               <span className="text-emerald-400">
+-                V=[{hovered.V_envMin.toFixed(1)}, {hovered.V_envMax.toFixed(1)}]
++                <span data-testid="beam-action-V" data-value={hovered.V}>V={hovered.V.toFixed(2)} kN{isEnvelopeMode ? " (independent envelope)" : ""}</span>
++                {isEnvelopeMode && <> · range=[{hovered.V_envMin.toFixed(1)}, {hovered.V_envMax.toFixed(1)}] kN (independent envelope)</>}
+               </span>
++              <span data-testid="beam-action-N" data-value={hovered.N}>N={hovered.N.toFixed(2)} kN (+C/−T){isEnvelopeMode ? " (independent envelope)" : ""}</span>
+               <span className="text-sky-300">δ={hovered.deltaMm.toFixed(2)}mm</span>
+             </>
+           ) : (
+@@ -250,6 +240,14 @@ export function ForceDiagrams({
+         </div>
+       </div>
+ 
++      <div className="flex items-center flex-wrap gap-2 text-xs" data-testid="beam-station-controls">
++        <label>截面 Station x (m) <input aria-label="Station x (m)" type="number" min={0} max={L} step={L / 60} value={hovered?.x ?? ''} onChange={e => { const v = Number(e.target.value); const s = selectBeamSection(result, v); if (s) { emitBeamSelection('control', result, hoverX, s.sample.x); onHoverX(s.sample.x); } }} className="w-20 bg-slate-900 border border-slate-700" /></label>
++        <input aria-label="Station slider" type="range" min={0} max={L} step={L / 600} value={hovered?.x ?? 0} onChange={e => onHoverX(selectBeamSection(result, Number(e.target.value))?.sample.x ?? null)} />
++        {[0, L / 2, L].map(x => <button key={x} onClick={() => onHoverX(selectBeamSection(result, x)?.sample.x ?? null)} className="border border-slate-700 px-2 py-1">{x.toFixed(2)} m</button>)}
++        <button onClick={() => onHoverX(result.stations[Math.max(0, (section?.index ?? 0) - 1)]?.x ?? null)}>← Previous sample</button>
++        <button onClick={() => onHoverX(result.stations[Math.min(result.stations.length - 1, (section?.index ?? 0) + 1)]?.x ?? null)}>Next sample →</button>
++      </div>
++
+       {/* 3 Diagrams Grid */}
+       <div className="grid grid-cols-1 xl:grid-cols-3 gap-2">
+         {/* 1. BMD */}
+@@ -259,10 +257,11 @@ export function ForceDiagrams({
+             <span className="font-mono text-slate-400">Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(1)}</span>
+           </div>
+           <svg
++            data-diagram="BMD"
+             viewBox={`0 0 ${W} ${H}`}
+             className="w-full h-auto cursor-crosshair select-none"
+             onMouseMove={handleMouseMove}
+-            onMouseLeave={() => onHoverX(null)}
++            onClick={handleMouseMove}
+           >
+             {renderSupportTicks()}
+             {renderPointLoadMarker()}
+@@ -330,9 +329,9 @@ export function ForceDiagrams({
+ 
+             {hoverX !== null && (
+               <line
+-                x1={xToPx(hoverX)}
++                x1={xToPx(hovered?.x ?? hoverX)}
+                 y1={PAD_T}
+-                x2={xToPx(hoverX)}
++                x2={xToPx(hovered?.x ?? hoverX)}
+                 y2={H - PAD_B}
+                 stroke="#38BDF8"
+                 strokeWidth={1.5}
+@@ -366,10 +365,11 @@ export function ForceDiagrams({
+             </span>
+           </div>
+           <svg
++            data-diagram="SFD"
+             viewBox={`0 0 ${W} ${H}`}
+             className="w-full h-auto cursor-crosshair select-none"
+             onMouseMove={handleMouseMove}
+-            onMouseLeave={() => onHoverX(null)}
++            onClick={handleMouseMove}
+           >
+             {renderSupportTicks()}
+             {renderPointLoadMarker()}
+@@ -444,9 +444,9 @@ export function ForceDiagrams({
+ 
+             {hoverX !== null && (
+               <line
+-                x1={xToPx(hoverX)}
++                x1={xToPx(hovered?.x ?? hoverX)}
+                 y1={PAD_T}
+-                x2={xToPx(hoverX)}
++                x2={xToPx(hovered?.x ?? hoverX)}
+                 y2={H - PAD_B}
+                 stroke="#38BDF8"
+                 strokeWidth={1.5}
+@@ -480,10 +480,11 @@ export function ForceDiagrams({
+             </span>
+           </div>
+           <svg
++            data-diagram="AFD"
+             viewBox={`0 0 ${W} ${H}`}
+             className="w-full h-auto cursor-crosshair select-none"
+             onMouseMove={handleMouseMove}
+-            onMouseLeave={() => onHoverX(null)}
++            onClick={handleMouseMove}
+           >
+             {renderSupportTicks()}
+             <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="#475569" strokeWidth={1} />
+@@ -520,9 +521,9 @@ export function ForceDiagrams({
+             )}
+             {hoverX !== null && (
+               <line
+-                x1={xToPx(hoverX)}
++                x1={xToPx(hovered?.x ?? hoverX)}
+                 y1={PAD_T}
+-                x2={xToPx(hoverX)}
++                x2={xToPx(hovered?.x ?? hoverX)}
+                 y2={H - PAD_B}
+                 stroke="#38BDF8"
+                 strokeWidth={1.5}
+diff --git a/src/components/BeamSectionPrint.tsx b/src/components/BeamSectionPrint.tsx
+new file mode 100644
+index 0000000..0d685de
+--- /dev/null
++++ b/src/components/BeamSectionPrint.tsx
+@@ -0,0 +1,14 @@
++import { useBeamStore } from '../store/useBeamStore';
++import { selectBeamSection } from '../engine/beamSectionSelection';
++import type { BeamAnalysisResult } from '../types/structural';
++export function BeamSectionPrint({ result }: { result: BeamAnalysisResult }) {
++  const x = useBeamStore(state => state.hoverX);
++  const section = selectBeamSection(result, x);
++  if (!section) return null;
++  const { sample } = section;
++  return <div data-testid="beam-print-station" data-station-id={section.stationId} data-x-m={sample.x} className="border p-2 my-2 font-mono">
++    Same section / 同一截面 · {section.caseId} · #{section.index} / {section.side} · x={sample.x.toFixed(2)} m<br />
++    M={sample.M.toFixed(2)} kN·m · V={sample.V.toFixed(2)} kN · N={sample.N.toFixed(2)} kN (+C/−T)
++    {section.caseId === 'envelope' && <div>Independent action envelopes; not a simultaneous action set.</div>}
++  </div>;
++}
+diff --git a/src/components/BeamStationScene.tsx b/src/components/BeamStationScene.tsx
+new file mode 100644
+index 0000000..004da1f
+--- /dev/null
++++ b/src/components/BeamStationScene.tsx
+@@ -0,0 +1,80 @@
++import { useEffect, useRef } from 'react';
++import { useFrame, useThree } from '@react-three/fiber';
++import * as THREE from 'three';
++import type { BeamAnalysisResult } from '../types/structural';
++import { emitBeamSelection, isStationClick, selectBeamSection } from '../engine/beamSectionSelection';
++
++/** Undeformed analytical beam envelope: raycast only, not a DOM selection overlay. */
++export function BeamStationScene({ result, x, width, height, onSelect, telemetry }: {
++  result: BeamAnalysisResult; x: number | null; width: number; height: number;
++  onSelect: (x: number) => void; telemetry: React.RefObject<HTMLDivElement>;
++}) {
++  const { gl, camera, invalidate } = useThree();
++  const mesh = useRef<THREE.Mesh>(null);
++  const cut = useRef<THREE.Group>(null);
++  const section = selectBeamSection(result, x);
++  useEffect(() => {
++    const canvas = gl.domElement;
++    let down: { x: number; y: number; travel: number; id: number } | null = null;
++    const start = (e: PointerEvent) => {
++      if (e.button === 0) down = { x: e.clientX, y: e.clientY, travel: 0, id: e.pointerId };
++    };
++    const move = (e: PointerEvent) => {
++      if (down && e.pointerId === down.id) down.travel = Math.max(down.travel, Math.hypot(e.clientX - down.x, e.clientY - down.y));
++    };
++    const end = (e: PointerEvent) => {
++      if (!down || e.pointerId !== down.id) return;
++      move(e);
++      const travel = down.travel; down = null;
++      if (!isStationClick(travel) || !mesh.current) {
++        window.dispatchEvent(new CustomEvent('beam-station-gesture', { detail: { selected: false, travel } }));
++        return;
++      }
++      const r = canvas.getBoundingClientRect();
++      const pointer = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
++      const ray = new THREE.Raycaster(); ray.setFromCamera(pointer, camera);
++      mesh.current.updateWorldMatrix(true, false);
++      const hit = ray.intersectObject(mesh.current, false)[0];
++      if (!hit) return;
++      const selected = selectBeamSection(result, hit.point.x + result.totalLengthM / 2);
++      if (!selected) return;
++      emitBeamSelection('canvas', result, x, selected.sample.x, { point: hit.point.toArray(), distance: hit.distance, object: mesh.current.name, travel, client: [e.clientX, e.clientY] });
++      onSelect(selected.sample.x); invalidate();
++    };
++    const cancel = () => { down = null; };
++    canvas.addEventListener('pointerdown', start);
++    window.addEventListener('pointermove', move);
++    window.addEventListener('pointerup', end);
++    window.addEventListener('pointercancel', cancel);
++    return () => {
++      canvas.removeEventListener('pointerdown', start);
++      window.removeEventListener('pointermove', move);
++      window.removeEventListener('pointerup', end);
++      window.removeEventListener('pointercancel', cancel);
++    };
++  }, [gl, camera, result, x, onSelect, invalidate]);
++  useFrame(() => {
++    if (!telemetry.current) return;
++    const r = gl.domElement.getBoundingClientRect();
++    const targets = [0, result.totalLengthM / 4, result.totalLengthM * 3 / 4, result.totalLengthM].map(stationX => {
++      const world = new THREE.Vector3(stationX - result.totalLengthM / 2, 0, width / 2);
++      const projected = world.clone().project(camera);
++      return { x: stationX, world: world.toArray(), client: [r.left + (projected.x + 1) / 2 * r.width, r.top + (1 - projected.y) / 2 * r.height] };
++    });
++    cut.current?.updateWorldMatrix(true, false);
++    const actual = cut.current?.getWorldPosition(new THREE.Vector3()).toArray() ?? null;
++    telemetry.current.dataset.scene = JSON.stringify({ stationId: section?.stationId ?? null, actualCutWorld: actual, targets, camera: camera.position.toArray() });
++  });
++  return <>
++    <mesh ref={mesh} name="beam-analytical-picking-envelope">
++      <boxGeometry args={[result.totalLengthM, height, width]} />
++      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
++    </mesh>
++    {section && <group ref={cut} position={[section.worldX, 0, 0]}>
++      <mesh rotation={[0, Math.PI / 2, 0]}>
++        <planeGeometry args={[width * 1.4, height * 1.6]} />
++        <meshBasicMaterial color="#38BDF8" transparent opacity={0.32} side={THREE.DoubleSide} />
++      </mesh>
++    </group>}
++  </>;
++}
+diff --git a/src/engine/beamSectionSelection.ts b/src/engine/beamSectionSelection.ts
+new file mode 100644
+index 0000000..8ee7fff
+--- /dev/null
++++ b/src/engine/beamSectionSelection.ts
+@@ -0,0 +1,40 @@
++import type { BeamAnalysisResult } from '../types/structural';
++
++const revisions = new WeakMap<BeamAnalysisResult, number>();
++let nextRevision = 0;
++export function beamResultRevision(result: BeamAnalysisResult): number {
++  let id = revisions.get(result);
++  if (id === undefined) { id = ++nextRevision; revisions.set(result, id); }
++  return id;
++}
++
++/** Snap to the actual solved row. Never reconstruct actions from display values.
++ * Equal-distance ties and duplicate coordinates choose the rightmost row.
++ */
++export function selectBeamSection(result: BeamAnalysisResult, x: number | null) {
++  if (x === null || !Number.isFinite(x) || !result.stations.length) return null;
++  const clamped = Math.max(0, Math.min(result.totalLengthM, x));
++  let index = 0, distance = Infinity;
++  result.stations.forEach((row, i) => {
++    const d = Math.abs(row.x - clamped);
++    if (d <= distance) { index = i; distance = d; }
++  });
++  const sample = result.stations[index];
++  const duplicate = result.stations.some((row, i) => i !== index && row.x === sample.x);
++  const side = duplicate ? 'right' : 'sample';
++  const revision = beamResultRevision(result);
++  return { sample, index, side, revision, caseId: result.activeLoadCaseId,
++    stationId: `${revision}:${result.activeLoadCaseId}:${index}:${side}`,
++    worldX: sample.x - result.totalLengthM / 2 };
++}
++
++export function isStationClick(maxTravelPx: number) { return maxTravelPx <= 5; }
++
++export function emitBeamSelection(source: 'svg' | 'canvas' | 'control', result: BeamAnalysisResult, beforeX: number | null, x: number, hit?: unknown) {
++  const before = selectBeamSection(result, beforeX);
++  const after = selectBeamSection(result, x);
++  if (!after) return;
++  window.dispatchEvent(new CustomEvent('beam-station-selection', { detail: {
++    source, before, after, hit,
++  } }));
++}
+diff --git a/src/engine/__tests__/beamSectionSelection.test.ts b/src/engine/__tests__/beamSectionSelection.test.ts
+new file mode 100644
+index 0000000..b7d7414
+--- /dev/null
++++ b/src/engine/__tests__/beamSectionSelection.test.ts
+@@ -0,0 +1,56 @@
++import { describe, expect, it } from 'vitest';
++import fs from 'node:fs';
++import type { BeamAnalysisResult, BeamInputs } from '../../types/structural';
++import { analyzeBeam } from '../beamSolver';
++import { isStationClick, selectBeamSection } from '../beamSectionSelection';
++const fixture = JSON.parse(fs.readFileSync(new URL('../../../docs/audits/remediation-w4/station.hkstruct.json', import.meta.url), 'utf8'));
++const expected = JSON.parse(fs.readFileSync(new URL('../../../docs/audits/remediation-w4/station-expected.json', import.meta.url), 'utf8'));
++const result = analyzeBeam(fixture.inputs as BeamInputs);
++describe('W4 nearest solved sample independent fixture', () => {
++  for (const e of expected.stations) it(`actions and centered world position at ${e.x}m`, () => {
++    const s = selectBeamSection(result, e.x)!;
++    expect(s.sample.x).toBe(e.x);
++    for (const key of ['M','V','N'] as const) expect(Math.abs(s.sample[key]-e[key])).toBeLessThan(expected.rawTolerance);
++    expect(s.worldX).toBe(e.worldX);
++    expect(s.sample).toBe(result.stations[s.index]);
++  });
++  it('snaps arbitrary coordinate to same physical sample, not continuous cut with snapped actions', () => {
++    const s = selectBeamSection(result, 1.49)!;
++    expect(s.sample.x).toBe(1.5); expect(s.worldX).toBe(-1.5);
++  });
++  it('clamps endpoints', () => {
++    expect(selectBeamSection(result,-10)!.sample.x).toBe(0);
++    expect(selectBeamSection(result,100)!.sample.x).toBe(6);
++  });
++  it('null, nonfinite, empty clear section', () => {
++    expect(selectBeamSection(result,null)).toBeNull();expect(selectBeamSection(result,NaN)).toBeNull();
++    expect(selectBeamSection({...result,stations:[]},1)).toBeNull();
++  });
++  it('same solver object shares revision, new solver run changes identity', () => {
++    expect(selectBeamSection(result,1.5)!.stationId).toBe(selectBeamSection(result,1.49)!.stationId);
++    expect(selectBeamSection(analyzeBeam(fixture.inputs),1.5)!.revision).not.toBe(selectBeamSection(result,1.5)!.revision);
++  });
++  it('case switch reads actual same-case actions, not design envelope', () => {
++    const r = analyzeBeam({...fixture.inputs,activeLoadCaseId:'QA-HALF'});
++    const s = selectBeamSection(r,1.5)!;
++    expect(s.caseId).toBe('QA-HALF');expect(s.sample.M).toBe(16.875);expect(s.sample.V).toBe(7.5);expect(s.sample.N).toBe(-100);
++    expect(s.sample.M_envMax).toBe(33.75);
++  });
++  it('geometry revision changes mapping and actions', () => {
++    const r = analyzeBeam({...fixture.inputs,spanM:3,spanLengthsM:[3]});
++    const s = selectBeamSection(r,.75)!;expect(s.sample.M).toBe(8.4375);expect(s.sample.V).toBe(7.5);expect(s.worldX).toBe(-.75);
++  });
++  it('ties choose rightmost; synthetic jump exact right and either open side remain distinct', () => {
++    const make = (x:number,V:number) => ({...result.stations[0],x,V});
++    const r = {...result,totalLengthM:6,stations:[make(0,30),make(3,15),make(3,-15),make(6,-30)]} as BeamAnalysisResult;
++    expect(selectBeamSection(r,1.5)!.index).toBe(2);
++    expect(selectBeamSection(r,3)!.sample.V).toBe(-15);
++    // An available left-limit sample is selected strictly to the left; no invented value.
++    const rr = {...r,stations:[make(0,30),make(2.999,15),make(3,-15),make(6,-30)]};
++    expect(selectBeamSection(rr,2.999)!.sample.V).toBe(15);
++    expect(selectBeamSection(rr,3)!.sample.V).toBe(-15);
++  });
++  it('click/drag threshold includes return-to-origin max travel', () => {
++    expect(isStationClick(0)).toBe(true);expect(isStationClick(5)).toBe(true);expect(isStationClick(5.001)).toBe(false);expect(isStationClick(70)).toBe(false);
++  });
++});

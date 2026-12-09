@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.3-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.4-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,11 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.4 (2026-12-09)
+> 梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.
+
+- **錯誤修正 (Fixed)**：點選會吸附求解站，拖動旋轉不改選站。Click selects; orbit drag does not.；單一工況與設計包絡分開呈現，避免把不同工況的極值當成同時作用。Selected-case and envelope readouts are distinguished.
+
 ### v0.16.3 (2026-12-09) `CoP 計算變動`
 > 修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.
 
@@ -153,13 +158,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **優化與更新 (Changed)**：P0 誠實判定政策：轉換梁與轉換板一旦有局部超限即判 FAIL（支座拔力判 BLOCKED），其餘情況統一輸出 NOT ASSESSED（保留局部檢核結果供參考），絕不對未涵蓋整棟分析、節點幾何與錨固的轉換構件發出全局 PASS；既有非轉換梁與普通樓板行為維持不變。；P2 手機頁頂瘦身（App.tsx）：於 <1024 px 改為單行橫向捲動工具列與構件分頁，固定頁頂高度由 260.5–292.5 px 降至 105.0 px（縮減逾 60%），全站手機按鈕高度 ≥ 44 px 且維持 0 px 水平溢出。；核對並統一屋宇署 PDF 頁碼（copPageLabel.ts、transferBeamDesign.ts、transferSlabDesign.ts、slabSolver.ts）：明確區分 BD CoP 2013（2020 年版：印刷頁 + 14 = PDF 頁）與 2024 年 4 月修訂 PDF（印刷頁 = PDF 頁）。
 - **錯誤修正 (Fixed)**：修正轉換梁（transferBeamDesign.ts、beamSolver.ts）：全面逐一檢核所有啟用荷載工況的同源點載（含 extraPoint_kN）、線荷載、帶符號支座反力與彎剪，按確定性規則取主控包絡並保證排序不變（修復 TB-ENV-AB 誤判）；同時檢核左右雙側斜壓桿（修復偏心荷載漏檢較高應力側）；移除全部 1e-6 閾值平移（修復 TB-STRICT 邊界放水）。；修正轉換板（transferSlabDesign.ts、slabSolver.ts）：分開計算板底 d_bot,avg（上柱向下沖切／正彎矩）與板頂 d_top,avg（下柱向上沖切／負彎矩，修復 TP06）；實作 Eq. 6.40/6.41 柱面與 1.5d 不平衡彎矩 Mt 放大（修復 TP-M800 與 TP07 誤判 PASS）；實作 Fig. 6.15 邊／角柱截斷周界與上下柱 1.5d 受力區重疊檢出（修復 TP04／TP05）；實作 Fig. 6.14 開孔精確放射投影扣減（修復 TP08）；修正上柱向下沖切計入周界內同向面荷載並移除 1e-6 平移（修復 TP09／TP10）。；修正 A4 列印右上角狀態欄不當折行（Status: NOT ASSESSED 單行清晰顯示），並確保畫面與原生 A4 PDF 輸出完全一致。
 - **移除／剷除 (Removed)**：移除轉換梁與轉換板輸出無條件全局 PASS 的舊邏輯，以及全部 1e-6 通過邊界平移容差。
-
-### v0.15.1 (2026-12-09)
-> 梁、板先顯示工程結果，3D 模型進入可視範圍才載入。轉換梁與轉換板停止操作後不再持續繪圖。Beam and Slab results no longer wait for offscreen 3D. Engineering formulas and verdict thresholds are unchanged.
-
-- **新增 (Added)**：加入可重跑的手機／桌面載入及互動測試。Reproducible cold/warm, first 3D activation, idle rendering and slider benchmarks.
-- **優化與更新 (Changed)**：梁板的 A4 計算書在叫用列印時才同步排版，直接使用最後一次輸入的工程結果。The print sheet is generated synchronously from the current result when printing, rather than on every slider edit.；梁板視口按需繪製；減少重複鋼筋繪圖、游標引起的工作區更新及連續寫入本機儲存。Beam/Slab render on demand; repeated geometry, cursor updates and input persistence do less work.；普通首頁不再預載例題初始化及完整更新日誌；保留即時工程數值及 CoP 來源。Example initialization and changelog history stay off the ordinary startup path.
-- **錯誤修正 (Fixed)**：修正共用預載程式把 3D 套件帶入首頁的問題。Shared build helpers no longer pull Three.js into the initial entry.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

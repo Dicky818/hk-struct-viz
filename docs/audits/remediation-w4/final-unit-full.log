@@ -1,0 +1,73 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w4
+
+ ✓ src/components/__tests__/beamUlsFactors.test.tsx (16 tests) 296ms
+ ✓ src/engine/__tests__/beamSolver.test.ts (22 tests) 348ms
+ ✓ src/engine/__tests__/transferBeamAndSlab.test.ts (16 tests) 181ms
+ ✓ src/engine/__tests__/padFootingBearingImport.test.ts (43 tests) 743ms
+   ✓ PF bearing JSON incident: real parser → import → store → solver > actual export → reimport keeps an originally omitted qa explicitly null and BLOCKED 641ms
+ ✓ src/engine/__tests__/columnSolver.test.ts (13 tests) 854ms
+   ✓ HKCP-2020 Column Solver — Benchmarks & Exact Mechanics QA > Benchmark 7: Circular column exact area, isotropic N-M-M capacity, and Eq. 6.58a-c shear 335ms
+ ✓ src/engine/__tests__/slabSolver.test.ts (15 tests) 50ms
+ ✓ src/engine/__tests__/beamSelfWeightArea.test.ts (23 tests) 137ms
+ ✓ src/engine/__tests__/stairSolver.test.ts (35 tests) 45ms
+ ✓ src/engine/__tests__/wallSolver.test.ts (57 tests) 39ms
+ ✓ src/components/__tests__/beamUlsDerivation.test.tsx (8 tests) 160ms
+ ✓ src/engine/__tests__/columnShearRectangular.test.ts (19 tests) 101ms
+ ✓ src/engine/__tests__/slabUlsWorkings.test.tsx (13 tests) 54ms
+ ✓ src/engine/__tests__/columnFreeEnd.test.ts (73 tests) 570ms
+ ✓ src/engine/__tests__/slabAudit061.test.ts (9 tests) 75ms
+ ✓ src/engine/__tests__/padFootingSolver.test.ts (8 tests) 15ms
+ ✓ src/engine/__tests__/beamUlsTrace.test.ts (11 tests) 790ms
+   ✓ ULS factored case traces / analytical extrema > renders every compact numerical line as KaTeX and remains consistent for five unequal spans 682ms
+ ✓ src/engine/__tests__/stairIndependent070.test.ts (8 tests) 37ms
+ ✓ src/engine/__tests__/columnAudit061.test.ts (11 tests) 255ms
+ ✓ src/engine/__tests__/wallDetailing.test.ts (29 tests) 24ms
+ ✓ src/engine/__tests__/projectTransferSolver.test.ts (9 tests) 33ms
+ ✓ src/engine/__tests__/beamAudit061.test.ts (8 tests) 108ms
+ ✓ src/engine/__tests__/columnSameSectionShear.test.ts (8 tests) 800ms
+   ✓ Optional rectangular column same-section shear integration > requires all five finite values and explicit verification; blanks are not zero 373ms
+ ✓ src/engine/__tests__/wallAudit061.test.ts (11 tests) 22ms
+ ✓ src/components/__tests__/stairWorkspace.test.tsx (11 tests) 448ms
+ ✓ src/store/__tests__/inputPersistence.test.ts (8 tests) 41ms
+ ✓ src/components/__tests__/deferredViewport.test.tsx (9 tests) 24ms
+ ✓ src/store/__tests__/deferredLocalStorage.test.ts (14 tests) 31ms
+ ✓ src/engine/__tests__/phase3ProjectPadStability.test.ts (7 tests) 21ms
+ ✓ src/engine/__tests__/beamFlangeTrace.test.ts (10 tests) 153ms
+ ✓ src/engine/__tests__/beamDepthTrace.test.ts (15 tests) 189ms
+ ✓ src/engine/__tests__/phase2WallStair.test.ts (8 tests) 24ms
+ ✓ src/components/__tests__/stairVisuals.test.tsx (8 tests) 141ms
+ ✓ src/engine/__tests__/columnActions.test.ts (6 tests) 240ms
+ ✓ src/engine/__tests__/columnInteractionProvenance.test.ts (4 tests) 222ms
+ ✓ src/data/__tests__/workedExamples.test.ts (5 tests) 377ms
+   ✓ Single-Source Worked Examples Library (30/30 across 6 RC elements) > evaluates all 25 examples through their respective solvers without crashing and respects fail-closed gates 353ms
+ ✓ src/engine/__tests__/auditDiscrepancyFixes.test.ts (5 tests) 731ms
+   ✓ v0.12.0 Audit Discrepancy Regression Suite (DISC-01 through DISC-05) > DISC-01: column raw dcrExact > 1.0000 (e.g. 1.00005) strictly classifies as FAIL, never WARN 660ms
+ ✓ src/engine/__tests__/beamSectionSelection.test.ts (12 tests) 31ms
+ ✓ src/data/__tests__/stairProject.test.ts (4 tests) 13ms
+ ✓ src/components/__tests__/columnActionWorkings.test.tsx (4 tests) 428ms
+ ✓ src/components/__tests__/wallVisuals.test.tsx (5 tests) 50ms
+ ✓ src/data/__tests__/audit061Routes.test.ts (9 tests) 17ms
+ ✓ src/data/__tests__/wallProject.test.ts (4 tests) 8ms
+ ✓ src/components/__tests__/wallAudit061.test.tsx (6 tests) 531ms
+ ✓ src/components/__tests__/wallDetailing.test.tsx (5 tests) 165ms
+ ✓ src/components/viewportGeometryRuntime.test.ts (3 tests) 15ms
+ ✓ src/data/__tests__/refinementExamples.test.ts (5 tests) 8ms
+ ✓ src/components/__tests__/v080LayoutAndColumnGuide.test.tsx (3 tests) 407ms
+ ✓ src/components/__tests__/columnSameSectionShearEditor.test.tsx (3 tests) 20ms
+ ✓ src/data/__tests__/bootRefinementExample.test.ts (12 tests) 28ms
+ ✓ src/components/__tests__/columnAudit061Presentation.test.tsx (2 tests) 199ms
+ ✓ src/components/__tests__/usePrintSheet.test.ts (3 tests) 6ms
+ ✓ src/components/__tests__/mathStartup.test.tsx (2 tests) 20ms
+ ✓ src/engine/__tests__/beamStationSampling.test.ts (2 tests) 4ms
+ ✓ src/components/__tests__/provenance.test.tsx (2 tests) 28ms
+
+ Test Files  54 passed (54)
+      Tests  661 passed (661)
+   Start at  09:48:42
+   Duration  9.69s (transform 3.77s, setup 0ms, collect 12.95s, tests 10.36s, environment 13ms, prepare 6.01s)
+

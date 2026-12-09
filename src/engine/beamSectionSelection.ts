@@ -38,6 +38,15 @@ export function selectBeamSection(result: BeamAnalysisResult, x: number | null) 
   });
   return sectionAt(result, index);
 }
+/** Rebind a display-case intent, never a persisted row index or old actions. */
+export function selectBeamSectionSide(result: BeamAnalysisResult, x: number, side: BeamStationSide) {
+  if (!Number.isFinite(x) || side === 'unavailable') return null;
+  let index = -1;
+  result.stations.forEach((row, i) => {
+    if (row.x === x && row.side === side) index = i;
+  });
+  return index < 0 ? null : sectionAt(result, index);
+}
 /** Explicit identity is valid only in the same solver result/case, at its physical side. */
 export function resolveBeamSection(result: BeamAnalysisResult, x: number | null, identity?: BeamSectionIdentity | null) {
   if (!identity) return selectBeamSection(result, x);

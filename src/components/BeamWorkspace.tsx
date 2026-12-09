@@ -1,10 +1,10 @@
-import { Fragment, lazy, Suspense, useEffect, useMemo } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { usePrintSheet } from './usePrintSheet';
 import { DeferredViewport } from './DeferredViewport';
 import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeBeam } from '../engine/beamSolver';
-import { useBeamStore } from '../store/useBeamStore';
+import { rebindBeamDisplaySection, useBeamStore } from '../store/useBeamStore';
 import { ParamSidebar } from './ParamSidebar';
 import { BeamSectionPrint } from './BeamSectionPrint';
 import { ForceDiagrams } from './ForceDiagrams';
@@ -55,6 +55,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   }));
   const t = UI_STRINGS[lang];
   const beamResult = useMemo(() => analyzeBeam(beamStore.inputs), [beamStore.inputs]);
+  useLayoutEffect(() => { rebindBeamDisplaySection(beamResult); }, [beamResult]);
 
   useEffect(() => {
     if (window.location.hash.startsWith('#state=')) return;
@@ -570,6 +571,7 @@ function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport
 function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX' | 'selectedSection'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
   const selectedSection = useBeamStore((state) => state.selectedSection);
+  const unavailable = useBeamStore((state) => state.sectionUnavailable);
   useEffect(() => { useBeamStore.getState().setHoverX(null); }, [props.result.totalLengthM, props.inputs.widthMm, props.inputs.depthMm]);
-  return <ForceDiagrams {...props} hoverX={hoverX} selectedSection={selectedSection} onSelectSection={useBeamStore.getState().setSelectedSection} />;
+  return <>{unavailable && <p role="status" data-testid="beam-station-unavailable" className="text-amber-300 text-xs p-2">{unavailable}</p>}<ForceDiagrams {...props} hoverX={hoverX} selectedSection={selectedSection} onSelectSection={useBeamStore.getState().setSelectedSection} /></>;
 }

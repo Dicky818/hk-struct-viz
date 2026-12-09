@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import { analyzeBeam } from '../../engine/beamSolver';
 import { adjacentBeamSection, selectBeamSection } from '../../engine/beamSectionSelection';
-import { useBeamStore } from '../../store/useBeamStore';
+import { rebindBeamDisplaySection, useBeamStore } from '../../store/useBeamStore';
 import { BeamSectionPrint } from '../BeamSectionPrint';
 import { ForceDiagrams } from '../ForceDiagrams';
 import type { BeamInputs } from '../../types/structural';
@@ -52,14 +52,24 @@ describe('D5 shared physical station presentation and state lifecycle', () => {
     expect(useBeamStore.getState().selectedSection).toBeNull();
     expect(view(result)).toContain('V=-30.00 kN');
   });
-  it('case change clears explicit identity and reads only new same-case values', () => {
+  it('case change fails closed until fresh left-side identity and same-case actions are bound', () => {
     const result = analyzeBeam(useBeamStore.getState().inputs);
-    useBeamStore.getState().setSelectedSection(adjacentBeamSection(result, selectBeamSection(result, 3)!, -1)!);
+    const left = adjacentBeamSection(result, selectBeamSection(result, 3)!, -1)!;
+    useBeamStore.getState().setSelectedSection(left);
     useBeamStore.getState().setActiveLoadCaseId('QA-HALF');
-    expect(useBeamStore.getState().selectedSection).toBeNull();
     const next = analyzeBeam(useBeamStore.getState().inputs);
-    expect(view(next)).toContain('V=-15.00 kN');
+    expect(view(next)).not.toContain('data-testid="beam-action-V"');
+    expect(renderToStaticMarkup(<BeamSectionPrint result={next} />)).toBe('');
+    rebindBeamDisplaySection(next);
+    const identity = useBeamStore.getState().selectedSection!;
+    expect(identity.side).toBe('left');
+    expect(identity.caseId).toBe('QA-HALF');
+    expect(identity.revision).not.toBe(left.revision);
+    expect(next.stations[identity.index].side).toBe('left');
+    expect(view(next)).toContain('V=15.00 kN');
     expect(view(next)).toContain('M=67.50 kN·m');
+    expect(view(next)).toContain('N=-100.00 kN');
+    expect(view(next)).not.toContain('V=30.00 kN');
   });
   it('reimport of identical inputs clears transient side identity', () => {
     const state = useBeamStore.getState(), result = analyzeBeam(state.inputs);
@@ -87,5 +97,32 @@ describe('D5 shared physical station presentation and state lifecycle', () => {
     useBeamStore.getState().setSelectedSection(selectBeamSection(result, 3)!);
     expect(view(result)).toContain('not a same-case simultaneous action set');
     expect(renderToStaticMarkup(<BeamSectionPrint result={result} />)).toContain('Independent envelope section');
+  });
+  it.each(['sample', 'left', 'right'] as const)('canonical %s print header is immediately followed by complete M V N, then bilingual side details', side => {
+    if (side === 'sample') useBeamStore.getState().setInputs(inputs);
+    const result = analyzeBeam(useBeamStore.getState().inputs);
+    const right = selectBeamSection(result, side === 'sample' ? 1.5 : 3)!;
+    const selected = side === 'left' ? adjacentBeamSection(result, right, -1)! : right;
+    useBeamStore.getState().setSelectedSection(selected);
+    const html = renderToStaticMarkup(<BeamSectionPrint result={result} />);
+    const prefix = `Same section · ${selected.caseId} · #${selected.index} / ${side} · x=${selected.sample.x.toFixed(2)} m`;
+    const action = `M=${selected.sample.M.toFixed(2)} kN·m · V=${selected.sample.V.toFixed(2)} kN · N=${selected.sample.N.toFixed(2)} kN (+C/−T)`;
+    expect(html).toContain(`${prefix}</div><div class="whitespace-nowrap">${action}</div>`);
+    expect(html.match(/Same section/g)).toHaveLength(1);
+    expect(html.indexOf(action)).toBeLessThan(html.indexOf('同一截面'));
+    expect(html.indexOf(action)).toBeLessThan(html.indexOf('beam-print-station-side'));
+    expect(html).toContain('break-inside-avoid');
+  });
+  it('missing side prints explicit unavailable notice without selected actions', () => {
+    const result = analyzeBeam(useBeamStore.getState().inputs);
+    useBeamStore.getState().setSelectedSection(adjacentBeamSection(result, selectBeamSection(result, 3)!, -1)!);
+    useBeamStore.getState().setActiveLoadCaseId('QA-HALF');
+    const next = analyzeBeam(useBeamStore.getState().inputs);
+    const missing = { ...next, stations: next.stations.filter(s => !(s.x === 3 && s.side === 'left')) };
+    rebindBeamDisplaySection(missing);
+    const html = renderToStaticMarkup(<BeamSectionPrint result={missing} />);
+    expect(html).toContain('Side not provided');
+    expect(html).not.toContain('Same section');
+    expect(html).not.toContain('M='); expect(html).not.toContain('V='); expect(html).not.toContain('N=');
   });
 });

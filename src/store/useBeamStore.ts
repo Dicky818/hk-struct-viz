@@ -1,7 +1,9 @@
 import type { BeamSectionIdentity } from '../engine/beamSectionSelection';
+import { selectBeamSectionSide } from '../engine/beamSectionSelection';
 import { create } from 'zustand';
 import type {
   ActiveElement,
+  BeamAnalysisResult,
   BeamInputs,
   BeamLoadCase,
   Language,
@@ -188,6 +190,8 @@ interface BeamStoreState {
   showLoadArrows: boolean;
   hoverX: number | null;
   selectedSection: BeamSectionIdentity | null;
+  pendingSection: { x: number; side: BeamSectionIdentity['side']; caseId: string } | null;
+  sectionUnavailable: string | null;
   selectedStepId: string | null;
   changelogOpen: boolean;
 
@@ -222,6 +226,8 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   showLoadArrows: true,
   hoverX: null,
   selectedSection: null,
+  pendingSection: null,
+  sectionUnavailable: null,
   selectedStepId: initialStep(),
   changelogOpen: false,
 
@@ -405,9 +411,9 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     const state = get();
     const inputs = inputValuesEqual(state.inputs, migrated) ? state.inputs : migrated;
     if (inputs !== state.inputs || presetKey !== state.activePreset) {
-      set({ inputs, activePreset: presetKey, selectedSection: null });
+      set({ inputs, activePreset: presetKey, selectedSection: null, pendingSection: null, sectionUnavailable: null });
     }
-    set({ selectedSection: null });
+    set({ selectedSection: null, pendingSection: null, sectionUnavailable: null });
     beamPersistence.flush();
   },
 
@@ -422,7 +428,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     const state = get();
     const inputs = inputValuesEqual(state.inputs, cloned) ? state.inputs : cloned;
     if (inputs !== state.inputs || presetKey !== state.activePreset || state.hoverX !== null) {
-      set({ inputs, activePreset: presetKey, hoverX: null, selectedSection: null });
+      set({ inputs, activePreset: presetKey, hoverX: null, selectedSection: null, pendingSection: null, sectionUnavailable: null });
     }
     beamPersistence.flush();
   },
@@ -430,8 +436,8 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   setViewMode3D: (mode) => set({ viewMode3D: mode }),
   toggleNeutralAxis: () => set((s) => ({ showNeutralAxis: !s.showNeutralAxis })),
   toggleLoadArrows: () => set((s) => ({ showLoadArrows: !s.showLoadArrows })),
-  setHoverX: (x) => set((state) => Object.is(state.hoverX, x) && !state.selectedSection ? state : { hoverX: x, selectedSection: null }),
-  setSelectedSection: (section) => set({ hoverX: section?.sample.x ?? null, selectedSection: section ? { revision: section.revision, caseId: section.caseId, index: section.index, side: section.side } : null }),
+  setHoverX: (x) => set((state) => Object.is(state.hoverX, x) && !state.selectedSection && !state.pendingSection && !state.sectionUnavailable ? state : { hoverX: x, selectedSection: null, pendingSection: null, sectionUnavailable: null }),
+  setSelectedSection: (section) => set({ hoverX: section?.sample.x ?? null, pendingSection: null, sectionUnavailable: null, selectedSection: section ? { revision: section.revision, caseId: section.caseId, index: section.index, side: section.side } : null }),
   setSelectedStepId: (id) => set({ selectedStepId: id }),
   setChangelogOpen: (open) => set({ changelogOpen: open }),
 
@@ -448,11 +454,30 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
 const beamPersistence = createDeferredLocalStorage(STORAGE_KEY, () => useBeamStore.getState().inputs);
 useBeamStore.subscribe((state, prev) => {
   if (state.inputs !== prev.inputs) {
-    if (state.selectedSection) useBeamStore.setState({ selectedSection: null });
+    const displayOnly = state.inputs.activeLoadCaseId !== prev.inputs.activeLoadCaseId &&
+      inputValuesEqual({ ...state.inputs, activeLoadCaseId: prev.inputs.activeLoadCaseId }, prev.inputs);
+    if (displayOnly && state.selectedSection && state.hoverX !== null) {
+      // Retain an invalid old identity only as a fail-closed guard until the new
+      // result exists. The separate intent contains neither an index nor forces.
+      useBeamStore.setState({ pendingSection: { x: state.hoverX, side: state.selectedSection.side, caseId: state.inputs.activeLoadCaseId ?? 'envelope' } });
+    } else if (state.selectedSection || state.pendingSection || state.sectionUnavailable) {
+      useBeamStore.setState({ selectedSection: null, pendingSection: null, sectionUnavailable: null });
+    }
     if (invalidSectionGeometry('beam', state.inputs)) useBeamStore.setState({ hoverX: null, selectedStepId: null });
     beamPersistence.schedule();
   }
 });
+/** Called before paint after solving; missing side/case clears rather than defaulting x+. */
+export function rebindBeamDisplaySection(result: BeamAnalysisResult) {
+  const state = useBeamStore.getState();
+  const intent = state.pendingSection;
+  if (!intent) return;
+  const section = result.activeLoadCaseId === intent.caseId
+    ? selectBeamSectionSide(result, intent.x, intent.side) : null;
+  if (section) state.setSelectedSection(section);
+  else useBeamStore.setState({ selectedSection: null, hoverX: null, pendingSection: null,
+    sectionUnavailable: `側別未提供 · Side not provided: ${intent.caseId} / ${intent.side} / x=${intent.x.toFixed(2)} m` });
+}
 if (import.meta.hot) import.meta.hot.dispose(() => beamPersistence.dispose());
 
 useBeamStore.subscribe((state, prev) => {

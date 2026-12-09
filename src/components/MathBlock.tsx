@@ -8,6 +8,8 @@ interface MathBlockProps {
 }
 
 export function MathBlock({ latex, displayMode = false, className = '' }: MathBlockProps) {
+  // Ctrl-P cannot await lazy KaTeX. Off-screen/print-only workings must contain
+  // complete formulas synchronously, including in server-rendered markup.
   const html = useMemo(() => {
     try {
       return katex.renderToString(latex, {
@@ -16,9 +18,12 @@ export function MathBlock({ latex, displayMode = false, className = '' }: MathBl
         strict: false,
       });
     } catch {
-      return latex;
+      return null;
     }
   }, [latex, displayMode]);
+
+  // React escapes exceptional raw TeX instead of treating it as HTML.
+  if (html === null) return <span className={className}>{latex}</span>;
 
   return (
     <span

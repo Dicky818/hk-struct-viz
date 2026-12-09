@@ -1,4 +1,7 @@
 import { Fragment, lazy, Suspense, useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { usePrintSheet } from './usePrintSheet';
+import { DeferredViewport } from './DeferredViewport';
 import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeBeam } from '../engine/beamSolver';
 import { useBeamStore } from '../store/useBeamStore';
@@ -32,7 +35,11 @@ interface BeamWorkspaceProps {
 }
 
 export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
-  const beamStore = useBeamStore();
+  // Cursor changes belong only to the diagrams and cutting-plane bridge.
+  const beamStore = useBeamStore(useShallow((state) => {
+    const { hoverX: _hover, ...workspace } = state;
+    return workspace;
+  }));
   const t = UI_STRINGS[lang];
   const beamResult = useMemo(() => analyzeBeam(beamStore.inputs), [beamStore.inputs]);
 
@@ -52,6 +59,150 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
     { id: 'deformed', label: t.modeDeformed, icon: Activity },
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
+
+  // Native beforeprint synchronously mounts the current result; screen edits skip paper layout.
+  const printing = usePrintSheet();
+  const printSheet = useMemo(() => !printing ? null : (
+      <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
+        <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
+          <div>
+            <h1 className="text-base font-bold">
+              HKStructViz — Reinforced Concrete Beam Design Calculation Sheet
+            </h1>
+            <p className="text-[11px] text-slate-600">
+              Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+            </p>
+            <p className="text-[10px] text-slate-600 mt-1 font-mono">
+              Section: {beamResult.sectionType.toUpperCase()} bw={beamStore.inputs.widthMm}×h={beamStore.inputs.depthMm} mm
+              {beamResult.sectionType !== 'rectangular'
+                ? ` (beff=${beamResult.effectiveFlangeWidthMm.toFixed(0)}×hf=${beamResult.flangeThicknessMm} mm)`
+                : ''}{' '}
+              | Supports: {beamResult.leftSupport.toUpperCase()}–{beamResult.rightSupport.toUpperCase()} | Spans: [
+              {beamResult.spanLengthsM.map((s) => `${s.toFixed(2)}m`).join(' + ')}] | C{beamStore.inputs.fcu} | Main: Grade{' '}
+              {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}) | Links: Grade {beamStore.inputs.linkSteelGrade} (
+              {beamResult.shear.linkLabel})
+            </p>
+            {beamResult.sectionType !== 'rectangular' && (
+              <p data-testid="beam-self-weight-print-summary" className="text-[10px] text-slate-600 mt-1">
+                設計有效翼緣 Design beff = {beamResult.effectiveFlangeWidthMm.toFixed(0)} mm (design / 3D only).{' '}
+                自重採用總寬 Self-weight total width incl. web = {beamResult.selfWeightFlangeWidthMm.toFixed(0)} mm;{' '}
+                A_sw = {beamResult.selfWeightAreaMm2.toFixed(0)} mm²; sw = {beamResult.selfWeight_kNm.toFixed(2)} kN/m (
+                {beamStore.inputs.includeSelfWeight ? '已加入 Gk / included' : '未加入 / disabled'}).{' '}
+                {beamResult.selfWeightWidthAssumed
+                  ? '實際寬未提供／無效：暫用 beff，非實際幾何。Actual width missing / invalid: provisional legacy beff fallback, not actual geometry.'
+                  : '自重寬獨立輸入；採用值見上。Self-weight width separately entered; engine-used value shown above.'}{' '}
+                勿重複計入 Gk／TDL 已包含的板自重。Do not duplicate slab self-weight already included in Gk / TDL.
+              </p>
+            )}
+          </div>
+          <div className="text-right font-mono text-[11px]">
+            <div>Version: v{version} ({sha})</div>
+            <div>Date: {new Date().toISOString().slice(0, 10)}</div>
+            <div>Status: {beamResult.overallStatus}</div>
+          </div>
+        </div>
+
+        <ProvenanceKey />
+        {beamResult.warnings.map((w, i) => (
+          <p key={i} className="text-[10px] mb-1">
+            <strong>覆核 · Review:</strong> {w} {beamResult.warningsEn[i]}
+          </p>
+        ))}
+
+        <table className="w-full border-collapse border border-slate-700 mb-4 text-[11px]">
+          <thead>
+            <tr className="bg-slate-100">
+              <th className="border border-slate-700 p-1.5 text-left w-[70%]">
+                Calculation Steps & Numerical Substitution
+              </th>
+              <th className="border border-slate-700 p-1.5 text-left w-[30%]">
+                HK BD CoP Reference
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {beamResult.steps.map((step) => (
+              <Fragment key={step.stepId}>
+                <tr data-print-step={step.stepId}>
+                  <td className="border border-slate-700 p-2 align-top space-y-1">
+                    <div className="font-bold">
+                      {step.title} — [{step.status}]
+                    </div>
+                    {step.stepId === 'beam.load.uls' ? (
+                      <BeamUlsOverview result={beamResult} step={step} />
+                    ) : (
+                      <>
+                        <div>
+                          {step.formulaKind && (
+                            <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>
+                          )}
+                          <MathBlock latex={step.formulaLatex} />
+                        </div>
+                        <div>
+                          <MathBlock latex={step.substitutionLatex} />
+                        </div>
+                        {step.note && <div className="text-slate-600">{step.note}</div>}
+                        {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
+                      </>
+                    )}
+                  </td>
+                  <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
+                    <div className="font-bold">{step.copSource.clause}</div>
+                    {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
+                    {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
+                    <div>{copPageLabel(step)}</div>
+                    {step.stepId === 'beam.geometry.depth' ? (
+                      <BeamDepthSources />
+                    ) : (
+                      <ConcretePageLinks pages={step.sourcePages} />
+                    )}
+                    {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
+                  </td>
+                </tr>
+                {step.stepId === 'beam.load.uls' && (
+                  <>
+                    <tr data-print-uls-derivation>
+                      <td colSpan={2} className="border border-slate-700 p-2">
+                        <BeamUlsValueDerivation result={beamResult} />
+                      </td>
+                    </tr>
+                    <tr data-print-uls-weight>
+                      <td colSpan={2} className="border border-slate-700 p-2">
+                        <strong>截面及自重計算 · Section area &amp; self-weight</strong>
+                        <div>
+                          <MathBlock latex={step.substitutionLatex} />
+                        </div>
+                        <p>{step.note}</p>
+                        <p>{step.noteEn}</p>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colSpan={2} className="border border-slate-700 p-2">
+                        <strong>彎矩、剪力及包絡驗算 · Moment, shear &amp; envelope workings</strong>
+                        <div>
+                          {step.symbol} = {step.value}
+                        </div>
+                      </td>
+                    </tr>
+                  </>
+                )}
+                {step.workingGroups?.map((g, i) => (
+                  <tr key={g.id} data-print-working={g.id}>
+                    <td colSpan={2} className="border border-slate-700 p-2">
+                      <CalculationWorkings groups={[g]} startIndex={i} />
+                    </td>
+                  </tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+
+        <p className="text-[10px] text-slate-600 border-t border-slate-400 pt-2">
+          Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
+        </p>
+      </section>
+  ), [printing, beamStore.inputs, beamResult, version, sha]);
 
   return (
     <>
@@ -231,31 +382,30 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             </div>
           </div>
 
-          <div className="h-[320px] sm:h-[360px] lg:flex-1 lg:min-h-[300px]">
-            <Suspense
+          <DeferredViewport testId="beam-viewport-slot" className="h-[320px] sm:h-[360px] lg:flex-1 lg:min-h-[300px]">
+            {(visible) => <Suspense
               fallback={
                 <div className="flex h-full items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400">
                   載入 3D 結構視口中 · Loading 3D Viewport...
                 </div>
               }
             >
-              <BeamViewport3D
+              <BeamViewportBridge
+                visible={visible}
                 lang={lang}
                 inputs={beamStore.inputs}
                 result={beamResult}
                 viewMode={beamStore.viewMode3D}
                 showNeutralAxis={beamStore.showNeutralAxis}
                 showLoadArrows={beamStore.showLoadArrows}
-                hoverX={beamStore.hoverX}
               />
-            </Suspense>
-          </div>
+            </Suspense>}
+          </DeferredViewport>
 
-          <ForceDiagrams
+          <BeamDiagramsBridge
             lang={lang}
             inputs={beamStore.inputs}
             result={beamResult}
-            hoverX={beamStore.hoverX}
             onHoverX={beamStore.setHoverX}
             onSelectLoadCase={beamStore.setActiveLoadCaseId}
           />
@@ -272,146 +422,17 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
         </div>
       </main>
 
-      {/* Print-Only A4 BD-Style Beam Calculation Sheet */}
-      <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
-        <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
-          <div>
-            <h1 className="text-base font-bold">
-              HKStructViz — Reinforced Concrete Beam Design Calculation Sheet
-            </h1>
-            <p className="text-[11px] text-slate-600">
-              Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
-            </p>
-            <p className="text-[10px] text-slate-600 mt-1 font-mono">
-              Section: {beamResult.sectionType.toUpperCase()} bw={beamStore.inputs.widthMm}×h={beamStore.inputs.depthMm} mm
-              {beamResult.sectionType !== 'rectangular'
-                ? ` (beff=${beamResult.effectiveFlangeWidthMm.toFixed(0)}×hf=${beamResult.flangeThicknessMm} mm)`
-                : ''}{' '}
-              | Supports: {beamResult.leftSupport.toUpperCase()}–{beamResult.rightSupport.toUpperCase()} | Spans: [
-              {beamResult.spanLengthsM.map((s) => `${s.toFixed(2)}m`).join(' + ')}] | C{beamStore.inputs.fcu} | Main: Grade{' '}
-              {beamStore.inputs.mainSteelGrade} ({beamResult.flexure.mainBarLabel}) | Links: Grade {beamStore.inputs.linkSteelGrade} (
-              {beamResult.shear.linkLabel})
-            </p>
-            {beamResult.sectionType !== 'rectangular' && (
-              <p data-testid="beam-self-weight-print-summary" className="text-[10px] text-slate-600 mt-1">
-                設計有效翼緣 Design beff = {beamResult.effectiveFlangeWidthMm.toFixed(0)} mm (design / 3D only).{' '}
-                自重採用總寬 Self-weight total width incl. web = {beamResult.selfWeightFlangeWidthMm.toFixed(0)} mm;{' '}
-                A_sw = {beamResult.selfWeightAreaMm2.toFixed(0)} mm²; sw = {beamResult.selfWeight_kNm.toFixed(2)} kN/m (
-                {beamStore.inputs.includeSelfWeight ? '已加入 Gk / included' : '未加入 / disabled'}).{' '}
-                {beamResult.selfWeightWidthAssumed
-                  ? '實際寬未提供／無效：暫用 beff，非實際幾何。Actual width missing / invalid: provisional legacy beff fallback, not actual geometry.'
-                  : '自重寬獨立輸入；採用值見上。Self-weight width separately entered; engine-used value shown above.'}{' '}
-                勿重複計入 Gk／TDL 已包含的板自重。Do not duplicate slab self-weight already included in Gk / TDL.
-              </p>
-            )}
-          </div>
-          <div className="text-right font-mono text-[11px]">
-            <div>Version: v{version} ({sha})</div>
-            <div>Date: {new Date().toISOString().slice(0, 10)}</div>
-            <div>Status: {beamResult.overallStatus}</div>
-          </div>
-        </div>
-
-        <ProvenanceKey />
-        {beamResult.warnings.map((w, i) => (
-          <p key={i} className="text-[10px] mb-1">
-            <strong>覆核 · Review:</strong> {w} {beamResult.warningsEn[i]}
-          </p>
-        ))}
-
-        <table className="w-full border-collapse border border-slate-700 mb-4 text-[11px]">
-          <thead>
-            <tr className="bg-slate-100">
-              <th className="border border-slate-700 p-1.5 text-left w-[70%]">
-                Calculation Steps & Numerical Substitution
-              </th>
-              <th className="border border-slate-700 p-1.5 text-left w-[30%]">
-                HK BD CoP Reference
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {beamResult.steps.map((step) => (
-              <Fragment key={step.stepId}>
-                <tr data-print-step={step.stepId}>
-                  <td className="border border-slate-700 p-2 align-top space-y-1">
-                    <div className="font-bold">
-                      {step.title} — [{step.status}]
-                    </div>
-                    {step.stepId === 'beam.load.uls' ? (
-                      <BeamUlsOverview result={beamResult} step={step} />
-                    ) : (
-                      <>
-                        <div>
-                          {step.formulaKind && (
-                            <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>
-                          )}
-                          <MathBlock latex={step.formulaLatex} />
-                        </div>
-                        <div>
-                          <MathBlock latex={step.substitutionLatex} />
-                        </div>
-                        {step.note && <div className="text-slate-600">{step.note}</div>}
-                        {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
-                      </>
-                    )}
-                  </td>
-                  <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
-                    <div className="font-bold">{step.copSource.clause}</div>
-                    {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
-                    {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
-                    <div>{copPageLabel(step)}</div>
-                    {step.stepId === 'beam.geometry.depth' ? (
-                      <BeamDepthSources />
-                    ) : (
-                      <ConcretePageLinks pages={step.sourcePages} />
-                    )}
-                    {step.stepId === 'beam.load.uls' && <BeamWeightSources />}
-                  </td>
-                </tr>
-                {step.stepId === 'beam.load.uls' && (
-                  <>
-                    <tr data-print-uls-derivation>
-                      <td colSpan={2} className="border border-slate-700 p-2">
-                        <BeamUlsValueDerivation result={beamResult} />
-                      </td>
-                    </tr>
-                    <tr data-print-uls-weight>
-                      <td colSpan={2} className="border border-slate-700 p-2">
-                        <strong>截面及自重計算 · Section area &amp; self-weight</strong>
-                        <div>
-                          <MathBlock latex={step.substitutionLatex} />
-                        </div>
-                        <p>{step.note}</p>
-                        <p>{step.noteEn}</p>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td colSpan={2} className="border border-slate-700 p-2">
-                        <strong>彎矩、剪力及包絡驗算 · Moment, shear &amp; envelope workings</strong>
-                        <div>
-                          {step.symbol} = {step.value}
-                        </div>
-                      </td>
-                    </tr>
-                  </>
-                )}
-                {step.workingGroups?.map((g, i) => (
-                  <tr key={g.id} data-print-working={g.id}>
-                    <td colSpan={2} className="border border-slate-700 p-2">
-                      <CalculationWorkings groups={[g]} startIndex={i} />
-                    </td>
-                  </tr>
-                ))}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
-
-        <p className="text-[10px] text-slate-600 border-t border-slate-400 pt-2">
-          Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
-        </p>
-      </section>
+      {printSheet}
     </>
   );
+}
+
+function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX'>) {
+  const hoverX = useBeamStore((state) => state.hoverX);
+  return <BeamViewport3D {...props} hoverX={hoverX} />;
+}
+
+function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX'>) {
+  const hoverX = useBeamStore((state) => state.hoverX);
+  return <ForceDiagrams {...props} hoverX={hoverX} />;
 }

@@ -10,9 +10,15 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 700,
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Virtual helpers are outside node_modules. If first claimed by a
+          // renderer chunk, every synchronous importer preloads Three/R3F.
+          if (id.includes('commonjsHelpers') || id.includes('vite/preload-helper')) {
+            return 'vendor-react';
+          }
           if (!id.includes('node_modules')) return undefined;
           if (id.includes('/three/')) return 'vendor-three';
           if (id.includes('/@react-three/')) return 'vendor-r3f';
@@ -26,7 +32,9 @@ export default defineConfig({
           ) {
             return 'vendor-react';
           }
-          return 'vendor-misc';
+          // Shared helpers must not couple startup to renderer-only packages.
+          // Automatic chunks retain the viewport's dynamic import boundary.
+          return undefined;
         },
       },
     },

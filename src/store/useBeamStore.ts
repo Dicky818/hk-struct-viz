@@ -11,6 +11,7 @@ import {
   HK_BEAM_PRESETS,
 } from '../engine/beamSolver';
 import { useAppUiStore } from './useAppUiStore';
+import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
 
 const STORAGE_KEY = 'hkstructviz_beam_inputs_v050';
 
@@ -171,14 +172,6 @@ function loadInitialActiveElement(): ActiveElement {
   return 'beam';
 }
 
-function persistInputs(next: BeamInputs) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // ignore storage quota errors
-  }
-}
-
 interface BeamStoreState {
   lang: Language;
   activeElement: ActiveElement;
@@ -206,6 +199,7 @@ interface BeamStoreState {
   setHoverX: (x: number | null) => void;
   setSelectedStepId: (id: string | null) => void;
   setChangelogOpen: (open: boolean) => void;
+  flushInputsPersistence: () => void;
   encodeShareUrl: () => string;
 }
 
@@ -310,7 +304,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
         }
       }
 
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePreset: null };
     }),
 
@@ -329,14 +323,14 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
       };
       const totalL = getEffectiveTotalLength(next);
       next.pointLoadPosM = round2(Math.min(Math.max(next.pointLoadPosM, 0), totalL));
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePreset: null };
     }),
 
   setActiveLoadCaseId: (id) =>
     set((state) => {
       const next: BeamInputs = { ...state.inputs, activeLoadCaseId: id };
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next };
     }),
 
@@ -350,7 +344,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
         if (idx >= 0) nextCases[idx] = { ...nextCases[idx], enabled: true };
       }
       const next: BeamInputs = { ...state.inputs, loadCases: nextCases };
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePreset: null };
     }),
 
@@ -374,7 +368,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
         ...state.inputs,
         loadCases: [...current, newCase],
       };
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePreset: null };
     }),
 
@@ -393,14 +387,18 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
         loadCases: nextCases,
         activeLoadCaseId: nextActive,
       };
-      persistInputs(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePreset: null };
     }),
 
   setInputs: (rawInputs, presetKey = null) => {
     const migrated = migrateLegacyInputs(rawInputs as unknown as Record<string, unknown>);
-    persistInputs(migrated);
-    set({ inputs: migrated, activePreset: presetKey });
+    const state = get();
+    const inputs = inputValuesEqual(state.inputs, migrated) ? state.inputs : migrated;
+    if (inputs !== state.inputs || presetKey !== state.activePreset) {
+      set({ inputs, activePreset: presetKey });
+    }
+    beamPersistence.flush();
   },
 
   applyPreset: (presetKey) => {
@@ -411,16 +409,22 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
       spanLengthsM: preset.inputs.spanLengthsM ? [...preset.inputs.spanLengthsM] : undefined,
       loadCases: preset.inputs.loadCases ? preset.inputs.loadCases.map((c) => ({ ...c })) : undefined,
     };
-    persistInputs(cloned);
-    set({ inputs: cloned, activePreset: presetKey, hoverX: null });
+    const state = get();
+    const inputs = inputValuesEqual(state.inputs, cloned) ? state.inputs : cloned;
+    if (inputs !== state.inputs || presetKey !== state.activePreset || state.hoverX !== null) {
+      set({ inputs, activePreset: presetKey, hoverX: null });
+    }
+    beamPersistence.flush();
   },
 
   setViewMode3D: (mode) => set({ viewMode3D: mode }),
   toggleNeutralAxis: () => set((s) => ({ showNeutralAxis: !s.showNeutralAxis })),
   toggleLoadArrows: () => set((s) => ({ showLoadArrows: !s.showLoadArrows })),
-  setHoverX: (x) => set({ hoverX: x }),
+  setHoverX: (x) => set((state) => Object.is(state.hoverX, x) ? state : { hoverX: x }),
   setSelectedStepId: (id) => set({ selectedStepId: id }),
   setChangelogOpen: (open) => set({ changelogOpen: open }),
+
+  flushInputsPersistence: () => beamPersistence.flush(),
 
   encodeShareUrl: () => {
     const json = JSON.stringify(get().inputs);
@@ -429,6 +433,12 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     return `${base}#state=${encoded}`;
   },
 }));
+
+const beamPersistence = createDeferredLocalStorage(STORAGE_KEY, () => useBeamStore.getState().inputs);
+useBeamStore.subscribe((state, prev) => {
+  if (state.inputs !== prev.inputs) beamPersistence.schedule();
+});
+if (import.meta.hot) import.meta.hot.dispose(() => beamPersistence.dispose());
 
 useBeamStore.subscribe((state, prev) => {
   if (state.activeElement !== prev.activeElement && useAppUiStore.getState().activeElement !== state.activeElement) {

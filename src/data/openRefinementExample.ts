@@ -13,7 +13,10 @@ import slab from './audit061/slab.json';
 import column from './audit061/column.json';
 import wall from './audit061/wall.json';
 
-/** Initialize the example before React renders. Merely opening it must not save over a user's project. */
+/** Synchronous compatibility API for preloaded callers and server-side tests.
+ * Browser startup uses bootRefinementExample instead to isolate each case.
+ * Merely opening an example must not save over a user's project.
+ */
 export function openRefinementExample(search: string, hash: string) {
   const example = readRefinementExample(search, hash);
   switch (example) {

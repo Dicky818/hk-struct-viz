@@ -42,6 +42,9 @@ jobs:
           VITE_GIT_SHA: ${{ github.sha }}
         run: npm run build
 
+      - name: Guard first-load bytes and deferred 3D modules
+        run: node scripts/check_startup_budget.mjs
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:

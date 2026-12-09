@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
+import { finishInstanceUpdate, ViewportDemandRuntime } from './viewportGeometryRuntime';
 import { Edges, Grid, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Language, ViewMode3D } from '../types/structural';
 import type { SlabAnalysisResult, SlabInputs } from '../types/slab';
 
 interface SlabViewport3DProps {
+  visible?: boolean;
   lang: Language;
   inputs: SlabInputs;
   result: SlabAnalysisResult;
@@ -50,6 +52,7 @@ function SlabRebarGrid({
   topDiaM: number;
   showTopLayer: boolean;
 }) {
+  const invalidate = useThree(state => state.invalidate);
   const xBarRef = useRef<THREE.InstancedMesh>(null);
   const zBarRef = useRef<THREE.InstancedMesh>(null);
   const topBarRef = useRef<THREE.InstancedMesh>(null);
@@ -60,7 +63,7 @@ function SlabRebarGrid({
     ? Math.max(2, Math.min(28, Math.floor(ly / Math.max(0.16, topSpacingM)) + 1))
     : 0;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     const yBotX = -hM / 2 + coverM + barDiaXm / 2;
     const yBotZ = yBotX + barDiaXm / 2 + barDiaYm / 2;
@@ -76,7 +79,7 @@ function SlabRebarGrid({
         dummy.updateMatrix();
         xBarRef.current.setMatrixAt(i, dummy.matrix);
       }
-      xBarRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(xBarRef.current);
     }
 
     if (zBarRef.current) {
@@ -89,7 +92,7 @@ function SlabRebarGrid({
         dummy.updateMatrix();
         zBarRef.current.setMatrixAt(i, dummy.matrix);
       }
-      zBarRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(zBarRef.current);
     }
 
     if (topBarRef.current && countTop > 0) {
@@ -102,9 +105,10 @@ function SlabRebarGrid({
         dummy.updateMatrix();
         topBarRef.current.setMatrixAt(i, dummy.matrix);
       }
-      topBarRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(topBarRef.current);
     }
-  }, [lx, ly, hM, coverM, barDiaXm, barDiaYm, topDiaM, countX, countZ, countTop]);
+    invalidate();
+  }, [invalidate, lx, ly, hM, coverM, barDiaXm, barDiaYm, topDiaM, countX, countZ, countTop]);
 
   const rX = Math.max(0.014, barDiaXm * 0.7);
   const rY = Math.max(0.012, barDiaYm * 0.7);
@@ -155,6 +159,7 @@ function WaffleSlabMesh({
   const srM = Math.max(bwM + 0.1, inputs.ribSpacingMm / 1000);
   const solidM = Math.min(Math.min(lx, ly) * 0.85, inputs.solidHeadSizeMm / 1000);
 
+  const invalidate = useThree(state => state.invalidate);
   const ribXRef = useRef<THREE.InstancedMesh>(null);
   const ribZRef = useRef<THREE.InstancedMesh>(null);
 
@@ -164,7 +169,7 @@ function WaffleSlabMesh({
       ? Math.max(2, Math.min(24, Math.floor(lx / srM) + 1))
       : 0;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     const yRibCenter = hM / 2 - hfM - ribH / 2;
 
@@ -178,7 +183,7 @@ function WaffleSlabMesh({
         dummy.updateMatrix();
         ribXRef.current.setMatrixAt(i, dummy.matrix);
       }
-      ribXRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(ribXRef.current);
     }
 
     if (ribZRef.current && countRibZ > 0) {
@@ -191,9 +196,10 @@ function WaffleSlabMesh({
         dummy.updateMatrix();
         ribZRef.current.setMatrixAt(i, dummy.matrix);
       }
-      ribZRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(ribZRef.current);
     }
-  }, [lx, ly, hM, hfM, ribH, bwM, countRibX, countRibZ]);
+    invalidate();
+  }, [invalidate, lx, ly, hM, hfM, ribH, bwM, countRibX, countRibZ]);
 
   return (
     <group>
@@ -299,6 +305,8 @@ function SlabSurfaceMesh({
     return g;
   }, [inputs.lxM, inputs.lyM, inputs.slabType, inputs.oneWaySupport, result.deflection.utilRatio, result.governingStrip.utilRatio, viewMode]);
 
+  useEffect(() => () => geom.dispose(), [geom]);
+
   return (
     <mesh geometry={geom} position={[0, 0.01, 0]}>
       <meshStandardMaterial
@@ -316,13 +324,14 @@ function SlabSurfaceMesh({
  * Instanced Downward UDL Load Arrows over the slab panel.
  */
 function AreaLoadArrows({ lx, ly, yTop }: { lx: number; ly: number; yTop: number }) {
+  const invalidate = useThree(state => state.invalidate);
   const shaftRef = useRef<THREE.InstancedMesh>(null);
   const headRef = useRef<THREE.InstancedMesh>(null);
   const nx = 4;
   const nz = 4;
   const total = nx * nz;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dummy = new THREE.Object3D();
     let idx = 0;
     for (let ix = 0; ix < nx; ix++) {
@@ -344,9 +353,10 @@ function AreaLoadArrows({ lx, ly, yTop }: { lx: number; ly: number; yTop: number
         idx++;
       }
     }
-    if (shaftRef.current) shaftRef.current.instanceMatrix.needsUpdate = true;
-    if (headRef.current) headRef.current.instanceMatrix.needsUpdate = true;
-  }, [lx, ly, yTop]);
+    if (shaftRef.current) finishInstanceUpdate(shaftRef.current);
+    if (headRef.current) finishInstanceUpdate(headRef.current);
+    invalidate();
+  }, [invalidate, lx, ly, yTop]);
 
   return (
     <group>
@@ -384,6 +394,7 @@ function PunchingLinkPins({
   activeRingCount: number;
   location: SlabInputs['columnLocation'];
 }) {
+  const invalidate = useThree(state => state.invalidate);
   const pinRef = useRef<THREE.InstancedMesh>(null);
   const positions = useMemo(() => {
     const pts: [number, number][] = [];
@@ -408,7 +419,7 @@ function PunchingLinkPins({
     return pts;
   }, [cxM, cyM, dEffM, activeRingCount, location]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!pinRef.current) return;
     const dummy = new THREE.Object3D();
     positions.forEach(([dx, dz], idx) => {
@@ -417,8 +428,9 @@ function PunchingLinkPins({
       dummy.updateMatrix();
       pinRef.current!.setMatrixAt(idx, dummy.matrix);
     });
-    pinRef.current.instanceMatrix.needsUpdate = true;
-  }, [positions, colX, colZ, hAtColM]);
+    finishInstanceUpdate(pinRef.current);
+    invalidate();
+  }, [invalidate, positions, colX, colZ, hAtColM]);
 
   if (positions.length === 0) return null;
   return (
@@ -430,6 +442,7 @@ function PunchingLinkPins({
 }
 
 function SlabScene({
+  visible = true,
   inputs,
   result,
   viewMode,
@@ -714,12 +727,13 @@ function SlabScene({
         sectionColor="#334155"
         fadeDistance={30}
       />
-      <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
+      <OrbitControls makeDefault enabled={visible} enableDamping dampingFactor={0.08} />
     </>
   );
 }
 
 export function SlabViewport3D({
+  visible = true,
   lang,
   inputs,
   result,
@@ -731,15 +745,19 @@ export function SlabViewport3D({
   const isEn = lang === 'en';
   const maxSpan = Math.max(inputs.lxM, inputs.lyM);
   const camDist = Math.max(7.5, maxSpan * 1.15);
+  const camera = useMemo(() => ({ position: [camDist * 0.72, camDist * 0.58, camDist * 0.78] as [number, number, number], fov: 40 }), [camDist]);
 
   return (
     <div className="relative h-full w-full rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
       <Canvas
-        camera={{ position: [camDist * 0.72, camDist * 0.58, camDist * 0.78], fov: 40 }}
+        frameloop={visible ? 'demand' : 'never'}
+        camera={camera}
         dpr={[1, 2]}
       >
+        <ViewportDemandRuntime visible={visible} />
         <color attach="background" args={['#020617']} />
         <SlabScene
+          visible={visible}
           inputs={inputs}
           result={result}
           viewMode={viewMode}

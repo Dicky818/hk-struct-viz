@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import { useMemo, type MouseEvent } from 'react';
 import type {
   BeamAnalysisResult,
   BeamEndSupport,
@@ -98,6 +98,23 @@ export function ForceDiagrams({
       .join(' ');
     return `${fwd} ${rev} Z`;
   };
+
+  // Solver-dependent paths are stable while only the synchronized cursor moves.
+  const paths = useMemo(() => ({
+    p0: buildBandPolygon((s) => mToPx(s.M_envMin), (s) => mToPx(s.M_envMax)),
+    p1: buildPath((s) => mToPx(s.M_envMax)),
+    p2: buildPath((s) => mToPx(s.M_envMin)),
+    p3: buildPath((s) => mToPx(s.M)),
+    p4: buildArea((s) => mToPx(s.M)),
+    p6: buildBandPolygon((s) => vToPx(s.V_envMax), (s) => vToPx(s.V_envMin)),
+    p7: buildPath((s) => vToPx(s.V_envMax)),
+    p8: buildPath((s) => vToPx(s.V_envMin)),
+    p9: buildPath((s) => vToPx(s.V)),
+    p10: buildArea((s) => vToPx(s.V)),
+    p12: buildBandPolygon((s) => nToPx(s.N_envMax), (s) => nToPx(s.N_envMin)),
+    p13: buildPath((s) => nToPx(s.N)),
+    p14: buildArea((s) => nToPx(s.N)),
+  }), [result, maxM, maxV, maxN, L]);
 
   const hovered = hoverX !== null ? getStationAtX(result, hoverX) : null;
   const d_m = result.d_mm / 1000;
@@ -277,19 +294,19 @@ export function ForceDiagrams({
               <>
                 {/* Shaded Envelope Band */}
                 <path
-                  d={buildBandPolygon((s) => mToPx(s.M_envMin), (s) => mToPx(s.M_envMax))}
+                  d={paths.p0}
                   fill="#F43F5E"
                   fillOpacity={0.22}
                 />
                 <path
-                  d={buildPath((s) => mToPx(s.M_envMax))}
+                  d={paths.p1}
                   fill="none"
                   stroke="#F43F5E"
                   strokeWidth={isEnvelopeMode ? 2 : 1.2}
                   strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
                 />
                 <path
-                  d={buildPath((s) => mToPx(s.M_envMin))}
+                  d={paths.p2}
                   fill="none"
                   stroke="#FB7185"
                   strokeWidth={isEnvelopeMode ? 2 : 1.2}
@@ -297,7 +314,7 @@ export function ForceDiagrams({
                 />
                 {!isEnvelopeMode && (
                   <path
-                    d={buildPath((s) => mToPx(s.M))}
+                    d={paths.p3}
                     fill="none"
                     stroke="#38BDF8"
                     strokeWidth={2.2}
@@ -306,8 +323,8 @@ export function ForceDiagrams({
               </>
             ) : (
               <>
-                <path d={buildArea((s) => mToPx(s.M))} fill="#F43F5E" fillOpacity={0.22} />
-                <path d={buildPath((s) => mToPx(s.M))} fill="none" stroke="#F43F5E" strokeWidth={2} />
+                <path d={paths.p4} fill="#F43F5E" fillOpacity={0.22} />
+                <path d={paths.p3} fill="none" stroke="#F43F5E" strokeWidth={2} />
               </>
             )}
 
@@ -391,19 +408,19 @@ export function ForceDiagrams({
             {hasMultipleCases ? (
               <>
                 <path
-                  d={buildBandPolygon((s) => vToPx(s.V_envMax), (s) => vToPx(s.V_envMin))}
+                  d={paths.p6}
                   fill="#10B981"
                   fillOpacity={0.22}
                 />
                 <path
-                  d={buildPath((s) => vToPx(s.V_envMax))}
+                  d={paths.p7}
                   fill="none"
                   stroke="#10B981"
                   strokeWidth={isEnvelopeMode ? 2 : 1.2}
                   strokeDasharray={isEnvelopeMode ? undefined : '3 2'}
                 />
                 <path
-                  d={buildPath((s) => vToPx(s.V_envMin))}
+                  d={paths.p8}
                   fill="none"
                   stroke="#34D399"
                   strokeWidth={isEnvelopeMode ? 2 : 1.2}
@@ -411,7 +428,7 @@ export function ForceDiagrams({
                 />
                 {!isEnvelopeMode && (
                   <path
-                    d={buildPath((s) => vToPx(s.V))}
+                    d={paths.p9}
                     fill="none"
                     stroke="#38BDF8"
                     strokeWidth={2.2}
@@ -420,8 +437,8 @@ export function ForceDiagrams({
               </>
             ) : (
               <>
-                <path d={buildArea((s) => vToPx(s.V))} fill="#10B981" fillOpacity={0.22} />
-                <path d={buildPath((s) => vToPx(s.V))} fill="none" stroke="#10B981" strokeWidth={2} />
+                <path d={paths.p10} fill="#10B981" fillOpacity={0.22} />
+                <path d={paths.p9} fill="none" stroke="#10B981" strokeWidth={2} />
               </>
             )}
 
@@ -484,12 +501,12 @@ export function ForceDiagrams({
             {hasMultipleCases ? (
               <>
                 <path
-                  d={buildBandPolygon((s) => nToPx(s.N_envMax), (s) => nToPx(s.N_envMin))}
+                  d={paths.p12}
                   fill="#F59E0B"
                   fillOpacity={0.22}
                 />
                 <path
-                  d={buildPath((s) => nToPx(s.N))}
+                  d={paths.p13}
                   fill="none"
                   stroke="#F59E0B"
                   strokeWidth={2}
@@ -497,8 +514,8 @@ export function ForceDiagrams({
               </>
             ) : (
               <>
-                <path d={buildArea((s) => nToPx(s.N))} fill="#F59E0B" fillOpacity={0.25} />
-                <path d={buildPath((s) => nToPx(s.N))} fill="none" stroke="#F59E0B" strokeWidth={2} />
+                <path d={paths.p14} fill="#F59E0B" fillOpacity={0.25} />
+                <path d={paths.p13} fill="none" stroke="#F59E0B" strokeWidth={2} />
               </>
             )}
             {hoverX !== null && (

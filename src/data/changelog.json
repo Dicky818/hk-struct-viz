@@ -1,5 +1,24 @@
 [
   {
+    "version": "0.15.1",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + Apr 2024 Amend. Cl. 6.9 STM, Cl. 5.5 Transfer Structures, Cl. 5.2.1.1(a) Deep Beams, Cl. 6.1.2.5(g) Enhanced Shear, Cl. 6.1.5.7 Dual Punching, Cl. 7.2.4 Mass Concrete & Cl. 9.9.1.3(b))",
+    "calculationImpact": false,
+    "summary": "梁、板先顯示工程結果，3D 模型進入可視範圍才載入。轉換梁與轉換板停止操作後不再持續繪圖。Beam and Slab results no longer wait for offscreen 3D. Engineering formulas and verdict thresholds are unchanged.",
+    "added": [
+      "加入可重跑的手機／桌面載入及互動測試。Reproducible cold/warm, first 3D activation, idle rendering and slider benchmarks."
+    ],
+    "changed": [
+      "梁板的 A4 計算書在叫用列印時才同步排版，直接使用最後一次輸入的工程結果。The print sheet is generated synchronously from the current result when printing, rather than on every slider edit.",
+      "梁板視口按需繪製；減少重複鋼筋繪圖、游標引起的工作區更新及連續寫入本機儲存。Beam/Slab render on demand; repeated geometry, cursor updates and input persistence do less work.",
+      "普通首頁不再預載例題初始化及完整更新日誌；保留即時工程數值及 CoP 來源。Example initialization and changelog history stay off the ordinary startup path."
+    ],
+    "fixed": [
+      "修正共用預載程式把 3D 套件帶入首頁的問題。Shared build helpers no longer pull Three.js into the initial entry."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.15.0",
     "releaseDate": "2026-12-09",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + Apr 2024 Amend. Cl. 6.9 STM, Cl. 5.5 Transfer Structures, Cl. 5.2.1.1(a) Deep Beams, Cl. 6.1.2.5(g) Enhanced Shear, Cl. 6.1.5.7 Dual Punching, Cl. 7.2.4 Mass Concrete & Cl. 9.9.1.3(b))",

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { ViewMode3D } from '../types/structural';
 import type { SlabInputs, SlabPreset } from '../types/slab';
+import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
 
 const SLAB_STORAGE_KEY = 'hkstructviz_slab_state_v040';
 
@@ -327,17 +328,8 @@ interface SlabStoreState {
   setShowLoadArrows: (v: boolean) => void;
   setHoverPosX: (x: number | null) => void;
   setSelectedStepId: (id: string | null) => void;
+  flushInputsPersistence: () => void;
   encodeShareUrl: () => string;
-}
-
-function persistSlab(inputs: SlabInputs) {
-  try {
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(SLAB_STORAGE_KEY, JSON.stringify(inputs));
-    }
-  } catch {
-    // Ignore storage quota errors
-  }
 }
 
 export const useSlabStore = create<SlabStoreState>((set, get) => ({
@@ -352,28 +344,38 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
   setInput: (key, value) =>
     set((state) => {
       const next = { ...state.inputs, [key]: value };
-      persistSlab(next);
+      if (inputValuesEqual(state.inputs, next)) return state;
       return { inputs: next, activePresetId: null };
     }),
 
   setInputs: (next, presetId = null) => {
     const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next };
-    persistSlab(merged);
-    set({ inputs: merged, activePresetId: presetId });
+    const state = get();
+    const inputs = inputValuesEqual(state.inputs, merged) ? state.inputs : merged;
+    if (inputs !== state.inputs || presetId !== state.activePresetId) {
+      set({ inputs, activePresetId: presetId });
+    }
+    slabPersistence.flush();
   },
 
   applyPreset: (presetId) => {
     const preset = HK_SLAB_PRESETS[presetId];
     if (!preset) return;
-    persistSlab(preset.inputs);
-    set({ inputs: { ...preset.inputs }, activePresetId: presetId, hoverPosX: null });
+    const state = get();
+    const inputs = inputValuesEqual(state.inputs, preset.inputs) ? state.inputs : { ...preset.inputs };
+    if (inputs !== state.inputs || presetId !== state.activePresetId || state.hoverPosX !== null) {
+      set({ inputs, activePresetId: presetId, hoverPosX: null });
+    }
+    slabPersistence.flush();
   },
 
   setViewMode: (viewMode) => set({ viewMode }),
   setShowPunchingCones: (showPunchingCones) => set({ showPunchingCones }),
   setShowLoadArrows: (showLoadArrows) => set({ showLoadArrows }),
-  setHoverPosX: (hoverPosX) => set({ hoverPosX }),
+  setHoverPosX: (hoverPosX) => set((state) => Object.is(state.hoverPosX, hoverPosX) ? state : { hoverPosX }),
   setSelectedStepId: (selectedStepId) => set({ selectedStepId }),
+
+  flushInputsPersistence: () => slabPersistence.flush(),
 
   encodeShareUrl: () => {
     const payload = { element: 'slab', inputs: get().inputs };
@@ -385,3 +387,9 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
     return `${base}#state=${encoded}`;
   },
 }));
+
+const slabPersistence = createDeferredLocalStorage(SLAB_STORAGE_KEY, () => useSlabStore.getState().inputs);
+useSlabStore.subscribe((state, prev) => {
+  if (state.inputs !== prev.inputs) slabPersistence.schedule();
+});
+if (import.meta.hot) import.meta.hot.dispose(() => slabPersistence.dispose());

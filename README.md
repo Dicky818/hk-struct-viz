@@ -1,13 +1,25 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.15.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.15.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
 > **架構特色**：100% 純前端靜態 SPA（零 Supabase／零獨立後端），所有結構計算、3D 模型渲染、內力圖及屋宇署 CoP 公式溯源均於瀏覽器即時執行。
 
 ---
+
+## 梁板效能覆核 / Beam and Slab performance checks
+
+[**v0.15.1 正式站實測及原始樣本 / Production measurements**](https://github.com/Dicky818/hk-struct-viz/releases/tag/v0.15.1)。使用 Chromium、Python Playwright 及 `pdftotext` 可在倉庫根目錄重跑。量測時請勿同時執行其他瀏覽器測試。
+
+```sh
+npm ci && npm test && npm run build
+node scripts/check_startup_budget.mjs
+python3 scripts/qa_transfer_performance.py            # 驗證本地 dist / local browser acceptance
+python3 scripts/benchmark_transfer_ui.py --out /tmp/hksv-lab --runs 3
+python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
+```
 
 ## 核心功能
 
@@ -118,6 +130,13 @@
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.15.1 (2026-12-09)
+> 梁、板先顯示工程結果，3D 模型進入可視範圍才載入。轉換梁與轉換板停止操作後不再持續繪圖。Beam and Slab results no longer wait for offscreen 3D. Engineering formulas and verdict thresholds are unchanged.
+
+- **新增 (Added)**：加入可重跑的手機／桌面載入及互動測試。Reproducible cold/warm, first 3D activation, idle rendering and slider benchmarks.
+- **優化與更新 (Changed)**：梁板的 A4 計算書在叫用列印時才同步排版，直接使用最後一次輸入的工程結果。The print sheet is generated synchronously from the current result when printing, rather than on every slider edit.；梁板視口按需繪製；減少重複鋼筋繪圖、游標引起的工作區更新及連續寫入本機儲存。Beam/Slab render on demand; repeated geometry, cursor updates and input persistence do less work.；普通首頁不再預載例題初始化及完整更新日誌；保留即時工程數值及 CoP 來源。Example initialization and changelog history stay off the ordinary startup path.
+- **錯誤修正 (Fixed)**：修正共用預載程式把 3D 套件帶入首頁的問題。Shared build helpers no longer pull Three.js into the initial entry.
+
 ### v0.15.0 (2026-12-09) `CoP 計算變動`
 > 轉換結構專項升級：於梁（Beam）構件新增香港平台「轉換梁（Transfer Beam）」模式，並於樓板（Slab）構件新增「轉換板（Transfer Slab / Transfer Plate）」第 5 種結構系統，全面接入屋宇署《混凝土作業守則 2013》2024 年 4 月修訂版 Cl. 6.9 壓拉桿模型（Eq. 6.74–6.81）、Cl. 5.5(g) 相對側移限值 Hs/700、Cl. 6.1.2.5(g) 支座近距強化抗剪、上下雙重沖切抗剪（Cl. 6.1.5.7）與 3D 壓拉桿立體視口視覺化。
 
@@ -142,12 +161,6 @@
 - **新增 (Added)**：新增全域導覽狀態 Store（src/store/useAppUiStore.ts）、按需序列化與舊檔遷移器（src/utils/elementTransfer.ts，schemaVersion 2.0.0）及靜態部署分包容錯邊界（src/components/ChunkErrorBoundary.tsx）。；將梁、柱、板抽離為獨立對稱工作區（BeamWorkspace.tsx、ColumnWorkspace.tsx、SlabWorkspace.tsx），並為柱分析結果新增 governingFlexureCaseResult、governingShearCaseResult 與 noEnabledCases 欄位。；新增永久回歸測試套件 src/engine/__tests__/auditDiscrepancyFixes.test.ts 鎖定五項稽核修正。
 - **優化與更新 (Changed)**：於 vite.config.ts 啟用 Rollup manualChunks（vendor-three、vendor-r3f、vendor-katex、vendor-icons、vendor-react）並配合 React.lazy 與頁籤 hover 預載，首屏入口 + React 合計由 2,061 kB 縮減至 409.4 kB（gzip 148.2 kB），消除 Vite 大檔警告。；src/App.tsx 由 1,124 行精簡至約 285 行，消除根元件對七大求解器與 Three.js 的同步靜態耦合。
 - **錯誤修正 (Fixed)**：DISC-01（columnSolver.ts）：移除 > 1.0001 偏移門檻，統一以未捨入原始值 <= 1.0 判定柱雙向抗彎 PASS/WARN/FAIL。；DISC-02（slabSolver.ts）：移除 > 1.001 與 + 1e-4 偏移門檻，統一以未捨入原始值 <= 1.0 判定樓板彎矩、撓度與裂縫檢核。；DISC-03（columnSolver.ts）：當柱全部荷載工況停用時禁止靜默回退至停用清單並強制封鎖 PASS 判定。；DISC-04（columnSolver.ts）：柱多工況主控選取改為 FAIL 狀態優先並於介面並列抗彎與抗剪主控工況，避免剪力超限工況被彎矩合格工況遮蔽。；DISC-05（beamSolver.ts）：對 BeamLoadCase 必填數值欄位（含 extraPoint_kN）執行嚴格有限數檢核，阻止舊版缺欄存檔向支座反力傳播 NaN。
-
-### v0.11.1 (2026-12-08)
-> 完成對固定版本 v0.11.0（28debde）的獨立計算與決策邏輯唯讀領航稽核，並將整套 7 階段稽核程序、可重用腳本、4/4 突變驗證與基準結果固化為第 7 個專案自訂 Skill（structural-calculation-audit），供日後每次更新後執行驗收。
-
-- **新增 (Added)**：新增第 7 個專案自訂 Skill：skills/structural-calculation-audit/SKILL.md，固化固定版本證據凍結、雙向規則清冊、Pilot Tests A/B/C、PASS/FAIL 嚴格門檻紀律、舊檔缺欄遷移、Level-3 瀏覽器實測、4 項突變驗證（Test the Tests）及發布審批／歷史影響結案雙軌分立流程。；內建可執行稽核腳本（scripts/run_calculation_audit.ts）、臨時沙盒 4 項突變驗證腳本（scripts/run_mutation_check.py）、未來版本稽核範本（templates/audit-evidence-register.md）及 v0.11.0（28debde）實證基準報告（references/v0.11.0-audit-baseline.md），誠實登記 5 項待修決策邏輯差異（DISC-01 至 DISC-05）。
-- **優化與更新 (Changed)**：README.md 專案自訂 Skills 索引表新增第 7 項 structural-calculation-audit。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
+import { useSlabStore } from '../store/useSlabStore';
 import { Activity, Grid2x2, Target, Ruler } from 'lucide-react';
 import type { Language } from '../types/structural';
 import type { SlabAnalysisResult, SlabInputs, SlabSectionStation } from '../types/slab';
@@ -7,8 +8,8 @@ interface SlabAnalysisPanelProps {
   lang: Language;
   inputs: SlabInputs;
   result: SlabAnalysisResult;
-  hoverPosX: number | null;
-  onHoverPosX: (x: number | null) => void;
+  hoverPosX?: number | null;
+  onHoverPosX?: (x: number | null) => void;
 }
 
 type SlabTab = 'forces' | 'plan' | 'punching' | 'sls';
@@ -875,6 +876,13 @@ function SlsDeflectionCrackPanel({
   );
 }
 
+// Subscribe only the live chart, not the tab panel, tables or workings.
+function SyncedStripForceChart(props: Omit<ComponentProps<typeof StripForceChart>, 'hoverPos'> & { hoverPos?: number | null }) {
+  const storeHover = useSlabStore((state) => state.hoverPosX);
+  const setHover = useSlabStore((state) => state.setHoverPosX);
+  return <StripForceChart {...props} hoverPos={props.hoverPos === undefined ? storeHover : props.hoverPos} onHover={props.onHover ?? setHover} />;
+}
+
 export function SlabAnalysisPanel({
   lang,
   inputs,
@@ -923,7 +931,7 @@ export function SlabAnalysisPanel({
       {tab === 'forces' && (
         <div className="space-y-2.5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <StripForceChart
+            <SyncedStripForceChart
               title={isEn ? 'X-Strip Bending Moment BMD (Tension Down)' : 'X 向板帶彎矩圖 BMD（受拉向下）'}
               stations={result.stationsX}
               spanM={inputs.lxM}
@@ -931,7 +939,7 @@ export function SlabAnalysisPanel({
               hoverPos={hoverPosX}
               onHover={onHoverPosX}
             />
-            <StripForceChart
+            <SyncedStripForceChart
               title={isEn ? 'X-Strip Shear Force SFD (kN/m)' : 'X 向板帶剪力圖 SFD（kN/m）'}
               stations={result.stationsX}
               spanM={inputs.lxM}

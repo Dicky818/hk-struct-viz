@@ -1,4 +1,7 @@
 import { Fragment, lazy, Suspense, useEffect, useMemo } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { usePrintSheet } from './usePrintSheet';
+import { DeferredViewport } from './DeferredViewport';
 import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeSlab } from '../engine/slabSolver';
 import { useSlabStore } from '../store/useSlabStore';
@@ -25,7 +28,11 @@ interface SlabWorkspaceProps {
 }
 
 export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
-  const slabStore = useSlabStore();
+  // Cursor changes belong only to the diagrams and cutting-plane bridge.
+  const slabStore = useSlabStore(useShallow((state) => {
+    const { hoverPosX: _hover, ...workspace } = state;
+    return workspace;
+  }));
   const t = UI_STRINGS[lang];
   const slabResult = useMemo(() => analyzeSlab(slabStore.inputs), [slabStore.inputs]);
 
@@ -46,10 +53,150 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
     { id: 'heatmap', label: t.modeHeatmap, icon: Flame },
   ];
 
-  const refinement = {
+  const refinement = useMemo(() => ({
     stepId: 'slab.load',
     content: <SlabUlsWorkings inputs={slabStore.inputs} result={slabResult} />,
-  };
+  }), [slabStore.inputs, slabResult]);
+
+  // Native beforeprint synchronously mounts the current result; screen edits skip paper layout.
+  const printing = usePrintSheet();
+  const printSheet = useMemo(() => !printing ? null : (
+      <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
+        <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
+          <div>
+            <h1 className="text-base font-bold">
+              HKStructViz — Reinforced Concrete Slab Design Calculation Sheet ({slabStore.inputs.slabType.toUpperCase()})
+            </h1>
+            <p className="text-[11px] text-slate-600">
+              Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+            </p>
+            <p className="text-[10px] text-slate-600 mt-1 font-mono">
+              Panel: {slabStore.inputs.lxM.toFixed(2)}m × {slabStore.inputs.lyM.toFixed(2)}m | h={slabStore.inputs.thicknessMm}mm | Cover=
+              {slabStore.inputs.coverMm}mm | C{slabStore.inputs.fcu} | n_ULS={slabResult.nUlsKPa.toFixed(2)} kPa | Rebar X:{' '}
+              {slabResult.mainRebarLabelX} | Rebar Y: {slabResult.mainRebarLabelY}
+            </p>
+          </div>
+          <div className="text-right font-mono text-[11px]">
+            <div>Version: v{version} ({sha})</div>
+            <div>Date: {new Date().toISOString().slice(0, 10)}</div>
+            <div>Status: {slabResult.overallStatus}</div>
+          </div>
+        </div>
+
+        <ProvenanceKey />
+        {slabResult.warnings.map((w, i) => (
+          <p key={i} className="text-[10px] mb-1">
+            <strong>覆核 · Review:</strong> {w} {slabResult.warningsEn[i]}
+          </p>
+        ))}
+
+        <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
+          <thead>
+            <tr className="bg-slate-100">
+              <th className="border border-slate-700 p-1 text-left">Design Strip</th>
+              <th className="border border-slate-700 p-1 text-right">M (kNm/m)</th>
+              <th className="border border-slate-700 p-1 text-right">d (mm)</th>
+              <th className="border border-slate-700 p-1 text-right">As,req (mm²/m)</th>
+              <th className="border border-slate-700 p-1 text-right">As,prov (mm²/m)</th>
+              <th className="border border-slate-700 p-1 text-left">Provided</th>
+              <th className="border border-slate-700 p-1 text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {slabResult.strips.map((s) => (
+              <tr key={s.id}>
+                <td className="border border-slate-700 p-1">{s.labelEn}</td>
+                <td className="border border-slate-700 p-1 text-right">{s.momentKNmPerM.toFixed(2)}</td>
+                <td className="border border-slate-700 p-1 text-right">{s.dEffMm.toFixed(1)}</td>
+                <td className="border border-slate-700 p-1 text-right">
+                  {Math.max(s.AsReqMm2PerM, s.AsMinMm2PerM).toFixed(0)}
+                </td>
+                <td className="border border-slate-700 p-1 text-right">{s.AsProvMm2PerM.toFixed(0)}</td>
+                <td className="border border-slate-700 p-1">{s.barLabel}</td>
+                <td className="border border-slate-700 p-1 text-center font-bold">{s.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <table className="w-full border-collapse border border-slate-700 mb-4 text-[11px]">
+          <thead>
+            <tr className="bg-slate-100">
+              <th className="border border-slate-700 p-1.5 text-left w-[70%]">
+                Calculation Steps & Numerical Substitution
+              </th>
+              <th className="border border-slate-700 p-1.5 text-left w-[30%]">
+                HK BD CoP Reference
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {slabResult.steps.map((step) => (
+              <Fragment key={step.stepId}>
+                <tr data-print-step={step.stepId}>
+                  <td
+                    className="border border-slate-700 p-2 align-top space-y-1"
+                    colSpan={refinement.stepId === step.stepId ? 2 : 1}
+                  >
+                    <div className="font-bold">
+                      {step.title} — [{step.status}]
+                    </div>
+                    {refinement.stepId === step.stepId ? (
+                      refinement.content
+                    ) : (
+                      <>
+                        <div>
+                          {step.formulaKind && (
+                            <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>
+                          )}
+                          <MathBlock latex={step.formulaLatex} />
+                        </div>
+                        <div>
+                          <MathBlock latex={step.substitutionLatex} />
+                        </div>
+                        {step.note && <div className="text-slate-600">{step.note}</div>}
+                        {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
+                      </>
+                    )}
+                  </td>
+                  {refinement.stepId !== step.stepId && (
+                    <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
+                      <div className="font-bold">{step.copSource.clause}</div>
+                      {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
+                      {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
+                      <div>{copPageLabel(step)}</div>
+                      <ConcretePageLinks pages={step.sourcePages} />
+                    </td>
+                  )}
+                </tr>
+                {refinement.stepId === step.stepId && (
+                  <tr>
+                    <td colSpan={2} className="border border-slate-700 p-2 text-[10px]">
+                      <strong>{step.copSource.codeTitle}</strong> · {step.copSource.clause} ·{' '}
+                      {step.copSource.tableOrFigure} · p. {step.copSource.pdfPage}
+                      <ConcretePageLinks pages={step.sourcePages} />
+                      {step.note && <div>{step.note}</div>}
+                      {step.noteEn && step.noteEn !== step.note && <div>{step.noteEn}</div>}
+                    </td>
+                  </tr>
+                )}
+                {step.workingGroups?.map((g, i) => (
+                  <tr key={g.id} data-print-working={g.id}>
+                    <td colSpan={2} className="border border-slate-700 p-2">
+                      <CalculationWorkings groups={[g]} startIndex={i} />
+                    </td>
+                  </tr>
+                ))}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+
+        <p className="text-[10px] text-slate-600 border-t border-slate-400 pt-2">
+          Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
+        </p>
+      </section>
+  ), [printing, slabStore.inputs, slabResult, version, sha, refinement]);
 
   return (
     <>
@@ -215,32 +362,30 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
             </div>
           </div>
 
-          <div className="h-[295px] sm:h-[325px] shrink-0">
-            <Suspense
+          <DeferredViewport testId="slab-viewport-slot" className="h-[295px] sm:h-[325px] shrink-0">
+            {(visible) => <Suspense
               fallback={
                 <div className="flex h-full items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-xs text-slate-400">
                   載入 3D 樓板模型中 · Loading 3D Slab Viewport...
                 </div>
               }
             >
-              <SlabViewport3D
+              <SlabViewportBridge
+                visible={visible}
                 lang={lang}
                 inputs={slabStore.inputs}
                 result={slabResult}
                 viewMode={slabStore.viewMode}
                 showPunchingCones={slabStore.showPunchingCones}
                 showLoadArrows={slabStore.showLoadArrows}
-                hoverPosX={slabStore.hoverPosX}
               />
-            </Suspense>
-          </div>
+            </Suspense>}
+          </DeferredViewport>
 
           <SlabAnalysisPanel
             lang={lang}
             inputs={slabStore.inputs}
             result={slabResult}
-            hoverPosX={slabStore.hoverPosX}
-            onHoverPosX={slabStore.setHoverPosX}
           />
         </section>
 
@@ -255,142 +400,12 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
         </div>
       </main>
 
-      {/* Print-Only A4 BD-Style Slab Calculation Sheet */}
-      <section className="hidden print:block p-6 bg-white text-slate-900 text-xs">
-        <div className="border-2 border-slate-900 p-3 mb-4 flex justify-between items-start">
-          <div>
-            <h1 className="text-base font-bold">
-              HKStructViz — Reinforced Concrete Slab Design Calculation Sheet ({slabStore.inputs.slabType.toUpperCase()})
-            </h1>
-            <p className="text-[11px] text-slate-600">
-              Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
-            </p>
-            <p className="text-[10px] text-slate-600 mt-1 font-mono">
-              Panel: {slabStore.inputs.lxM.toFixed(2)}m × {slabStore.inputs.lyM.toFixed(2)}m | h={slabStore.inputs.thicknessMm}mm | Cover=
-              {slabStore.inputs.coverMm}mm | C{slabStore.inputs.fcu} | n_ULS={slabResult.nUlsKPa.toFixed(2)} kPa | Rebar X:{' '}
-              {slabResult.mainRebarLabelX} | Rebar Y: {slabResult.mainRebarLabelY}
-            </p>
-          </div>
-          <div className="text-right font-mono text-[11px]">
-            <div>Version: v{version} ({sha})</div>
-            <div>Date: {new Date().toISOString().slice(0, 10)}</div>
-            <div>Status: {slabResult.overallStatus}</div>
-          </div>
-        </div>
-
-        <ProvenanceKey />
-        {slabResult.warnings.map((w, i) => (
-          <p key={i} className="text-[10px] mb-1">
-            <strong>覆核 · Review:</strong> {w} {slabResult.warningsEn[i]}
-          </p>
-        ))}
-
-        <table className="w-full border-collapse border border-slate-700 mb-4 text-[10px] font-mono">
-          <thead>
-            <tr className="bg-slate-100">
-              <th className="border border-slate-700 p-1 text-left">Design Strip</th>
-              <th className="border border-slate-700 p-1 text-right">M (kNm/m)</th>
-              <th className="border border-slate-700 p-1 text-right">d (mm)</th>
-              <th className="border border-slate-700 p-1 text-right">As,req (mm²/m)</th>
-              <th className="border border-slate-700 p-1 text-right">As,prov (mm²/m)</th>
-              <th className="border border-slate-700 p-1 text-left">Provided</th>
-              <th className="border border-slate-700 p-1 text-center">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {slabResult.strips.map((s) => (
-              <tr key={s.id}>
-                <td className="border border-slate-700 p-1">{s.labelEn}</td>
-                <td className="border border-slate-700 p-1 text-right">{s.momentKNmPerM.toFixed(2)}</td>
-                <td className="border border-slate-700 p-1 text-right">{s.dEffMm.toFixed(1)}</td>
-                <td className="border border-slate-700 p-1 text-right">
-                  {Math.max(s.AsReqMm2PerM, s.AsMinMm2PerM).toFixed(0)}
-                </td>
-                <td className="border border-slate-700 p-1 text-right">{s.AsProvMm2PerM.toFixed(0)}</td>
-                <td className="border border-slate-700 p-1">{s.barLabel}</td>
-                <td className="border border-slate-700 p-1 text-center font-bold">{s.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <table className="w-full border-collapse border border-slate-700 mb-4 text-[11px]">
-          <thead>
-            <tr className="bg-slate-100">
-              <th className="border border-slate-700 p-1.5 text-left w-[70%]">
-                Calculation Steps & Numerical Substitution
-              </th>
-              <th className="border border-slate-700 p-1.5 text-left w-[30%]">
-                HK BD CoP Reference
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {slabResult.steps.map((step) => (
-              <Fragment key={step.stepId}>
-                <tr data-print-step={step.stepId}>
-                  <td
-                    className="border border-slate-700 p-2 align-top space-y-1"
-                    colSpan={refinement.stepId === step.stepId ? 2 : 1}
-                  >
-                    <div className="font-bold">
-                      {step.title} — [{step.status}]
-                    </div>
-                    {refinement.stepId === step.stepId ? (
-                      refinement.content
-                    ) : (
-                      <>
-                        <div>
-                          {step.formulaKind && (
-                            <div className="text-[10px] font-semibold">{derivedFormulaTitle(step.formulaKind)}</div>
-                          )}
-                          <MathBlock latex={step.formulaLatex} />
-                        </div>
-                        <div>
-                          <MathBlock latex={step.substitutionLatex} />
-                        </div>
-                        {step.note && <div className="text-slate-600">{step.note}</div>}
-                        {step.noteEn && step.noteEn !== step.note && <div className="text-slate-600">{step.noteEn}</div>}
-                      </>
-                    )}
-                  </td>
-                  {refinement.stepId !== step.stepId && (
-                    <td className="border border-slate-700 p-2 align-top font-mono text-[10px]">
-                      <div className="font-bold">{step.copSource.clause}</div>
-                      {step.copSource.equationNo && <div>{step.copSource.equationNo}</div>}
-                      {step.copSource.tableOrFigure && <div>{step.copSource.tableOrFigure}</div>}
-                      <div>{copPageLabel(step)}</div>
-                      <ConcretePageLinks pages={step.sourcePages} />
-                    </td>
-                  )}
-                </tr>
-                {refinement.stepId === step.stepId && (
-                  <tr>
-                    <td colSpan={2} className="border border-slate-700 p-2 text-[10px]">
-                      <strong>{step.copSource.codeTitle}</strong> · {step.copSource.clause} ·{' '}
-                      {step.copSource.tableOrFigure} · p. {step.copSource.pdfPage}
-                      <ConcretePageLinks pages={step.sourcePages} />
-                      {step.note && <div>{step.note}</div>}
-                      {step.noteEn && step.noteEn !== step.note && <div>{step.noteEn}</div>}
-                    </td>
-                  </tr>
-                )}
-                {step.workingGroups?.map((g, i) => (
-                  <tr key={g.id} data-print-working={g.id}>
-                    <td colSpan={2} className="border border-slate-700 p-2">
-                      <CalculationWorkings groups={[g]} startIndex={i} />
-                    </td>
-                  </tr>
-                ))}
-              </Fragment>
-            ))}
-          </tbody>
-        </table>
-
-        <p className="text-[10px] text-slate-600 border-t border-slate-400 pt-2">
-          Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
-        </p>
-      </section>
+      {printSheet}
     </>
   );
+}
+
+function SlabViewportBridge(props: Omit<React.ComponentProps<typeof SlabViewport3D>, 'hoverPosX'>) {
+  const hoverPosX = useSlabStore((state) => state.hoverPosX);
+  return <SlabViewport3D {...props} hoverPosX={hoverPosX} />;
 }

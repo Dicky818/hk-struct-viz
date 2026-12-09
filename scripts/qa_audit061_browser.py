@@ -79,10 +79,10 @@ def test(base):
                 cb = page.get_by_test_id('slab-shear-anchorage-confirmed'); expect(cb).to_be_checked(); cb.uncheck()
                 expect(page.locator('[data-step="slab.linear.shear"]')).to_contain_text('WARN')
             if element == 'wall':
-                station = page.get_by_test_id('wall-station-number'); station.fill('0'); station.press('Tab')
+                station = page.locator('[data-testid="wall-station-number"]:visible').first; station.fill('0'); station.press('Tab')
                 expect(page.get_by_test_id('wall-action-M')).to_have_text('0'); expect(page.get_by_test_id('wall-governing-summary')).to_contain_text('45')
                 page.get_by_role('button', name=re.compile('分享|Share')).first.click(); url = page.evaluate('navigator.clipboard.readText()'); assert '#state=' in url
-                page.goto(url, wait_until='domcontentloaded'); expect(page.get_by_test_id('wall-station-number')).to_have_value('0'); expect(page.get_by_test_id('wall-governing-summary')).to_contain_text('45')
+                page.goto(url, wait_until='domcontentloaded'); expect(station).to_have_value('0'); expect(page.get_by_test_id('wall-governing-summary')).to_contain_text('45')
                 page.get_by_role('button', name=VERSION_BADGE).click(); expect(page.get_by_text(re.compile('Four reproducible audits')).first).to_be_visible()
             print(f'PASS {element}: complete fixture, calculated screen/print, PDF and 390/360 px', flush=True)
         assert not errors, errors

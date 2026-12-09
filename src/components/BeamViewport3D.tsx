@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
+import { finishInstanceUpdate, InstancedPrimitive, ViewportDemandRuntime, type PrimitiveInstance } from './viewportGeometryRuntime';
 import { OrbitControls, Grid, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type {
@@ -14,6 +15,7 @@ import { sampleBeamStations } from '../engine/beamStationSampling';
 import { UI_STRINGS } from '../i18n/translations';
 
 interface BeamViewport3DProps {
+  visible?: boolean;
   lang: Language;
   inputs: BeamInputs;
   result: BeamAnalysisResult;
@@ -54,7 +56,7 @@ function buildDeformedColoredBox(
   yOffset: number,
   zOffset: number,
   segX: number,
-  result: BeamAnalysisResult,
+  result: BeamAnalysisResult | null,
   viewMode: ViewMode3D,
   maxSpanM: number
 ) {
@@ -63,7 +65,10 @@ function buildDeformedColoredBox(
   const pos = geom.attributes.position;
   const colors = new Float32Array(pos.count * 3);
 
-  const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
+  // Ordinary rebar view needs no solver station sampling or per-vertex Color allocation.
+  const baseColor = new THREE.Color('#94A3B8');
+  const samples = new Map<number, { delta: number; color: THREE.Color }>();
+  const maxDelta = Math.max(result?.maxDeflection_mm ?? 0, 0.01);
   const targetVisualDrop = viewMode === 'deformed' ? Math.min(maxSpanM * 0.09, 0.55) : 0;
   const scale = targetVisualDrop / maxDelta;
 
@@ -71,14 +76,21 @@ function buildDeformedColoredBox(
     const vx = pos.getX(i);
     const vy = pos.getY(i);
     const xStation = vx + L / 2;
-    const deltaMm = interpolateDelta(result, xStation);
+    let sample = samples.get(xStation);
+    if (!sample) {
+      sample = {
+        delta: viewMode === 'deformed' ? interpolateDelta(result!, xStation) : 0,
+        color: viewMode === 'heatmap' ? utilToColor(interpolateUtil(result!, xStation)) : baseColor,
+      };
+      samples.set(xStation, sample);
+    }
+    const deltaMm = sample.delta;
 
     if (viewMode === 'deformed') {
       pos.setY(i, vy - deltaMm * scale);
     }
 
-    const u = interpolateUtil(result, xStation);
-    const col = viewMode === 'heatmap' ? utilToColor(u) : new THREE.Color('#94A3B8');
+    const col = sample.color;
     colors[i * 3] = col.r;
     colors[i * 3 + 1] = col.g;
     colors[i * 3 + 2] = col.b;
@@ -106,11 +118,14 @@ function ConcreteBody({
   const isFlanged = result.sectionType !== 'rectangular' && beff > bw + 0.01 && hf > 0.01;
   const maxSpanM = Math.max(...result.spanLengthsM);
 
+  const geometryResult = viewMode === 'rebar' ? null : result;
+  const sectionType = result.sectionType;
+  const spanCount = result.spanCount;
   const { webGeom, flangeGeom } = useMemo(() => {
-    const segX = Math.min(180, Math.max(64, result.spanCount * 36));
+    const segX = Math.min(180, Math.max(64, spanCount * 36));
     if (!isFlanged) {
       return {
-        webGeom: buildDeformedColoredBox(L, h, bw, 0, 0, segX, result, viewMode, maxSpanM),
+        webGeom: buildDeformedColoredBox(L, h, bw, 0, 0, segX, geometryResult, viewMode, maxSpanM),
         flangeGeom: null,
       };
     }
@@ -120,10 +135,10 @@ function ConcreteBody({
     const stemY = -h / 2 + stemH / 2;
     const flangeY = h / 2 - hf / 2;
     // T-Beam centered at z=0; L-Beam extends on +Z side (from -bw/2 to -bw/2 + beff)
-    const flangeZ = result.sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
+    const flangeZ = sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
 
     return {
-      webGeom: buildDeformedColoredBox(L, stemH, bw, stemY, 0, segX, result, viewMode, maxSpanM),
+      webGeom: buildDeformedColoredBox(L, stemH, bw, stemY, 0, segX, geometryResult, viewMode, maxSpanM),
       flangeGeom: buildDeformedColoredBox(
         L,
         hf,
@@ -131,12 +146,12 @@ function ConcreteBody({
         flangeY,
         flangeZ,
         segX,
-        result,
+        geometryResult,
         viewMode,
         maxSpanM
       ),
     };
-  }, [L, h, bw, beff, hf, isFlanged, result, viewMode, maxSpanM]);
+  }, [L, h, bw, beff, hf, isFlanged, geometryResult, sectionType, spanCount, viewMode, maxSpanM]);
 
   useEffect(() => {
     return () => {
@@ -240,19 +255,24 @@ function RebarCage({
     return arr;
   }, [L, isFlanged]);
 
+  const deformationResult = viewMode === 'deformed' ? result : null;
+  const sectionType = result.sectionType;
+  const cageVisible = viewMode !== 'heatmap' && (result.shear as BeamShearDesignOutput).linkProvisionOk !== false;
+  const invalidate = useThree(state => state.invalidate);
   const topRef = useRef<THREE.InstancedMesh>(null);
   const botRef = useRef<THREE.InstancedMesh>(null);
   const leftRef = useRef<THREE.InstancedMesh>(null);
   const rightRef = useRef<THREE.InstancedMesh>(null);
   const flangeBarRef = useRef<THREE.InstancedMesh>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    if (!cageVisible) return;
     const dummy = new THREE.Object3D();
-    const maxDelta = Math.max(result.maxDeflection_mm, 0.01);
+    const maxDelta = Math.max(deformationResult?.maxDeflection_mm ?? 0, 0.01);
     const scale = viewMode === 'deformed' ? Math.min(maxSpanM * 0.09, 0.55) / maxDelta : 0;
 
     linkPositionsX.forEach((x, idx) => {
-      const yShift = viewMode === 'deformed' ? -interpolateDelta(result, x + L / 2) * scale : 0;
+      const yShift = viewMode === 'deformed' ? -interpolateDelta(deformationResult!, x + L / 2) * scale : 0;
 
       dummy.position.set(x, linkH / 2 + yShift, 0);
       dummy.rotation.set(Math.PI / 2, 0, 0);
@@ -274,27 +294,32 @@ function RebarCage({
     });
 
     if (isFlanged && flangeBarRef.current) {
-      const flangeZCenter = result.sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
+      const flangeZCenter = sectionType === 'l-beam' ? (beff - bw) / 2 : 0;
       const flangeBarY = h / 2 - cover - 0.012;
       flangeBarPositionsX.forEach((x, idx) => {
-        const yShift = viewMode === 'deformed' ? -interpolateDelta(result, x + L / 2) * scale : 0;
+        const yShift = viewMode === 'deformed' ? -interpolateDelta(deformationResult!, x + L / 2) * scale : 0;
         dummy.position.set(x, flangeBarY + yShift, flangeZCenter);
         dummy.rotation.set(Math.PI / 2, 0, 0);
         dummy.updateMatrix();
         flangeBarRef.current?.setMatrixAt(idx, dummy.matrix);
       });
-      flangeBarRef.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(flangeBarRef.current);
     }
 
     [topRef, botRef, leftRef, rightRef].forEach((r) => {
-      if (r.current) r.current.instanceMatrix.needsUpdate = true;
+      finishInstanceUpdate(r.current);
     });
+    invalidate();
   }, [
+    invalidate,
     linkPositionsX,
     flangeBarPositionsX,
     linkH,
     linkW,
-    result,
+    linkR,
+    deformationResult,
+    sectionType,
+    cageVisible,
     viewMode,
     L,
     maxSpanM,
@@ -323,34 +348,23 @@ function RebarCage({
   const bottomColor = isHoggingOnly ? '#3B82F6' : '#EF4444';
   const topColor = hasHogging ? '#EF4444' : '#3B82F6';
 
+  const bottomBars = useMemo<PrimitiveInstance[]>(() => zCoords(bottomCount, mainBarR).map(z => ({
+    position: [0, -linkH / 2 + mainBarR + linkR, z], rotation: [0, 0, Math.PI / 2],
+  })), [bottomCount, mainBarR, linkH, linkW, linkR]);
+  const topBars = useMemo<PrimitiveInstance[]>(() => zCoords(topCount, compBarR).map(z => ({
+    position: [0, linkH / 2 - compBarR - linkR, z], rotation: [0, 0, Math.PI / 2],
+  })), [topCount, compBarR, linkH, linkW, linkR]);
+
   // Never draw a plausible cage from a rejected 75 mm software-floor pitch.
-  if (viewMode === 'heatmap' || (result.shear as BeamShearDesignOutput).linkProvisionOk === false) return null;
+  if (!cageVisible) return null;
 
   return (
     <group>
-      {/* Bottom longitudinal bars */}
-      {zCoords(bottomCount, mainBarR).map((z, idx) => (
-        <mesh
-          key={`bot-${idx}`}
-          position={[0, -linkH / 2 + mainBarR + linkR, z]}
-          rotation={[0, 0, Math.PI / 2]}
-        >
-          <cylinderGeometry args={[mainBarR, mainBarR, L - 0.06, 10]} />
-          <meshStandardMaterial color={bottomColor} metalness={0.6} roughness={0.3} />
-        </mesh>
-      ))}
-
-      {/* Top longitudinal bars */}
-      {zCoords(topCount, compBarR).map((z, idx) => (
-        <mesh
-          key={`top-${idx}`}
-          position={[0, linkH / 2 - compBarR - linkR, z]}
-          rotation={[0, 0, Math.PI / 2]}
-        >
-          <cylinderGeometry args={[compBarR, compBarR, L - 0.06, 10]} />
-          <meshStandardMaterial color={topColor} metalness={0.6} roughness={0.3} />
-        </mesh>
-      ))}
+      {/* Main bars retain the original straight geometry in every view mode. */}
+      <InstancedPrimitive instances={bottomBars} radius={mainBarR} length={L - 0.06}
+        segments={10} color={bottomColor} metalness={0.6} roughness={0.3} />
+      <InstancedPrimitive instances={topBars} radius={compBarR} length={L - 0.06}
+        segments={10} color={topColor} metalness={0.6} roughness={0.3} />
 
       {/* Transverse Flange Reinforcement (Cl. 5.2.1.2 / Table 9.1) */}
       {isFlanged && flangeBarPositionsX.length > 0 && (
@@ -508,64 +522,52 @@ function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalys
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
 
-  const udlCount = Math.max(7, Math.min(35, Math.round(L * 1.4)));
-  const udlXs = Array.from({ length: udlCount }, (_, i) => -L / 2 + (L * i) / (udlCount - 1));
-  const udlLen = result.wd_kNm > 0.1 ? Math.min(0.62, Math.max(0.24, result.wd_kNm / 160)) : 0;
+  const { udlLen, udlShafts, udlHeads, tdlShafts, tdlHeads } = useMemo(() => {
+    const udlCount = Math.max(7, Math.min(35, Math.round(L * 1.4)));
+    const udlXs = Array.from({ length: udlCount }, (_, i) => -L / 2 + (L * i) / (udlCount - 1));
+    const udlLen = result.wd_kNm > 0.1 ? Math.min(0.62, Math.max(0.24, result.wd_kNm / 160)) : 0;
 
-  // TDL arrows respecting exact unequal span lengths
-  const tdlArrows: { x: number; len: number }[] = [];
-  if (result.tdlPeakWd_kNm > 0.1) {
-    const perSpanPts = 9;
-    const maxTdlLen = Math.min(0.7, Math.max(0.26, result.tdlPeakWd_kNm / 140));
-    let xOffset = 0;
-    for (let sp = 0; sp < result.spanLengthsM.length; sp++) {
-      const spanL = result.spanLengthsM[sp];
-      for (let j = 0; j < perSpanPts; j++) {
-        const xi = (spanL * j) / (perSpanPts - 1);
-        const q = tdlIntensityAt(xi, spanL, result.tdlPeakWd_kNm, inputs.tdlShape);
-        const frac = q / result.tdlPeakWd_kNm;
-        if (frac > 0.06) {
-          tdlArrows.push({
-            x: xOffset + xi - L / 2,
-            len: maxTdlLen * frac,
-          });
+    // TDL arrows respecting exact unequal span lengths
+    const tdlArrows: { x: number; len: number }[] = [];
+    if (result.tdlPeakWd_kNm > 0.1) {
+      const perSpanPts = 9;
+      const maxTdlLen = Math.min(0.7, Math.max(0.26, result.tdlPeakWd_kNm / 140));
+      let xOffset = 0;
+      for (let sp = 0; sp < result.spanLengthsM.length; sp++) {
+        const spanL = result.spanLengthsM[sp];
+        for (let j = 0; j < perSpanPts; j++) {
+          const xi = (spanL * j) / (perSpanPts - 1);
+          const q = tdlIntensityAt(xi, spanL, result.tdlPeakWd_kNm, inputs.tdlShape);
+          const frac = q / result.tdlPeakWd_kNm;
+          if (frac > 0.06) {
+            tdlArrows.push({
+              x: xOffset + xi - L / 2,
+              len: maxTdlLen * frac,
+            });
+          }
         }
+        xOffset += spanL;
       }
-      xOffset += spanL;
     }
-  }
+
+    return {
+      udlLen,
+      udlShafts: udlLen > 0 ? udlXs.map(x => ({ position: [x, h / 2 + udlLen / 2 + 0.06, 0] as [number, number, number] })) : [],
+      udlHeads: udlLen > 0 ? udlXs.map(x => ({ position: [x, h / 2 + 0.02, 0] as [number, number, number], rotation: [Math.PI, 0, 0] as [number, number, number] })) : [],
+      tdlShafts: tdlArrows.map(a => ({ position: [a.x, h / 2 + udlLen + a.len / 2 + 0.14, 0.06] as [number, number, number], scale: [1, a.len, 1] as [number, number, number] })),
+      tdlHeads: tdlArrows.map(a => ({ position: [a.x, h / 2 + udlLen + 0.105, 0.06] as [number, number, number], rotation: [Math.PI, 0, 0] as [number, number, number] })),
+    };
+  }, [L, h, result.wd_kNm, result.tdlPeakWd_kNm, result.spanLengthsM, inputs.tdlShape]);
 
   const hasPoint = result.Pd_kN > 0.1;
   const ptX = result.pointLoadPosClampedM - L / 2;
 
   return (
     <group>
-      {udlLen > 0 &&
-        udlXs.map((x, i) => (
-          <group key={`udl-${i}`} position={[x, h / 2 + udlLen / 2 + 0.06, 0]}>
-            <mesh>
-              <cylinderGeometry args={[0.012, 0.012, udlLen, 6]} />
-              <meshStandardMaterial color="#F59E0B" />
-            </mesh>
-            <mesh position={[0, -udlLen / 2 - 0.04, 0]} rotation={[Math.PI, 0, 0]}>
-              <coneGeometry args={[0.036, 0.085, 8]} />
-              <meshStandardMaterial color="#F59E0B" />
-            </mesh>
-          </group>
-        ))}
-
-      {tdlArrows.map((a, i) => (
-        <group key={`tdl-${i}`} position={[a.x, h / 2 + udlLen + a.len / 2 + 0.14, 0.06]}>
-          <mesh>
-            <cylinderGeometry args={[0.014, 0.014, a.len, 6]} />
-            <meshStandardMaterial color="#A855F7" />
-          </mesh>
-          <mesh position={[0, -a.len / 2 - 0.035, 0]} rotation={[Math.PI, 0, 0]}>
-            <coneGeometry args={[0.038, 0.08, 8]} />
-            <meshStandardMaterial color="#A855F7" />
-          </mesh>
-        </group>
-      ))}
+      <InstancedPrimitive instances={udlShafts} radius={0.012} length={udlLen} segments={6} color="#F59E0B" />
+      <InstancedPrimitive instances={udlHeads} shape="cone" radius={0.036} length={0.085} segments={8} color="#F59E0B" />
+      <InstancedPrimitive instances={tdlShafts} radius={0.014} length={1} segments={6} color="#A855F7" />
+      <InstancedPrimitive instances={tdlHeads} shape="cone" radius={0.038} length={0.08} segments={8} color="#A855F7" />
 
       {hasPoint && (
         <group position={[ptX, h / 2 + udlLen + 0.55, -0.04]}>
@@ -584,6 +586,7 @@ function LoadArrows({ inputs, result }: { inputs: BeamInputs; result: BeamAnalys
 }
 
 export function BeamViewport3D({
+  visible = true,
   lang,
   inputs,
   result,
@@ -602,13 +605,16 @@ export function BeamViewport3D({
     result.governingFlexureZone === 'hogging' ? -h / 2 + naFromCompM : h / 2 - naFromCompM;
 
   const camDist = Math.max(L * 0.85, 5.2);
+  const camera = useMemo(() => ({ position: [camDist * 0.52, camDist * 0.34, camDist * 0.84] as [number, number, number], fov: 38 }), [camDist]);
 
   return (
     <div className="relative h-full w-full bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
       <Canvas
-        camera={{ position: [camDist * 0.52, camDist * 0.34, camDist * 0.84], fov: 38 }}
+        frameloop={visible ? 'demand' : 'never'}
+        camera={camera}
         dpr={[1, 2]}
       >
+        <ViewportDemandRuntime visible={visible} />
         <color attach="background" args={['#090E1A']} />
         <ambientLight intensity={0.65} />
         <directionalLight position={[12, 16, 12]} intensity={1.1} />
@@ -664,7 +670,7 @@ export function BeamViewport3D({
           sectionColor="#334155"
           fadeDistance={Math.max(24, L * 1.6)}
         />
-        <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
+        <OrbitControls makeDefault enabled={visible} enableDamping dampingFactor={0.08} />
       </Canvas>
 
       {/* Top-Left Section & Supports HUD Badge */}
@@ -789,11 +795,13 @@ function TransferBeam3DOverlay({
   // Side-face horizontal skin bars (Cl. 6.9.3.5)
   const skinSpacingM = Math.max(0.15, (inputs.transferWebSpacingMm ?? 200) / 1000);
   const skinCount = Math.min(12, Math.max(2, Math.floor((h - 0.35) / skinSpacingM)));
-  const skinYs = Array.from({ length: skinCount }, (_, i) => {
-    const frac = (i + 1) / (skinCount + 1);
-    return -h / 2 + 0.15 + frac * (h - 0.3);
-  });
   const skinZ = Math.max(0.05, b / 2 - (inputs.coverMm + inputs.linkDia) / 1000);
+  const skinBars = useMemo<PrimitiveInstance[]>(() => Array.from({ length: skinCount }, (_, i) => {
+    const sy = -h / 2 + 0.15 + ((i + 1) / (skinCount + 1)) * (h - 0.3);
+    return [skinZ, -skinZ].map(z => ({
+      position: [0, sy, z] as [number, number, number], rotation: [0, 0, Math.PI / 2] as [number, number, number],
+    }));
+  }).flat(), [skinCount, h, skinZ]);
 
   return (
     <group>
@@ -841,18 +849,8 @@ function TransferBeam3DOverlay({
         <meshStandardMaterial color="#38BDF8" emissive="#0284C7" emissiveIntensity={0.35} />
       </mesh>
       {/* Side-Face Orthogonal Web Skin Bars (Cl. 6.9.3.5) */}
-      {skinYs.map((sy, idx) => (
-        <group key={`skin-${idx}`}>
-          <mesh position={[0, sy, skinZ]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.01, 0.01, L - 0.12, 6]} />
-            <meshStandardMaterial color="#FBBF24" metalness={0.5} roughness={0.35} />
-          </mesh>
-          <mesh position={[0, sy, -skinZ]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[0.01, 0.01, L - 0.12, 6]} />
-            <meshStandardMaterial color="#FBBF24" metalness={0.5} roughness={0.35} />
-          </mesh>
-        </group>
-      ))}
+      <InstancedPrimitive instances={skinBars} radius={0.01} length={L - 0.12}
+        segments={6} color="#FBBF24" metalness={0.5} roughness={0.35} />
     </group>
   );
 }

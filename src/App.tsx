@@ -10,7 +10,7 @@ import {
   BookMarked,
   Check,
 } from 'lucide-react';
-import changelogData from './data/changelog.json';
+import { version as LATEST_VERSION } from '../package.json';
 import { useAppUiStore } from './store/useAppUiStore';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary';
 import { auditReportUrl } from './data/refinementRoute';
@@ -20,7 +20,7 @@ import {
   importElementJsonPayload,
 } from './utils/elementTransfer';
 import { UI_STRINGS } from './i18n/translations';
-import type { ActiveElement, ChangelogEntry } from './types/structural';
+import type { ActiveElement } from './types/structural';
 
 const loadBeamWorkspace = () =>
   import('./components/BeamWorkspace').then((m) => ({ default: m.BeamWorkspace }));
@@ -65,7 +65,6 @@ const PRELOADERS: Record<ActiveElement, () => Promise<unknown>> = {
   project: loadProjectWorkspace,
 };
 
-const LATEST_VERSION = (changelogData as ChangelogEntry[])[0]?.version ?? '0.12.0';
 const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
 const MANUAL_PDF_FILENAME = 'HKStructViz-User-Manual-v0.11.0.pdf';
 const MANUAL_PDF_URL = `${import.meta.env.BASE_URL}${MANUAL_PDF_FILENAME}`;
@@ -81,9 +80,9 @@ function WorkspaceLoadingFallback() {
 export function App() {
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = useAppUiStore();
   const [examplesModalOpen, setExamplesModalOpen] = useState(false);
-  const [exampleSystemActive, setExampleSystemActive] = useState(() =>
-    typeof window !== 'undefined' ? new URLSearchParams(window.location.search).has('example') : false
-  );
+  // The optional library host subscribes to all elements. Mount it only after
+  // a real catalog example has matched, or when the user opens the library.
+  const [exampleSystemActive, setExampleSystemActive] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const t = UI_STRINGS[lang];
@@ -92,7 +91,7 @@ export function App() {
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.hash.startsWith('#state=')) return;
     const param = new URLSearchParams(window.location.search).get('example');
-    if (!param) return;
+    if (!param || !/^[a-z]{2}\d+$/i.test(param.trim())) return;
     let cancelled = false;
     void (async () => {
       const [{ findWorkedExampleById }, { useWorkedExampleStore }] = await Promise.all([

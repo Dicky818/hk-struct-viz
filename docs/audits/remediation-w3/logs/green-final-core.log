@@ -1,0 +1,14 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3.test.tsx
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ✓ src/engine/__tests__/remediationW3.test.tsx (90 tests) 453ms
+
+ Test Files  1 passed (1)
+      Tests  90 passed (90)
+   Start at  09:36:22
+   Duration  2.79s (transform 1.24s, setup 0ms, collect 1.83s, tests 453ms, environment 0ms, prepare 110ms)
+

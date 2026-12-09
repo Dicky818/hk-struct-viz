@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { ViewMode3D } from '../types/structural';
 import type { SlabInputs, SlabPreset } from '../types/slab';
 import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
+import { invalidSectionGeometry, preserveSectionDimension } from '../engine/geometryValidation';
 
 const SLAB_STORAGE_KEY = 'hkstructviz_slab_state_v040';
 
@@ -293,8 +294,9 @@ function loadInitialSlabInputs(): SlabInputs {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
-      if (parsed?.element === 'slab' && parsed?.inputs && typeof parsed.inputs.lxM === 'number') {
-        return { ...fallback, ...parsed.inputs };
+      const inputs = parsed?.inputs ?? parsed;
+      if ((!parsed?.element || parsed.element === 'slab') && inputs && typeof inputs.lxM === 'number') {
+        return { ...fallback, ...inputs, thicknessMm: preserveSectionDimension(inputs, 'thicknessMm') } as SlabInputs;
       }
     }
     if (typeof window !== 'undefined') {
@@ -302,7 +304,7 @@ function loadInitialSlabInputs(): SlabInputs {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed.lxM === 'number') {
-          return { ...fallback, ...parsed };
+          return { ...fallback, ...parsed, thicknessMm: preserveSectionDimension(parsed, 'thicknessMm') } as SlabInputs;
         }
       }
     }
@@ -349,7 +351,8 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
     }),
 
   setInputs: (next, presetId = null) => {
-    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next };
+    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next,
+      thicknessMm: preserveSectionDimension(next as unknown as Record<string, unknown>, 'thicknessMm') } as SlabInputs;
     const state = get();
     const inputs = inputValuesEqual(state.inputs, merged) ? state.inputs : merged;
     if (inputs !== state.inputs || presetId !== state.activePresetId) {
@@ -390,6 +393,9 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
 
 const slabPersistence = createDeferredLocalStorage(SLAB_STORAGE_KEY, () => useSlabStore.getState().inputs);
 useSlabStore.subscribe((state, prev) => {
-  if (state.inputs !== prev.inputs) slabPersistence.schedule();
+  if (state.inputs !== prev.inputs) {
+    if (invalidSectionGeometry('slab', state.inputs)) useSlabStore.setState({ hoverPosX: null, selectedStepId: null });
+    slabPersistence.schedule();
+  }
 });
 if (import.meta.hot) import.meta.hot.dispose(() => slabPersistence.dispose());

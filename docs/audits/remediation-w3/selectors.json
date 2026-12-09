@@ -1,0 +1,44 @@
+{
+  "beam": {
+    "workspace": "[data-testid=\"beam-workspace\"]",
+    "blocked": "[data-testid=\"beam-geometry-blocked\"][role=\"alert\"]",
+    "snapshot": "[data-testid=\"beam-blocked-inputs\"]",
+    "printTitle": "[data-testid=\"beam-blocked-print-title\"]",
+    "repairInput": "[data-testid=\"beam-geometry-repair\"]",
+    "resumeButton": "[data-testid=\"beam-geometry-resume\"]",
+    "resetButton": "[data-testid=\"beam-geometry-reset\"]",
+    "invalidAttributes": {
+      "data-analysis-state": "BLOCKED",
+      "data-result-revision": "none"
+    },
+    "forbiddenInvalid": "canvas, svg.cursor-crosshair, [data-testid=\"transfer-beam-verdict-badge\"]"
+  },
+  "slab": {
+    "workspace": "[data-testid=\"slab-workspace\"]",
+    "blocked": "[data-testid=\"slab-geometry-blocked\"][role=\"alert\"]",
+    "snapshot": "[data-testid=\"slab-blocked-inputs\"]",
+    "printTitle": "[data-testid=\"slab-blocked-print-title\"]",
+    "repairInput": "[data-testid=\"slab-geometry-repair\"]",
+    "resumeButton": "[data-testid=\"slab-geometry-resume\"]",
+    "resetButton": "[data-testid=\"slab-geometry-reset\"]",
+    "invalidAttributes": {
+      "data-analysis-state": "BLOCKED",
+      "data-result-revision": "none"
+    },
+    "forbiddenInvalid": "canvas, svg.cursor-crosshair, [data-testid=\"transfer-slab-verdict-badge\"]"
+  },
+  "project": {
+    "workspace": "[data-testid=\"project-workspace\"]",
+    "blocked": "[data-testid=\"project-geometry-blocked\"][role=\"alert\"]",
+    "snapshot": "[data-testid=\"project-blocked-inputs\"]",
+    "printTitle": "[data-testid=\"project-blocked-print-title\"]",
+    "repairInput": "[data-testid=\"project-geometry-repair\"]",
+    "resumeButton": "[data-testid=\"project-geometry-resume\"]",
+    "resetButton": "[data-testid=\"project-geometry-reset\"]",
+    "invalidAttributes": {
+      "data-analysis-state": "BLOCKED",
+      "data-result-revision": "none"
+    },
+    "forbiddenInvalid": "svg, [data-testid=\"open-combined-report-btn\"]"
+  }
+}

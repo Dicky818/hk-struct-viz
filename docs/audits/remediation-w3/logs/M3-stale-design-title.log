@@ -1,0 +1,110 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3.test.tsx -t D5-INVALID-beam-screen and print
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx (90 tests | 1 failed | 89 skipped) 21ms
+   × D5-INVALID-beam-screen and print: blocked subtree excludes old outputs and design title 20ms
+     → expected '<main data-testid="beam-workspace" da…' not to match /<canvas|cursor-crosshair|Design Calcu…/
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 89 skipped (90)
+   Start at  09:40:45
+   Duration  2.50s (transform 1.26s, setup 0ms, collect 1.90s, tests 21ms, environment 0ms, prepare 104ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW3.test.tsx > D5-INVALID-beam-screen and print: blocked subtree excludes old outputs and design title
+AssertionError: expected '<main data-testid="beam-workspace" da…' not to match /<canvas|cursor-crosshair|Design Calcu…/
+
+- Expected: 
+/<canvas|cursor-crosshair|Design Calculation Sheet|Status: (PASS|FAIL|WARN|NOT ASSESSED)|transfer-(beam|slab)-verdict-badge/
+
++ Received: 
+"<main data-testid=\"beam-workspace\" data-input-revision=\"{&quot;supportType&quot;:&quot;simply-supported&quot;,&quot;spanCount&quot;:2,&quot;spanM&quot;:6,&quot;spanMode&quot;:&quot;equal&quot;,&quot;spanLengthsM&quot;:[6,6],&quot;leftSupport&quot;:&quot;pinned&quot;,&quot;rightSupport&quot;:&quot;roller&quot;,&quot;sectionType&quot;:&quot;rectangular&quot;,&quot;flangeWidthMode&quot;:&quot;manual&quot;,&quot;flangeWidthMm&quot;:1000,&quot;flangeThicknessMm&quot;:200,&quot;slabClearDistMm&quot;:2000,&quot;widthMm&quot;:1000,&quot;depthMm&quot;:0,&quot;coverMm&quot;:50,&quot;fcu&quot;:50,&quot;mainSteelGrade&quot;:&quot;500B&quot;,&quot;linkSteelGrade&quot;:&quot;500B&quot;,&quot;mainBarDia&quot;:40,&quot;compBarDia&quot;:32,&quot;linkDia&quot;:16,&quot;asProvMode&quot;:&quot;manual&quot;,&quot;mainBarCount&quot;:12,&quot;compBarCount&quot;:6,&quot;includeSelfWeight&quot;:false,&quot;gkExtra&quot;:0,&quot;qk&quot;:0,&quot;tdlShape&quot;:&quot;symmetric&quot;,&quot;tdlGkPeak&quot;:0,&quot;tdlQkPeak&quot;:0,&quot;pointLoadGk&quot;:500,&quot;pointLoadQk&quot;:0,&quot;pointLoadPosM&quot;:3,&quot;axialNk&quot;:0,&quot;redistributionPct&quot;:0,&quot;loadCases&quot;:[{&quot;id&quot;:&quot;LC-A&quot;,&quot;name&quot;:&quot;LC-A: factored base column load&quot;,&quot;enabled&quot;:true,&quot;gammaG&quot;:1.4,&quot;gammaGMin&quot;:1,&quot;gammaQ&quot;:1.6,&quot;patternMode&quot;:&quot;all-spans&quot;,&quot;extraPoint_kN&quot;:0,&quot;extraUdl_kNm&quot;:0,&quot;axialScale&quot;:1.4},{&quot;id&quot;:&quot;LC-B&quot;,&quot;name&quot;:&quot;LC-B: same column + 1700 kN design action&quot;,&quot;enabled&quot;:true,&quot;gammaG&quot;:1.4,&quot;gammaGMin&quot;:1,&quot;gammaQ&quot;:1.6,&quot;patternMode&quot;:&quot;all-spans&quot;,&quot;extraPoint_kN&quot;:1700,&quot;extraUdl_kNm&quot;:0,&quot;axialScale&quot;:1.4}],&quot;activeLoadCaseId&quot;:&quot;envelope&quot;,&quot;isTransferBeam&quot;:true,&quot;transferColWidthMm&quot;:300,&quot;transferColDepthMm&quot;:300,&quot;supportColWidthMm&quot;:1000,&quot;transferWebBarDia&quot;:20,&quot;transferWebSpacingMm&quot;:200,&quot;transferStoreyHeightBelowM&quot;:5.5}\" data-result-revision=\"none\" data-analysis-state=\"BLOCKED\" class=\"flex-1 p-4 min-w-0 print:block print:bg-white print:text-black\"><section role=\"alert\" data-testid=\"beam-geometry-blocked\" class=\"border border-rose-500 rounded-lg p-4 bg-slate-900 print:bg-white space-y-3\"><h1 data-testid=\"beam-blocked-print-title\" class=\"font-bold text-lg\">HKStructViz — 已封鎖 BLOCKED · 未進行分析 No analysis Design Calculation Sheet</h1><p>已封鎖 BLOCKED：梁高須為有限正數（mm）。請輸入有效梁高或載入有效算例後重新分析。Beam height must be a finite positive number (mm). Enter a valid height or load a valid example to resume analysis.</p><p>作用、容量、圖表及舊判定已清除。Actions, capacities, diagrams and previous verdicts have been cleared.</p><p class=\"text-xs\">vtest (test) · 輸入修正前不可採用任何設計結果 No design results may be used until the input is corrected.</p><div class=\"print:hidden flex flex-wrap items-center gap-3\"><label for=\"beam-geometry-repair\">梁高 · Beam height (mm)</label><input id=\"beam-geometry-repair\" data-testid=\"beam-geometry-repair\" type=\"number\" step=\"any\" class=\"w-32 p-2 bg-slate-950 border border-slate-600 rounded\" value=\"\"/><button type=\"button\" data-testid=\"beam-geometry-resume\" disabled=\"\" class=\"p-2 border rounded disabled:opacity-40\">修正並重新分析 · Correct and resume</button><button type=\"button\" data-testid=\"beam-geometry-reset\" class=\"p-2 border rounded\">載入有效示例 · Load valid example</button></div><h2 class=\"font-bold\">保留原輸入 · Retained input snapshot</h2><pre data-testid=\"beam-blocked-inputs\" class=\"text-xs whitespace-pre-wrap break-all max-w-full\">{
+  &quot;supportType&quot;: &quot;simply-supported&quot;,
+  &quot;spanCount&quot;: 2,
+  &quot;spanM&quot;: 6,
+  &quot;spanMode&quot;: &quot;equal&quot;,
+  &quot;spanLengthsM&quot;: [
+    6,
+    6
+  ],
+  &quot;leftSupport&quot;: &quot;pinned&quot;,
+  &quot;rightSupport&quot;: &quot;roller&quot;,
+  &quot;sectionType&quot;: &quot;rectangular&quot;,
+  &quot;flangeWidthMode&quot;: &quot;manual&quot;,
+  &quot;flangeWidthMm&quot;: 1000,
+  &quot;flangeThicknessMm&quot;: 200,
+  &quot;slabClearDistMm&quot;: 2000,
+  &quot;widthMm&quot;: 1000,
+  &quot;depthMm&quot;: 0,
+  &quot;coverMm&quot;: 50,
+  &quot;fcu&quot;: 50,
+  &quot;mainSteelGrade&quot;: &quot;500B&quot;,
+  &quot;linkSteelGrade&quot;: &quot;500B&quot;,
+  &quot;mainBarDia&quot;: 40,
+  &quot;compBarDia&quot;: 32,
+  &quot;linkDia&quot;: 16,
+  &quot;asProvMode&quot;: &quot;manual&quot;,
+  &quot;mainBarCount&quot;: 12,
+  &quot;compBarCount&quot;: 6,
+  &quot;includeSelfWeight&quot;: false,
+  &quot;gkExtra&quot;: 0,
+  &quot;qk&quot;: 0,
+  &quot;tdlShape&quot;: &quot;symmetric&quot;,
+  &quot;tdlGkPeak&quot;: 0,
+  &quot;tdlQkPeak&quot;: 0,
+  &quot;pointLoadGk&quot;: 500,
+  &quot;pointLoadQk&quot;: 0,
+  &quot;pointLoadPosM&quot;: 3,
+  &quot;axialNk&quot;: 0,
+  &quot;redistributionPct&quot;: 0,
+  &quot;loadCases&quot;: [
+    {
+      &quot;id&quot;: &quot;LC-A&quot;,
+      &quot;name&quot;: &quot;LC-A: factored base column load&quot;,
+      &quot;enabled&quot;: true,
+      &quot;gammaG&quot;: 1.4,
+      &quot;gammaGMin&quot;: 1,
+      &quot;gammaQ&quot;: 1.6,
+      &quot;patternMode&quot;: &quot;all-spans&quot;,
+      &quot;extraPoint_kN&quot;: 0,
+      &quot;extraUdl_kNm&quot;: 0,
+      &quot;axialScale&quot;: 1.4
+    },
+    {
+      &quot;id&quot;: &quot;LC-B&quot;,
+      &quot;name&quot;: &quot;LC-B: same column + 1700 kN design action&quot;,
+      &quot;enabled&quot;: true,
+      &quot;gammaG&quot;: 1.4,
+      &quot;gammaGMin&quot;: 1,
+      &quot;gammaQ&quot;: 1.6,
+      &quot;patternMode&quot;: &quot;all-spans&quot;,
+      &quot;extraPoint_kN&quot;: 1700,
+      &quot;extraUdl_kNm&quot;: 0,
+      &quot;axialScale&quot;: 1.4
+    }
+  ],
+  &quot;activeLoadCaseId&quot;: &quot;envelope&quot;,
+  &quot;isTransferBeam&quot;: true,
+  &quot;transferColWidthMm&quot;: 300,
+  &quot;transferColDepthMm&quot;: 300,
+  &quot;supportColWidthMm&quot;: 1000,
+  &quot;transferWebBarDia&quot;: 20,
+  &quot;transferWebSpacingMm&quot;: 200,
+  &quot;transferStoreyHeightBelowM&quot;: 5.5
+}</pre></section></main>"
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx:67:22
+     65|     expect(html).toContain(`data-testid="${el}-blocked-inputs"`);
+     66|     expect(html).toContain(`data-testid="${el}-blocked-print-title"`);
+     67|     expect(html).not.toMatch(/<canvas|cursor-crosshair|Design Calculat…
+       |                      ^
+     68|     expect(html).toContain(`data-testid="${el}-geometry-repair"`);
+     69|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

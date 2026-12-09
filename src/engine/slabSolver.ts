@@ -1,3 +1,4 @@
+import { assertSectionGeometry } from './geometryValidation';
 import {
   barAreaMm2,
   calcTable63Vc,
@@ -43,6 +44,7 @@ const ES_MPA = 200_000;
 
 /** Preserve the existing solver's geometry normalization and signed load inputs. */
 export function calculateSlabLoadWorkings(inputs: SlabInputs): SlabLoadWorkings {
+  assertSectionGeometry('slab', inputs);
   const isWaffle = inputs.slabType === 'waffle';
   const toppingMm = isWaffle ? Math.min(inputs.thicknessMm - 20, inputs.toppingMm) : inputs.thicknessMm;
   const ribDepthMm = isWaffle ? Math.max(0, inputs.thicknessMm - toppingMm) : 0;
@@ -692,6 +694,7 @@ function buildStripStations(
 // ============================================================
 
 export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+  assertSectionGeometry('slab', inputs);
   const fy = gradeToFy(inputs.mainSteelGrade);
   const fyv = gradeToFy(inputs.linkSteelGrade);
   const mainPrefix = gradeToPrefix(inputs.mainSteelGrade);

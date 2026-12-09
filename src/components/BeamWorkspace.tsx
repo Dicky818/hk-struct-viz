@@ -24,6 +24,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
 import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
+import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
+import { BlockedSectionGeometry } from './BlockedSectionGeometry';
 
 const BeamViewport3D = lazy(() =>
   import('./BeamViewport3D').then((m) => ({ default: m.BeamViewport3D }))
@@ -36,6 +38,15 @@ interface BeamWorkspaceProps {
 }
 
 export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
+  const inputs = useBeamStore(state => state.inputs);
+  const blocked = invalidSectionGeometry('beam', inputs);
+  if (blocked) return <BlockedSectionGeometry element="beam" inputs={inputs} message={blocked} version={version} sha={sha}
+    onRepair={value => useBeamStore.getState().updateInput('depthMm', value)}
+    onReset={() => useBeamStore.getState().applyPreset('residential')} />;
+  return <SolvedBeamWorkspace lang={lang} version={version} sha={sha} />;
+}
+
+function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   // Cursor changes belong only to the diagrams and cutting-plane bridge.
   const beamStore = useBeamStore(useShallow((state) => {
     const { hoverX: _hover, ...workspace } = state;
@@ -223,6 +234,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
     <>
       <main
         data-testid="beam-workspace"
+        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(beamStore.inputs)} data-result-revision={geometryInputRevision(beamStore.inputs)}
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0"
       >
         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}

@@ -1,0 +1,38 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3Entries.test.tsx
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ❯ src/engine/__tests__/remediationW3Entries.test.tsx (80 tests | 1 failed) 2970ms
+   × slab/transfer/raw-share/text: fresh module + restore 26ms
+     → expected [Function] to throw an error
+   ✓ Project invalid SSR unmounts combined report, SVG and action values 432ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW3Entries.test.tsx > slab/transfer/raw-share/text: fresh module + restore
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/engine/__tests__/remediationW3Entries.test.tsx:47:68
+     45|           vi.resetModules(); fakeWindow();
+     46|           const reopened = await current(el);
+     47|           expect(() => solve(reopened.getState().inputs as never)).toT…
+       |                                                                    ^
+     48|         });
+     49|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 79 passed (80)
+   Start at  09:37:45
+   Duration  4.29s (transform 981ms, setup 0ms, collect 747ms, tests 2.97s, environment 0ms, prepare 181ms)
+

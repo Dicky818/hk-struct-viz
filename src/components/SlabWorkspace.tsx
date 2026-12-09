@@ -17,6 +17,8 @@ import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
 import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
+import { invalidSectionGeometry, geometryInputRevision } from '../engine/geometryValidation';
+import { BlockedSectionGeometry } from './BlockedSectionGeometry';
 
 const SlabViewport3D = lazy(() =>
   import('./SlabViewport3D').then((m) => ({ default: m.SlabViewport3D }))
@@ -29,6 +31,15 @@ interface SlabWorkspaceProps {
 }
 
 export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
+  const inputs = useSlabStore(state => state.inputs);
+  const blocked = invalidSectionGeometry('slab', inputs);
+  if (blocked) return <BlockedSectionGeometry element="slab" inputs={inputs} message={blocked} version={version} sha={sha}
+    onRepair={value => useSlabStore.getState().setInput('thicknessMm', value)}
+    onReset={() => useSlabStore.getState().applyPreset('commercial_flat_slab')} />;
+  return <SolvedSlabWorkspace lang={lang} version={version} sha={sha} />;
+}
+
+function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
   // Cursor changes belong only to the diagrams and cutting-plane bridge.
   const slabStore = useSlabStore(useShallow((state) => {
     const { hoverPosX: _hover, ...workspace } = state;
@@ -219,6 +230,7 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
     <>
       <main
         data-testid="slab-workspace"
+        data-analysis-state="SOLVED" data-input-revision={geometryInputRevision(slabStore.inputs)} data-result-revision={geometryInputRevision(slabStore.inputs)}
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0"
       >
         {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}

@@ -1,0 +1,266 @@
+
+> hk-struct-viz@0.16.1 test
+> vitest run src/engine/__tests__/remediationW3.test.tsx -t Project invalid beam height/zero
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w3
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx (90 tests | 1 failed | 89 skipped) 23ms
+   × Project invalid beam height/zero blocks actions before transfer 21ms
+     → expected [ …(6) ] to deeply equal []
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 89 skipped (90)
+   Start at  09:40:49
+   Duration  2.53s (transform 1.34s, setup 0ms, collect 1.92s, tests 23ms, environment 0ms, prepare 97ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW3.test.tsx > Project invalid beam height/zero blocks actions before transfer
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 16,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 23.6,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 10,
++     "includedSelfWeight": "S1 已含板自重 / Slab SW included",
++     "loadCategory": "Gravity UDL (1-Way Slab Tributary)",
++     "localAxis": "Global Z (垂直向下 +Down)",
++     "momentsStatus": "pinned_concentric_zero",
++     "qkValue": 6,
++     "signConversion": "板支承向上反力 (+R_slab) → 梁頂向下均布線荷載 (+w_down，分擔寬 2.00 m)",
++     "sourceId": "S1",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "S1 左支承邊 (x = 0)",
++     "status": "synced",
++     "targetId": "B1",
++     "targetPosition": "B1 全跨均布 (0–6.0 m)",
++     "transferId": "S1->B1",
++     "unit": "kN/m",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 16,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 23.6,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 10,
++     "includedSelfWeight": "S1 已含板自重 / Slab SW included",
++     "loadCategory": "Gravity UDL (1-Way Slab Tributary)",
++     "localAxis": "Global Z (垂直向下 +Down)",
++     "momentsStatus": "pinned_concentric_zero",
++     "qkValue": 6,
++     "signConversion": "板支承向上反力 (+R_slab) → 梁頂向下均布線荷載 (+w_down，分擔寬 2.00 m)",
++     "sourceId": "S1",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "S1 右支承邊 (x = 4.0 m)",
++     "status": "synced",
++     "targetId": "B2",
++     "targetPosition": "B2 全跨均布 (0–6.0 m)",
++     "transferId": "S1->B2",
++     "unit": "kN/m",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 48,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 70.8,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 30,
++     "includedSelfWeight": "僅含上游板自重（B1 額外梁自重關閉）",
++     "loadCategory": "Gravity Support Reaction",
++     "localAxis": "Column Local -Z (軸壓向下 +N_down)",
++     "momentsStatus": "not_provided",
++     "qkValue": 18,
++     "signConversion": "梁支座向上反力 (+R_y,beam) → 支柱向下軸壓 (+N_down,col)；Mx/My：未提供 Not provided",
++     "sourceId": "B1",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "B1 左支座 (x = 0.0 m)",
++     "status": "synced",
++     "targetId": "C1",
++     "targetPosition": "C1 柱頂中心 (z = H)",
++     "transferId": "B1->C1",
++     "unit": "kN",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 48,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 70.8,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 30,
++     "includedSelfWeight": "僅含上游板自重（B1 額外梁自重關閉）",
++     "loadCategory": "Gravity Support Reaction",
++     "localAxis": "Column Local -Z (軸壓向下 +N_down)",
++     "momentsStatus": "not_provided",
++     "qkValue": 18,
++     "signConversion": "梁支座向上反力 (+R_y,beam) → 支柱向下軸壓 (+N_down,col)；Mx/My：未提供 Not provided",
++     "sourceId": "B1",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "B1 右支座 (x = 6.0 m)",
++     "status": "synced",
++     "targetId": "C2",
++     "targetPosition": "C2 柱頂中心 (z = H)",
++     "transferId": "B1->C2",
++     "unit": "kN",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 48,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 70.8,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 30,
++     "includedSelfWeight": "僅含上游板自重（B2 額外梁自重關閉）",
++     "loadCategory": "Gravity Support Reaction",
++     "localAxis": "Column Local -Z (軸壓向下 +N_down)",
++     "momentsStatus": "not_provided",
++     "qkValue": 18,
++     "signConversion": "梁支座向上反力 (+R_y,beam) → 支柱向下軸壓 (+N_down,col)；Mx/My：未提供 Not provided",
++     "sourceId": "B2",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "B2 左支座 (x = 0.0 m)",
++     "status": "synced",
++     "targetId": "C3",
++     "targetPosition": "C3 柱頂中心 (z = H)",
++     "transferId": "B2->C3",
++     "unit": "kN",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++   Object {
++     "caseActions": Array [
++       Object {
++         "caseId": "SLS1",
++         "caseName": "SLS Gravity (1.0G + 1.0Q)",
++         "gammaG": 1,
++         "gammaQ": 1,
++         "kind": "SLS",
++         "value": 48,
++       },
++       Object {
++         "caseId": "ULS1",
++         "caseName": "ULS Gravity (1.4G + 1.6Q)",
++         "gammaG": 1.4,
++         "gammaQ": 1.6,
++         "kind": "ULS",
++         "value": 70.8,
++       },
++     ],
++     "confirmedSourceRevision": 1,
++     "flangeOwnership": "in-slab",
++     "gkValue": 30,
++     "includedSelfWeight": "僅含上游板自重（B2 額外梁自重關閉）",
++     "loadCategory": "Gravity Support Reaction",
++     "localAxis": "Column Local -Z (軸壓向下 +N_down)",
++     "momentsStatus": "not_provided",
++     "qkValue": 18,
++     "signConversion": "梁支座向上反力 (+R_y,beam) → 支柱向下軸壓 (+N_down,col)；Mx/My：未提供 Not provided",
++     "sourceId": "B2",
++     "sourceRevision": 1,
++     "sourceSupportOrSection": "B2 右支座 (x = 6.0 m)",
++     "status": "synced",
++     "targetId": "C4",
++     "targetPosition": "C4 柱頂中心 (z = H)",
++     "transferId": "B2->C4",
++     "unit": "kN",
++     "valueKind": "characteristic_Gk_Qk",
++   },
++ ]
+
+ ❯ src/engine/__tests__/remediationW3.test.tsx:79:34
+     77|   expect(result.printBlocked).toBe(true);
+     78|   expect(result.errors.map(e => e.messageEn).join(' ')).toContain('BLO…
+     79|   expect(result.transferRecords).toEqual([]);
+       |                                  ^
+     80|   expect(result.beamSummaries).toEqual({});
+     81|   expect(result.columnSummaries).toEqual({});
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

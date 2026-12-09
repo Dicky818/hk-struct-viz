@@ -12,6 +12,7 @@ import {
 } from '../engine/beamSolver';
 import { useAppUiStore } from './useAppUiStore';
 import { createDeferredLocalStorage, inputValuesEqual } from './deferredLocalStorage';
+import { invalidSectionGeometry, preserveSectionDimension } from '../engine/geometryValidation';
 
 const STORAGE_KEY = 'hkstructviz_beam_inputs_v050';
 
@@ -30,6 +31,7 @@ function getEffectiveTotalLength(inputs: BeamInputs): number {
 function migrateLegacyInputs(raw: Record<string, unknown>): BeamInputs {
   const base = { ...HK_BEAM_PRESETS.residential.inputs };
   const merged = { ...base, ...raw } as Record<string, unknown>;
+  merged.depthMm = preserveSectionDimension(raw, 'depthMm');
 
   // Missing / null means a provisional legacy assumption, never preset geometry.
   // Preserve explicit numeric values (including invalid geometry) for engine fallback + UI warning.
@@ -122,8 +124,9 @@ function loadInitialInputs(): BeamInputs {
     if (typeof window !== 'undefined' && window.location.hash.startsWith('#state=')) {
       const encoded = window.location.hash.slice('#state='.length);
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
-      if (parsed && typeof parsed.spanM === 'number' && typeof parsed.fcu === 'number') {
-        return migrateLegacyInputs(parsed);
+      const inputs = parsed?.inputs ?? parsed;
+      if ((!parsed?.element || parsed.element === 'beam') && inputs && typeof inputs.spanM === 'number' && typeof inputs.fcu === 'number') {
+        return migrateLegacyInputs(inputs);
       }
     }
   } catch {
@@ -158,6 +161,8 @@ function loadInitialActiveElement(): ActiveElement {
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
       if (parsed?.element === 'staircase') return 'staircase';
       if (parsed?.element === 'wall') return 'wall';
+      if (parsed?.element === 'beam') return 'beam';
+      if (typeof parsed?.lxM === 'number') return 'slab';
       if (typeof parsed?.spanM === 'number') return 'beam';
       if (parsed && parsed.element === 'column') return 'column';
       if (parsed && parsed.element === 'slab') return 'slab';
@@ -436,7 +441,10 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
 
 const beamPersistence = createDeferredLocalStorage(STORAGE_KEY, () => useBeamStore.getState().inputs);
 useBeamStore.subscribe((state, prev) => {
-  if (state.inputs !== prev.inputs) beamPersistence.schedule();
+  if (state.inputs !== prev.inputs) {
+    if (invalidSectionGeometry('beam', state.inputs)) useBeamStore.setState({ hoverX: null, selectedStepId: null });
+    beamPersistence.schedule();
+  }
 });
 if (import.meta.hot) import.meta.hot.dispose(() => beamPersistence.dispose());
 

@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.1-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.2-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,11 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.2 (2026-12-09) `CoP 計算變動`
+> 梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.
+
+- **錯誤修正 (Fixed)**：匯入及分享缺欄不再借用示範尺寸。Missing dimensions stay invalid.；移除舊結果、內力圖、截面選擇及 Project 受影響的報告；保留輸入供修正。No stale report or diagrams.
+
 ### v0.16.1 (2026-12-09) `CoP 計算變動`
 > 基腳匯入不再擅自補上 250 kPa 或示例岩土依據。缺少有效承壓值或來源，畫面與 A4 均封鎖判定。Pad footing imports require an explicit allowable pressure and its source; bearing formulas are unchanged.
 
@@ -156,12 +161,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 
 - **新增 (Added)**：新增轉換梁核心引擎 src/engine/transferBeamDesign.ts：自動識別深梁／壓拉桿工況（Cl. 5.2.1.1(a) l0/h ≤ 2.0 簡支／≤ 2.5 連續），執行 2024 年 4 月修訂 Cl. 6.9 壓拉桿校核（Cl. 6.9.2 斜壓桿角度 25°–60°、Eq. 6.74 壓桿 0.32 fcu、Eq. 6.75–6.77 節點 C-C-C/C-C-T/C-T-T、Eq. 6.79 整體支承承壓 0.40 fcu、Eq. 6.81 底部拉桿配筋 As,tie 與 Fig. 6.25 錨固要求、Cl. 6.9.3.5 雙面正交 0.25% 腹板抗裂鋼筋網）、Cl. 6.1.2.5(g) 支座強化抗剪 2d·vc/av、Cl. 9.9.1.3(b) 延性箍筋最大間距及 Cl. 5.5(g) 下層側移限值 Hs/700。；新增轉換板核心引擎 src/engine/transferSlabDesign.ts 與預設案例 HK_SLAB_PRESETS.transfer_plate：支援 600–4000 mm 厚轉換板、1–4 層多層鋼筋形心有效深度 dx/dy、上層轉換柱及下層四角承重柱雙重沖切抗剪（Cl. 6.1.5.7 柱邊 v0 ≤ min(0.8√fcu, 7.0) MPa 及 1.5d 臨界周長 v1）、Cl. 6.9 三維壓拉桿模型（斜壓桿角度、Eq. 6.74/6.79 承壓與 Eq. 6.81 底部雙向拉桿）、Table 9.1 / Cl. 6.9.3.5 最小配筋率與 Cl. 7.2.4 大體積混凝土早期水化熱警示。；新增獨立 Python 手算基準測試套件 src/engine/__tests__/transferBeamAndSlab.test.ts（TB-01–TB-05 與 TS-01–TS-04），涵蓋所有轉換梁／轉換板公式精度（< 0.5%）、Fail-Closed 邊界觸發與既有非轉換預設零迴歸驗證。
 - **優化與更新 (Changed)**：升級 Beam 模組（ParamSidebar.tsx、BeamWorkspace.tsx、BeamViewport3D.tsx、beamSolver.ts）：新增「香港平台轉換梁」預設與側欄開關／上下柱尺寸／腹板腰筋參數、STM 狀態橫幅與 3D 上層轉換柱＋插筋＋下層承重柱＋Cl. 6.9 斜壓桿與拉桿視覺化，同時保持所有既有非轉換梁計算路徑零變動。；升級 Slab 模組（SlabParamSidebar.tsx、SlabWorkspace.tsx、SlabViewport3D.tsx、SlabAnalysisPanel.tsx、slabSolver.ts）：新增第 5 類「轉換板 Transfer Plate」選項、雙重沖切與 3D STM 狀態橫幅、2D 平面壓拉桿傳力路徑圖及 3D 上層轉換柱＋下層四角柱＋四向空間壓桿與雙沖切錐視覺化。
-
-### v0.14.0 (2026-12-09) `CoP 計算變動`
-> Phase 3 工程級傳力閉環與進階荷載：新增 1–10 層多層框架重力累積與 DIL 2011 Table 3.12 活載折減、接入香港《風力效應作業守則 2019》（Table 3.1 參考風壓插值、Eq. 2-1 樓層風力與 Cl. 2.2.2 ±0.05B 偶然扭轉）、為獨立基礎補齊開裂基底無拉力重分布與 BD CoP Foundations Cl. 2.5.4 抗傾覆／抗滑移安全係數檢核，並打通全閉環一鍵傳力（S1→板、B1/B2→梁、C1–C4→柱／基礎）與跨構件整套 A4 屋宇署計算書聯打預覽。
-
-- **新增 (Added)**：新增多層框架與風荷載引擎 src/engine/projectWindMultiStorey.ts：支援 1–10 層樓層重力累積、DIL 2011 Table 3.12 多層活載折減（0%–40%）、CoP Wind 2019 Table 3.1 Q_z 分段線性插值、Eq. 2-1 層風力與 Cl. 2.2.2 ±0.05B 偏心扭轉放大，以及 HKCP Table 2.1 同時重力＋風載極限組合。；新增跨構件整套 A4 屋宇署計算書聯打視窗 src/components/CombinedProjectReportModal.tsx（動態懶載入），一鍵彙整全域重力平衡、多層風荷載總表與六大構件即時驗算結果並列印為 A4 PDF。；新增 Phase 3 獨立基準測試套件 src/engine/__tests__/phase3ProjectPadStability.test.ts（涵蓋單向／雙向開裂基底重分布、抗傾覆／抗滑移 FOS、Wind 2019 Table 3.1 及 5 層風載基準）。
-- **優化與更新 (Changed)**：升級 src/engine/padFootingSolver.ts 與 PadFootingWorkspace.tsx：新增可選開裂基底無拉力壓力重分布（單向解析三角塊＋雙向 24×24 阻尼牛頓求解，預設維持 Fail-Closed 不破壞既有 PF4 守衛）及 BD CoP Foundations Cl. 2.5.4 / 4.3 整體抗傾覆（FOS ≥ 2.0）與抗滑移（FOS ≥ 1.5）檢核。；升級 ProjectWorkspace.tsx 與 App.tsx：補齊多層與 Wind 2019 參數面板及樓層風力表，並打通全閉環一鍵傳力按鈕（S1→Slab、B1/B2→Beam、C1–C4→Column 與 C1–C4→Pad Footing 連同風彎矩與水平剪力）。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

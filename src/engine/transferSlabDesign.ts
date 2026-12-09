@@ -1,3 +1,4 @@
+import { assertSectionGeometry } from './geometryValidation';
 import type { CopSourceRef, TraceableStep } from '../types/structural';
 import type {
   ColumnLocationType,
@@ -462,6 +463,7 @@ export interface TransferSlabEvaluation {
  * (Eq. 6.74–6.81), Table 9.1 Minimum Steel, and Cl. 7.2.4 Early Thermal Cracking.
  */
 export function evaluateTransferSlab(inputs: SlabInputs): TransferSlabEvaluation {
+  assertSectionGeometry('slab', inputs);
   const lx = Math.max(inputs.lxM, 2.0);
   const ly = Math.max(inputs.lyM, 2.0);
   const h = Math.max(inputs.thicknessMm, 600);

@@ -1,0 +1,8 @@
+{
+  "independentExpectedByteIdentical": true,
+  "fixturesIdentical": "9/9",
+  "expectedSHA256": "35dd38b638448dd9306a3e8e76fdfeb064049ce423f666329bffccc9524f4669",
+  "productImports": false,
+  "sealedFilesUnchanged": true,
+  "humanSignoffs": "0/3"
+}

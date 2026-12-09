@@ -1,0 +1,498 @@
+                                                                                                               Version: v0.16.1 (cc21fbb)
+  HKStructViz — Reinforced Concrete Slab Design                                                                          Date: 2026-12-09
+  Calculation Sheet (TRANSFER-SLAB)                                                                                          Status: FAIL
+  Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013
+  (2020 Ed. + 2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+  Panel: 5.00m × 5.00m | h=700mm | Cover=50mm | C60 | n_ULS=39.01 kPa |
+  Rebar X: 2L-T32@150 | Rebar Y: 2L-T32@150
+
+
+
+
+  Transfer Plate Scope & Dual Punching Summary ·            轉換板判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL])
+  d_bot=577.0 mm · d_top=577.0 mm | Upper v0/v1=1.25/0.473 MPa [PASS] | Lower (internal) v0/v1=7.12/0.805
+  MPa [FAIL] | Mt=800.0 kNm
+  未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low =
+  N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）       ；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7
+  沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變
+  撓度及 Cl. 7.2.4 水化熱溫控計算
+
+  狀態圖例 Status key
+             PASS                                                                  INFO
+  本項符合判據 · Check satisfied                                                資料，非合格判定 · Information only
+             WARN                                                                  FAIL
+  需工程師覆核 · Review needed                                                  未通過本項檢核 · Check failed
+覆核 · Review: 下層支承柱向上沖切破壞：柱面剪應力 v₀ = 7.12 MPa（上限 6.20 MPa，含 Eq. 6.40/6.41 Mt = 800.0 kNm）或 1.5d 圈超過 2vc。
+Lower supporting column punching FAIL: v0 = 7.12 MPa (limit 6.20 MPa, incl. Eq. 6.40/6.41 Mt = 800.0 kNm) or v1 > 2vc.
+覆核 · Review: 轉換板範圍聲明（NOT ASSESSED）：本模組局部驗算結果為 FAIL，但整板支承反力分佈、3D STM 節點／錨固、沖切箍筋詳圖及 Cl.
+5.5 長期側移均超出本工具範圍，整體不發出全局 PASS。 Transfer plate scope notice (NOT ASSESSED): local check status is FAIL; global support
+reaction distribution, 3D STM nodes/anchorage, provided punching links, and Cl. 5.5 drift/creep are unassessed, so no global PASS is issued.
+
+                                                                                           As,req                 As,prov
+ Design Strip                                           M (kNm/m) d (mm)                                                  Provided        Status
+                                                                                          (mm²/m)                 (mm²/m)
+
+ X-Dir Lower Column Strip Hogging (Top)                      358.26    593.0                    1462                   10723 2L-T32@150    PASS
+
+ X-Dir Upper Transfer Band Sagging
+                                                             254.04    593.0                    1116                   10723 2L-T32@150    PASS
+ (Bot)
+
+ Y-Dir Lower Column Strip Hogging (Top)                      358.26    561.0                    1545                   10723 2L-T32@150    PASS
+
+ Y-Dir Upper Transfer Band Sagging
+                                                             254.04    561.0                    1116                   10723 2L-T32@150    PASS
+ (Bot)
+
+
+
+                                                                                                                                          HK BD CoP
+ Calculation Steps & Numerical Substitution
+                                                                                                                                          Reference
+
+ 轉換板厚板自重、上層柱荷載與上下獨立多層有效高度（Cl. 5.5） — [INFO]                                                                                               Cl.
+
+ 截面幾何與荷載組合 · Section geometry & load combination                                                                                          5.5(a)–(i)
+                                                                                                                                          & Table
+ gsw = 24.5 h, wu = 1.4(gsw + gfin ) + 1.6qk , Nup,u = 1.4Gk,up + 1.6Qk,up , Vlow,u = Nup,u + wu Lx Ly
+         ​            ​           ​      ​          ​            ​             ​            ​          ​           ​      ​   ​   ​
+
+
+
+
+                                                                                                                                          2.1
+ wu = 39.01 kPa, Nup,u = 2600.0 kN, Vlow,u = 3575.3 kN, dbot = 577.0 mm, dtop = 577.0 mm                                                  Cl. 5.5
+
+ 上下層鋼筋直徑不同時分別計算 d_bot,avg（577.0 mm，用於上柱向下沖切）及 d_top,avg（577.0 mm，用於下柱向上
+     ​                       ​                          ​                           ​                      ​
+
+
+
+
+                                                                                                                                          (printed
+
+ 沖切）。下柱反力採用重複內柱附屬面積假設，須由獨立整棟結構分析核實。                                                                                                       p.43 / PDF
+                                                                                                                                          p.57)
+ Bottom (d_bot=577.0 mm) and top (d_top=577.0 mm) multi-layer centroids are computed independently. Lower                                 印刷   /
+ support reaction uses a repeated interior tributary-cell assumption and requires independent global analysis.                            Printed
+                                                                                                                                          p.43 · PDF
+                                                                                                                                          p.57
+                                                                                                                                          屋宇署原文
+                                                                                                                                          · BD
+                                                                                                                                          original
+                                                                                                                                          p.11 (PDF
+                                                                                                                                          25)
+                                                                                                                                          p.43 (PDF
+                                                                                                                                          57)
+                                                                                                                                                                                                                                                                        HK BD CoP
+Calculation Steps & Numerical Substitution
+                                                                                                                                                                                                                                                                        Reference
+
+
+ 01   ① 板底（上柱向下沖切／正彎矩）與板頂（下柱向上沖切／負彎矩）獨立多層有效高度
+ Bottom (2L T32/T32): dx,bot = 593.0, dy,bot = 561.0 ⇒ dbot,avg = 577.0 mm                                                    ​                                                ​
+
+
+
+
+ Top (2L T32): ptop = 82 mm, dx,top = 593.0, dy,top = 561.0 ⇒ dtop,avg = 577.0 mm             ​                                                   ​                                                            ​                        ​
+
+
+
+
+ 02   ② 重複內柱附屬面積假設荷載（非整棟 3D FEA 反力）
+ Nup,u = 1.4(1857.1) + 1.6(0.0) = 2600.0 kN
+                      ​
+
+
+
+
+ Vlow,u,trib = 2600.0 + 39.01 × 5.00 × 5.00 = 3575.3 kN
+                                                      側向位移限值 Δ ≤ H /700 = 6.00 m/700 = 8.6 mm (實際側移未評估)
+                                                  ​
+
+
+
+
+ Cl. 5.5(g)                                                                                                       lat     ​
+
+                                                                                                                                  s   ​
+
+
+
+
+雙重沖切抗剪檢核：上柱向下 + 下柱向上（Eq. 6.40–6.45, Fig. 6.14–6.15） — [FAIL]                                                                                                                                                                                                            Cl.
+                                                                                                                                                                                                                                                                        6.1.5.6 –
+      V                                                                                                                                                                V
+v0 = eff,face
+        u0 d ≤ min(0.8 fcu , 7.0) (Eq. 6.42),                                                                                                                     v1 = ueff,1.5d ≤ vc (Table 6.3),                                     Veff =
+                                      ​                                                                                                                                                        ​
+
+
+
+
+  ​
+
+
+                          ​
+                                          ​                                                           ​
+
+
+
+
+                                                                                                                                                                         1,eff d
+                                                                                                                                                                           ​
+
+
+                                                                                                                                                                                           ​
+                                                                                                                                                                                                   ​                   ​                        ​
+
+
+                                                                                                                                                                                                                                                                        Cl.
+Vt (k0 + 1.5M
+  ​   ​
+
+
+
+            Vt xsp
+                  t
+                    ) (Eq. 6.40/6.41)                     ​
+
+
+
+                                                              ​
+                                                                                                                                                                                                                                                                        6.1.5.7 &
+                                              ​       ​
+
+                                                                                                                                                                                                                                                                        Table 6.3
+Up(d = 577) : v0 = 1.252, v1 = 0.4726/vc = 0.9493; Low(d = 577, internal) : v0 = 7.122/6.197, v1 =
+                                                                              ​                               ​                                           ​                                                                                         ​               ​
+                                                                                                                                                                                                                                                                        Eq. 6.40 –
+                                                                                                                                                                                                                                                                        6.45
+0.8054/vc = 0.9493 MPa
+雙重沖切分別採用板底有效高度 d_bot（上柱向下＋同向面荷載）與板頂有效高度 d_top（下柱向上－反向面荷載），支援
+                                  ​
+
+
+
+
+                                                                                                                                                                                                                                                                        Table 6.3
+                                                                                                                                                                                                                                                                        (p. 49),
+Fig. 6.15 邊／角柱截斷周界、Eq. 6.40/6.41 柱端彎矩傳遞與 Fig. 6.14 開孔放射扣減；採嚴格原值比較（無 1e-6 平移）
+                                                                           。                                                                                                                                                                                            Fig. 6.11–
+                                                                                                                                                                                                                                                                        6.15
+Dual punching uses independent bottom depth d_bot (upper column DOWN + enclosed downward load) and top
+                                                                                                                                                                                                                                                                        (printed
+depth d_top (lower column UP - opposing load), with Fig. 6.15 edge/corner truncation, Eq. 6.40/6.41 moment
+                                                                                                                                                                                                                                                                        p. 71–76)
+transfer, Fig. 6.14 opening deduction, and strict raw thresholds.                                                                                                                                                                                                       印刷   /
+                                                                                                                                                                                                                                                                        Printed
+                                                                                                                                                                                                                                                                        p.73 · PDF
+                                                                                                                                                                                                                                                                        p.87
+                                                                                                                                                                                                                                                                        屋宇署原文
+                                                                                                                                                                                                                                                                        · BD
+                                                                                                                                                                                                                                                                        original
+                                                                                                                                                                                                                                                                        p.49 (PDF
+                                                                                                                                                                                                                                                                        63)
+                                                                                                                                                                                                                                                                        p.71 (PDF
+                                                                                                                                                                                                                                                                        85)
+                                                                                                                                                                                                                                                                        p.73 (PDF
+                                                                                                                                                                                                                                                                        87)
+
+
+
+ 01   ① 上層轉換柱向下沖切（板底 d_bot = 577.0 mm，計入同向面載 +w·A_inside）
+ u0,up = 3600.0 mm, u1,up = 10524.0 mm, Ain = 6.922 m2
+              ​                                                                                           ​                                                                        ​
+
+
+
+
+ V1,up = Nup + wu Ain = 2600.00 + 39.01 × 6.922 = 2870.03 kN
+              ​                                                   ​                       ​       ​
+
+
+
+
+ v0,up = 1.2517 vs 6.1968 MPa, v1,up = 0.4726 vs vc = 0.9493 MPa (Ratio 0.4979)
+          ​                                                                                                                                   ​                                                            ​
+
+
+
+
+ 02   ② 下層支承柱向上沖切（internal，板頂 d_top = 577.0 mm，Eq. 6.40/6.41 Mt = 800.0 kNm）
+ u0,low = 1600.0 mm, u1,gross = 8524.0 mm, Δuopen = 0.00 mm ⇒ u1,eff = 8524.00 mm
+                      ​                                                                                           ​                                                                                    ​                                    ​
+
+
+
+
+ Veff,face = 6575.25 kN, V1,cut = R − wu Ain = 3398.10 kN, Veff,1.5d = 3961.22 kN
+                              ​                                                                                       ​                                       ​    ​                                                           ​
+
+
+
+
+ v0,low = 7.1222 vs 6.1968 MPa, v1,low = 0.8054 vs vc = 0.9493 MPa (Ratio 0.8484)
+                  ​                                                                                                                                   ​                                                            ​
+
+
+
+
+轉換板三維壓拉桿試算與承壓檢核（Cl. 6.9, 2024 年 4 月修訂） — [NOT_ASSESSED]                                                                                                                                                                                                                 Cl. 6.9.2,
+數值模型（非規範原式） · Numerical model, not a code equation                                                                                                                                                                                                                      Cl.
+                                                                                                                                                                                                                                                                        6.9.3.1 –
+θ = arctan( 0.85d
+               ah
+                  bot
+                      ) ∈ [25∘ , 60∘ ], fce,strut = 0.32mfcu , fcb = 0.40mfcu , As,tie = 0.87f
+                                                                          ​
+                                                                                  ​
+
+
+
+
+                                                                                      ​
+                                                                                          Ttie
+                                                                                               y
+                                                                                                                                          ​                                            ​                   ​               ​       ​
+                                                                                                                                                                                                                                                        ​
+
+
+
+
+                                                                                                                                                                                                                                                            ​
+                                                                                                                                                                                                                                                                ​
+                                                                                                                                                                                                                                                                        Cl.
+                              ∘                                                                                                                                                                                                                                         6.9.3.5
+θ = 31.5 , σstrut = 3.59 vs 19.20 MPa, σb,up/low = 3.21/22.35 vs 24.00 MPa
+                                                                      ​                                                                                                ​
+
+
+
+                                                                                                                                                                                                                                                                        Eq. 6.74 –
+此四壓桿計算屬對稱理想桁架試算（節點斷面由試定幾何估算，3D 視口四角柱僅為示意，不等於實體支點座標與 Fig.                                                                                                                                                                                                                6.81
+6.21 節點認證）
+         ；任何局部超限仍即時判 FAIL，其餘保持 NOT ASSESSED 待 RSE 覆核。                                                                                                                                                                                                                   Fig. 6.21
+                                                                                                                                                                                                                                                                        – 6.25
+Idealized symmetric 4-strut trial model (schematic 3D viewport does not verify actual support coordinates or Fig.                                                                                                                                                       (Apr 2024
+6.21 nodal geometry). Exceedances fail-close as FAIL; non-failing checks remain NOT ASSESSED pending RSE
+                                                                                                                                                   HK BD CoP
+Calculation Steps & Numerical Substitution
+                                                                                                                                                   Reference
+verification.                                                                                                                                      Amend. p.
+                                                                                                                                                   6–11)
+                                                                                                                                                   2024
+                                                                                                                                                   Amend. p.7
+                                                                                                                                                   · PDF p.7
+
+
+
+  01               ① 試定對稱四壓桿平衡與壓應力（Eq. 6.74，不含支點坐標／節點細部認證）
+  ah = 800 mm, ​                                           zstm = 0.85(577.0) = 490.4 mm ⇒ θ = 31.51∘
+                                                                       ​
+
+
+
+
+           Nup,u
+  Cs,leg = 4 sin   = 1243.6 kN,                                                          σstrut = 3.59 vs fce = 19.20 MPa (Util 18.7%)
+                                               ​
+
+
+
+
+                 θ
+                                   ​               ​                                              ​               ​
+
+
+
+
+  02               ② 柱面承壓（Eq. 6.79）、底層拉桿（Eq. 6.81）與 Cl. 6.9.3.5 配筋率
+  σb,up = 3.21 MPa, σb,low = 22.35 MPa vs fcb = 0.40(60) = 24.00 MPa
+                           ​                                                 ​                            ​
+
+
+
+
+  Ttie = 1032.4 kN/m ⇒ As,tie,req = 2373 mm /m vs As,prov = 10723 mm2 /m                                 2
+
+                                                           底 1.532%/頂 1.532%) vs 0.250% (Cl. 6.9.3.5)
+                   ​                                                                      ​                                  ​
+
+
+
+
+  ρboth = 3.064% (             ​
+
+
+
+
+轉換板全局判定邊界與未評估項目（P0 誠實聲明） — [FAIL]                                                                                                                  Cl.
+數值模型（非規範原式） · Numerical model, not a code equation                                                                                                 5.5(a)–
+                                                                                                                                                   (i), Cl.
+Global Verdict =                                                                                                                                   6.1.5.7 &
+
+{
+ FAIL         if any required local check fails                                                                                                    Cl. 6.9.2
+                                                                                                                                                   Cl. 5.5
+ NOT_ASSESSED otherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)
+                                                           ​                                                                                   ​
+
+
+
+
+                                                                                                                                                   (printed
+Local checks = FAIL,                                                       Global verdict = FAIL                                                   p.43 / PDF
+未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積                                                                                            p.57)
+                                                                                                                                                   印刷
+V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）
+                                      ；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及                                                                         /
+
+底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍                                                                                 Printed
+
+筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。                                                                                       p.43 · PDF
+                                                                                                                                                   p.57
+Items outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA                                    屋宇署原文
+(lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic);                                 · BD
+Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7                              original
+multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl.                                    p.43 (PDF
+5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4                              57)
+thermal analysis.
+
+轉換板多層抗彎配筋檢核（Y向支座柱帶負彎矩 (Top Y)） — [PASS]                                                                                                            Cl.
+                                                                                                                                                   6.1.2.4,
+M0 = M0,udl + αM0,col ,
+       ​                                   ​                       ​       K = fcuMbd2 ≤ K ′ ,
+                                                                                     ​
+                                                                                              ​       As,req = max( 0.87f
+                                                                                                              ​
+                                                                                                                       M
+                                                                                                                          yz
+                                                                                                                             , 0.13αmin %bh)
+                                                                                                                                 ​
+                                                                                                                                     ​   ​
+                                                                                                                                                   Cl.
+                                                                                                                                                   6.1.5.2 &
+M = 358.3 kNm/m, d = 561 mm, K = 0.0190 ≤ 0.120, As,min = 1116 mm2 /m                                                                              Table 9.1
+表 9.1 轉換板最小配筋率 ρ_min = 0.159%（α_min = 1.226）對應 1116 mm²/m；現配 2 層主筋 2L-T32@150（10723
+                                                                                                                         ​
+
+
+
+
+                                                                                                                                                   Eq. 6.11–
+mm²/m） 。                                                                                                                                           6.12
+                                                                                                                                                   Table 6.10
+Table 9.1 minimum steel rho_min = 0.159% (1116 mm2/m); provided 2-layer 2L-T32@150 (10723 mm2/m).                                                  & Table
+                                                                                                                                                   9.1
+                                                                                                                                                   CoP p.68
+                                                                                                                                                   屋宇署原文
+                                                                                                                                                   · BD
+                                                                                                                                                   original
+                                                                                                                                                   p.46 (PDF
+                                                                                                                                                   60)
+                                                                                                                                                   p.68 (PDF
+                                                                                                                                                   82)
+                                                                                                                                                   p.136
+                                                                                                                                                   (PDF 150)
+
+
+轉換板 SLS 撓度跨高比檢核（Table 7.3–7.5） — [PASS]                                                                                                            Cl.
+                                                                                                                                                   7.3.4.2 –
+( dl )act ≤ ( dl )basic ⋅ klong ⋅ Mtens
+   ​                   ​               ​               ​       ​                 ​
+
+
+
+
+                                                                                                                                                   Cl.
+5000
+ 593
+       = 8.43 ≤ 52.0                                                                                                                               7.3.4.5
+
+厚轉換板剛度高（l/d = 8.43），估算參考撓度 ≈ 2.3 mm（L/250 = 20.0 mm）；仍須依 Cl. 5.5(c)(f) 於整棟模型複核長期徐
+           ​
+
+
+
+
+                                                                                                                                                   Table 7.3
+
+變與支承柱壓縮差。                                                                                                                                          – Table
+                                                                                                                                                   7.5
+                                                                                                                                                   (printed
+                                                                                                                                   HK BD CoP
+ Calculation Steps & Numerical Substitution
+                                                                                                                                   Reference
+ Thick transfer plate stiffness l/d = 8.43, ref deflection ~ 2.3 mm; verify long-term creep & differential shortening              p.107 /
+ per Cl. 5.5.                                                                                                                      PDF p.121)
+                                                                                                                                   印刷  /
+                                                                                                                                   Printed
+                                                                                                                                   p.107 ·
+                                                                                                                                   PDF p.121
+                                                                                                                                   屋宇署原文
+                                                                                                                                   · BD
+                                                                                                                                   original
+                                                                                                                                   p.107
+                                                                                                                                   (PDF 121)
+
+
+ 轉換板裂縫寬度與大體積早期熱裂縫檢核（Cl. 7.2.3 & Cl. 7.2.4） — [PASS]                                                                                Cl. 7.2.3,
+                                                                                                                                   Cl. 7.2.4
+                3acr εm
+ wk =            a −c
+                     ​
+
+
+
+
+                             ,
+                             ​
+
+
+
+
+                                             smax,main = min(3h, 400 mm)
+             1+2( crh−xmin )                                                                                                       & Cl.
+     ​                                   ​          ​
+                         ​       ​
+
+
+
+
+                                     ​
+
+
+
+
+                                                                                                                                   9.3.1.1(b)
+ acr = 83.9 mm, x = 292.9 mm ⇒ wk = 0.029 mm
+         ​                                                  ​
+
+
+
+
+                                                                                                                                   Eq. 7.1 –
+ 香港 Cl. 9.3.1.1(b) 主筋最大間距 400 mm（實配 150 mm）；h ≥ 1000 mm 須依 Cl. 7.2.4 控溫防裂（ΔT ≤ 20°C）。                                              7.2
+                                                                                                                                   Cl. 7.2.4
+ HKCP Cl. 9.3.1.1(b) max spacing 400 mm; h >= 1000 mm requires Cl. 7.2.4 early thermal crack control (deltaT <= 20
+                                                                                                                                   (printed
+ C).
+                                                                                                                                   p.105 /
+                                                                                                                                   PDF p.119)
+                                                                                                                                   印刷  /
+                                                                                                                                   Printed
+                                                                                                                                   p.105 ·
+                                                                                                                                   PDF p.119
+                                                                                                                                   屋宇署原文
+                                                                                                                                   · BD
+                                                                                                                                   original
+                                                                                                                                   p.105
+                                                                                                                                   (PDF 119)
+
+
+
+Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural
+Engineer (RSE).
+

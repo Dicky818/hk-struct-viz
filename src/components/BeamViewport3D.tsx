@@ -12,6 +12,8 @@ import type {
 } from '../types/structural';
 import { tdlIntensityAt, type BeamShearDesignOutput } from '../engine/beamSolver';
 import { sampleBeamStations } from '../engine/beamStationSampling';
+import { BeamStationScene } from './BeamStationScene';
+import { selectBeamSection } from '../engine/beamSectionSelection';
 import { UI_STRINGS } from '../i18n/translations';
 
 interface BeamViewport3DProps {
@@ -23,6 +25,7 @@ interface BeamViewport3DProps {
   showNeutralAxis: boolean;
   showLoadArrows: boolean;
   hoverX: number | null;
+  onSelectStation?: (x: number) => void;
 }
 
 function utilToColor(u: number): THREE.Color {
@@ -594,8 +597,11 @@ export function BeamViewport3D({
   showNeutralAxis,
   showLoadArrows,
   hoverX,
+  onSelectStation = () => {},
 }: BeamViewport3DProps) {
   const t = UI_STRINGS[lang];
+  const telemetry = useRef<HTMLDivElement>(null);
+  const section = selectBeamSection(result, hoverX);
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
   const bw = inputs.widthMm / 1000;
@@ -641,25 +647,12 @@ export function BeamViewport3D({
           </mesh>
         )}
 
-        {/* Synchronized Hover Cutting Plane (#38BDF8) */}
-        {hoverX !== null && (
-          <group position={[hoverX - L / 2, 0, 0]}>
-            <mesh rotation={[0, Math.PI / 2, 0]}>
-              <planeGeometry args={[Math.max(bw, beff) * 1.4, h * 1.6]} />
-              <meshBasicMaterial
-                color="#38BDF8"
-                transparent
-                opacity={0.32}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-            <Html position={[0, h * 0.95, 0]} center distanceFactor={10}>
-              <div className="pointer-events-none whitespace-nowrap rounded bg-sky-500/95 px-2 py-0.5 text-[10px] font-mono font-semibold text-slate-950 shadow">
-                x = {hoverX.toFixed(2)} m
-              </div>
-            </Html>
-          </group>
-        )}
+        <BeamStationScene result={result} x={hoverX} width={Math.max(bw, beff)} height={h} onSelect={onSelectStation} telemetry={telemetry} />
+        {section && <Html position={[section.worldX, h * 0.95, 0]} center distanceFactor={10}>
+          <div className="pointer-events-none whitespace-nowrap rounded bg-sky-500/95 px-2 py-0.5 text-[10px] font-mono text-slate-950">
+            x = {section.sample.x.toFixed(2)} m
+          </div>
+        </Html>}
 
         <Grid
           position={[0, -h / 2 - 0.5, 0]}
@@ -672,6 +665,8 @@ export function BeamViewport3D({
         />
         <OrbitControls makeDefault enabled={visible} enableDamping dampingFactor={0.08} />
       </Canvas>
+
+      <div ref={telemetry} data-testid="beam-scene-telemetry" className="hidden" />
 
       {/* Top-Left Section & Supports HUD Badge */}
       <div data-testid="beam-design-section-hud" className="pointer-events-none absolute top-2.5 left-3 right-3 flex flex-wrap items-center gap-2 rounded-lg bg-slate-900/85 px-2.5 py-1 text-[11px] font-mono text-slate-200 backdrop-blur border border-slate-800">

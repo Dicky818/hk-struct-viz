@@ -1,0 +1,84 @@
+HKStructViz —            已封鎖 BLOCKED · 未進行分析 No analysis
+已封鎖 BLOCKED：梁高須為有限正數（mm）。請輸入有效梁高或載入有效算例後重新分
+析。Beam height must be a finite positive number (mm). Enter a valid height or load
+a valid example to resume analysis.
+
+作用、容量、圖表及舊判定已清除。Actions, capacities, diagrams and previous verdicts
+have been cleared.
+v0.16.5 (e86a471) ·   輸入修正前不可採用任何設計結果 No design results may be used until the input is corrected.
+保留原輸入 · Retained input snapshot
+{
+    "supportType": "simply-supported",
+    "spanCount": 2,
+    "spanM": 6,
+    "spanMode": "equal",
+    "spanLengthsM": [
+       6,
+       6
+    ],
+    "leftSupport": "pinned",
+    "rightSupport": "roller",
+    "sectionType": "rectangular",
+    "flangeWidthMode": "manual",
+    "flangeWidthMm": 1000,
+    "flangeThicknessMm": 200,
+    "slabClearDistMm": 2000,
+    "widthMm": 1000,
+    "depthMm": 0,
+    "coverMm": 50,
+    "fcu": 50,
+    "mainSteelGrade": "500B",
+    "linkSteelGrade": "500B",
+    "mainBarDia": 40,
+    "compBarDia": 32,
+    "linkDia": 16,
+    "asProvMode": "manual",
+    "mainBarCount": 12,
+    "compBarCount": 6,
+    "includeSelfWeight": false,
+    "gkExtra": 0,
+    "qk": 0,
+    "tdlShape": "symmetric",
+    "tdlGkPeak": 0,
+    "tdlQkPeak": 0,
+    "pointLoadGk": 500,
+    "pointLoadQk": 0,
+    "pointLoadPosM": 3,
+    "axialNk": 0,
+    "redistributionPct": 0,
+    "loadCases": [
+       {
+          "id": "LC-A",
+          "name": "LC-A: factored base column load",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+           "gammaQ": 1.6,
+           "patternMode": "all-spans",
+           "extraUdl_kNm": 0,
+           "extraPoint_kN": 0,
+           "axialScale": 1.4
+      },
+      {
+           "id": "LC-B",
+           "name": "LC-B: same column + 1700 kN design action",
+           "enabled": true,
+           "gammaG": 1.4,
+           "gammaGMin": 1,
+           "gammaQ": 1.6,
+           "patternMode": "all-spans",
+           "extraUdl_kNm": 0,
+           "extraPoint_kN": 1700,
+           "axialScale": 1.4
+       }
+    ],
+    "activeLoadCaseId": "envelope",
+    "isTransferBeam": true,
+    "transferColWidthMm": 300,
+    "transferColDepthMm": 300,
+    "supportColWidthMm": 1000,
+    "transferWebBarDia": 20,
+    "transferWebSpacingMm": 200,
+    "transferStoreyHeightBelowM": 5.5
+}
+

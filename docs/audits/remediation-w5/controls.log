@@ -1,0 +1,13 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5
+
+ ✓ src/engine/__tests__/beamAudit061.test.ts (8 tests) 129ms
+ ✓ src/engine/__tests__/transferBeamAndSlab.test.ts (16 tests) 174ms
+ ✓ src/engine/__tests__/padFootingBearingImport.test.ts (43 tests) 997ms
+   ✓ PF bearing JSON incident: real parser → import → store → solver > actual export → reimport keeps an originally omitted qa explicitly null and BLOCKED 864ms
+
+ Test Files  3 passed (3)
+      Tests  67 passed (67)
+   Start at  09:40:15
+   Duration  2.16s (transform 1.99s, setup 0ms, collect 2.21s, tests 1.30s, environment 1ms, prepare 464ms)
+

@@ -6,6 +6,7 @@ import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeBeam } from '../engine/beamSolver';
 import { useBeamStore } from '../store/useBeamStore';
 import { ParamSidebar } from './ParamSidebar';
+import { BeamSectionPrint } from './BeamSectionPrint';
 import { ForceDiagrams } from './ForceDiagrams';
 import { CopDrawer } from './CopDrawer';
 import {
@@ -113,6 +114,8 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             <div data-testid="beam-print-status">Status: {beamResult.overallStatus.replace('_', ' ')}</div>
           </div>
         </div>
+
+        <BeamSectionPrint result={beamResult} />
 
         {beamResult.transferBeam && (
           <div data-testid="transfer-beam-print-scope" className="border border-slate-800 bg-slate-50 p-2.5 mb-3 text-[10px] space-y-1">
@@ -560,10 +563,11 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
 
 function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
-  return <BeamViewport3D {...props} hoverX={hoverX} />;
+  return <BeamViewport3D {...props} hoverX={hoverX} onSelectStation={useBeamStore.getState().setHoverX} />;
 }
 
 function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
+  useEffect(() => { useBeamStore.getState().setHoverX(null); }, [props.result.totalLengthM, props.inputs.widthMm, props.inputs.depthMm]);
   return <ForceDiagrams {...props} hoverX={hoverX} />;
 }

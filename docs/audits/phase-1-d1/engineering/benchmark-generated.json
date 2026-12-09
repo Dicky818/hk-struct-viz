@@ -1,0 +1,164 @@
+{
+  "standard": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022-2024 Amendments)",
+  "tolerance_rel": 0.005,
+  "cases": [
+    {
+      "id": "BM-01-C35-SINGLY",
+      "element": "beam",
+      "description": "Singly reinforced rectangular beam C35, 300x600 (d=535mm), M=240 kNm, fy=500",
+      "clause": "Cl. 6.1.2.4(c) Eq. 6.7, 6.8, 6.10, 6.11, 6.12",
+      "inputs": {
+        "M_kNm": 240,
+        "b": 300,
+        "d": 535,
+        "d_prime": 50,
+        "fcu": 35,
+        "fy": 500
+      },
+      "expected": {
+        "K": 0.07986,
+        "K_prime": 0.156,
+        "z_mm": 482.35,
+        "x_mm": 117.01,
+        "As_req_mm2": 1143.83,
+        "As_prime_req_mm2": 0.0,
+        "mode": "singly_reinforced"
+      }
+    },
+    {
+      "id": "BM-02-C35-DOUBLY",
+      "element": "beam",
+      "description": "Doubly reinforced rectangular beam C35, 300x550 (d=485mm, d'=55mm), M=480 kNm, fy=500",
+      "clause": "Cl. 6.1.2.4(c) Eq. 6.7, 6.8, 6.13-6.16",
+      "inputs": {
+        "M_kNm": 480,
+        "b": 300,
+        "d": 485,
+        "d_prime": 55,
+        "fcu": 35,
+        "fy": 500
+      },
+      "expected": {
+        "K": 0.19434,
+        "K_prime": 0.156,
+        "z_mm": 376.79,
+        "x_mm": 240.47,
+        "As_req_mm2": 2857.05,
+        "As_prime_req_mm2": 506.29,
+        "mode": "doubly_reinforced"
+      }
+    },
+    {
+      "id": "BM-03-C60-HSC",
+      "element": "beam",
+      "description": "High-strength concrete C60 tier (45 < fcu <= 70), K'=0.120, alpha_z=0.40",
+      "clause": "Cl. 6.1.2.4(b)-(c) Eq. 6.2, 6.8, 6.11",
+      "inputs": {
+        "M_kNm": 520,
+        "b": 350,
+        "d": 585,
+        "d_prime": 55,
+        "fcu": 60,
+        "fy": 500
+      },
+      "expected": {
+        "K": 0.07236,
+        "K_prime": 0.12,
+        "z_mm": 533.42,
+        "x_mm": 128.95,
+        "As_req_mm2": 2241.01,
+        "As_prime_req_mm2": 0.0,
+        "mode": "singly_reinforced"
+      }
+    },
+    {
+      "id": "BM-04-C80-UHSC",
+      "element": "beam",
+      "description": "Very high-strength concrete C80 tier (70 < fcu <= 100), K'=0.094, alpha_z=0.36, no redistribution",
+      "clause": "Cl. 6.1.2.4(b)-(c) Eq. 6.3, 6.8, 6.11",
+      "inputs": {
+        "M_kNm": 600,
+        "b": 350,
+        "d": 585,
+        "d_prime": 55,
+        "fcu": 80,
+        "fy": 500
+      },
+      "expected": {
+        "K": 0.06262,
+        "K_prime": 0.094,
+        "z_mm": 540.99,
+        "x_mm": 122.25,
+        "As_req_mm2": 2549.61,
+        "As_prime_req_mm2": 0.0,
+        "mode": "singly_reinforced"
+      }
+    },
+    {
+      "id": "SH-01-C35-DESIGN-LINKS",
+      "element": "beam_shear",
+      "description": "Beam shear C35, bv=300, d=535, V=260 kN, As_prov=1520 mm2 -> design links required",
+      "clause": "Cl. 6.1.2.5 Eq. 6.19, Table 6.2 & Table 6.3",
+      "inputs": {
+        "V_kN": 260,
+        "bv": 300,
+        "d": 535,
+        "As_prov": 1520,
+        "fcu": 35,
+        "fyv": 500
+      },
+      "expected": {
+        "v_MPa": 1.6199,
+        "v_max_MPa": 4.7329,
+        "vc_MPa": 0.6943,
+        "vr_MPa": 0.4,
+        "Asv_over_sv_mm2_per_mm": 0.6384,
+        "status": "DESIGN_LINKS"
+      }
+    },
+    {
+      "id": "SH-02-C60-VR-SCALING",
+      "element": "beam_shear",
+      "description": "HK-specific C60 shear min links vr = 0.4*(60/40)^(2/3) = 0.5241 MPa, vc capped at fcu=40",
+      "clause": "Cl. 6.1.2.5 Table 6.2 Note 2 & Table 6.3",
+      "inputs": {
+        "V_kN": 170,
+        "bv": 300,
+        "d": 535,
+        "As_prov": 1520,
+        "fcu": 60,
+        "fyv": 500
+      },
+      "expected": {
+        "v_MPa": 1.0592,
+        "v_max_MPa": 6.1968,
+        "vc_MPa": 0.7259,
+        "vr_MPa": 0.5241,
+        "Asv_over_sv_mm2_per_mm": 0.3615,
+        "status": "MIN_LINKS"
+      }
+    },
+    {
+      "id": "SH-03-C80-VMAX-7MPA",
+      "element": "beam_shear",
+      "description": "HK-specific shear ceiling v_max = min(0.8*sqrt(80)=7.155, 7.0) = 7.0 MPa",
+      "clause": "Cl. 6.1.2.5(a) Eq. 6.19",
+      "inputs": {
+        "V_kN": 1200,
+        "bv": 300,
+        "d": 535,
+        "As_prov": 2450,
+        "fcu": 80,
+        "fyv": 500
+      },
+      "expected": {
+        "v_MPa": 7.4766,
+        "v_max_MPa": 7.0,
+        "vc_MPa": 0.8511,
+        "vr_MPa": 0.635,
+        "Asv_over_sv_mm2_per_mm": null,
+        "status": "FAIL_WEB_CRUSHING"
+      }
+    }
+  ]
+}

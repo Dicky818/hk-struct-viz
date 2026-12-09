@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SH-01-C35-DESIGN-LINKS",
+    "inputs": {
+      "V_kN": 260,
+      "bv": 300,
+      "d": 535,
+      "As_prov": 1520,
+      "fcu": 35,
+      "fyv": 500
+    },
+    "legacy_vc_MPa": 0.6943,
+    "engine_vc_MPa": 0.6943033710800744,
+    "legacy_status": "DESIGN_LINKS",
+    "engine_status": "DESIGN_LINKS",
+    "legacy_Asv_over_sv": 0.6384,
+    "engine_Asv_over_sv": 0.6383684990510176,
+    "vc_within_legacy_tolerance": true
+  },
+  {
+    "id": "SH-02-C60-VR-SCALING",
+    "inputs": {
+      "V_kN": 170,
+      "bv": 300,
+      "d": 535,
+      "As_prov": 1520,
+      "fcu": 60,
+      "fyv": 500
+    },
+    "legacy_vc_MPa": 0.7259,
+    "engine_vc_MPa": 0.8309540507111064,
+    "legacy_status": "MIN_LINKS",
+    "engine_status": "MIN_LINKS",
+    "legacy_Asv_over_sv": 0.3615,
+    "engine_Asv_over_sv": 0.36148157161502015,
+    "vc_within_legacy_tolerance": false
+  },
+  {
+    "id": "SH-03-C80-VMAX-7MPA",
+    "inputs": {
+      "V_kN": 1200,
+      "bv": 300,
+      "d": 535,
+      "As_prov": 2450,
+      "fcu": 80,
+      "fyv": 500
+    },
+    "legacy_vc_MPa": 0.8511,
+    "engine_vc_MPa": 1.0723356726339681,
+    "legacy_status": "FAIL_WEB_CRUSHING",
+    "engine_status": "FAIL_WEB_CRUSHING",
+    "legacy_Asv_over_sv": null,
+    "engine_Asv_over_sv": null,
+    "vc_within_legacy_tolerance": false
+  }
+]

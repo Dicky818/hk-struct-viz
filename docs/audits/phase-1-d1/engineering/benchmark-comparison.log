@@ -1,0 +1,12 @@
+Original SHA256: 6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521
+Generated SHA256: 6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521
+Byte equality: True
+Parsed JSON equality: True
+Original cases: 7
+Generated cases: 7
+Generated element counts: {'beam': 4, 'beam_shear': 3}
+Missing generated IDs: []
+Extra generated IDs: []
+Identical cases: 7
+Expected-output fields: 46
+Metadata equal: True

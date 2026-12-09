@@ -1,0 +1,31 @@
+{
+  "root": "/home/ubuntu/hksv-phase1",
+  "sha": "5efa71b9a3e90575374740369bba9a6964091b3f",
+  "tag": "v0.16.0",
+  "buildCommand": "npm run build",
+  "buildExit": 0,
+  "installCompleted": true,
+  "buildSHABadge": "local (VITE_GIT_SHA not supplied; Git worktree SHA recorded independently)",
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "8d1d62e896d0dee982524d3b6d691b82103f87a26f1b9b87929ceef315ccd978"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "558b85798cfa3975a011a92fb46214ff82c1f8f40a5ef21fe236b20540ddcc35"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "323f7b5d328ba6f05bb3afb521fdce056929bb830667189093b2074470d06715"
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "dfb842a4704a42d50926c818da7c3ec8d8fd4a0efaa502c14e74cf1641124dd6"
+    },
+    {
+      "path": "dist/.vite/manifest.json",
+      "sha256": "989a9032bb796127e324d6124aa2c60a46bcc29639a1e23360a08c0cb85de10e"
+    }
+  ]
+}

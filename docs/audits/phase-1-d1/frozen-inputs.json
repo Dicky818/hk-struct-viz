@@ -1,0 +1,34 @@
+{
+  "sourceTag": "v0.16.0",
+  "sourceCommit": "5efa71b9a3e90575374740369bba9a6964091b3f",
+  "files": [
+    {
+      "path": "package-lock.json",
+      "sha256": "558b85798cfa3975a011a92fb46214ff82c1f8f40a5ef21fe236b20540ddcc35"
+    },
+    {
+      "path": "skills/structural-qa-benchmark/references/benchmark-cases.json",
+      "sha256": "6c1f99365a1ac69af252795987833c26b743825cd3cf6fbbaf0840cc43101521"
+    },
+    {
+      "path": "skills/structural-qa-benchmark/scripts/verify_benchmarks.py",
+      "sha256": "917863fef6c13e12c8a9d857c4f6da44eed61fcd3da05320d40b3477004cb460"
+    },
+    {
+      "path": "skills/structural-calculation-audit/scripts/run_calculation_audit.ts",
+      "sha256": "e4023621bc10251de6d7249f708731051a3ae5daa06d92d59ada85ce84e24daf"
+    },
+    {
+      "path": "skills/structural-calculation-audit/scripts/run_mutation_check.py",
+      "sha256": "4fc0a8ef72eae8148619007e3e82ead169551146bd3b48df3d7954d55dfffdcc"
+    },
+    {
+      "path": "src/engine/__tests__/transferBeamAndSlab.test.ts",
+      "sha256": "7475adf14989dd884e65c7060e63089d4d3a54861aeaae82a8926c2cfa91971a"
+    },
+    {
+      "path": "scripts/check_startup_budget.mjs",
+      "sha256": "66584c761432c626d3d724db826f7b4d52dfbec33b448b884a9b9b91460961ed"
+    }
+  ]
+}

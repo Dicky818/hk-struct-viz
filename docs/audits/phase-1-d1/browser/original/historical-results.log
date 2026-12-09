@@ -1,0 +1,45 @@
+[PASS] Version badge displays v0.16.0: v0.16.0 in header
+[PASS] P0 Desktop Transfer Beam preset honest verdict: LOCAL PASS · GLOBAL NOT ASSESSED
+[PASS] P0 A4 PDF Transfer Beam preset has single-line Status: NOT ASSESSED & v0.16.0: Status: NOT ASSESSED + v0.16.0 in PDF
+[PASS] P0+P1 Import TB-ENV-AB -> FAIL on screen: TB FAIL
+[PASS] P0+P1 Import TB-ENV-AB -> FAIL in A4 PDF + LC-B: Status: FAIL + LC-B in PDF
+[PASS] P0 Desktop Transfer Plate preset honest verdict: LOCAL PASS · GLOBAL NOT ASSESSED
+[PASS] P0 A4 PDF Transfer Plate preset has single-line Status: NOT ASSESSED & v0.16.0: Status: NOT ASSESSED + v0.16.0 in PDF
+[PASS] P0+P1 Import TP-M800 -> FAIL on screen: TP FAIL
+[PASS] P0+P1 Import TP-M800 -> FAIL in A4 PDF with Mt=800: Status: FAIL + Mt=800.0 kNm in PDF
+[PASS] P1 Import TP04-corner -> NOT ASSESSED (never PASS): LOCAL NOT_ASSESSED · GLOBAL NOT ASSESSED
+[PASS] P1 Import TP08-opening -> shows Fig. 6.14 deduction 1651.3 mm: 1651.3 mm
+[PASS] Desktop Chromium zero console/page errors: []
+[PASS] P2 chromium 390x844 Beam slim header (<=120px): headerH=105.0px
+[PASS] P2 chromium 390x844 Beam first-screen results visible without 3D: top=130.5, bot=354.1, canvas=0
+[PASS] P2 chromium 390x844 Beam zero horizontal overflow: overflow=0px
+[PASS] P2 chromium 390x844 Beam tap targets >= 44px: headerMin=44.0, sumMin=44.0
+[PASS] P2 chromium 390x844 Beam Workings jump clears header & preserves #state=: hdr=105.0, top=115.5, hash=#state=test-preserve
+[PASS] P2 chromium 390x844 Slab TP-M800 first-screen FAIL without 3D & 0 overflow: bot=369.2, canvas=0, ov=0
+[PASS] P2 chromium 390x844 Slab Workings jump clears header: hdr=105.0, top=114.8
+[PASS] P2 chromium 390x844 zero console/page errors: []
+[PASS] P2 chromium 360x800 Beam slim header (<=120px): headerH=105.0px
+[PASS] P2 chromium 360x800 Beam first-screen results visible without 3D: top=130.5, bot=369.2, canvas=0
+[PASS] P2 chromium 360x800 Beam zero horizontal overflow: overflow=0px
+[PASS] P2 chromium 360x800 Beam tap targets >= 44px: headerMin=44.0, sumMin=44.0
+[PASS] P2 chromium 360x800 Beam Workings jump clears header & preserves #state=: hdr=105.0, top=114.7, hash=#state=test-preserve
+[PASS] P2 chromium 360x800 Slab TP-M800 first-screen FAIL without 3D & 0 overflow: bot=369.2, canvas=0, ov=0
+[PASS] P2 chromium 360x800 Slab Workings jump clears header: hdr=105.0, top=115.3
+[PASS] P2 chromium 360x800 zero console/page errors: []
+[PASS] P2 webkit 390x844 Beam slim header (<=120px): headerH=105.0px
+[PASS] P2 webkit 390x844 Beam first-screen results visible without 3D: top=130.5, bot=354.1, canvas=0
+[PASS] P2 webkit 390x844 Beam zero horizontal overflow: overflow=0px
+[PASS] P2 webkit 390x844 Beam tap targets >= 44px: headerMin=44.0, sumMin=44.0
+[PASS] P2 webkit 390x844 Beam Workings jump clears header & preserves #state=: hdr=105.0, top=115.1, hash=#state=test-preserve
+[PASS] P2 webkit 390x844 Slab TP-M800 first-screen FAIL without 3D & 0 overflow: bot=369.2, canvas=0, ov=0
+[PASS] P2 webkit 390x844 Slab Workings jump clears header: hdr=105.0, top=115.8
+[PASS] P2 webkit 390x844 zero console/page errors: []
+[PASS] P2 webkit 360x800 Beam slim header (<=120px): headerH=105.0px
+[PASS] P2 webkit 360x800 Beam first-screen results visible without 3D: top=130.5, bot=369.2, canvas=0
+[PASS] P2 webkit 360x800 Beam zero horizontal overflow: overflow=0px
+[PASS] P2 webkit 360x800 Beam tap targets >= 44px: headerMin=44.0, sumMin=44.0
+[PASS] P2 webkit 360x800 Beam Workings jump clears header & preserves #state=: hdr=105.0, top=115.5, hash=#state=test-preserve
+[PASS] P2 webkit 360x800 Slab TP-M800 first-screen FAIL without 3D & 0 overflow: bot=369.2, canvas=0, ov=0
+[PASS] P2 webkit 360x800 Slab Workings jump clears header: hdr=105.0, top=115.3
+[PASS] P2 webkit 360x800 zero console/page errors: []
+TOTAL CHECKS: 44, FAILURES: 0

@@ -1,0 +1,19 @@
+{
+  "directory": "/home/ubuntu/hksv-phase1/dist",
+  "startupFiles": [
+    "assets/index-DhTHuc-c.js",
+    "assets/vendor-react-BAUgXVYr.js",
+    "assets/vendor-katex-CQhXSTMp.js",
+    "assets/vendor-icons-DmLTzpkn.js",
+    "assets/BeamWorkspace-DcZqwdv9.js",
+    "assets/DeferredViewport-CzPTd4fQ.js",
+    "assets/beamSolver-BTHKJhRU.js",
+    "assets/useBeamStore-Cn97QF0i.js",
+    "assets/deferredLocalStorage-CRuCRTo8.js",
+    "assets/CopDrawer-DJbX-qzn.js",
+    "assets/MathBlock-oAbqdPVr.js"
+  ],
+  "rawBytes": 661689,
+  "gzipBytes": 209842,
+  "refinementBoot": "assets/bootRefinementExample-BtQuzawP.js"
+}

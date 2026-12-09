@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.2-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.5-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,21 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.5 (2026-12-09) `CoP 計算變動`
+> 基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.
+
+- **錯誤修正 (Fixed)**：保留幾何近零容差；判斷使用未取整值。Geometric tolerances do not move capacity thresholds.；分開板總厚與有效深度；多孔未覆核時明示 NOT ASSESSED。Clarified opening scope and per-formula code references.
+
+### v0.16.4 (2026-12-09)
+> 梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.
+
+- **錯誤修正 (Fixed)**：點選會吸附求解站，拖動旋轉不改選站。Click selects; orbit drag does not.；單一工況與設計包絡分開呈現，避免把不同工況的極值當成同時作用。Selected-case and envelope readouts are distinguished.
+
+### v0.16.3 (2026-12-09) `CoP 計算變動`
+> 修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.
+
+- **錯誤修正 (Fixed)**：材料強度修正上限 80 MPa；無剪力筋深度因子下限 0.67，只有具資格的最低箍筋才用 1.0。No assumed minimum links.；受影響板型不展示可供採用的局部配筋、抗剪判定或 3D；單向實心板和轉換板另按原適用範圍。Affected diagnostic results are not design verdicts.
+
 ### v0.16.2 (2026-12-09) `CoP 計算變動`
 > 梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.
 
@@ -140,27 +155,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 
 - **優化與更新 (Changed)**：基腳分享連結重開時，從該連結還原基腳資料，不載入示範值。Pad footing share links restore the supplied inputs.
 - **錯誤修正 (Fixed)**：舊基腳檔省略 soilBearingKPa 時保留缺值；不從示例繼承土力資料。Missing or malformed bearing inputs no longer inherit a passing example value or GI note.
-
-### v0.16.0 (2026-12-09) `CoP 計算變動`
-> P0–P2 轉換梁／轉換板計算準確度、誠實範圍判定與手機首屏驗收升級：全面停止轉換梁及轉換板在畫面、舊檔匯入及 A4 列印中發出無條件全局 PASS（改為誠實 FAIL／BLOCKED／NOT ASSESSED）；修正多工況同源包絡與排序不變性、左右雙斜壓桿檢核、移除 1e-6 閾值平移、獨立上下層有效高度、Eq. 6.40/6.41 柱端彎矩傳遞、Fig. 6.15 邊／角柱截斷周界與重疊受力區檢出、Fig. 6.14 開孔精確放射扣減、上柱同向面載與官方 PDF 頁碼；同時瘦身手機頁頂至 105 px、首屏零捲動顯示工程結果與 44 px 快速跳轉且不觸發 3D。
-
-- **新增 (Added)**：新增 src/utils/scrollBelowHeader.ts 與手機首屏結果摘要卡（BeamWorkspace／SlabWorkspace）：在 390×844 與 360×800 手機初始視窗即顯示誠實總判定、關鍵應力／荷載與單位及「參數 Inputs／結果 Results／詳算 Workings」44 px 一鍵跳轉，點擊詳算準確停在固定頁頂下方且保留 #state= 分享雜湊、不主動啟動 3D。；於轉換板側欄（SlabParamSidebar.tsx）公開下層支承柱位置（中柱／邊柱／角柱 Fig. 6.15）、精確不平衡彎矩 Mt（Eq. 6.40/6.41）與 6d 範圍內開孔扣減（Fig. 6.14）控制項，令舊版匯入檔案的所有參數可見可調。；於轉換梁與轉換板新增誠實範圍閘門步驟（beam.transfer.scope_gate／slab.transfer.scope_gate）及 A4 列印聲明區塊，清楚列出局部檢核狀態、主控工況編號與未由本工具評估而須由 RSE 獨立覆核之項目。；擴充單元與基準回歸測試（transferBeamAndSlab.test.ts）覆蓋全部 P0／P1 反例：TB-ENV-AB／BA 多工況排序不變與關閉主控工況、BEAM-offset 雙側壓桿與對稱性、TB-STRICT-below／above 零平移邊界、TP-M800 與 TP07 彎矩傳遞、TP04／TP05 邊角柱截斷與重疊檢出、TP06 獨立上下層深度、TP08 開孔放射扣減及 TP09／TP10 上柱同向面載嚴格界線。
-- **優化與更新 (Changed)**：P0 誠實判定政策：轉換梁與轉換板一旦有局部超限即判 FAIL（支座拔力判 BLOCKED），其餘情況統一輸出 NOT ASSESSED（保留局部檢核結果供參考），絕不對未涵蓋整棟分析、節點幾何與錨固的轉換構件發出全局 PASS；既有非轉換梁與普通樓板行為維持不變。；P2 手機頁頂瘦身（App.tsx）：於 <1024 px 改為單行橫向捲動工具列與構件分頁，固定頁頂高度由 260.5–292.5 px 降至 105.0 px（縮減逾 60%），全站手機按鈕高度 ≥ 44 px 且維持 0 px 水平溢出。；核對並統一屋宇署 PDF 頁碼（copPageLabel.ts、transferBeamDesign.ts、transferSlabDesign.ts、slabSolver.ts）：明確區分 BD CoP 2013（2020 年版：印刷頁 + 14 = PDF 頁）與 2024 年 4 月修訂 PDF（印刷頁 = PDF 頁）。
-- **錯誤修正 (Fixed)**：修正轉換梁（transferBeamDesign.ts、beamSolver.ts）：全面逐一檢核所有啟用荷載工況的同源點載（含 extraPoint_kN）、線荷載、帶符號支座反力與彎剪，按確定性規則取主控包絡並保證排序不變（修復 TB-ENV-AB 誤判）；同時檢核左右雙側斜壓桿（修復偏心荷載漏檢較高應力側）；移除全部 1e-6 閾值平移（修復 TB-STRICT 邊界放水）。；修正轉換板（transferSlabDesign.ts、slabSolver.ts）：分開計算板底 d_bot,avg（上柱向下沖切／正彎矩）與板頂 d_top,avg（下柱向上沖切／負彎矩，修復 TP06）；實作 Eq. 6.40/6.41 柱面與 1.5d 不平衡彎矩 Mt 放大（修復 TP-M800 與 TP07 誤判 PASS）；實作 Fig. 6.15 邊／角柱截斷周界與上下柱 1.5d 受力區重疊檢出（修復 TP04／TP05）；實作 Fig. 6.14 開孔精確放射投影扣減（修復 TP08）；修正上柱向下沖切計入周界內同向面荷載並移除 1e-6 平移（修復 TP09／TP10）。；修正 A4 列印右上角狀態欄不當折行（Status: NOT ASSESSED 單行清晰顯示），並確保畫面與原生 A4 PDF 輸出完全一致。
-- **移除／剷除 (Removed)**：移除轉換梁與轉換板輸出無條件全局 PASS 的舊邏輯，以及全部 1e-6 通過邊界平移容差。
-
-### v0.15.1 (2026-12-09)
-> 梁、板先顯示工程結果，3D 模型進入可視範圍才載入。轉換梁與轉換板停止操作後不再持續繪圖。Beam and Slab results no longer wait for offscreen 3D. Engineering formulas and verdict thresholds are unchanged.
-
-- **新增 (Added)**：加入可重跑的手機／桌面載入及互動測試。Reproducible cold/warm, first 3D activation, idle rendering and slider benchmarks.
-- **優化與更新 (Changed)**：梁板的 A4 計算書在叫用列印時才同步排版，直接使用最後一次輸入的工程結果。The print sheet is generated synchronously from the current result when printing, rather than on every slider edit.；梁板視口按需繪製；減少重複鋼筋繪圖、游標引起的工作區更新及連續寫入本機儲存。Beam/Slab render on demand; repeated geometry, cursor updates and input persistence do less work.；普通首頁不再預載例題初始化及完整更新日誌；保留即時工程數值及 CoP 來源。Example initialization and changelog history stay off the ordinary startup path.
-- **錯誤修正 (Fixed)**：修正共用預載程式把 3D 套件帶入首頁的問題。Shared build helpers no longer pull Three.js into the initial entry.
-
-### v0.15.0 (2026-12-09) `CoP 計算變動`
-> 轉換結構專項升級：於梁（Beam）構件新增香港平台「轉換梁（Transfer Beam）」模式，並於樓板（Slab）構件新增「轉換板（Transfer Slab / Transfer Plate）」第 5 種結構系統，全面接入屋宇署《混凝土作業守則 2013》2024 年 4 月修訂版 Cl. 6.9 壓拉桿模型（Eq. 6.74–6.81）、Cl. 5.5(g) 相對側移限值 Hs/700、Cl. 6.1.2.5(g) 支座近距強化抗剪、上下雙重沖切抗剪（Cl. 6.1.5.7）與 3D 壓拉桿立體視口視覺化。
-
-- **新增 (Added)**：新增轉換梁核心引擎 src/engine/transferBeamDesign.ts：自動識別深梁／壓拉桿工況（Cl. 5.2.1.1(a) l0/h ≤ 2.0 簡支／≤ 2.5 連續），執行 2024 年 4 月修訂 Cl. 6.9 壓拉桿校核（Cl. 6.9.2 斜壓桿角度 25°–60°、Eq. 6.74 壓桿 0.32 fcu、Eq. 6.75–6.77 節點 C-C-C/C-C-T/C-T-T、Eq. 6.79 整體支承承壓 0.40 fcu、Eq. 6.81 底部拉桿配筋 As,tie 與 Fig. 6.25 錨固要求、Cl. 6.9.3.5 雙面正交 0.25% 腹板抗裂鋼筋網）、Cl. 6.1.2.5(g) 支座強化抗剪 2d·vc/av、Cl. 9.9.1.3(b) 延性箍筋最大間距及 Cl. 5.5(g) 下層側移限值 Hs/700。；新增轉換板核心引擎 src/engine/transferSlabDesign.ts 與預設案例 HK_SLAB_PRESETS.transfer_plate：支援 600–4000 mm 厚轉換板、1–4 層多層鋼筋形心有效深度 dx/dy、上層轉換柱及下層四角承重柱雙重沖切抗剪（Cl. 6.1.5.7 柱邊 v0 ≤ min(0.8√fcu, 7.0) MPa 及 1.5d 臨界周長 v1）、Cl. 6.9 三維壓拉桿模型（斜壓桿角度、Eq. 6.74/6.79 承壓與 Eq. 6.81 底部雙向拉桿）、Table 9.1 / Cl. 6.9.3.5 最小配筋率與 Cl. 7.2.4 大體積混凝土早期水化熱警示。；新增獨立 Python 手算基準測試套件 src/engine/__tests__/transferBeamAndSlab.test.ts（TB-01–TB-05 與 TS-01–TS-04），涵蓋所有轉換梁／轉換板公式精度（< 0.5%）、Fail-Closed 邊界觸發與既有非轉換預設零迴歸驗證。
-- **優化與更新 (Changed)**：升級 Beam 模組（ParamSidebar.tsx、BeamWorkspace.tsx、BeamViewport3D.tsx、beamSolver.ts）：新增「香港平台轉換梁」預設與側欄開關／上下柱尺寸／腹板腰筋參數、STM 狀態橫幅與 3D 上層轉換柱＋插筋＋下層承重柱＋Cl. 6.9 斜壓桿與拉桿視覺化，同時保持所有既有非轉換梁計算路徑零變動。；升級 Slab 模組（SlabParamSidebar.tsx、SlabWorkspace.tsx、SlabViewport3D.tsx、SlabAnalysisPanel.tsx、slabSolver.ts）：新增第 5 類「轉換板 Transfer Plate」選項、雙重沖切與 3D STM 狀態橫幅、2D 平面壓拉桿傳力路徑圖及 3D 上層轉換柱＋下層四角柱＋四向空間壓桿與雙沖切錐視覺化。
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

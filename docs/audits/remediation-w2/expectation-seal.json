@@ -1,0 +1,15 @@
+{
+  "createdUtc": "2026-12-09T09:33:10.434139+00:00",
+  "basis": "Archive plus independent Python before solver/test execution; no product-generated expected",
+  "gitBase": "cc21fbbe7b3aec2baf1988dd3b724b864e8d033f",
+  "officialPdfSha256": "2af81851e1db0a7ce9bdd96d6714885d7d6fc408861060aeec247935da1e5664",
+  "hashes": {
+    "fixtures.json": "30ab47f642f3ae884478e681ef3064eb85e20166cd990eb84bc5c661ae4c4893",
+    "freeze.py": "fdcf65bc980428090822d058e00da9413fbb09f58f72e709190ac0baecbe4109",
+    "sources/D2-SLAB-01-results.json": "84b17b1b8fb94c3acae961d461920f4f61cc5d9d505fb5fa50b2808739062168",
+    "sources/table63-pdf63.txt": "67fcd32752cb3a4a87902d4afd01d89baf1fb5be6dba6e2226ddd20fbe4e5d3b",
+    "sources/punching-pdf86-88.txt": "bcffd4ed0b54fff44695244fe003b1b1f95acf135104fffea5715e666ce76ad2"
+  },
+  "independentEngineer": "PENDING",
+  "humanSignoff": false
+}

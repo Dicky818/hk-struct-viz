@@ -1,0 +1,439 @@
+diff --git a/src/components/CombinedProjectReportModal.tsx b/src/components/CombinedProjectReportModal.tsx
+index cc3789d..930f20c 100644
+--- a/src/components/CombinedProjectReportModal.tsx
++++ b/src/components/CombinedProjectReportModal.tsx
+@@ -1,3 +1,5 @@
++import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
++import { SlabShearHoldNotice } from './SlabShearHold';
+ import { Printer, X } from 'lucide-react';
+ import type { ProjectEvaluationResult, ProjectModelState } from '../engine/projectTransferSolver';
+ import type { MultiStoreyWindResult } from '../engine/projectWindMultiStorey';
+@@ -35,7 +37,9 @@ export function CombinedProjectReportModal({
+ 
+   const beamRes = analyzeBeam(useBeamStore.getState().inputs);
+   const colRes = analyzeColumn(useColumnStore.getState().inputs);
+-  const slabRes = analyzeSlab(useSlabStore.getState().inputs);
++  const slabInputs = useSlabStore.getState().inputs;
++  const slabRes = analyzeSlab(slabInputs);
++  const slabHeld = isSlabShearRelianceHeld(slabInputs);
+   const wallState = useWallStore.getState();
+   const wallCap = analyzeWallDesign(wallState.inputs, wallState.bars, wallState.designOptions);
+   const stairState = useStairStore.getState();
+@@ -49,9 +53,9 @@ export function CombinedProjectReportModal({
+       code: 'S1',
+       name: '樓板 Slab',
+       cop: 'HKCP-2020 Cl. 6.1.3 / 7.3.4',
+-      demand: `gk+qk=${(slabRes.gkTotalKPa + slabRes.qkKPa).toFixed(2)} kPa · M=${slabRes.maxMomentKNmPerM.toFixed(1)} kNm/m`,
+-      capacity: `l/d=${slabRes.deflection.actualSpanOverD.toFixed(1)}/${slabRes.deflection.allowableSpanOverD.toFixed(1)}`,
+-      status: slabRes.overallStatus,
++      demand: slabHeld ? 'D2-SLAB-01 · 禁止工程依賴' : `gk+qk=${(slabRes.gkTotalKPa + slabRes.qkKPa).toFixed(2)} kPa · M=${slabRes.maxMomentKNmPerM.toFixed(1)} kNm/m`,
++      capacity: slabHeld ? 'ENGINEERING RELIANCE PROHIBITED' : `l/d=${slabRes.deflection.actualSpanOverD.toFixed(1)}/${slabRes.deflection.allowableSpanOverD.toFixed(1)}`,
++      status: slabHeld ? 'NOT_ASSESSED' : slabRes.overallStatus,
+     },
+     {
+       code: 'B1/B2',
+@@ -173,6 +177,8 @@ export function CombinedProjectReportModal({
+             </div>
+           </section>
+ 
++          {slabHeld && <SlabShearHoldNotice />}
++
+           {/* Section 2: Multi-Storey Ground-Floor Column Summary */}
+           <section className="space-y-1.5">
+             <h3 className="text-xs font-bold uppercase tracking-wider text-sky-300 print:text-slate-900">
+diff --git a/src/components/SlabAnalysisPanel.tsx b/src/components/SlabAnalysisPanel.tsx
+index 1dcc228..ede3956 100644
+--- a/src/components/SlabAnalysisPanel.tsx
++++ b/src/components/SlabAnalysisPanel.tsx
+@@ -1,3 +1,5 @@
++import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
++import { SlabShearHoldNotice } from './SlabShearHold';
+ import { useState, type ComponentProps } from 'react';
+ import { useSlabStore } from '../store/useSlabStore';
+ import { Activity, Grid2x2, Target, Ruler } from 'lucide-react';
+@@ -895,6 +897,8 @@ export function SlabAnalysisPanel({
+     inputs.slabType === 'flat-slab' ? 'punching' : 'forces'
+   );
+ 
++  if (isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
++
+   const tabs: { id: SlabTab; zh: string; en: string; icon: typeof Activity }[] = [
+     { id: 'forces', zh: 'X/Y 內力圖 & 配筋表', en: 'X/Y BMD & Rebar', icon: Activity },
+     { id: 'plan', zh: '板帶與荷載分配平面', en: 'Plan Strips & Loads', icon: Grid2x2 },
+diff --git a/src/components/SlabViewport3D.tsx b/src/components/SlabViewport3D.tsx
+index ed49d7a..777c8a7 100644
+--- a/src/components/SlabViewport3D.tsx
++++ b/src/components/SlabViewport3D.tsx
+@@ -1,3 +1,5 @@
++import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
++import { SlabShearHoldNotice } from './SlabShearHold';
+ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+ import { Canvas, useThree } from '@react-three/fiber';
+ import { finishInstanceUpdate, ViewportDemandRuntime } from './viewportGeometryRuntime';
+@@ -747,6 +749,8 @@ export function SlabViewport3D({
+   const camDist = Math.max(7.5, maxSpan * 1.15);
+   const camera = useMemo(() => ({ position: [camDist * 0.72, camDist * 0.58, camDist * 0.78] as [number, number, number], fov: 40 }), [camDist]);
+ 
++  if (isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
++
+   return (
+     <div className="relative h-full w-full rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+       <Canvas
+diff --git a/src/components/SlabWorkspace.tsx b/src/components/SlabWorkspace.tsx
+index c3d4a40..184d648 100644
+--- a/src/components/SlabWorkspace.tsx
++++ b/src/components/SlabWorkspace.tsx
+@@ -1,3 +1,5 @@
++import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
++import { SlabShearHoldNotice, SlabShearHoldPrint } from './SlabShearHold';
+ import { Fragment, lazy, Suspense, useEffect, useMemo } from 'react';
+ import { useShallow } from 'zustand/react/shallow';
+ import { usePrintSheet } from './usePrintSheet';
+@@ -215,6 +217,25 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
+       </section>
+   ), [printing, slabStore.inputs, slabResult, version, sha, refinement]);
+ 
++  // A mode-based gate, independent of utilisation and persisted result status.
++  // Unmount all engineering outputs (including local badges and suggested links)
++  // rather than leaving apparent safety behind an explanatory warning.
++  if (isSlabShearRelianceHeld(slabStore.inputs)) {
++    return <>
++      <main data-testid="slab-workspace" className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0">
++        <div id="slab-inputs-pane">
++          <SlabParamSidebar lang={lang} inputs={slabStore.inputs} result={slabResult}
++            activePresetId={slabStore.activePresetId} onChange={slabStore.setInput} onApplyPreset={slabStore.applyPreset} />
++        </div>
++        <section id="slab-results-pane" className="p-3 lg:col-span-2 min-w-0">
++          <SlabShearHoldNotice />
++          <p className="mt-3 text-sm text-slate-300">僅保留原輸入供修正；KPI、局部判定、配筋建議、3D 與計算書結果已停止顯示。Original inputs remain editable; engineering outputs are not displayed.</p>
++        </section>
++      </main>
++      <SlabShearHoldPrint inputs={slabStore.inputs} version={version} sha={sha} />
++    </>;
++  }
++
+   return (
+     <>
+       <main
+diff --git a/src/engine/__tests__/slabAudit061.test.ts b/src/engine/__tests__/slabAudit061.test.ts
+index 2cc73d8..9ad6b62 100644
+--- a/src/engine/__tests__/slabAudit061.test.ts
++++ b/src/engine/__tests__/slabAudit061.test.ts
+@@ -77,10 +77,10 @@ describe('v0.6.1 fixed ONE solid slab fixture — independent hand-calculated ch
+     }
+   });
+ 
+-  it('unresolved slab modes keep legacy risk warnings', () => {
++  it('unresolved slab modes retain engineering reliance hold after constant repair', () => {
+     const r = analyzeSlab({ ...inputs, slabType: 'two-way' });
+     expect(r.solidSlabShear).toBeUndefined();
+-    expect(r.warningsEn.some(w => w.includes('legacy Table 6.3'))).toBe(true);
++    expect(r.warningsEn.some(w => w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
+   });
+ });
+ 
+diff --git a/src/engine/hkcpMaterials.ts b/src/engine/hkcpMaterials.ts
+index 9e25acc..e1ef9a2 100644
+--- a/src/engine/hkcpMaterials.ts
++++ b/src/engine/hkcpMaterials.ts
+@@ -102,22 +102,23 @@ export function stressBlockStressMPa(fcu: number): number {
+   return (0.67 * fcu) / 1.5;
+ }
+ 
+-/** @deprecated Retained only for unaudited slab branches (two-way, flat/punching and waffle).
+- * This legacy approximation caps fcu at 40 and uses the old depth-floor selection.
+- * It does NOT reproduce BD Concrete 2013 (2020 Ed.) Table 6.3 Notes 2–3,
+- * printed p.49 / PDF p.63. Do not use for any newly verified design check.
+- * Preserve legacy outputs here until each branch verifies its own effective steel/section.
++/** Conditional Table 6.3 arithmetic, printed p.49 / PDF p.63.
++ * W2 repairs cap80 and the no-links/minimum-links depth floors. Caller models
++ * (effective provided steel, section/direction, anchorage and actual minimum
++ * links) remain under D2-SLAB-01 engineering reliance hold. Legacy rho/depth
++ * clamps are retained here, NOT evidence that invalid geometry is acceptable.
+  */
+ export function calcTable63Vc(
+   fcu: number,
+   As_mm2: number,
+   bvd_mm2: number,
+   d_mm: number,
+-  hasShearLinks = true
++  hasShearLinks = false
+ ): number {
+-  const fcuEff = Math.min(fcu, 40);
++  const fcuEff = Math.min(fcu, 80);
+   const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));
+-  const sizeFloor = hasShearLinks ? 0.67 : 1.0;
++  const sizeFloor = hasShearLinks ? 1.0 : 0.67;
+   const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));
+-  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * Math.pow(fcuEff / 25, 1 / 3);
++  const strengthFactor = fcuEff > 25 ? Math.pow(fcuEff / 25, 1 / 3) : 1;
++  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * strengthFactor;
+ }
+diff --git a/src/engine/slabSolver.ts b/src/engine/slabSolver.ts
+index 5557bcc..c1ec35c 100644
+--- a/src/engine/slabSolver.ts
++++ b/src/engine/slabSolver.ts
+@@ -1,3 +1,4 @@
++import { isSlabShearRelianceHeld, SLAB_SHEAR_HOLD_ZH, SLAB_SHEAR_HOLD_EN } from './slabShearReliance';
+ import {
+   barAreaMm2,
+   calcTable63Vc,
+@@ -375,7 +376,7 @@ function solvePunchingShear(params: {
+   }
+   const Veff_kN = Vt_kN * betaMomentFactor;
+ 
+-  // Table 6.3 concrete shear strength vc (fcu capped at 40 MPa, size floor 1.0 for slab without links)
++  // Conditional Table 6.3: cap80, no-links depth floor0.67; effective-steel model remains on hold.
+   const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);
+ 
+   // Perimeter length helper respecting Cl. 6.1.5.7(h) Fig. 6.15 free edge / corner truncation
+@@ -956,8 +957,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+   const warnings: string[] = [];
+   const warningsEn: string[] = [];
+   if (inputs.slabType !== 'one-way') {
+-    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');
+-    warningsEn.push('Independent shear review required: two-way directional/support reinforcement pairing, flat-slab punching and waffle shear remain unaudited and use the legacy Table 6.3 helper. A PASS is not a verified shear design.');
++    warnings.push(SLAB_SHEAR_HOLD_ZH);
++    warningsEn.push(SLAB_SHEAR_HOLD_EN);
+   } else {
+     warnings.push('本輪僅覆核固定單向實心板荷載→抗彎→線剪力鏈；最大彎矩／集中荷載區較嚴間距（Cl. 9.3.1.1(b)(iii)–(iv)）、端支承頂筋詳圖及既有 SLS／參考撓度模型未完成本輪獨立驗證。線剪力 PASS 不代表整板規範驗證完成。');
+     warningsEn.push('This audit covers the fixed one-way solid-slab load→flexure→linear-shear chain only. Stricter maximum-moment/concentrated-load spacing (Cl. 9.3.1.1(b)(iii)–(iv)), end-support top detailing and existing SLS/reference-deflection models remain outside this independent audit. A linear-shear PASS is not whole-slab verification.');
+@@ -1996,7 +1997,10 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+     cracking.status === 'WARN' ||
+     warnings.length > 0;
+ 
+-  const overallStatus: 'PASS' | 'WARN' | 'FAIL' = anyFail ? 'FAIL' : anyWarn ? 'WARN' : 'PASS';
++  // Local calculations below are diagnostics only for held models. Never
++  // let a local PASS (or zero link demand) communicate a global safe design.
++  const overallStatus: SlabAnalysisResult['overallStatus'] = anyFail ? 'FAIL'
++    : isSlabShearRelianceHeld(inputs) ? 'NOT_ASSESSED' : anyWarn ? 'WARN' : 'PASS';
+ 
+   // ------------------------------------------------------------
+   // HK BD CoP TRACEABLE STEPS (EXACT CLAUSE, EQUATION & PDF PAGE)
+@@ -2220,7 +2224,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+       sourcePages: solidSlabShear ? [48, 49, 60, 140] : undefined,
+       formulaLatex: solidSlabShear
+         ? String.raw`v=V/(bd),\quad v_c=\frac{0.79}{1.25}\rho^{1/3}k_d k_f,\quad \rho=\min(3,\max(0.15,100A_{s,eff}/bd)),\quad k_d=\max(0.67,(400/d)^{1/4}),\quad k_f=\begin{cases}1&f_{cu}\le25\\(\min(f_{cu},80)/25)^{1/3}&f_{cu}>25\end{cases}`
+-        : String.raw`v = \frac{V}{b d},\quad v_c=\text{legacy Table 6.3 helper (unaudited)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
++        : String.raw`v = \frac{V}{b d},\quad v_c=\text{conditional Table 6.3 (model on hold)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
+       substitutionLatex: String.raw`v = \frac{${(maxShearKNPerM * 1000).toFixed(3)}}{1000 \times ${shearD.toFixed(1)}} = ${slabShearStressMPa.toFixed(6)}\text{ MPa},\quad v_c = ${slabVcMPa.toFixed(6)}\text{ MPa}`,
+       status: slabShearStatus,
+       workingGroups: solidSlabShear ? [
+@@ -2229,7 +2233,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+         { id: 'demand-regime', title: '③ 需求／上限／剪力筋設計參考', note: `${solidSlabShear.regime}; 未提供已驗證剪力筋，不自動換用有箍筋承載力。`, lines: [String.raw`v=${slabShearStressMPa.toFixed(6)},\quad v_c=${slabVcMPa.toFixed(6)},\quad v_{max}=\min(0.8\sqrt{${inputs.fcu}},7)=${slabVmaxMPa.toFixed(6)}\,\mathrm{MPa}`, String.raw`v_{c,links}=${solidSlabShear.vcWithMinimumLinksMPa.toFixed(6)},\quad v_r=${solidSlabShear.vrMPa.toFixed(6)}\,\mathrm{MPa},\quad (A_{sv}/s)_{design\ aid}=${solidSlabShear.linkDesignAsvPerS.toFixed(6)}\,\mathrm{mm^2/mm}`] },
+       ] : undefined,
+       note: solidSlabShear ? '無剪力筋分支；實配受拉筋不是所需 As。Table 6.8 及 Cl. 9.3.2：厚度 <200 mm 不應採剪力筋。未減去支承近區荷載、未作近支承 vc 增強；取支承反力為保守全剪力。假設有最小箍筋時 kd 下限為 1，必須另核實箍筋實配／錨固／間距。' : '本類板線剪力仍未核對 Table 6.3／方向配對；不作規範已驗證聲明。',
+-      noteEn: solidSlabShear ? 'No-links branch; effective PROVIDED tension steel, not required As. Table 6.8 / Cl. 9.3.2 advise against links for h<200 mm. Full support reaction used without near-support reduction/enhancement. Hypothetical minimum-link branch has kd>=1; actual links, anchorage and spacing need separate verification.' : 'Legacy unaudited Table 6.3 / directional pairing; not a verified code check.',
++      noteEn: solidSlabShear ? 'No-links branch; effective PROVIDED tension steel, not required As. Table 6.8 / Cl. 9.3.2 advise against links for h<200 mm. Full support reaction used without near-support reduction/enhancement. Hypothetical minimum-link branch has kd>=1; actual links, anchorage and spacing need separate verification.' : 'Corrected Table 6.3 constants; section/directional pairing remains on hold. Engineering reliance prohibited.',
+       copSource: makeCopRef(
+         'Section 6 — Solid Slab Shear',
+         'Cl. 6.1.3.5(a)–(b) & Cl. 9.3.2',
+@@ -2296,6 +2300,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
+ 
+   return {
+     slabType: inputs.slabType,
++    shearRelianceHold: isSlabShearRelianceHeld(inputs) ? { incidentId: 'D2-SLAB-01', status: 'NOT_ASSESSED', diagnosticOnly: true, engineeringReliancePermitted: false } : undefined,
+     loadWorkings,
+     selfWeightKPa,
+     gkTotalKPa,
+diff --git a/src/types/slab.ts b/src/types/slab.ts
+index 0e27c69..bfb4a02 100644
+--- a/src/types/slab.ts
++++ b/src/types/slab.ts
+@@ -410,6 +410,15 @@ export interface SlabLoadWorkings {
+ 
+ export interface SlabAnalysisResult extends TraceableResultLike {
+   slabType: SlabType;
++  /** Held modes expose numbers only for incident diagnosis, not engineering use.
++   * Input-mode product gates must not depend on this optional runtime field.
++   */
++  shearRelianceHold?: {
++    incidentId: 'D2-SLAB-01';
++    status: 'NOT_ASSESSED';
++    diagnosticOnly: true;
++    engineeringReliancePermitted: false;
++  };
+   // Loading summary
+   loadWorkings: SlabLoadWorkings;
+   selfWeightKPa: number;
+diff --git a/src/components/SlabShearHold.tsx b/src/components/SlabShearHold.tsx
+new file mode 100644
+index 0000000..a0e21be
+--- /dev/null
++++ b/src/components/SlabShearHold.tsx
+@@ -0,0 +1,24 @@
++import type { SlabInputs } from '../types/slab';
++import { SLAB_SHEAR_HOLD_EN, SLAB_SHEAR_HOLD_ZH } from '../engine/slabShearReliance';
++
++export function SlabShearHoldNotice() {
++  return <div role="alert" data-testid="slab-shear-reliance-hold" className="rounded-lg border-2 border-amber-500 bg-amber-950/30 p-3 text-sm text-amber-100 print:bg-white print:text-black print:border-black break-inside-avoid">
++    <p className="font-bold">NOT ASSESSED · 未評估</p>
++    <p className="mt-2">{SLAB_SHEAR_HOLD_ZH}</p>
++    <p className="mt-2">{SLAB_SHEAR_HOLD_EN}</p>
++  </div>;
++}
++
++/** Always mounted for native Ctrl+P: no result table, link schedule or 3D.
++ * Raw user input is preserved, explicitly labelled unverified, never silently
++ * repaired. The ordinary one-way and transfer print layouts are untouched.
++ */
++export function SlabShearHoldPrint({ inputs, version, sha }: { inputs: SlabInputs; version: string; sha: string }) {
++  return <section data-testid="slab-shear-hold-print" className="hidden print:block p-6 bg-white text-black text-xs">
++    <h1 className="text-base font-bold">HKStructViz — 樓板工程依賴封鎖 / Slab engineering reliance hold</h1>
++    <p>Version: {version} ({sha}) · Status: NOT ASSESSED · D2-SLAB-01</p>
++    <SlabShearHoldNotice />
++    <h2 className="mt-3 font-bold">原輸入（未驗證） / Original inputs (unverified)</h2>
++    <pre className="mt-2 whitespace-pre-wrap break-words text-[10px]">{JSON.stringify(inputs, null, 2)}</pre>
++  </section>;
++}
+diff --git a/src/engine/__tests__/slabRemediationW2.test.tsx b/src/engine/__tests__/slabRemediationW2.test.tsx
+new file mode 100644
+index 0000000..7c72cfd
+--- /dev/null
++++ b/src/engine/__tests__/slabRemediationW2.test.tsx
+@@ -0,0 +1,125 @@
++import { describe, expect, it, vi } from 'vitest';
++import { renderToStaticMarkup } from 'react-dom/server';
++import frozen from '../../../docs/audits/remediation-w2/fixtures.json';
++import directionControls from '../../../docs/audits/remediation-w2/controls.json';
++import { SlabViewport3D } from '../../components/SlabViewport3D';
++import { analyzeSlab } from '../slabSolver';
++import { calcTable63Vc } from '../hkcpMaterials';
++import { SlabWorkspace } from '../../components/SlabWorkspace';
++import { SlabAnalysisPanel } from '../../components/SlabAnalysisPanel';
++import { useSlabStore } from '../../store/useSlabStore';
++import type { SlabInputs } from '../../types/slab';
++// SSR-only store adapter: React server snapshots are creation-time values.
++// Select the explicit fixture without simulating browser edit/reopen behaviour.
++vi.mock('../../store/useSlabStore', async importOriginal => {
++  const actual = await importOriginal<typeof import('../../store/useSlabStore')>();
++  const hook = Object.assign((selector: (state: ReturnType<typeof actual.useSlabStore.getState>) => unknown) => selector(actual.useSlabStore.getState()), actual.useSlabStore);
++  return { ...actual, useSlabStore: hook };
++});
++const near = (actual: number, expected: number) => expect(actual).toBeCloseTo(expected, 10);
++const cases = frozen.cases;
++// Pre-sealed archive / independent Python arithmetic, never computed by tested TS.
++describe('W2 Table6.3 guards — independent pre-sealed expected', () => {
++  it.each(frozen.helperCases)('$id', c => near(calcTable63Vc(c.fcu,c.As,c.bd,c.d,c.links), c.expected.vc));
++  it('omitting link qualification defaults to no links (not an invented installed minimum)', () => {
++    near(calcTable63Vc(40,3000,1000000,1000), .3935311867511898);
++  });
++});
++describe('D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval', () => {
++  it.each(cases)('$id same-section resistance and unchanged demand', c => {
++    const r = analyzeSlab(c.inputs as SlabInputs);
++    near(r.slabVcMPa,c.independentSameSection.line.vc);
++    near(r.slabShearStressMPa,c.original.line.v);
++    near(r.nUlsKPa,c.original.nUlsKPa);
++    expect(!!r.solidSlabShear).toBe(!c.original.line.usesShared);
++    if (c.independentSameSection.punching && c.original.punching) {
++      near(r.punching.vcMPa,c.independentSameSection.punching.vc);
++      near(r.punching.perimeters[1].vMPa,c.original.punching.rings[1].vMPa);
++      expect(r.punching.perimeters[1].regime).toBe(c.independentSameSection.punching.firstRingExistingRegimeWithIndependentVc);
++      near(r.punching.perimeters[1].sumAsvReqMm2,c.independentSameSection.punching.firstRingAsvUsingExistingFormula);
++    }
++    if(c.independentSameSection.rib) {
++      near(r.waffle.ribVcMPa,c.independentSameSection.rib.vc);
++      expect(r.waffle.ribShearStatus).toBe('WARN');
++    }
++    expect(r.strips.map(s=>({id:s.id,status:s.status,AsReq:s.AsReqMm2PerM}))).toEqual(c.original.otherDecisions.flexure);
++    expect(r.deflection.status).toBe(c.original.otherDecisions.deflection);
++    expect(r.cracking.status).toBe(c.original.otherDecisions.cracking);
++  });
++  it('conditional drop edge uses slab depth, NOT thickened column depth; no 0.75 assumption approval', () => {
++    const c=frozen.drop, r=analyzeSlab(c.inputs as SlabInputs), edge=r.punching.dropEdgeCheck!;
++    near(edge.dSlabMm,c.expected.d); near(edge.uDropMm,c.expected.u);
++    near(edge.vDropMPa,c.expected.v); near(edge.vcSlabMPa,c.expected.vc);
++    expect(edge.dSlabMm).not.toBe(r.punching.dEffMm);
++  });
++  it('punching uses specified top steel, not bottom or load-derived required As', () => {
++    const input=cases[0].inputs as SlabInputs;
++    const r=analyzeSlab({...input,barSpacingXmm:250,barSpacingYmm:300,qkImposedKPa:6});
++    near(r.punching.vcMPa,.4809948847354622);
++    expect(r.punching.perimeters[1].vMPa).toBeGreaterThan(.5424007866183416);
++  });
++  it.each(['continuous','cantilever','simply-supported'] as const)('ordinary one-way %s excludes shared helper and retains correct tension layer', support => {
++    const input={...cases[3].inputs,oneWaySupport:support} as SlabInputs;
++    const r=analyzeSlab(input);
++    expect(r.solidSlabShear).toBeDefined(); near(r.slabVcMPa,.7024850699928341);
++    expect(r.punching.applicable).toBe(false); expect(r.waffle.applicable).toBe(false);
++  });
++});
++describe('W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety', () => {
++  const affected = [cases[0].inputs,cases[1].inputs,cases[2].inputs,frozen.drop.inputs,
++    {...cases[3].inputs,slabType:'two-way',barDiaX:25,barDiaY:12,barSpacingXmm:100,barSpacingYmm:300,lxM:8,lyM:4},
++    {...cases[2].inputs,waffleDirection:'two-way'}] as SlabInputs[];
++  it.each(affected.map((input,index)=>({input,index})))('mode/unequal-direction hold $index', ({input}) => {
++    const r=analyzeSlab(input);
++    expect(['NOT_ASSESSED','FAIL']).toContain(r.overallStatus);
++    expect(r.shearRelianceHold).toEqual({incidentId:'D2-SLAB-01',status:'NOT_ASSESSED',diagnosticOnly:true,engineeringReliancePermitted:false});
++    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
++    useSlabStore.setState({inputs:input});
++    const html=renderToStaticMarkup(<SlabWorkspace lang="en" version="test" sha="candidate"/>);
++    expect(html).toContain('D2-SLAB-01'); expect(html).toContain('禁止工程依賴');
++    expect(html).toContain('slab-shear-hold-print');
++    expect(html).not.toContain('data-print-step=');
++    expect(html).not.toContain('slab-mobile-summary');
++    expect(html).not.toContain('<canvas'); expect(html).not.toContain('Gov. Flexure');
++    expect(html).not.toContain('No links needed');
++    const panel=renderToStaticMarkup(<SlabAnalysisPanel lang="en" inputs={input} result={r}/>);
++    expect(panel).toContain('禁止工程依賴'); expect(panel).not.toContain('ΣAsv');
++  });
++  it('ordinary one-way is not inadvertently blocked by the W2 hold', () => {
++    const input=cases[3].inputs as SlabInputs;
++    useSlabStore.setState({inputs:input});
++    const html=renderToStaticMarkup(<SlabWorkspace lang="en" version="test" sha="candidate"/>);
++    expect(html).not.toContain('slab-shear-hold-print');
++    expect(analyzeSlab(input).slabShearStatus).toBe('PASS');
++  });
++});
++
++// Supplemental controls are separately sealed; the original archive remains immutable.
++describe('W2 directional / missing-strip / boundary hold controls', () => {
++  it.each(directionControls.filter(c=>c.id.includes('control-unequal')))('$id actions use independent Table6.7 values; unresolved steel pairing stays held', c => {
++    const input=c.inputs as SlabInputs, r=analyzeSlab(input), e=c.expected as {n:number;Vx:number;Vy:number;dx:number;dy:number;governingDirection:string};
++    near(r.nUlsKPa,e.n); near(r.dxMm,e.dx); near(r.dyMm,e.dy);
++    near(r.maxShearKNPerM,e.governingDirection==='Y'?e.Vy:e.Vx);
++    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
++    const weakerY=analyzeSlab({...input,barSpacingYmm:500});
++    expect(weakerY.overallStatus).not.toBe('PASS');
++    // Document unresolved diagnostic: the generic helper still uses first X steel.
++    // No expected Y capacity is invented from missing support/anchorage evidence.
++    near(weakerY.slabVcMPa,r.slabVcMPa);
++  });
++  it('missing strips and optimistic stale local/global statuses cannot bypass product or 3D hold', () => {
++    const input=cases[0].inputs as SlabInputs;
++    const r=analyzeSlab(input);
++    const stale={...r,strips:[],overallStatus:'PASS' as const,slabShearStatus:'PASS' as const,punching:{...r.punching,status:'PASS' as const,perimeters:[],linksRequired:false,totalAsvReqMm2:0}};
++    const html=renderToStaticMarkup(<SlabAnalysisPanel lang="en" inputs={input} result={stale}/>);
++    expect(html).toContain('禁止工程依賴'); expect(html).not.toContain('ΣAsv');
++    const view=renderToStaticMarkup(<SlabViewport3D lang="en" inputs={input} result={stale} viewMode="rebar" showPunchingCones showLoadArrows hoverPosX={null}/>);
++    expect(view).toContain('禁止工程依賴'); expect(view).not.toContain('<canvas'); expect(view).not.toContain('Punching v₁/vc');
++  });
++  it('punching exact-equality interpretation remains under hold regardless of diagnostic regime', () => {
++    const c=directionControls.find(c=>c.id==='punching-equality-review-held')!, r=analyzeSlab(c.inputs as SlabInputs);
++    near(r.punching.perimeters[1].vMPa,c.expected.v!); near(r.punching.vcMPa,c.expected.vc!);
++    expect(r.overallStatus).not.toBe('PASS');
++    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
++  });
++});
+diff --git a/src/engine/slabShearReliance.ts b/src/engine/slabShearReliance.ts
+new file mode 100644
+index 0000000..e048d56
+--- /dev/null
++++ b/src/engine/slabShearReliance.ts
+@@ -0,0 +1,14 @@
++import type { SlabInputs } from '../types/slab';
++
++/** D2-SLAB-01 is a persistent engineering hold, not a load/utilisation test.
++ * The Table6.3 constant repair does not validate direction/section pairing,
++ * effective steel, drop-edge 0.75 steel, anchorage or installed links.
++ * Keep independent of computed status so PASS/FAIL or missing strips cannot
++ * accidentally release a model. One-way and transfer use separate engines.
++ */
++export function isSlabShearRelianceHeld(inputs: Pick<SlabInputs, 'slabType'>): boolean {
++  return inputs.slabType === 'two-way' || inputs.slabType === 'flat-slab' || inputs.slabType === 'waffle';
++}
++
++export const SLAB_SHEAR_HOLD_ZH = 'D2-SLAB-01 — 禁止工程依賴：雙向板線剪力、平板柱周／托板外緣沖切及井字板肋剪力仍未完成獨立工程覆核。Table 6.3 常數已修正，但方向／截面／有效實配筋與延伸錨固、實配箍筋及托板外緣 0.75 頂筋假設尚未確認。局部或整體數值狀態、零所需箍筋與建議筋量均不可採用。此限制持續適用於畫面、3D 及 A4；須由獨立工程覆核者另行批准恢復使用。';
++export const SLAB_SHEAR_HOLD_EN = 'D2-SLAB-01 — ENGINEERING RELIANCE PROHIBITED. Two-way line shear, flat-slab column/drop-edge punching and waffle rib shear remain under independent engineering review. Table 6.3 constants are corrected, but direction/section/effective PROVIDED steel, continuation/anchorage, installed links and the drop-edge 0.75 top-steel assumption are unverified. Local/global numerical statuses, zero required links and suggested reinforcement must not be adopted. The hold persists on screen, 3D and A4 until separate independent engineering approval.';

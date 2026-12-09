@@ -1,0 +1,10 @@
+import { analyzeSlab } from '../../../src/engine/slabSolver';
+import fixtures from './fixtures.json';
+import controls from './controls.json';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import type { SlabInputs } from '../../../src/types/slab';
+const cases=[...fixtures.cases.map(c=>({id:c.id,inputs:c.inputs})), fixtures.drop, ...controls];
+const sourceFiles=['src/engine/hkcpMaterials.ts','src/engine/slabSolver.ts','src/engine/slabShear.ts','src/engine/slabShearReliance.ts','src/components/SlabWorkspace.tsx','src/components/SlabShearHold.tsx','src/components/SlabAnalysisPanel.tsx','src/components/SlabViewport3D.tsx','src/components/CombinedProjectReportModal.tsx'];
+console.log(JSON.stringify({baseSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),candidate:'uncommitted W2 source identified by hashes; not released',sourceHashes:Object.fromEntries(sourceFiles.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),units:{d:'mm',As:'mm2/m or mm2 per rib',V:'kN',VPerM:'kN/m',v:'MPa',vc:'MPa',u:'mm',Asv:'mm2'},humanSignoff:false,formalApproval:false,cases:cases.map(c=>{const r=analyzeSlab(c.inputs as SlabInputs);return {id:c.id,inputs:c.inputs,overall:r.overallStatus,shearRelianceHold:r.shearRelianceHold,nUlsKPa:r.nUlsKPa,dxMm:r.dxMm,dyMm:r.dyMm,line:{VPerM:r.maxShearKNPerM,v:r.slabShearStressMPa,vc:r.slabVcMPa,statusDiagnostic:r.slabShearStatus,selectedStrip:r.solidSlabShear?.stripId??'legacy first strip (unverified)',usesShared:!r.solidSlabShear},punching:r.punching,waffle:r.waffle,strips:r.strips,warnings:r.warnings,warningsEn:r.warningsEn};})},null,2));

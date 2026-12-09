@@ -1,0 +1,21 @@
+{
+  "directory": "/home/ubuntu/hksv-repair-stack/dist",
+  "startupFiles": [
+    "assets/index-DG8Fe8fi.js",
+    "assets/vendor-react-BAUgXVYr.js",
+    "assets/vendor-katex-CQhXSTMp.js",
+    "assets/vendor-icons-DmLTzpkn.js",
+    "assets/BeamWorkspace-BohZ8jbp.js",
+    "assets/DeferredViewport-CzPTd4fQ.js",
+    "assets/beamSolver-ByzdETzz.js",
+    "assets/geometryValidation-qSOytJQl.js",
+    "assets/useBeamStore-DMloYcQ5.js",
+    "assets/deferredLocalStorage-CRuCRTo8.js",
+    "assets/CopDrawer-CMJjviI0.js",
+    "assets/MathBlock-oAbqdPVr.js",
+    "assets/BlockedSectionGeometry-DWQIfQ2K.js"
+  ],
+  "rawBytes": 670091,
+  "gzipBytes": 213465,
+  "refinementBoot": "assets/bootRefinementExample-DmdRcZ1L.js"
+}

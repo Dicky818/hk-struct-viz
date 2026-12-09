@@ -1,0 +1,50 @@
+[
+  {
+    "id": "W5-M1-flexure-padding",
+    "expectedAssertion": "flexure-1.0000005",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  {
+    "id": "W5-M2-oneway-padding",
+    "expectedAssertion": "onewayX-1.0000005",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  {
+    "id": "W5-M3-face-padding",
+    "expectedAssertion": "face-5e-07",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  {
+    "id": "W5-M4-punching-padding",
+    "expectedAssertion": "punching-1.0000005",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  {
+    "id": "W5-M5-unconditional-small-hole",
+    "expectedAssertion": "hole 299.999 independent",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  },
+  {
+    "id": "W5-M6-h-d-confusion",
+    "expectedAssertion": "uses h not d",
+    "exit": 1,
+    "detectedForExpectedReason": true,
+    "restoredExit": 0,
+    "sourceRestored": true
+  }
+]

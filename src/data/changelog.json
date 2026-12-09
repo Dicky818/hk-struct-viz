@@ -1,5 +1,47 @@
 [
   {
+    "version": "0.16.5",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Table 2.1 p.11/PDF 25, Cl. 5.2.1.1(a) p.36/PDF 50, Cl. 5.5 p.43/PDF 57, Table 6.3 p.49/PDF 63, Cl. 6.1.2.5(g)-(h) p.51/PDF 65, Cl. 6.1.5.6–6.1.5.7 Eq. 6.40–6.45 & Fig. 6.14–6.15 p.71–76/PDF 85–90, Cl. 7.2.4 p.105/PDF 119, Table 7.3–7.5 p.107/PDF 121, Cl. 9.9.1.3(b) p.146/PDF 160) & Apr 2024 Amendment (Cl. 6.9 Eq. 6.74–6.81 & Fig. 6.21–6.25 p.5–11)",
+    "calculationImpact": true,
+    "summary": "基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.",
+    "added": [],
+    "changed": [],
+    "fixed": [
+      "保留幾何近零容差；判斷使用未取整值。Geometric tolerances do not move capacity thresholds.",
+      "分開板總厚與有效深度；多孔未覆核時明示 NOT ASSESSED。Clarified opening scope and per-formula code references."
+    ],
+    "removed": []
+  },
+  {
+    "version": "0.16.4",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Table 2.1 p.11/PDF 25, Cl. 5.2.1.1(a) p.36/PDF 50, Cl. 5.5 p.43/PDF 57, Table 6.3 p.49/PDF 63, Cl. 6.1.2.5(g)-(h) p.51/PDF 65, Cl. 6.1.5.6–6.1.5.7 Eq. 6.40–6.45 & Fig. 6.14–6.15 p.71–76/PDF 85–90, Cl. 7.2.4 p.105/PDF 119, Table 7.3–7.5 p.107/PDF 121, Cl. 9.9.1.3(b) p.146/PDF 160) & Apr 2024 Amendment (Cl. 6.9 Eq. 6.74–6.81 & Fig. 6.21–6.25 p.5–11)",
+    "calculationImpact": false,
+    "summary": "梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.",
+    "added": [],
+    "changed": [],
+    "fixed": [
+      "點選會吸附求解站，拖動旋轉不改選站。Click selects; orbit drag does not.",
+      "單一工況與設計包絡分開呈現，避免把不同工況的極值當成同時作用。Selected-case and envelope readouts are distinguished."
+    ],
+    "removed": []
+  },
+  {
+    "version": "0.16.3",
+    "releaseDate": "2026-12-09",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Table 2.1 p.11/PDF 25, Cl. 5.2.1.1(a) p.36/PDF 50, Cl. 5.5 p.43/PDF 57, Table 6.3 p.49/PDF 63, Cl. 6.1.2.5(g)-(h) p.51/PDF 65, Cl. 6.1.5.6–6.1.5.7 Eq. 6.40–6.45 & Fig. 6.14–6.15 p.71–76/PDF 85–90, Cl. 7.2.4 p.105/PDF 119, Table 7.3–7.5 p.107/PDF 121, Cl. 9.9.1.3(b) p.146/PDF 160) & Apr 2024 Amendment (Cl. 6.9 Eq. 6.74–6.81 & Fig. 6.21–6.25 p.5–11)",
+    "calculationImpact": true,
+    "summary": "修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.",
+    "added": [],
+    "changed": [],
+    "fixed": [
+      "材料強度修正上限 80 MPa；無剪力筋深度因子下限 0.67，只有具資格的最低箍筋才用 1.0。No assumed minimum links.",
+      "受影響板型不展示可供採用的局部配筋、抗剪判定或 3D；單向實心板和轉換板另按原適用範圍。Affected diagnostic results are not design verdicts."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.16.2",
     "releaseDate": "2026-12-09",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Table 2.1 p.11/PDF 25, Cl. 5.2.1.1(a) p.36/PDF 50, Cl. 5.5 p.43/PDF 57, Table 6.3 p.49/PDF 63, Cl. 6.1.2.5(g)-(h) p.51/PDF 65, Cl. 6.1.5.6–6.1.5.7 Eq. 6.40–6.45 & Fig. 6.14–6.15 p.71–76/PDF 85–90, Cl. 7.2.4 p.105/PDF 119, Table 7.3–7.5 p.107/PDF 121, Cl. 9.9.1.3(b) p.146/PDF 160) & Apr 2024 Amendment (Cl. 6.9 Eq. 6.74–6.81 & Fig. 6.21–6.25 p.5–11)",

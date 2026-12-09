@@ -1,0 +1,9 @@
+{
+  "createdUtc": "2026-12-09T09:37:57.544722+00:00",
+  "stage": "Supplemental independent controls, sealed before executing these new tests",
+  "hashes": {
+    "controls.json": "062c96bcd450ebf440e9e6db59495d3a07f1b1be51bd680f88145729ff9dce41",
+    "sources/table67-pdf73.txt": "f6b1ba304dca70b9ad54a67fb318e4acd74a415935ca33d83fe5987472f0537b"
+  },
+  "humanSignoff": false
+}

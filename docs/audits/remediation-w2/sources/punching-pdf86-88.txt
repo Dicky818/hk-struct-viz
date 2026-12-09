@@ -1,0 +1,127 @@
+                       Figure 6.12 - Application of clauses 6.1.5.6 (b) and (c)
+
+
+(b) Shear stress at slab/internal column connections in flat slabs
+    After calculation of the design moment transmitted by the connection (in accordance with
+    clause 6.1.5.2) the design effective shear force at the perimeter Veff should be taken as:
+
+                 1.5M t 
+      Veff = Vt 1 +                                                                               6.40
+                    Vt xsp 
+                
+    where:
+      xsp    is the length of the side of the shear perimeter considered parallel to the axis of bending,
+      Mt     is the design moment transmitted from the slab to the column at the connection,
+      Vt     is the design shear transferred to column,
+      Veff design effective shear including allowance for moment transfer.
+    In the absence of calculation, it will be satisfactory to take a value of Veff = 1.15Vt for internal
+    columns in braced structures with approximately equal spans; where Vt is calculated on the
+    assumption that the maximum design load is applied to all panels adjacent to the column
+    considered.
+      Note 1: Equation 6.40 should be applied independently for the moments and shears about both
+             axes of the column and the design checked for the worst case.
+      Note 2: Mt may be reduced by 30% where the equivalent frame method has been used and
+              analysis has been based on pattern loads.
+(c) Shear stress at other slab-column connections
+    At corner columns and at edge columns where bending about an axis parallel to the free edge is
+    being considered, the design effective shear is calculated from Veff = 1.25Vt. For edge columns
+    where bending about an axis perpendicular to the edge is being considered, the design effective
+    shear should be calculated using equation 6.41:
+
+
+
+
+                                             72
+                                1.5M t 
+               Veff = Vt 1.25 +                                                                       6.41
+                                Vt xsp 
+                         
+             Alternatively, Veff may be taken as 1.4Vt for approximately equal spans.
+               Note: Mt may be reduced by 30% where the equivalent frame method has been used and
+                     analysis has been based on patterned loads.
+         (d) Maximum design shear stress at the column face
+             The maximum design shear stress at the column face should not exceed 0.8√fcu or 7.0 N/mm2,
+             whichever is the lesser, when assessed using equation 6.40 or 6.41, as appropriate, on a
+             perimeter equal to the perimeter of the column or column head (this includes an allowance for
+             γm of 1.25).
+
+6.1.5.7 Shear under concentrated loads
+        (a) Mode of punching failure
+            Punching failures occur on the inclined faces of truncated cones or pyramids, depending on the
+            shape of the loaded areas. However, for practical purposes, it is satisfactory to consider
+            rectangular failure perimeters. Empirical methods of designing against punching shear failure
+            are given in clause 6.1.5.7 (b) to (h).
+         (b) Maximum design shear capacity
+             The maximum design shear stress vmax should not exceed 0.8√fcu or 7.0 N/mm2 if less. The
+             value of vmax is given by the equation:
+                          V
+                vmax =                                                                                 6.42
+                         uo d
+             where:
+               V      is the design ultimate value of the concentrated load,
+               uo     is the effective length of the perimeter which touches a loaded area.
+             The maximum shear capacity may also be limited by the provisions of clause 6.1.5.7 (e).
+         (c) Calculation of design shear stress
+             The nominal design shear stress v appropriate to a particular perimeter is calculated from the
+             following equation:
+                  V
+                v=                                                                                     6.43
+                  ud
+             where:
+              u     is the effective length of the outer perimeter of the zone.
+         (d) Shear capacity without shear reinforcement
+             Provided the shear stress v is less than vc obtained from Table 6.3 no shear reinforcement is
+             required. The enhancement of vc permitted in clause 6.1.2.5 (g) may not be applied to the shear
+             strength of perimeters at a distance of 1.5d or more from the face of the loaded area. Where it
+             is desired to check perimeters closer to the loaded area than 1.5d, vc may be increased by a
+             factor 1.5d/av where av is the distance from the edge of the loaded area to the perimeter
+             considered.
+         (e) Provision for shear reinforcement
+             The use of shear reinforcement other than links is not covered specifically by this code and
+             should be justified separately.
+             If vc < v < 2 vc, shear reinforcement in the form of links may be provided in accordance with
+             equations 6.44 and 6.45 in slabs over 200 mm deep to increase the shear resistance.
+             For cases where v ≤1.6 vc shear reinforcement should be provided in accordance with the
+             following equation:
+
+
+                                                       73
+                        (v − v )ud
+        ∑ Asv sin α ≥ 0.87cf yv                                                                     6.44
+
+      where:
+       fyv        is the characteristic strength of shear reinforcement (in N/mm2),
+       ΣAsv       is the area of shear reinforcement (in mm2),
+       α          is the angle between the shear reinforcement and the plane of the slab.
+      For cases where 1.6 vc < v ≤2 vc, shear reinforcement should be provided in accordance with:
+
+                        5(0.7v − vc )ud
+        ∑ Asv sin α ≥      0.87 f yv
+                                                                                                    6.45
+
+      Equations 6.44 and 6.45 should not be applied where the shear stress v exceeds 2 vc.
+      Where v > 2 vc and a reinforcing system is provided to increase the shear resistance, justification
+      should be provided to demonstrate the validity of the design.
+      When using equations 6.44 and 6.45,              ΣAsv sinα should not be taken as less than
+      vrud/0.87fyv.where vr is defined in Table 6.2.
+(f)   Design procedure
+      The shear capacity is checked first on a perimeter 1.5d from the face of the loaded area. If the
+      calculated shear stress does not exceed vc then no further checks are needed.
+      If shear reinforcement is required, then it should be provided on at least two perimeters within
+      the zone indicated in Figure 6.13. The first perimeter of reinforcement should be located at
+      approximately 0.5d from the face of the loaded area and should contain not less than 40% of the
+      calculated area of reinforcement.
+      The spacing of perimeters of reinforcement should not exceed 0.75d and the spacing of the shear
+      reinforcement around any perimeter should not exceed 1.5d. The shear reinforcement should
+      be anchored round at least one layer of tension reinforcement. The shear stress should then be
+      checked on successive perimeters at 0.75d intervals until a perimeter is reached which does not
+      require shear reinforcement.
+      In providing reinforcement for the shear calculated on the second and subsequent perimeters,
+      that provided for the shear on previous perimeters and which lies within the zone shown in
+      Figure 6.13 should be taken into account.
+
+
+
+
+                                              74
+

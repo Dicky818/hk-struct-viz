@@ -1,3 +1,5 @@
+import { isSlabShearRelianceHeld } from '../engine/slabShearReliance';
+import { SlabShearHoldNotice } from './SlabShearHold';
 import { useState, type ComponentProps } from 'react';
 import { useSlabStore } from '../store/useSlabStore';
 import { Activity, Grid2x2, Target, Ruler } from 'lucide-react';
@@ -894,6 +896,8 @@ export function SlabAnalysisPanel({
   const [tab, setTab] = useState<SlabTab>(
     inputs.slabType === 'flat-slab' ? 'punching' : 'forces'
   );
+
+  if (isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
 
   const tabs: { id: SlabTab; zh: string; en: string; icon: typeof Activity }[] = [
     { id: 'forces', zh: 'X/Y 內力圖 & 配筋表', en: 'X/Y BMD & Rebar', icon: Activity },

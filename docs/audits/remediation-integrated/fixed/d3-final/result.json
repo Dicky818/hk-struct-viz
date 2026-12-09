@@ -1,0 +1,7409 @@
+{
+  "candidate": "e86a471bf02aac02c93dd025cba1b032c9ceb7e1",
+  "upstream": "2ce6a522241947d141c7664c40ef3e959125112f",
+  "phaseSeal": "f8e54b75c408800e79134e12d6afd2e528d78a5a6a23a848a21f19a981b40f89",
+  "replaySeal": "bfeba33533740d1b415fa0cbc1cdf11916442d06294bd40a9d0f6f7b28a73abc",
+  "frozenExpected": "35dd38b638448dd9306a3e8e76fdfeb064049ce423f666329bffccc9524f4669",
+  "namedSignoffs": "0/3",
+  "exit": 0,
+  "counts": {
+    "fixtures": 9,
+    "assertions": 615,
+    "matched": 615,
+    "discrepancies": 0,
+    "diagnosticDiscrepancies": 0
+  },
+  "diagnostic": {
+    "id": "PF1-omitted-qa",
+    "originalFieldPresent": false,
+    "parserSoilBearingKPa": null,
+    "blocked": true,
+    "slsBearing": "BLOCKED",
+    "expected": {
+      "parseMustNotInventGeotechnicalEvidence": true,
+      "desiredBlocked": true,
+      "desiredSlsBearing": "BLOCKED",
+      "scope": "Omitted-field migration diagnostic, distinct from explicit-null D3 acceptance"
+    },
+    "discrepancy": false
+  },
+  "failed": [],
+  "checks": [
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.element",
+      "expected": "beam",
+      "actual": "beam",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.supportType",
+      "expected": "simply-supported",
+      "actual": "simply-supported",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.spanCount",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.spanM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.spanMode",
+      "expected": "equal",
+      "actual": "equal",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.spanLengthsM",
+      "expected": [
+        6,
+        6
+      ],
+      "actual": [
+        6,
+        6
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.leftSupport",
+      "expected": "pinned",
+      "actual": "pinned",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.rightSupport",
+      "expected": "roller",
+      "actual": "roller",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.sectionType",
+      "expected": "rectangular",
+      "actual": "rectangular",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.flangeWidthMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.flangeWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.flangeThicknessMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.slabClearDistMm",
+      "expected": 2000,
+      "actual": 2000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.widthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.depthMm",
+      "expected": 2600,
+      "actual": 2600,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.mainBarDia",
+      "expected": 40,
+      "actual": 40,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.compBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.linkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.asProvMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.mainBarCount",
+      "expected": 12,
+      "actual": 12,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.compBarCount",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.gkExtra",
+      "expected": 25,
+      "actual": 25,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.qk",
+      "expected": 15,
+      "actual": 15,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.tdlShape",
+      "expected": "symmetric",
+      "actual": "symmetric",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.tdlGkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.tdlQkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.pointLoadGk",
+      "expected": 3200,
+      "actual": 3200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.pointLoadQk",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.pointLoadPosM",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.axialNk",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.redistributionPct",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.loadCases",
+      "expected": [
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        },
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": true,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        }
+      ],
+      "actual": [
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        },
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": true,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        }
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.activeLoadCaseId",
+      "expected": "envelope",
+      "actual": "envelope",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.isTransferBeam",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.transferColWidthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.transferColDepthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.supportColWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.transferWebBarDia",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.transferWebSpacingMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 5.5,
+      "actual": 5.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "Pd_kN",
+      "expected": 20200,
+      "actual": 20200,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "sigmaTopMPa",
+      "expected": 24.938271604938272,
+      "actual": 24.938271604938272,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "topBearingLimitMPa",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "topBearingUtilRatio",
+      "expected": 1.2469135802469136,
+      "actual": 1.2469135802469136,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "governingTopBearing",
+      "expected": "LC-B",
+      "actual": "LC-B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "local",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "overall",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "enabledCaseIds",
+      "expected": [
+        "LC-A",
+        "LC-B"
+      ],
+      "actual": [
+        "LC-A",
+        "LC-B"
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-A.Pd_kN",
+      "expected": 6080,
+      "actual": 6080,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-A.wd_kNm",
+      "expected": 148.18,
+      "actual": 148.18,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN/m",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-A.R_left_kN",
+      "expected": 3484.54,
+      "actual": 3484.5400000000004,
+      "delta": 4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-A.R_right_kN",
+      "expected": 3484.54,
+      "actual": 3484.5399999999995,
+      "delta": -4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-A.sigmaTopMPa",
+      "expected": 7.506172839506172,
+      "actual": 7.506172839506172,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-B.Pd_kN",
+      "expected": 20200,
+      "actual": 20200,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-B.wd_kNm",
+      "expected": 103.7,
+      "actual": 103.7,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN/m",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-B.R_left_kN",
+      "expected": 10411.1,
+      "actual": 10411.1,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-B.R_right_kN",
+      "expected": 10411.1,
+      "actual": 10411.1,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-AB",
+      "field": "LC-B.sigmaTopMPa",
+      "expected": 24.938271604938272,
+      "actual": 24.938271604938272,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.element",
+      "expected": "beam",
+      "actual": "beam",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.supportType",
+      "expected": "simply-supported",
+      "actual": "simply-supported",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.spanCount",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.spanM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.spanMode",
+      "expected": "equal",
+      "actual": "equal",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.spanLengthsM",
+      "expected": [
+        6,
+        6
+      ],
+      "actual": [
+        6,
+        6
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.leftSupport",
+      "expected": "pinned",
+      "actual": "pinned",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.rightSupport",
+      "expected": "roller",
+      "actual": "roller",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.sectionType",
+      "expected": "rectangular",
+      "actual": "rectangular",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.flangeWidthMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.flangeWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.flangeThicknessMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.slabClearDistMm",
+      "expected": 2000,
+      "actual": 2000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.widthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.depthMm",
+      "expected": 2600,
+      "actual": 2600,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.mainBarDia",
+      "expected": 40,
+      "actual": 40,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.compBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.linkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.asProvMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.mainBarCount",
+      "expected": 12,
+      "actual": 12,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.compBarCount",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.gkExtra",
+      "expected": 25,
+      "actual": 25,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.qk",
+      "expected": 15,
+      "actual": 15,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.tdlShape",
+      "expected": "symmetric",
+      "actual": "symmetric",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.tdlGkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.tdlQkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.pointLoadGk",
+      "expected": 3200,
+      "actual": 3200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.pointLoadQk",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.pointLoadPosM",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.axialNk",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.redistributionPct",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.loadCases",
+      "expected": [
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": true,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        },
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        }
+      ],
+      "actual": [
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": true,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        },
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        }
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.activeLoadCaseId",
+      "expected": "envelope",
+      "actual": "envelope",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.isTransferBeam",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.transferColWidthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.transferColDepthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.supportColWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.transferWebBarDia",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.transferWebSpacingMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 5.5,
+      "actual": 5.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "Pd_kN",
+      "expected": 20200,
+      "actual": 20200,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "sigmaTopMPa",
+      "expected": 24.938271604938272,
+      "actual": 24.938271604938272,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "topBearingLimitMPa",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "topBearingUtilRatio",
+      "expected": 1.2469135802469136,
+      "actual": 1.2469135802469136,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "governingTopBearing",
+      "expected": "LC-B",
+      "actual": "LC-B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "local",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "overall",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "enabledCaseIds",
+      "expected": [
+        "LC-A",
+        "LC-B"
+      ],
+      "actual": [
+        "LC-A",
+        "LC-B"
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-A.Pd_kN",
+      "expected": 6080,
+      "actual": 6080,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-A.wd_kNm",
+      "expected": 148.18,
+      "actual": 148.18,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN/m",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-A.R_left_kN",
+      "expected": 3484.54,
+      "actual": 3484.5400000000004,
+      "delta": 4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-A.R_right_kN",
+      "expected": 3484.54,
+      "actual": 3484.5399999999995,
+      "delta": -4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-A.sigmaTopMPa",
+      "expected": 7.506172839506172,
+      "actual": 7.506172839506172,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-B.Pd_kN",
+      "expected": 20200,
+      "actual": 20200,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-B.wd_kNm",
+      "expected": 103.7,
+      "actual": 103.7,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN/m",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-B.R_left_kN",
+      "expected": 10411.1,
+      "actual": 10411.1,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-B.R_right_kN",
+      "expected": 10411.1,
+      "actual": 10411.1,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "LC-B.sigmaTopMPa",
+      "expected": 24.938271604938272,
+      "actual": 24.938271604938272,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.element",
+      "expected": "beam",
+      "actual": "beam",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.supportType",
+      "expected": "simply-supported",
+      "actual": "simply-supported",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.spanCount",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.spanM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.spanMode",
+      "expected": "equal",
+      "actual": "equal",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.spanLengthsM",
+      "expected": [
+        6,
+        6
+      ],
+      "actual": [
+        6,
+        6
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.leftSupport",
+      "expected": "pinned",
+      "actual": "pinned",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.rightSupport",
+      "expected": "roller",
+      "actual": "roller",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.sectionType",
+      "expected": "rectangular",
+      "actual": "rectangular",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.flangeWidthMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.flangeWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.flangeThicknessMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.slabClearDistMm",
+      "expected": 2000,
+      "actual": 2000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.widthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.depthMm",
+      "expected": 2600,
+      "actual": 2600,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.mainBarDia",
+      "expected": 40,
+      "actual": 40,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.compBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.linkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.asProvMode",
+      "expected": "manual",
+      "actual": "manual",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.mainBarCount",
+      "expected": 12,
+      "actual": 12,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.compBarCount",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.gkExtra",
+      "expected": 25,
+      "actual": 25,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.qk",
+      "expected": 15,
+      "actual": 15,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.tdlShape",
+      "expected": "symmetric",
+      "actual": "symmetric",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.tdlGkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.tdlQkPeak",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.pointLoadGk",
+      "expected": 3200,
+      "actual": 3200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.pointLoadQk",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.pointLoadPosM",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.axialNk",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.redistributionPct",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.loadCases",
+      "expected": [
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        },
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": false,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        }
+      ],
+      "actual": [
+        {
+          "id": "LC-A",
+          "name": "LC-A Base",
+          "enabled": true,
+          "gammaG": 1.4,
+          "gammaGMin": 1,
+          "gammaQ": 1.6,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 0,
+          "axialScale": 1.4
+        },
+        {
+          "id": "LC-B",
+          "name": "LC-B Heavy Column +16000 kN",
+          "enabled": false,
+          "gammaG": 1,
+          "gammaGMin": 1,
+          "gammaQ": 1,
+          "patternMode": "all-spans",
+          "extraUdl_kNm": 0,
+          "extraPoint_kN": 16000,
+          "axialScale": 1
+        }
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.activeLoadCaseId",
+      "expected": "envelope",
+      "actual": "envelope",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.isTransferBeam",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.transferColWidthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.transferColDepthMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.supportColWidthMm",
+      "expected": 1000,
+      "actual": 1000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.transferWebBarDia",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.transferWebSpacingMm",
+      "expected": 200,
+      "actual": 200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 5.5,
+      "actual": 5.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "Pd_kN",
+      "expected": 6080,
+      "actual": 6080,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "sigmaTopMPa",
+      "expected": 7.506172839506172,
+      "actual": 7.506172839506172,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "topBearingLimitMPa",
+      "expected": 20,
+      "actual": 20,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "topBearingUtilRatio",
+      "expected": 0.3753086419753086,
+      "actual": 0.3753086419753086,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "governingTopBearing",
+      "expected": "LC-A",
+      "actual": "LC-A",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "local",
+      "expected": "PASS",
+      "actual": "PASS",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "overall",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "enabledCaseIds",
+      "expected": [
+        "LC-A"
+      ],
+      "actual": [
+        "LC-A"
+      ],
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "LC-A.Pd_kN",
+      "expected": 6080,
+      "actual": 6080,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "LC-A.wd_kNm",
+      "expected": 148.18,
+      "actual": 148.18,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN/m",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "LC-A.R_left_kN",
+      "expected": 3484.54,
+      "actual": 3484.5400000000004,
+      "delta": 4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "LC-A.R_right_kN",
+      "expected": 3484.54,
+      "actual": 3484.5399999999995,
+      "delta": -4.547473508864641e-13,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-B-disabled",
+      "field": "LC-A.sigmaTopMPa",
+      "expected": 7.506172839506172,
+      "actual": 7.506172839506172,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.element",
+      "expected": "slab",
+      "actual": "slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.slabType",
+      "expected": "transfer-slab",
+      "actual": "transfer-slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.lxM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.lyM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.thicknessMm",
+      "expected": 2200,
+      "actual": 2200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.oneWaySupport",
+      "expected": "continuous",
+      "actual": "continuous",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.oneWaySpanCount",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.twoWayCase",
+      "expected": "case1_interior",
+      "actual": "case1_interior",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.columnLocation",
+      "expected": "internal",
+      "actual": "internal",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.colWidthXmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.colWidthYmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.hasDropPanel",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.dropSizeXmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.dropSizeYmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.dropExtraDepthMm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.hasColumnHead",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.columnHeadDiaMm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.useExactMomentTransfer",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.mtTransferKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.applyFlatSlab09Factor",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.hasOpening",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.openingOffsetXmm",
+      "expected": 2200,
+      "actual": 2200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.openingOffsetYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.openingWidthXmm",
+      "expected": 800,
+      "actual": 800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.openingWidthYmm",
+      "expected": 800,
+      "actual": 800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.waffleDirection",
+      "expected": "two-way",
+      "actual": "two-way",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.toppingMm",
+      "expected": 100,
+      "actual": 100,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.ribWidthMm",
+      "expected": 175,
+      "actual": 175,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.ribSpacingMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.solidHeadSizeMm",
+      "expected": 2700,
+      "actual": 2700,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.barDiaX",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.barSpacingXmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.barDiaY",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.barSpacingYmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.topBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.topBarSpacingMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.waffleBarsPerRib",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.punchLinkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.gkFinishesKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.qkImposedKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferUpperLoadGkKN",
+      "expected": 6500,
+      "actual": 6500,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferUpperLoadQkKN",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferUpperColXmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferUpperColYmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferEccXmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferEccYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferStrutOffsetMm",
+      "expected": 3000,
+      "actual": 3000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferBarLayers",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "import.inputs.crackLimitMm",
+      "expected": 0.3,
+      "actual": 0.3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "dTopAvgMm",
+      "expected": 2077,
+      "actual": 2077,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "openingDeductMm",
+      "expected": 1651.3333333333333,
+      "actual": 1651.3333333333337,
+      "delta": 4.547473508864641e-13,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "u1GrossMm",
+      "expected": 29724,
+      "actual": 29724,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "u1Mm",
+      "expected": 28072.666666666668,
+      "actual": 28072.666666666668,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "dxTopMm",
+      "expected": 2093,
+      "actual": 2093,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "dyTopMm",
+      "expected": 2061,
+      "actual": 2061,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "openingWithin6d",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "openingIgnoredSmall",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "local",
+      "expected": "PASS",
+      "actual": "PASS",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-opening",
+      "field": "overall",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.element",
+      "expected": "slab",
+      "actual": "slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.slabType",
+      "expected": "transfer-slab",
+      "actual": "transfer-slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.lxM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.lyM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.thicknessMm",
+      "expected": 2200,
+      "actual": 2200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.oneWaySupport",
+      "expected": "continuous",
+      "actual": "continuous",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.oneWaySpanCount",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.twoWayCase",
+      "expected": "case1_interior",
+      "actual": "case1_interior",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.columnLocation",
+      "expected": "internal",
+      "actual": "internal",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.colWidthXmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.colWidthYmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.hasDropPanel",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.dropSizeXmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.dropSizeYmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.dropExtraDepthMm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.hasColumnHead",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.columnHeadDiaMm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.useExactMomentTransfer",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.mtTransferKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.applyFlatSlab09Factor",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.hasOpening",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.openingOffsetXmm",
+      "expected": 2200,
+      "actual": 2200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.openingOffsetYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.openingWidthXmm",
+      "expected": 800,
+      "actual": 800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.openingWidthYmm",
+      "expected": 800,
+      "actual": 800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.waffleDirection",
+      "expected": "two-way",
+      "actual": "two-way",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.toppingMm",
+      "expected": 100,
+      "actual": 100,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.ribWidthMm",
+      "expected": 175,
+      "actual": 175,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.ribSpacingMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.solidHeadSizeMm",
+      "expected": 2700,
+      "actual": 2700,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.barDiaX",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.barSpacingXmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.barDiaY",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.barSpacingYmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.topBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.topBarSpacingMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.waffleBarsPerRib",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.punchLinkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.gkFinishesKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.qkImposedKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferUpperLoadGkKN",
+      "expected": 6500,
+      "actual": 6500,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferUpperLoadQkKN",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferUpperColXmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferUpperColYmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferEccXmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferEccYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferStrutOffsetMm",
+      "expected": 3000,
+      "actual": 3000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferBarLayers",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "import.inputs.crackLimitMm",
+      "expected": 0.3,
+      "actual": 0.3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "dTopAvgMm",
+      "expected": 2077,
+      "actual": 2077,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "openingDeductMm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "u1GrossMm",
+      "expected": 29724,
+      "actual": 29724,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "u1Mm",
+      "expected": 29724,
+      "actual": 29724,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "dxTopMm",
+      "expected": 2093,
+      "actual": 2093,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "dyTopMm",
+      "expected": 2061,
+      "actual": 2061,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "openingWithin6d",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "openingIgnoredSmall",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "local",
+      "expected": "PASS",
+      "actual": "PASS",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "overall",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.element",
+      "expected": "slab",
+      "actual": "slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.slabType",
+      "expected": "transfer-slab",
+      "actual": "transfer-slab",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.lxM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.lyM",
+      "expected": 8.4,
+      "actual": 8.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.thicknessMm",
+      "expected": 2200,
+      "actual": 2200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.oneWaySupport",
+      "expected": "continuous",
+      "actual": "continuous",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.oneWaySpanCount",
+      "expected": 3,
+      "actual": 3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.twoWayCase",
+      "expected": "case1_interior",
+      "actual": "case1_interior",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.columnLocation",
+      "expected": "corner",
+      "actual": "corner",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.colWidthXmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.colWidthYmm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.hasDropPanel",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.dropSizeXmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.dropSizeYmm",
+      "expected": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.dropExtraDepthMm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.hasColumnHead",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.columnHeadDiaMm",
+      "expected": 1200,
+      "actual": 1200,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.useExactMomentTransfer",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.mtTransferKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.applyFlatSlab09Factor",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.hasOpening",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.openingOffsetXmm",
+      "expected": 800,
+      "actual": 800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.openingOffsetYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.openingWidthXmm",
+      "expected": 350,
+      "actual": 350,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.openingWidthYmm",
+      "expected": 350,
+      "actual": 350,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.waffleDirection",
+      "expected": "two-way",
+      "actual": "two-way",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.toppingMm",
+      "expected": 100,
+      "actual": 100,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.ribWidthMm",
+      "expected": 175,
+      "actual": 175,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.ribSpacingMm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.solidHeadSizeMm",
+      "expected": 2700,
+      "actual": 2700,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.fcu",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.mainSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.linkSteelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.barDiaX",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.barSpacingXmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.barDiaY",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.barSpacingYmm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.topBarDia",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.topBarSpacingMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.waffleBarsPerRib",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.punchLinkDia",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.includeSelfWeight",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.gkFinishesKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.qkImposedKPa",
+      "expected": 5,
+      "actual": 5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferUpperLoadGkKN",
+      "expected": 6500,
+      "actual": 6500,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferUpperLoadQkKN",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferUpperColXmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferUpperColYmm",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferEccXmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferEccYmm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferStrutOffsetMm",
+      "expected": 3000,
+      "actual": 3000,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferBarLayers",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.transferStoreyHeightBelowM",
+      "expected": 6,
+      "actual": 6,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "import.inputs.crackLimitMm",
+      "expected": 0.3,
+      "actual": 0.3,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "dTopAvgMm",
+      "expected": 2077,
+      "actual": 2077,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "openingDeductMm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "u1GrossMm",
+      "expected": 8631,
+      "actual": 8631,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "u1Mm",
+      "expected": 8631,
+      "actual": 8631,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "u0Mm",
+      "expected": 2400,
+      "actual": 2400,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "overlappingFootprints",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "upperPunching",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "lowerPunching",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP04-overlap",
+      "field": "overall",
+      "expected": "NOT_ASSESSED",
+      "actual": "NOT_ASSESSED",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.element",
+      "expected": "pad-footing",
+      "actual": "pad-footing",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.lxM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.lyM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.thicknessMm",
+      "expected": 550,
+      "actual": 550,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.colCxMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.colCyMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.backfillDepthM",
+      "expected": 0.4,
+      "actual": 0.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.soilUnitWeightKNm3",
+      "expected": 18,
+      "actual": 18,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.includeOverburdenInSls",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.fcu",
+      "expected": 35,
+      "actual": 35,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.steelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.barDiaX",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.barSpacingXMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.barDiaY",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.barSpacingYMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.layerOrder",
+      "expected": "x-bottom",
+      "actual": "x-bottom",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.soilBearingKPa",
+      "expected": 250,
+      "actual": 250,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.soilBearingBasis",
+      "expected": "gross",
+      "actual": "gross",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.soilProvenanceNote",
+      "expected": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "actual": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.nSlsKN",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.mxSlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.mySlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.nUlsKN",
+      "expected": 1320,
+      "actual": 1320,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.mxUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.myUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.allowCrackedUpliftRedistribution",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.enableStabilityChecks",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.hxSlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.hySlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.baseFrictionCoeff",
+      "expected": 0.45,
+      "actual": 0.45,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.overturningFosRequired",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "import.inputs.slidingFosRequired",
+      "expected": 1.5,
+      "actual": 1.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "blocked",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "verdicts",
+      "expected": {
+        "slsBearing": "PASS",
+        "ulsFlexureX": "PASS",
+        "ulsFlexureY": "PASS",
+        "ulsOneWayShearX": "PASS",
+        "ulsOneWayShearY": "PASS",
+        "ulsPunching": "PASS",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "actual": {
+        "slsBearing": "PASS",
+        "ulsFlexureX": "PASS",
+        "ulsFlexureY": "PASS",
+        "ulsOneWayShearX": "PASS",
+        "ulsOneWayShearY": "PASS",
+        "ulsPunching": "PASS",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "allowableKPa",
+      "expected": 250,
+      "actual": 250,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "utilization",
+      "expected": 0.7076999999999999,
+      "actual": 0.7077,
+      "delta": 1.1102230246251565e-16,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "areaM2",
+      "expected": 5.76,
+      "actual": 5.76,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "footingSelfWeightKPa",
+      "expected": 13.475000000000001,
+      "actual": 13.475000000000001,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "backfillKPa",
+      "expected": 7.2,
+      "actual": 7.2,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "nTotalBaseKN",
+      "expected": 1019.088,
+      "actual": 1019.088,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "qMaxKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "qMinKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "qNetSlsKPa",
+      "expected": 159.825,
+      "actual": 159.82500000000002,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "pUlsKPa",
+      "expected": 229.16666666666669,
+      "actual": 229.16666666666669,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.dMm",
+      "expected": 492,
+      "actual": 492,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.cantileverM",
+      "expected": 0.975,
+      "actual": 0.975,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.momentKNm",
+      "expected": 261.421875,
+      "actual": 261.421875,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN·m",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.kValue",
+      "expected": 0.012856786546415117,
+      "actual": 0.012856786546415117,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.zMm",
+      "expected": 467.4,
+      "actual": 467.4,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.asReqTotalMm2",
+      "expected": 1285.7719888451154,
+      "actual": 1285.7719888451154,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.asMinTotalMm2",
+      "expected": 1715.9999999999998,
+      "actual": 1715.9999999999998,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.asProvTotalMm2",
+      "expected": 3216.9908772759477,
+      "actual": 3216.9908772759477,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.utilRatio",
+      "expected": 0.5334177389564305,
+      "actual": 0.5334177389564305,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.rhoPct",
+      "expected": 0.2724416393357002,
+      "actual": 0.2724416393357002,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.shearKN",
+      "expected": 265.65,
+      "actual": 265.65000000000003,
+      "delta": 5.684341886080802e-14,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.vMPa",
+      "expected": 0.22497459349593496,
+      "actual": 0.22497459349593502,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.vcMPa",
+      "expected": 0.4352191274613299,
+      "actual": 0.43521912746132996,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "X.shearUtilRatio",
+      "expected": 0.5169225783072331,
+      "actual": 0.5169225783072331,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.dMm",
+      "expected": 476,
+      "actual": 476,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.cantileverM",
+      "expected": 0.975,
+      "actual": 0.975,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.momentKNm",
+      "expected": 261.421875,
+      "actual": 261.421875,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN·m",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.kValue",
+      "expected": 0.013735634747596518,
+      "actual": 0.013735634747596518,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.zMm",
+      "expected": 452.2,
+      "actual": 452.2,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.asReqTotalMm2",
+      "expected": 1328.9912153609175,
+      "actual": 1328.9912153609175,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.asMinTotalMm2",
+      "expected": 1715.9999999999998,
+      "actual": 1715.9999999999998,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.asProvTotalMm2",
+      "expected": 3216.9908772759477,
+      "actual": 3216.9908772759477,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.utilRatio",
+      "expected": 0.5334177389564305,
+      "actual": 0.5334177389564305,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.rhoPct",
+      "expected": 0.2815993414982447,
+      "actual": 0.2815993414982447,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.shearKN",
+      "expected": 274.45,
+      "actual": 274.45000000000005,
+      "delta": 5.684341886080802e-14,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.vMPa",
+      "expected": 0.24023984593837536,
+      "actual": 0.2402398459383754,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.vcMPa",
+      "expected": 0.4436940057176948,
+      "actual": 0.44369400571769485,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "Y.shearUtilRatio",
+      "expected": 0.5414538912910863,
+      "actual": 0.5414538912910863,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.dAvgMm",
+      "expected": 484,
+      "actual": 484,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.u0Mm",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.u1Mm",
+      "expected": 7608,
+      "actual": 7608,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.areaInsideM2",
+      "expected": 3.6176039999999996,
+      "actual": 3.6176039999999996,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.vPunchKN",
+      "expected": 490.96575000000007,
+      "actual": 490.96575000000007,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.v1MPa",
+      "expected": 0.13333228778319475,
+      "actual": 0.13333228778319475,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.vcMPa",
+      "expected": 0.43942112762781976,
+      "actual": 0.43942112762781976,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.vMaxMPa",
+      "expected": 1.5151515151515151,
+      "actual": 1.5151515151515151,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.vMaxLimitMPa",
+      "expected": 4.732863826479693,
+      "actual": 4.732863826479693,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.utilRatio",
+      "expected": 0.30342712127425137,
+      "actual": 0.30342712127425137,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-valid",
+      "field": "punching.perimeterInsideFooting",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.element",
+      "expected": "pad-footing",
+      "actual": "pad-footing",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.lxM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.lyM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.thicknessMm",
+      "expected": 550,
+      "actual": 550,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.colCxMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.colCyMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.backfillDepthM",
+      "expected": 0.4,
+      "actual": 0.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.soilUnitWeightKNm3",
+      "expected": 18,
+      "actual": 18,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.includeOverburdenInSls",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.fcu",
+      "expected": 35,
+      "actual": 35,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.steelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.barDiaX",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.barSpacingXMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.barDiaY",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.barSpacingYMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.layerOrder",
+      "expected": "x-bottom",
+      "actual": "x-bottom",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.soilBearingKPa",
+      "expected": null,
+      "actual": null,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.soilBearingBasis",
+      "expected": "gross",
+      "actual": "gross",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.soilProvenanceNote",
+      "expected": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "actual": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.nSlsKN",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.mxSlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.mySlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.nUlsKN",
+      "expected": 1320,
+      "actual": 1320,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.mxUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.myUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.allowCrackedUpliftRedistribution",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.enableStabilityChecks",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.hxSlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.hySlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.baseFrictionCoeff",
+      "expected": 0.45,
+      "actual": 0.45,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.overturningFosRequired",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "import.inputs.slidingFosRequired",
+      "expected": 1.5,
+      "actual": 1.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "blocked",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "verdicts",
+      "expected": {
+        "slsBearing": "BLOCKED",
+        "ulsFlexureX": "BLOCKED",
+        "ulsFlexureY": "BLOCKED",
+        "ulsOneWayShearX": "BLOCKED",
+        "ulsOneWayShearY": "BLOCKED",
+        "ulsPunching": "BLOCKED",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "actual": {
+        "slsBearing": "BLOCKED",
+        "ulsFlexureX": "BLOCKED",
+        "ulsFlexureY": "BLOCKED",
+        "ulsOneWayShearX": "BLOCKED",
+        "ulsOneWayShearY": "BLOCKED",
+        "ulsPunching": "BLOCKED",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "allowableKPa",
+      "expected": null,
+      "actual": null,
+      "delta": null,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "utilization",
+      "expected": null,
+      "actual": null,
+      "delta": null,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "areaM2",
+      "expected": 5.76,
+      "actual": 5.76,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "footingSelfWeightKPa",
+      "expected": 13.475000000000001,
+      "actual": 13.475000000000001,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "backfillKPa",
+      "expected": 7.2,
+      "actual": 7.2,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "nTotalBaseKN",
+      "expected": 1019.088,
+      "actual": 1019.088,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "qMaxKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "qMinKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "qNetSlsKPa",
+      "expected": 159.825,
+      "actual": 159.82500000000002,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "pUlsKPa",
+      "expected": 229.16666666666669,
+      "actual": 229.16666666666669,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.dAvgMm",
+      "expected": 484,
+      "actual": 484,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.u0Mm",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.u1Mm",
+      "expected": 7608,
+      "actual": 7608,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.areaInsideM2",
+      "expected": 3.6176039999999996,
+      "actual": 3.6176039999999996,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.vPunchKN",
+      "expected": 490.96575000000007,
+      "actual": 490.96575000000007,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.v1MPa",
+      "expected": 0.13333228778319475,
+      "actual": 0.13333228778319475,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.vcMPa",
+      "expected": 0.43942112762781976,
+      "actual": 0.43942112762781976,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.vMaxMPa",
+      "expected": 1.5151515151515151,
+      "actual": 1.5151515151515151,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.vMaxLimitMPa",
+      "expected": 4.732863826479693,
+      "actual": 4.732863826479693,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.utilRatio",
+      "expected": 0.30342712127425137,
+      "actual": 0.30342712127425137,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "punching.perimeterInsideFooting",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.success",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.element",
+      "expected": "pad-footing",
+      "actual": "pad-footing",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.lxM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.lyM",
+      "expected": 2.4,
+      "actual": 2.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.thicknessMm",
+      "expected": 550,
+      "actual": 550,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.colCxMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.colCyMm",
+      "expected": 450,
+      "actual": 450,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.coverMm",
+      "expected": 50,
+      "actual": 50,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.backfillDepthM",
+      "expected": 0.4,
+      "actual": 0.4,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.soilUnitWeightKNm3",
+      "expected": 18,
+      "actual": 18,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.includeOverburdenInSls",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.fcu",
+      "expected": 35,
+      "actual": 35,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.steelGrade",
+      "expected": "500B",
+      "actual": "500B",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.barDiaX",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.barSpacingXMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.barDiaY",
+      "expected": 16,
+      "actual": 16,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.barSpacingYMm",
+      "expected": 150,
+      "actual": 150,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.layerOrder",
+      "expected": "x-bottom",
+      "actual": "x-bottom",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.soilBearingKPa",
+      "expected": 250,
+      "actual": 250,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.soilBearingBasis",
+      "expected": "gross",
+      "actual": "gross",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.soilProvenanceNote",
+      "expected": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "actual": "Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.",
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.nSlsKN",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.mxSlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.mySlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.nUlsKN",
+      "expected": 1320,
+      "actual": 1320,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.mxUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.myUlsKNm",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.allowCrackedUpliftRedistribution",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.enableStabilityChecks",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.hxSlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.hySlsKN",
+      "expected": 0,
+      "actual": 0,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.baseFrictionCoeff",
+      "expected": 0.45,
+      "actual": 0.45,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.overturningFosRequired",
+      "expected": 2,
+      "actual": 2,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "import.inputs.slidingFosRequired",
+      "expected": 1.5,
+      "actual": 1.5,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "blocked",
+      "expected": false,
+      "actual": false,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "verdicts",
+      "expected": {
+        "slsBearing": "PASS",
+        "ulsFlexureX": "PASS",
+        "ulsFlexureY": "PASS",
+        "ulsOneWayShearX": "PASS",
+        "ulsOneWayShearY": "PASS",
+        "ulsPunching": "PASS",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "actual": {
+        "slsBearing": "PASS",
+        "ulsFlexureX": "PASS",
+        "ulsFlexureY": "PASS",
+        "ulsOneWayShearX": "PASS",
+        "ulsOneWayShearY": "PASS",
+        "ulsPunching": "PASS",
+        "settlement": "NOT_ASSESSED",
+        "slidingOverturning": "NOT_ASSESSED"
+      },
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "allowableKPa",
+      "expected": 250,
+      "actual": 250,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "utilization",
+      "expected": 0.7076999999999999,
+      "actual": 0.7077,
+      "delta": 1.1102230246251565e-16,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "areaM2",
+      "expected": 5.76,
+      "actual": 5.76,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "footingSelfWeightKPa",
+      "expected": 13.475000000000001,
+      "actual": 13.475000000000001,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "backfillKPa",
+      "expected": 7.2,
+      "actual": 7.2,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "nTotalBaseKN",
+      "expected": 1019.088,
+      "actual": 1019.088,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "qMaxKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "qMinKPa",
+      "expected": 176.92499999999998,
+      "actual": 176.925,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "qNetSlsKPa",
+      "expected": 159.825,
+      "actual": 159.82500000000002,
+      "delta": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "pUlsKPa",
+      "expected": 229.16666666666669,
+      "actual": 229.16666666666669,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "kPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.dMm",
+      "expected": 492,
+      "actual": 492,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.cantileverM",
+      "expected": 0.975,
+      "actual": 0.975,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.momentKNm",
+      "expected": 261.421875,
+      "actual": 261.421875,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN·m",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.kValue",
+      "expected": 0.012856786546415117,
+      "actual": 0.012856786546415117,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.zMm",
+      "expected": 467.4,
+      "actual": 467.4,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.asReqTotalMm2",
+      "expected": 1285.7719888451154,
+      "actual": 1285.7719888451154,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.asMinTotalMm2",
+      "expected": 1715.9999999999998,
+      "actual": 1715.9999999999998,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.asProvTotalMm2",
+      "expected": 3216.9908772759477,
+      "actual": 3216.9908772759477,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.utilRatio",
+      "expected": 0.5334177389564305,
+      "actual": 0.5334177389564305,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.rhoPct",
+      "expected": 0.2724416393357002,
+      "actual": 0.2724416393357002,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.shearKN",
+      "expected": 265.65,
+      "actual": 265.65000000000003,
+      "delta": 5.684341886080802e-14,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.vMPa",
+      "expected": 0.22497459349593496,
+      "actual": 0.22497459349593502,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.vcMPa",
+      "expected": 0.4352191274613299,
+      "actual": 0.43521912746132996,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "X.shearUtilRatio",
+      "expected": 0.5169225783072331,
+      "actual": 0.5169225783072331,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.dMm",
+      "expected": 476,
+      "actual": 476,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.cantileverM",
+      "expected": 0.975,
+      "actual": 0.975,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.momentKNm",
+      "expected": 261.421875,
+      "actual": 261.421875,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN·m",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.kValue",
+      "expected": 0.013735634747596518,
+      "actual": 0.013735634747596518,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.zMm",
+      "expected": 452.2,
+      "actual": 452.2,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.asReqTotalMm2",
+      "expected": 1328.9912153609175,
+      "actual": 1328.9912153609175,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.asMinTotalMm2",
+      "expected": 1715.9999999999998,
+      "actual": 1715.9999999999998,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.asProvTotalMm2",
+      "expected": 3216.9908772759477,
+      "actual": 3216.9908772759477,
+      "delta": 0,
+      "tolerance": 1e-05,
+      "unit": "mm²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.utilRatio",
+      "expected": 0.5334177389564305,
+      "actual": 0.5334177389564305,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.rhoPct",
+      "expected": 0.2815993414982447,
+      "actual": 0.2815993414982447,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.shearKN",
+      "expected": 274.45,
+      "actual": 274.45000000000005,
+      "delta": 5.684341886080802e-14,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.vMPa",
+      "expected": 0.24023984593837536,
+      "actual": 0.2402398459383754,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.vcMPa",
+      "expected": 0.4436940057176948,
+      "actual": 0.44369400571769485,
+      "delta": 5.551115123125783e-17,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "Y.shearUtilRatio",
+      "expected": 0.5414538912910863,
+      "actual": 0.5414538912910863,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.dAvgMm",
+      "expected": 484,
+      "actual": 484,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.u0Mm",
+      "expected": 1800,
+      "actual": 1800,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.u1Mm",
+      "expected": 7608,
+      "actual": 7608,
+      "delta": 0,
+      "tolerance": 1e-06,
+      "unit": "mm",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.areaInsideM2",
+      "expected": 3.6176039999999996,
+      "actual": 3.6176039999999996,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "m²",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.vPunchKN",
+      "expected": 490.96575000000007,
+      "actual": 490.96575000000007,
+      "delta": 0,
+      "tolerance": 0.0001,
+      "unit": "kN",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.v1MPa",
+      "expected": 0.13333228778319475,
+      "actual": 0.13333228778319475,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.vcMPa",
+      "expected": 0.43942112762781976,
+      "actual": 0.43942112762781976,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.vMaxMPa",
+      "expected": 1.5151515151515151,
+      "actual": 1.5151515151515151,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.vMaxLimitMPa",
+      "expected": 4.732863826479693,
+      "actual": 4.732863826479693,
+      "delta": 0,
+      "tolerance": 1e-08,
+      "unit": "MPa",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.utilRatio",
+      "expected": 0.30342712127425137,
+      "actual": 0.30342712127425137,
+      "delta": 0,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "punching.perimeterInsideFooting",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 1e-09,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-restored",
+      "field": "restoredResultExact",
+      "expected": {
+        "blocked": false,
+        "blockReasons": [],
+        "sls": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "footingSelfWeightKN": 77.616,
+          "backfillKN": 41.472,
+          "nTotalBaseKN": 1019.088,
+          "exM": 0,
+          "eyM": 0,
+          "kernRatio": 0,
+          "grossCorners": {
+            "qPP": 176.925,
+            "qPM": 176.925,
+            "qMP": 176.925,
+            "qMM": 176.925,
+            "qMax": 176.925,
+            "qMin": 176.925,
+            "qAvg": 176.925
+          },
+          "netCorners": {
+            "qPP": 159.82500000000002,
+            "qPM": 159.82500000000002,
+            "qMP": 159.82500000000002,
+            "qMM": 159.82500000000002,
+            "qMax": 159.82500000000002,
+            "qMin": 159.82500000000002,
+            "qAvg": 159.82500000000002
+          },
+          "comparedMaxKPa": 176.925,
+          "allowableKPa": 250,
+          "utilization": 0.7077,
+          "integralEquilibriumResidualKN": 1.1368683772161603e-13,
+          "integralMomentXResidualKNm": 0,
+          "integralMomentYResidualKNm": 0,
+          "upliftDetected": false,
+          "atMiddleThirdBoundary": false,
+          "verdict": "PASS",
+          "noteZh": "全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。",
+          "noteEn": "Full-base compression contact; max gross pressure <= allowable qa."
+        },
+        "uls": {
+          "netCorners": {
+            "qPP": 229.16666666666669,
+            "qPM": 229.16666666666669,
+            "qMP": 229.16666666666669,
+            "qMM": 229.16666666666669,
+            "qMax": 229.16666666666669,
+            "qMin": 229.16666666666669,
+            "qAvg": 229.16666666666669
+          },
+          "upliftDetected": false,
+          "exUlsM": 0,
+          "eyUlsM": 0,
+          "kernRatioUls": 0,
+          "flexureX": {
+            "direction": "X",
+            "cantileverM": 0.975,
+            "stripWidthM": 2.4,
+            "dMm": 492,
+            "pFaceKPa": 229.16666666666669,
+            "pEdgeKPa": 229.16666666666669,
+            "momentKNm": 261.421875,
+            "momentPerM_KNm": 108.92578125,
+            "kValue": 0.012856786546415117,
+            "kPrime": 0.156,
+            "zMm": 467.4,
+            "asReqTotalMm2": 1285.7719888451154,
+            "asMinTotalMm2": 1715.9999999999998,
+            "asGovTotalMm2": 1715.9999999999998,
+            "asProvTotalMm2": 3216.9908772759477,
+            "asProvPerMMm2": 1340.412865531645,
+            "rhoPct": 0.2724416393357002,
+            "barLabel": "T16@150",
+            "concentrationTriggered": false,
+            "concentrationLimitMm": 2889,
+            "concentrationBandWidthMm": 1926,
+            "utilRatio": 0.5334177389564305,
+            "verdict": "PASS"
+          },
+          "flexureY": {
+            "direction": "Y",
+            "cantileverM": 0.975,
+            "stripWidthM": 2.4,
+            "dMm": 476,
+            "pFaceKPa": 229.16666666666669,
+            "pEdgeKPa": 229.16666666666669,
+            "momentKNm": 261.421875,
+            "momentPerM_KNm": 108.92578125,
+            "kValue": 0.013735634747596518,
+            "kPrime": 0.156,
+            "zMm": 452.2,
+            "asReqTotalMm2": 1328.9912153609175,
+            "asMinTotalMm2": 1715.9999999999998,
+            "asGovTotalMm2": 1715.9999999999998,
+            "asProvTotalMm2": 3216.9908772759477,
+            "asProvPerMMm2": 1340.412865531645,
+            "rhoPct": 0.2815993414982447,
+            "barLabel": "T16@150",
+            "concentrationTriggered": false,
+            "concentrationLimitMm": 2817,
+            "concentrationBandWidthMm": 1878,
+            "utilRatio": 0.5334177389564305,
+            "verdict": "PASS"
+          },
+          "oneWayShearX": {
+            "direction": "X",
+            "dMm": 492,
+            "overhangBeyond1dM": 0.483,
+            "applicable": true,
+            "shearKN": 265.65000000000003,
+            "vMPa": 0.22497459349593502,
+            "vcMPa": 0.43521912746132996,
+            "utilRatio": 0.5169225783072331,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(a) 於柱面外 1.0d (492 mm) 全寬驗算（無抗剪箍筋，深度因子下限 0.67）。"
+          },
+          "oneWayShearY": {
+            "direction": "Y",
+            "dMm": 476,
+            "overhangBeyond1dM": 0.499,
+            "applicable": true,
+            "shearKN": 274.45000000000005,
+            "vMPa": 0.2402398459383754,
+            "vcMPa": 0.44369400571769485,
+            "utilRatio": 0.5414538912910863,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(a) 於柱面外 1.0d (476 mm) 全寬驗算（無抗剪箍筋，深度因子下限 0.67）。"
+          },
+          "punching": {
+            "dAvgMm": 484,
+            "u0Mm": 1800,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "faceVerdict": "PASS",
+            "perimeterInsideFooting": true,
+            "hxM": 0.951,
+            "hyM": 0.951,
+            "u1Mm": 7608,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "rhoAvgPct": 0.27698264608750395,
+            "utilRatio": 0.30342712127425137,
+            "eccentricityWarning": false,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(b) 柱面最大剪應力及 1.5d 周長均滿足 v < vc（無須配抗剪筋）。"
+          }
+        },
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "warnings": [],
+        "steps": [
+          {
+            "id": "pf.sls.bearing",
+            "titleZh": "SLS 地基承壓與核比檢核（非分項）",
+            "titleEn": "SLS Geotechnical Bearing & Kern Check (Unfactored)",
+            "formula": "q(x,y) = \\frac{N_{\\text{SLS,tot}}}{L_x L_y} \\pm \\frac{6 M_{x,\\text{SLS}}}{L_y L_x^2} \\pm \\frac{6 M_{y,\\text{SLS}}}{L_x L_y^2}, \\quad \\frac{6|e_x|}{L_x} + \\frac{6|e_y|}{L_y} \\le 1.0",
+            "values": "N_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa",
+            "derivation": "積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-FOUND-2017",
+              "codeTitle": "HK BD Code of Practice for Foundations 2017 (2024 Ed.)",
+              "amendmentStatus": "Incl. Sep 2025 Amendments (PNAP APP-18)",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/FoundationCode2017.pdf",
+              "section": "Section 4 — Shallow Foundations",
+              "clause": "Cl. 4.2 (printed p.47 / PDF p.55)",
+              "pdfPage": 55,
+              "applicabilityGuard": "僅核對容許承壓；總沉降與差異沉降（Cl. 2.3.1–2.3.2）標記為 NOT ASSESSED。"
+            }
+          },
+          {
+            "id": "pf.uls.pressure",
+            "titleZh": "ULS 淨基底反力（僅柱分項荷載，與 SLS 嚴格分開）",
+            "titleEn": "ULS Net Soil Reaction (Factored Column Actions Only)",
+            "formula": "p_{\\text{ULS}}(x,y) = \\frac{N_{\\text{ULS}}}{L_x L_y} \\pm \\frac{6 M_{x,\\text{ULS}}}{L_y L_x^2} \\pm \\frac{6 M_{y,\\text{ULS}}}{L_x L_y^2}",
+            "values": "N_ULS=1320.0 kN, Mx_ULS=0.0 kNm, My_ULS=0.0 kNm → p_avg=229.17, p_max=229.17, p_min=229.17 kPa",
+            "derivation": "基礎自重與均布回填土重直接垂直自平衡，不產生底板抗彎與抗剪內力；線性反力假設依 Cl. 6.7.1.1 僅適用於 p_min ≥ 0 全接觸狀態。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.1",
+              "pdfPage": 111,
+              "applicabilityGuard": "剛性獨立基礎線性反力假設；嚴禁把負壓強行歸零。"
+            }
+          },
+          {
+            "id": "pf.uls.flexure.x",
+            "titleZh": "X 向柱面抗彎配筋（無彎矩重分佈）",
+            "titleEn": "X-Direction Column-Face Flexure (No Redistribution)",
+            "formula": "M_{ux} = L_y a_x^2 \\left(\\frac{p_{\\text{face}}}{6} + \\frac{p_{\\text{edge}}}{3}\\right), \\quad A_{s,\\text{req}} = \\frac{M_{ux}}{0.87 f_y z}",
+            "values": "a_x=0.975 m, d_x=492.0 mm → M_ux=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)",
+            "derivation": "K=0.0129 (K'=0.156), z=467.4 mm, Table 9.1 As,min=1716 mm² (0.130%). Cl. 6.7.2.2 集中配筋：無須集中，可均布。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.flexure.y",
+            "titleZh": "Y 向柱面抗彎配筋（無彎矩重分佈）",
+            "titleEn": "Y-Direction Column-Face Flexure (No Redistribution)",
+            "formula": "M_{uy} = L_x a_y^2 \\left(\\frac{p_{\\text{face}}}{6} + \\frac{p_{\\text{edge}}}{3}\\right), \\quad A_{s,\\text{req}} = \\frac{M_{uy}}{0.87 f_y z}",
+            "values": "a_y=0.975 m, d_y=476.0 mm → M_uy=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)",
+            "derivation": "K=0.0137 (K'=0.156), z=452.2 mm, Table 9.1 As,min=1716 mm². Cl. 6.7.2.2 集中配筋：無須集中，可均布。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.oneway",
+            "titleZh": "柱面外 1.0d 雙向全寬單向抗剪檢核",
+            "titleEn": "One-Way Beam Shear at 1.0d from Column Face (X & Y)",
+            "formula": "v_{1w} = \\frac{V_{1w}}{b \\, d} \\le v_c \\text{ (Table 6.3, } (400/d)^{0.25} \\ge 0.67 \\text{)}",
+            "values": "X向: V=265.65 kN, v=0.225 / vc=0.435 MPa (PASS) | Y向: V=274.45 kN, v=0.240 / vc=0.444 MPa (PASS)",
+            "derivation": "X向懸挑餘長 a_x−d_x=0.483 m；Y向懸挑餘長 a_y−d_y=0.499 m。Table 6.3 混凝土強度上限 80 N/mm²（註 3）。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.2.3–6.7.2.4(a) & Cl. 6.1.3.5",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.punching",
+            "titleZh": "柱面最大剪應力及 1.5d 沖切抗剪檢核",
+            "titleEn": "Column-Face Max Shear & 1.5d Punching Shear Check",
+            "formula": "v_{\\max} = \\frac{N_{\\text{ULS}}}{u_0 d_{\\text{avg}}} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0), \\quad v_1 = \\frac{N_{\\text{ULS}} - p_{\\text{avg}} A_{\\text{in}}}{u_1 d_{\\text{avg}}} \\le v_c",
+            "values": "u0=1800 mm, vmax=1.515 / 4.73 MPa | u1=7608 mm, V_punch=490.97 kN, v1=0.133 / vc=0.439 MPa (PASS)",
+            "derivation": "按 Cl. 6.7.2.4(b) 柱面最大剪應力及 1.5d 周長均滿足 v < vc（無須配抗剪筋）。 d_avg=484.0 mm, ρ_avg=√(ρx·ρy)=0.277%, A_in=3.618 m²。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.2.4(b), Cl. 6.1.5.6–6.1.5.7",
+              "pdfPage": 111,
+              "applicabilityGuard": "若 1.5d 周長越界則標記 NOT ASSESSED；不將無梁樓板 β 係數直接照抄至獨立基礎。"
+            }
+          },
+          {
+            "id": "pf.sls.settlement",
+            "titleZh": "非岩上獨立基腳沉降接口（未評估）",
+            "titleEn": "Pad Footing Settlement Interface (Not Assessed)",
+            "formula": "\\text{Settlement: NOT ASSESSED}",
+            "values": "真實 GI、總沉降及差異沉降計算未提供。",
+            "derivation": "Foundations Cl.4.4.1（印刷49／PDF57）沉降句限 not founded on rock；本程式沒有判定岩／土或完成沉降計算。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-FOUND-2017",
+              "codeTitle": "HK BD Code of Practice for Foundations 2017 (2024 Ed.)",
+              "amendmentStatus": "Incl. Sep 2025 Amendments (PNAP APP-18)",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/FoundationCode2017.pdf",
+              "section": "Section 4 — Shallow Foundations",
+              "clause": "Cl. 4.3 / Cl. 4.4.1",
+              "pdfPage": 57,
+              "applicabilityGuard": "4.4.1 settlement requirement: pad footings not founded on rock; GI required."
+            }
+          },
+          {
+            "id": "pf.uls.minimum_steel.x",
+            "titleZh": "X向最低拉筋（Table 9.1）",
+            "titleEn": "X Minimum Tension Steel (Table 9.1)",
+            "formula": "\\alpha_{min}=\\max(40 f_{cu}^{2/3}/f_y,1),\\quad A_{s,min}=\\rho_{min}bh/100",
+            "values": "fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²",
+            "derivation": "原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 9 — Detailing",
+              "clause": "Cl. 9.2.1.1 / Table 9.1 Note 2",
+              "tableOrFigure": "Table 9.1",
+              "pdfPage": 150,
+              "applicabilityGuard": "Rectangular flexural section; selected reinforcement grade; ductility minima separately."
+            }
+          },
+          {
+            "id": "pf.uls.flexure.steel.x",
+            "titleZh": "X向簡化抗彎原式（不含最低筋）",
+            "titleEn": "X Flexural Steel Equation (Before Minimum Steel)",
+            "formula": "K=M/(f_{cu}bd^2),\\quad z\\le0.95d,\\quad A_s=M/(0.87f_yz)",
+            "values": "M=261.421875 kN·m, d=492 mm, K=0.012856786546415117, K'=0.156, z=467.4 mm, As,req=1285.7719888451154 mm², util=0.5334177389564305",
+            "derivation": "柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.4(c)",
+              "equationNo": "Eq. 6.7–6.12",
+              "pdfPage": 61,
+              "applicabilityGuard": "Singly reinforced branch K <= Kprime; grade-specific Kprime, z <= 0.95d; no redistribution."
+            }
+          },
+          {
+            "id": "pf.uls.minimum_steel.y",
+            "titleZh": "Y向最低拉筋（Table 9.1）",
+            "titleEn": "Y Minimum Tension Steel (Table 9.1)",
+            "formula": "\\alpha_{min}=\\max(40 f_{cu}^{2/3}/f_y,1),\\quad A_{s,min}=\\rho_{min}bh/100",
+            "values": "fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²",
+            "derivation": "原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 9 — Detailing",
+              "clause": "Cl. 9.2.1.1 / Table 9.1 Note 2",
+              "tableOrFigure": "Table 9.1",
+              "pdfPage": 150,
+              "applicabilityGuard": "Rectangular flexural section; selected reinforcement grade; ductility minima separately."
+            }
+          },
+          {
+            "id": "pf.uls.flexure.steel.y",
+            "titleZh": "Y向簡化抗彎原式（不含最低筋）",
+            "titleEn": "Y Flexural Steel Equation (Before Minimum Steel)",
+            "formula": "K=M/(f_{cu}bd^2),\\quad z\\le0.95d,\\quad A_s=M/(0.87f_yz)",
+            "values": "M=261.421875 kN·m, d=476 mm, K=0.013735634747596518, K'=0.156, z=452.2 mm, As,req=1328.9912153609175 mm², util=0.5334177389564305",
+            "derivation": "柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.4(c)",
+              "equationNo": "Eq. 6.7–6.12",
+              "pdfPage": 61,
+              "applicabilityGuard": "Singly reinforced branch K <= Kprime; grade-specific Kprime, z <= 0.95d; no redistribution."
+            }
+          },
+          {
+            "id": "pf.uls.vc.x",
+            "titleZh": "x 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "x Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.2724416393357002%, rho_eff=0.2724416393357002%, d=492 mm, depth_raw=0.949562865042348, fcu=35 MPa, vc=0.43521912746132996 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.vc.y",
+            "titleZh": "y 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "y Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.2815993414982447%, rho_eff=0.2815993414982447%, d=476 mm, depth_raw=0.9574437304762151, fcu=35 MPa, vc=0.44369400571769485 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.vc.punching",
+            "titleZh": "punching 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "punching Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.27698264608750395%, rho_eff=0.27698264608750395%, d=484 mm, depth_raw=0.9534625892455924, fcu=35 MPa, vc=0.43942112762781976 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.punching.face",
+            "titleZh": "柱面剪應力（Eq.6.42，u0）",
+            "titleEn": "Column-Face Shear Stress (Eq.6.42, u0)",
+            "formula": "v_{max}=1000N_{ULS}/(u_0d_{avg})\\le\\min(0.8\\sqrt{f_{cu}},7)",
+            "values": "N=1320 kN, u0=1800 mm, d_avg=484 mm, v_face=1.5151515151515151 MPa, limit=4.732863826479693 MPa",
+            "derivation": "Eq6.42／Cl.6.1.5.7(b)（印刷73／PDF87）。不得超過上限：等號允許，原值比較，無容量padding。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(b)",
+              "equationNo": "Eq. 6.42",
+              "pdfPage": 87,
+              "applicabilityGuard": "Loaded-area perimeter u0; centered nominal stress, eccentric transfer separately verified."
+            }
+          },
+          {
+            "id": "pf.uls.punching.outer",
+            "titleZh": "外周剪應力（Eq.6.43，u1）",
+            "titleEn": "Outer-Perimeter Shear Stress (Eq.6.43, u1)",
+            "formula": "V_{p}=\\max(0,N_{ULS}-p_{avg}A_{in}),\\quad v_1=1000V_p/(u_1d_{avg})",
+            "values": "p_avg=229.16666666666669 kPa, A_in=3.6176039999999996 m², Vp=490.96575000000007 kN, u1=7608 mm, d_avg=484 mm, v1=0.13333228778319475 MPa, vc=0.43942112762781976 MPa, ratio=0.30342712127425137",
+            "derivation": "反力相減是Cl.6.7.2.3下的自由體力學；應力式為Eq6.43（印刷73／PDF87）。既有等號採Cl.6.1.5.7(f) does not exceed；Cl.6.7.2.4(b)另寫v<vc，等號適用解釋待具名覆核，未作工程放行。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(c)",
+              "equationNo": "Eq. 6.43",
+              "pdfPage": 87,
+              "applicabilityGuard": "Complete 1.5d perimeter inside footing; coexistent net actions; equality interpretation pending named checker."
+            }
+          },
+          {
+            "id": "pf.uls.punching.perimeter",
+            "titleZh": "1.5d周長幾何及越界guard",
+            "titleEn": "1.5d Perimeter Geometry and Edge Guard",
+            "formula": "u_1=2(c_x+c_y)+12d_{avg},\\quad h_x=c_x/2+1.5d_{avg},\\quad h_y=c_y/2+1.5d_{avg}",
+            "values": "cx=450 mm, cy=450 mm, d_avg=484 mm, u1=7608 mm, hx=0.951 m, hy=0.951 m, inside=true",
+            "derivation": "Cl.6.1.5.7(f)（印刷74／PDF88）要求首圈距柱面1.5d。矩形周長為幾何推導；邊緣1e-6 m安全間隔為數值模型，與容量比較無關。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(f)",
+              "pdfPage": 88,
+              "applicabilityGuard": "Single centered rectangular loaded area; free-edge/overlap models not supported by this footing perimeter."
+            }
+          }
+        ]
+      },
+      "actual": {
+        "blocked": false,
+        "blockReasons": [],
+        "sls": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "footingSelfWeightKN": 77.616,
+          "backfillKN": 41.472,
+          "nTotalBaseKN": 1019.088,
+          "exM": 0,
+          "eyM": 0,
+          "kernRatio": 0,
+          "grossCorners": {
+            "qPP": 176.925,
+            "qPM": 176.925,
+            "qMP": 176.925,
+            "qMM": 176.925,
+            "qMax": 176.925,
+            "qMin": 176.925,
+            "qAvg": 176.925
+          },
+          "netCorners": {
+            "qPP": 159.82500000000002,
+            "qPM": 159.82500000000002,
+            "qMP": 159.82500000000002,
+            "qMM": 159.82500000000002,
+            "qMax": 159.82500000000002,
+            "qMin": 159.82500000000002,
+            "qAvg": 159.82500000000002
+          },
+          "comparedMaxKPa": 176.925,
+          "allowableKPa": 250,
+          "utilization": 0.7077,
+          "integralEquilibriumResidualKN": 1.1368683772161603e-13,
+          "integralMomentXResidualKNm": 0,
+          "integralMomentYResidualKNm": 0,
+          "upliftDetected": false,
+          "atMiddleThirdBoundary": false,
+          "verdict": "PASS",
+          "noteZh": "全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。",
+          "noteEn": "Full-base compression contact; max gross pressure <= allowable qa."
+        },
+        "uls": {
+          "netCorners": {
+            "qPP": 229.16666666666669,
+            "qPM": 229.16666666666669,
+            "qMP": 229.16666666666669,
+            "qMM": 229.16666666666669,
+            "qMax": 229.16666666666669,
+            "qMin": 229.16666666666669,
+            "qAvg": 229.16666666666669
+          },
+          "upliftDetected": false,
+          "exUlsM": 0,
+          "eyUlsM": 0,
+          "kernRatioUls": 0,
+          "flexureX": {
+            "direction": "X",
+            "cantileverM": 0.975,
+            "stripWidthM": 2.4,
+            "dMm": 492,
+            "pFaceKPa": 229.16666666666669,
+            "pEdgeKPa": 229.16666666666669,
+            "momentKNm": 261.421875,
+            "momentPerM_KNm": 108.92578125,
+            "kValue": 0.012856786546415117,
+            "kPrime": 0.156,
+            "zMm": 467.4,
+            "asReqTotalMm2": 1285.7719888451154,
+            "asMinTotalMm2": 1715.9999999999998,
+            "asGovTotalMm2": 1715.9999999999998,
+            "asProvTotalMm2": 3216.9908772759477,
+            "asProvPerMMm2": 1340.412865531645,
+            "rhoPct": 0.2724416393357002,
+            "barLabel": "T16@150",
+            "concentrationTriggered": false,
+            "concentrationLimitMm": 2889,
+            "concentrationBandWidthMm": 1926,
+            "utilRatio": 0.5334177389564305,
+            "verdict": "PASS"
+          },
+          "flexureY": {
+            "direction": "Y",
+            "cantileverM": 0.975,
+            "stripWidthM": 2.4,
+            "dMm": 476,
+            "pFaceKPa": 229.16666666666669,
+            "pEdgeKPa": 229.16666666666669,
+            "momentKNm": 261.421875,
+            "momentPerM_KNm": 108.92578125,
+            "kValue": 0.013735634747596518,
+            "kPrime": 0.156,
+            "zMm": 452.2,
+            "asReqTotalMm2": 1328.9912153609175,
+            "asMinTotalMm2": 1715.9999999999998,
+            "asGovTotalMm2": 1715.9999999999998,
+            "asProvTotalMm2": 3216.9908772759477,
+            "asProvPerMMm2": 1340.412865531645,
+            "rhoPct": 0.2815993414982447,
+            "barLabel": "T16@150",
+            "concentrationTriggered": false,
+            "concentrationLimitMm": 2817,
+            "concentrationBandWidthMm": 1878,
+            "utilRatio": 0.5334177389564305,
+            "verdict": "PASS"
+          },
+          "oneWayShearX": {
+            "direction": "X",
+            "dMm": 492,
+            "overhangBeyond1dM": 0.483,
+            "applicable": true,
+            "shearKN": 265.65000000000003,
+            "vMPa": 0.22497459349593502,
+            "vcMPa": 0.43521912746132996,
+            "utilRatio": 0.5169225783072331,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(a) 於柱面外 1.0d (492 mm) 全寬驗算（無抗剪箍筋，深度因子下限 0.67）。"
+          },
+          "oneWayShearY": {
+            "direction": "Y",
+            "dMm": 476,
+            "overhangBeyond1dM": 0.499,
+            "applicable": true,
+            "shearKN": 274.45000000000005,
+            "vMPa": 0.2402398459383754,
+            "vcMPa": 0.44369400571769485,
+            "utilRatio": 0.5414538912910863,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(a) 於柱面外 1.0d (476 mm) 全寬驗算（無抗剪箍筋，深度因子下限 0.67）。"
+          },
+          "punching": {
+            "dAvgMm": 484,
+            "u0Mm": 1800,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "faceVerdict": "PASS",
+            "perimeterInsideFooting": true,
+            "hxM": 0.951,
+            "hyM": 0.951,
+            "u1Mm": 7608,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "rhoAvgPct": 0.27698264608750395,
+            "utilRatio": 0.30342712127425137,
+            "eccentricityWarning": false,
+            "verdict": "PASS",
+            "note": "按 Cl. 6.7.2.4(b) 柱面最大剪應力及 1.5d 周長均滿足 v < vc（無須配抗剪筋）。"
+          }
+        },
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "warnings": [],
+        "steps": [
+          {
+            "id": "pf.sls.bearing",
+            "titleZh": "SLS 地基承壓與核比檢核（非分項）",
+            "titleEn": "SLS Geotechnical Bearing & Kern Check (Unfactored)",
+            "formula": "q(x,y) = \\frac{N_{\\text{SLS,tot}}}{L_x L_y} \\pm \\frac{6 M_{x,\\text{SLS}}}{L_y L_x^2} \\pm \\frac{6 M_{y,\\text{SLS}}}{L_x L_y^2}, \\quad \\frac{6|e_x|}{L_x} + \\frac{6|e_y|}{L_y} \\le 1.0",
+            "values": "N_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=250.0 kPa",
+            "derivation": "積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。全基底受壓接觸，最大總壓應力 ≤ 容許承載力 qa。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-FOUND-2017",
+              "codeTitle": "HK BD Code of Practice for Foundations 2017 (2024 Ed.)",
+              "amendmentStatus": "Incl. Sep 2025 Amendments (PNAP APP-18)",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/FoundationCode2017.pdf",
+              "section": "Section 4 — Shallow Foundations",
+              "clause": "Cl. 4.2 (printed p.47 / PDF p.55)",
+              "pdfPage": 55,
+              "applicabilityGuard": "僅核對容許承壓；總沉降與差異沉降（Cl. 2.3.1–2.3.2）標記為 NOT ASSESSED。"
+            }
+          },
+          {
+            "id": "pf.uls.pressure",
+            "titleZh": "ULS 淨基底反力（僅柱分項荷載，與 SLS 嚴格分開）",
+            "titleEn": "ULS Net Soil Reaction (Factored Column Actions Only)",
+            "formula": "p_{\\text{ULS}}(x,y) = \\frac{N_{\\text{ULS}}}{L_x L_y} \\pm \\frac{6 M_{x,\\text{ULS}}}{L_y L_x^2} \\pm \\frac{6 M_{y,\\text{ULS}}}{L_x L_y^2}",
+            "values": "N_ULS=1320.0 kN, Mx_ULS=0.0 kNm, My_ULS=0.0 kNm → p_avg=229.17, p_max=229.17, p_min=229.17 kPa",
+            "derivation": "基礎自重與均布回填土重直接垂直自平衡，不產生底板抗彎與抗剪內力；線性反力假設依 Cl. 6.7.1.1 僅適用於 p_min ≥ 0 全接觸狀態。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.1",
+              "pdfPage": 111,
+              "applicabilityGuard": "剛性獨立基礎線性反力假設；嚴禁把負壓強行歸零。"
+            }
+          },
+          {
+            "id": "pf.uls.flexure.x",
+            "titleZh": "X 向柱面抗彎配筋（無彎矩重分佈）",
+            "titleEn": "X-Direction Column-Face Flexure (No Redistribution)",
+            "formula": "M_{ux} = L_y a_x^2 \\left(\\frac{p_{\\text{face}}}{6} + \\frac{p_{\\text{edge}}}{3}\\right), \\quad A_{s,\\text{req}} = \\frac{M_{ux}}{0.87 f_y z}",
+            "values": "a_x=0.975 m, d_x=492.0 mm → M_ux=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)",
+            "derivation": "K=0.0129 (K'=0.156), z=467.4 mm, Table 9.1 As,min=1716 mm² (0.130%). Cl. 6.7.2.2 集中配筋：無須集中，可均布。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.flexure.y",
+            "titleZh": "Y 向柱面抗彎配筋（無彎矩重分佈）",
+            "titleEn": "Y-Direction Column-Face Flexure (No Redistribution)",
+            "formula": "M_{uy} = L_x a_y^2 \\left(\\frac{p_{\\text{face}}}{6} + \\frac{p_{\\text{edge}}}{3}\\right), \\quad A_{s,\\text{req}} = \\frac{M_{uy}}{0.87 f_y z}",
+            "values": "a_y=0.975 m, d_y=476.0 mm → M_uy=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)",
+            "derivation": "K=0.0137 (K'=0.156), z=452.2 mm, Table 9.1 As,min=1716 mm². Cl. 6.7.2.2 集中配筋：無須集中，可均布。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.1.2, 6.7.2.1–6.7.2.2 (printed p.97 / PDF p.111)",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.oneway",
+            "titleZh": "柱面外 1.0d 雙向全寬單向抗剪檢核",
+            "titleEn": "One-Way Beam Shear at 1.0d from Column Face (X & Y)",
+            "formula": "v_{1w} = \\frac{V_{1w}}{b \\, d} \\le v_c \\text{ (Table 6.3, } (400/d)^{0.25} \\ge 0.67 \\text{)}",
+            "values": "X向: V=265.65 kN, v=0.225 / vc=0.435 MPa (PASS) | Y向: V=274.45 kN, v=0.240 / vc=0.444 MPa (PASS)",
+            "derivation": "X向懸挑餘長 a_x−d_x=0.483 m；Y向懸挑餘長 a_y−d_y=0.499 m。Table 6.3 混凝土強度上限 80 N/mm²（註 3）。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.2.3–6.7.2.4(a) & Cl. 6.1.3.5",
+              "pdfPage": 111
+            }
+          },
+          {
+            "id": "pf.uls.punching",
+            "titleZh": "柱面最大剪應力及 1.5d 沖切抗剪檢核",
+            "titleEn": "Column-Face Max Shear & 1.5d Punching Shear Check",
+            "formula": "v_{\\max} = \\frac{N_{\\text{ULS}}}{u_0 d_{\\text{avg}}} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0), \\quad v_1 = \\frac{N_{\\text{ULS}} - p_{\\text{avg}} A_{\\text{in}}}{u_1 d_{\\text{avg}}} \\le v_c",
+            "values": "u0=1800 mm, vmax=1.515 / 4.73 MPa | u1=7608 mm, V_punch=490.97 kN, v1=0.133 / vc=0.439 MPa (PASS)",
+            "derivation": "按 Cl. 6.7.2.4(b) 柱面最大剪應力及 1.5d 周長均滿足 v < vc（無須配抗剪筋）。 d_avg=484.0 mm, ρ_avg=√(ρx·ρy)=0.277%, A_in=3.618 m²。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6.7 — Foundations",
+              "clause": "Cl. 6.7.2.4(b), Cl. 6.1.5.6–6.1.5.7",
+              "pdfPage": 111,
+              "applicabilityGuard": "若 1.5d 周長越界則標記 NOT ASSESSED；不將無梁樓板 β 係數直接照抄至獨立基礎。"
+            }
+          },
+          {
+            "id": "pf.sls.settlement",
+            "titleZh": "非岩上獨立基腳沉降接口（未評估）",
+            "titleEn": "Pad Footing Settlement Interface (Not Assessed)",
+            "formula": "\\text{Settlement: NOT ASSESSED}",
+            "values": "真實 GI、總沉降及差異沉降計算未提供。",
+            "derivation": "Foundations Cl.4.4.1（印刷49／PDF57）沉降句限 not founded on rock；本程式沒有判定岩／土或完成沉降計算。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-FOUND-2017",
+              "codeTitle": "HK BD Code of Practice for Foundations 2017 (2024 Ed.)",
+              "amendmentStatus": "Incl. Sep 2025 Amendments (PNAP APP-18)",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/FoundationCode2017.pdf",
+              "section": "Section 4 — Shallow Foundations",
+              "clause": "Cl. 4.3 / Cl. 4.4.1",
+              "pdfPage": 57,
+              "applicabilityGuard": "4.4.1 settlement requirement: pad footings not founded on rock; GI required."
+            }
+          },
+          {
+            "id": "pf.uls.minimum_steel.x",
+            "titleZh": "X向最低拉筋（Table 9.1）",
+            "titleEn": "X Minimum Tension Steel (Table 9.1)",
+            "formula": "\\alpha_{min}=\\max(40 f_{cu}^{2/3}/f_y,1),\\quad A_{s,min}=\\rho_{min}bh/100",
+            "values": "fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²",
+            "derivation": "原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 9 — Detailing",
+              "clause": "Cl. 9.2.1.1 / Table 9.1 Note 2",
+              "tableOrFigure": "Table 9.1",
+              "pdfPage": 150,
+              "applicabilityGuard": "Rectangular flexural section; selected reinforcement grade; ductility minima separately."
+            }
+          },
+          {
+            "id": "pf.uls.flexure.steel.x",
+            "titleZh": "X向簡化抗彎原式（不含最低筋）",
+            "titleEn": "X Flexural Steel Equation (Before Minimum Steel)",
+            "formula": "K=M/(f_{cu}bd^2),\\quad z\\le0.95d,\\quad A_s=M/(0.87f_yz)",
+            "values": "M=261.421875 kN·m, d=492 mm, K=0.012856786546415117, K'=0.156, z=467.4 mm, As,req=1285.7719888451154 mm², util=0.5334177389564305",
+            "derivation": "柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.4(c)",
+              "equationNo": "Eq. 6.7–6.12",
+              "pdfPage": 61,
+              "applicabilityGuard": "Singly reinforced branch K <= Kprime; grade-specific Kprime, z <= 0.95d; no redistribution."
+            }
+          },
+          {
+            "id": "pf.uls.minimum_steel.y",
+            "titleZh": "Y向最低拉筋（Table 9.1）",
+            "titleEn": "Y Minimum Tension Steel (Table 9.1)",
+            "formula": "\\alpha_{min}=\\max(40 f_{cu}^{2/3}/f_y,1),\\quad A_{s,min}=\\rho_{min}bh/100",
+            "values": "fcu=35 MPa, fy=500 MPa, h=550 mm, b=2400 mm, rho_min=0.13%, As,min=1715.9999999999998 mm²",
+            "derivation": "原式：Table9.1 Note2（印刷136／PDF150）。h為總厚度，不用有效高度d；筋徑／間距為輸入，錨固與集中配置仍待詳圖覆核。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 9 — Detailing",
+              "clause": "Cl. 9.2.1.1 / Table 9.1 Note 2",
+              "tableOrFigure": "Table 9.1",
+              "pdfPage": 150,
+              "applicabilityGuard": "Rectangular flexural section; selected reinforcement grade; ductility minima separately."
+            }
+          },
+          {
+            "id": "pf.uls.flexure.steel.y",
+            "titleZh": "Y向簡化抗彎原式（不含最低筋）",
+            "titleEn": "Y Flexural Steel Equation (Before Minimum Steel)",
+            "formula": "K=M/(f_{cu}bd^2),\\quad z\\le0.95d,\\quad A_s=M/(0.87f_yz)",
+            "values": "M=261.421875 kN·m, d=476 mm, K=0.013735634747596518, K'=0.156, z=452.2 mm, As,req=1328.9912153609175 mm², util=0.5334177389564305",
+            "derivation": "柱面荷載積分是幾何力學推導（摘要行）；此行來源僅抗彎原式（印刷47／PDF61）。超過K′即FAIL，沒有實配雙筋設計。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.4(c)",
+              "equationNo": "Eq. 6.7–6.12",
+              "pdfPage": 61,
+              "applicabilityGuard": "Singly reinforced branch K <= Kprime; grade-specific Kprime, z <= 0.95d; no redistribution."
+            }
+          },
+          {
+            "id": "pf.uls.vc.x",
+            "titleZh": "x 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "x Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.2724416393357002%, rho_eff=0.2724416393357002%, d=492 mm, depth_raw=0.949562865042348, fcu=35 MPa, vc=0.43521912746132996 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.vc.y",
+            "titleZh": "y 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "y Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.2815993414982447%, rho_eff=0.2815993414982447%, d=476 mm, depth_raw=0.9574437304762151, fcu=35 MPa, vc=0.44369400571769485 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.vc.punching",
+            "titleZh": "punching 無箍筋混凝土抗剪（Table 6.3）",
+            "titleEn": "punching Concrete Shear Without Links (Table 6.3)",
+            "formula": "v_c=(0.79/1.25)\\rho_{eff}^{1/3}\\max[(400/d)^{1/4},0.67](\\min(f_{cu},80)/25)^{1/3}",
+            "values": "rho_input=0.27698264608750395%, rho_eff=0.27698264608750395%, d=484 mm, depth_raw=0.9534625892455924, fcu=35 MPa, vc=0.43942112762781976 MPa",
+            "derivation": "Table6.3 Notes2–3（印刷49／PDF63）；無箍筋floor0.67、強度cap80。rho低於0.15採表首行是既有數值模型；雙向rho幾何平均是模型，非BD新原式。有效受拉筋延伸／錨固未由程式驗證。",
+            "verdict": "NOT_ASSESSED",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS",
+              "clause": "Cl. 6.1.2.5 / Table 6.3 Notes 2–3",
+              "tableOrFigure": "Table 6.3",
+              "pdfPage": 63,
+              "applicabilityGuard": "No links; eligible tension steel continuing >= d beyond section or verified support anchorage required."
+            }
+          },
+          {
+            "id": "pf.uls.punching.face",
+            "titleZh": "柱面剪應力（Eq.6.42，u0）",
+            "titleEn": "Column-Face Shear Stress (Eq.6.42, u0)",
+            "formula": "v_{max}=1000N_{ULS}/(u_0d_{avg})\\le\\min(0.8\\sqrt{f_{cu}},7)",
+            "values": "N=1320 kN, u0=1800 mm, d_avg=484 mm, v_face=1.5151515151515151 MPa, limit=4.732863826479693 MPa",
+            "derivation": "Eq6.42／Cl.6.1.5.7(b)（印刷73／PDF87）。不得超過上限：等號允許，原值比較，無容量padding。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(b)",
+              "equationNo": "Eq. 6.42",
+              "pdfPage": 87,
+              "applicabilityGuard": "Loaded-area perimeter u0; centered nominal stress, eccentric transfer separately verified."
+            }
+          },
+          {
+            "id": "pf.uls.punching.outer",
+            "titleZh": "外周剪應力（Eq.6.43，u1）",
+            "titleEn": "Outer-Perimeter Shear Stress (Eq.6.43, u1)",
+            "formula": "V_{p}=\\max(0,N_{ULS}-p_{avg}A_{in}),\\quad v_1=1000V_p/(u_1d_{avg})",
+            "values": "p_avg=229.16666666666669 kPa, A_in=3.6176039999999996 m², Vp=490.96575000000007 kN, u1=7608 mm, d_avg=484 mm, v1=0.13333228778319475 MPa, vc=0.43942112762781976 MPa, ratio=0.30342712127425137",
+            "derivation": "反力相減是Cl.6.7.2.3下的自由體力學；應力式為Eq6.43（印刷73／PDF87）。既有等號採Cl.6.1.5.7(f) does not exceed；Cl.6.7.2.4(b)另寫v<vc，等號適用解釋待具名覆核，未作工程放行。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(c)",
+              "equationNo": "Eq. 6.43",
+              "pdfPage": 87,
+              "applicabilityGuard": "Complete 1.5d perimeter inside footing; coexistent net actions; equality interpretation pending named checker."
+            }
+          },
+          {
+            "id": "pf.uls.punching.perimeter",
+            "titleZh": "1.5d周長幾何及越界guard",
+            "titleEn": "1.5d Perimeter Geometry and Edge Guard",
+            "formula": "u_1=2(c_x+c_y)+12d_{avg},\\quad h_x=c_x/2+1.5d_{avg},\\quad h_y=c_y/2+1.5d_{avg}",
+            "values": "cx=450 mm, cy=450 mm, d_avg=484 mm, u1=7608 mm, hx=0.951 m, hy=0.951 m, inside=true",
+            "derivation": "Cl.6.1.5.7(f)（印刷74／PDF88）要求首圈距柱面1.5d。矩形周長為幾何推導；邊緣1e-6 m安全間隔為數值模型，與容量比較無關。",
+            "verdict": "PASS",
+            "source": {
+              "codeId": "HK-BD-CONC-2013",
+              "codeTitle": "HK BD CoP for Structural Use of Concrete 2013 (2020 Ed.)",
+              "amendmentStatus": "Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments",
+              "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+              "section": "Section 6 — ULS Punching",
+              "clause": "Cl. 6.1.5.7(f)",
+              "pdfPage": 88,
+              "applicabilityGuard": "Single centered rectangular loaded area; free-edge/overlap models not supported by this footing perimeter."
+            }
+          }
+        ]
+      },
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "PF1-null",
+      "field": "allAssessedLocalChecksBlocked",
+      "expected": true,
+      "actual": true,
+      "delta": null,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TB-ENV-BA",
+      "field": "orderInvariantTopBearing",
+      "expected": 24.938271604938272,
+      "actual": 24.938271604938272,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    },
+    {
+      "id": "TP08-off",
+      "field": "grossPerimeterInvariant",
+      "expected": 29724,
+      "actual": 29724,
+      "delta": 0,
+      "tolerance": 0,
+      "unit": "—",
+      "match": true
+    }
+  ]
+}

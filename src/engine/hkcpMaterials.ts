@@ -102,22 +102,23 @@ export function stressBlockStressMPa(fcu: number): number {
   return (0.67 * fcu) / 1.5;
 }
 
-/** @deprecated Retained only for unaudited slab branches (two-way, flat/punching and waffle).
- * This legacy approximation caps fcu at 40 and uses the old depth-floor selection.
- * It does NOT reproduce BD Concrete 2013 (2020 Ed.) Table 6.3 Notes 2–3,
- * printed p.49 / PDF p.63. Do not use for any newly verified design check.
- * Preserve legacy outputs here until each branch verifies its own effective steel/section.
+/** Conditional Table 6.3 arithmetic, printed p.49 / PDF p.63.
+ * W2 repairs cap80 and the no-links/minimum-links depth floors. Caller models
+ * (effective provided steel, section/direction, anchorage and actual minimum
+ * links) remain under D2-SLAB-01 engineering reliance hold. Legacy rho/depth
+ * clamps are retained here, NOT evidence that invalid geometry is acceptable.
  */
 export function calcTable63Vc(
   fcu: number,
   As_mm2: number,
   bvd_mm2: number,
   d_mm: number,
-  hasShearLinks = true
+  hasShearLinks = false
 ): number {
-  const fcuEff = Math.min(fcu, 40);
+  const fcuEff = Math.min(fcu, 80);
   const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));
-  const sizeFloor = hasShearLinks ? 0.67 : 1.0;
+  const sizeFloor = hasShearLinks ? 1.0 : 0.67;
   const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));
-  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * Math.pow(fcuEff / 25, 1 / 3);
+  const strengthFactor = fcuEff > 25 ? Math.pow(fcuEff / 25, 1 / 3) : 1;
+  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * strengthFactor;
 }

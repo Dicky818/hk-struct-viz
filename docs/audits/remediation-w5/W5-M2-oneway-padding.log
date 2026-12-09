@@ -1,0 +1,33 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5/docs/audits/remediation-w5/mutation-work
+
+ ❯ src/engine/__tests__/remediationW5.test.ts (31 tests | 2 failed) 68ms
+   × W5 independently sealed capacity boundaries > onewayX-1.0000005 13ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+   × W5 independently sealed capacity boundaries > onewayY-1.0000005 2ms
+     → expected 'PASS' to be 'FAIL' // Object.is equality
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 29 passed (31)
+   Start at  09:45:56
+   Duration  920ms (transform 407ms, setup 0ms, collect 438ms, tests 68ms, environment 0ms, prepare 107ms)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > onewayX-1.0000005
+ FAIL  src/engine/__tests__/remediationW5.test.ts > W5 independently sealed capacity boundaries > onewayY-1.0000005
+AssertionError: expected 'PASS' to be 'FAIL' // Object.is equality
+
+Expected: "FAIL"
+Received: "PASS"
+
+ ❯ src/engine/__tests__/remediationW5.test.ts:18:33
+     16|     near(c.kind==='face' ? r.uls.punching.vMaxMPa : actual.utilRatio,c…
+     17|     if(c.kind==='face') expect(r.uls.punching.faceVerdict).toBe(c.verd…
+     18|     else expect(actual.verdict).toBe(c.verdict);
+       |                                 ^
+     19|     if(c.kind==='flexure') expect(r.uls.flexureY.verdict).toBe(c.verdi…
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+

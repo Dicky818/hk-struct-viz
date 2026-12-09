@@ -1,0 +1,10 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w5/docs/audits/remediation-w5/mutation-work
+
+ ✓ src/engine/__tests__/remediationW5.test.ts (31 tests) 41ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  09:46:08
+   Duration  1.08s (transform 465ms, setup 0ms, collect 533ms, tests 41ms, environment 0ms, prepare 121ms)
+

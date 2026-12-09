@@ -1,0 +1,15 @@
+test_equivalent_moment_units (test_d5_station_checks.StrictActions.test_equivalent_moment_units) ... ok
+test_expected_independent_mechanics (test_d5_station_checks.StrictActions.test_expected_independent_mechanics) ... ok
+test_force_units_and_signs (test_d5_station_checks.StrictActions.test_force_units_and_signs) ... ok
+test_half_rounding_and_tolerance (test_d5_station_checks.StrictActions.test_half_rounding_and_tolerance) ... ok
+test_missing_moment_length (test_d5_station_checks.StrictActions.test_missing_moment_length) ... ok
+test_pdf_header_both_versions_and_native_wrap (test_d5_station_checks.StrictActions.test_pdf_header_both_versions_and_native_wrap) ... ok
+test_pdf_never_accepts_wrong_identity_or_global_header (test_d5_station_checks.StrictActions.test_pdf_never_accepts_wrong_identity_or_global_header) ... ok
+test_per_length_per_area_and_garbage (test_d5_station_checks.StrictActions.test_per_length_per_area_and_garbage) ... ok
+test_raw_is_strict_finite (test_d5_station_checks.StrictActions.test_raw_is_strict_finite) ... ok
+test_units_raw_visible_error (test_d5_station_checks.StrictActions.test_units_raw_visible_error) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "old": "v0.16.0",
+  "new": "v0.16.5",
+  "occurrences": 9,
+  "beforeSHA256": "4ff62884c2346b16bf799518506a33d4b491e3cbdf8d34cf8e2c52c483b99c26",
+  "afterSHA256": "9d2ebd9d051bdf6f66d3e513cf75ffc985769a3b38e77790b1cfe2c286c7f529",
+  "reversedSHA256": "4ff62884c2346b16bf799518506a33d4b491e3cbdf8d34cf8e2c52c483b99c26",
+  "reversedExact": true
+}

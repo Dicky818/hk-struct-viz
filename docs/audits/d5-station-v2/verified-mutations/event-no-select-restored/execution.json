@@ -1,0 +1,31 @@
+{
+  "candidateSHA": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "mode": "same-published-QA.focused-no-git-adapter",
+  "exitCode": 0,
+  "qaSourceSHA256": "7c974278dafdc2808c8a3d9b9b37044bd90740d3d1f65efbc935e2408d0247d8",
+  "stationImplementationSHA256": "e0aecd7db1df948bb1ead1e02a3572630700ac951a75975431adc3b6495bd213",
+  "fixtureSourceBlockASTSHA256": "2dc976eacb47e360da049aa0c28e6870fa026982c7fe857cd45673f993056e25",
+  "browserVersions": {
+    "chromium": "156.0.8078.73"
+  },
+  "executedIDs": [
+    "D5-STATION-3D",
+    "D5-STATION-CURSORS",
+    "D5-STATION-VALUES",
+    "D5-STATION-UNITS",
+    "D5-STATION-REVERSE",
+    "D5-STATION-EVIDENCE",
+    "D5-DESKTOP-CONSOLE",
+    "D5-TARGET"
+  ],
+  "originalDenominator": 44,
+  "originalExecuted": 0,
+  "additionalDenominator": 117,
+  "nonfocused": "NOT_EXECUTED",
+  "preview": {
+    "candidateSHA": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+    "artifactsSHA256": "80235b713dcd65f9e9ea2b6e055dfe4735914a732d9ee6b7825a5f0aa0d7edda",
+    "mutationRun": "event-no-select-restored"
+  },
+  "exceptions": []
+}

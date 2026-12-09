@@ -1,0 +1,64 @@
+[
+  {
+    "type": "beam-station-gesture",
+    "selected": false,
+    "travel": 69.6419413859206
+  },
+  {
+    "type": "beam-station-selection",
+    "source": "svg",
+    "before": {
+      "sample": {
+        "x": 4.5,
+        "M": 33.75,
+        "V": -15,
+        "N": 100,
+        "M_envMax": 33.75,
+        "M_envMin": 16.875,
+        "V_envMax": -7.5,
+        "V_envMin": -15,
+        "N_envMax": 100,
+        "N_envMin": -100,
+        "deltaMm": 0.005929457400870344,
+        "utilFlexure": 0.002154291815541164,
+        "utilShear": 0.0010547535518892414
+      },
+      "index": 48,
+      "side": "sample",
+      "revision": 8,
+      "caseId": "QA-UDL",
+      "stationId": "8:QA-UDL:48:sample",
+      "worldX": 1.5
+    },
+    "after": {
+      "sample": {
+        "x": 1.5,
+        "M": 33.75,
+        "V": 15,
+        "N": 100,
+        "M_envMax": 33.75,
+        "M_envMin": 16.875,
+        "V_envMax": 15,
+        "V_envMin": 7.5,
+        "N_envMax": 100,
+        "N_envMin": -100,
+        "deltaMm": 0.005929457400870345,
+        "utilFlexure": 0.002154291815541164,
+        "utilShear": 0.0010547535518892414
+      },
+      "index": 16,
+      "side": "sample",
+      "revision": 8,
+      "caseId": "QA-UDL",
+      "stationId": "8:QA-UDL:16:sample",
+      "worldX": -1.5
+    },
+    "hit": {
+      "diagram": "SFD",
+      "client": [
+        649,
+        870
+      ]
+    }
+  }
+]

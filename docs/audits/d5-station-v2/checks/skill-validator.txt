@@ -1,0 +1,2 @@
+Validating skill at: /home/ubuntu/hksv-d5-runner/skills/hkstructviz-element-layout
+Skill is valid!

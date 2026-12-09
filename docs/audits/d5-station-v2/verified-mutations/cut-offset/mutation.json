@@ -1,0 +1,14 @@
+{
+  "fault": "cut-offset",
+  "assertion": "D5-STATION-3D",
+  "path": "src/components/BeamStationScene.tsx",
+  "originalSHA256": "fd78c340a85a67b89fccbd4150bd88f331f983e216f285040b3126efd74ccbb8",
+  "mutantSHA256": "7253823203251289cc1a088ac5335b0f8cb6108cf15ef20befcf893df32a5f2d",
+  "edits": [
+    {
+      "before": "position={[section.worldX, 0, 0]}",
+      "after": "position={[section.worldX + 0.01, 0, 0]}"
+    }
+  ],
+  "description": "Actual Three.js cut group world X is +0.01 m; label remains unchanged."
+}

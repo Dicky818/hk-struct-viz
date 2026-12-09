@@ -1,0 +1,14 @@
+test_all_four_rows_required (test_mutation_harness.HarnessTests.test_all_four_rows_required) ... ok
+test_console_failure_not_a_kill (test_mutation_harness.HarnessTests.test_console_failure_not_a_kill) ... ok
+test_duplicate_assertion_rejected (test_mutation_harness.HarnessTests.test_duplicate_assertion_rejected) ... ok
+test_fingerprint_copy_excludes_git_file_and_outputs (test_mutation_harness.HarnessTests.test_fingerprint_copy_excludes_git_file_and_outputs) ... ok
+test_five_patch_anchors_unique_and_original_unchanged (test_mutation_harness.HarnessTests.test_five_patch_anchors_unique_and_original_unchanged) ... ok
+test_infrastructure_failure_not_a_kill (test_mutation_harness.HarnessTests.test_infrastructure_failure_not_a_kill) ... ok
+test_missing_direct_evidence_rejected (test_mutation_harness.HarnessTests.test_missing_direct_evidence_rejected) ... ok
+test_nonexecuted_status_rejected (test_mutation_harness.HarnessTests.test_nonexecuted_status_rejected) ... ok
+test_target_fail_does_not_establish_specific_cause (test_mutation_harness.HarnessTests.test_target_fail_does_not_establish_specific_cause) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+OK

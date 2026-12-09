@@ -1,0 +1,134 @@
+[
+  {
+    "name": "baseline/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "7a32936954106dce988625550d76fb20ccf3a9b19e02ff0a069cfc9f6b1c518e"
+  },
+  {
+    "name": "baseline/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "739538f8a51bea22f59b06a68546719a3d6356b4b0168c26726e0c5650db9db9"
+  },
+  {
+    "name": "baseline/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "d4182efd50b87e3a1976b60d1afa974f1dc07085eb21e8e98ca7097d5e5c6878"
+  },
+  {
+    "name": "cut-offset/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "35a25cecdf16a0ebdc9f0de45c09d340cba9abbbab454fce8f63f9450a9bc853"
+  },
+  {
+    "name": "cut-offset/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "b951f1ffe1aec13f2008fb58d644bfd2336079330b4a0464e62caea1d2e34d27"
+  },
+  {
+    "name": "cut-offset/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "a4d89a5ac523d29e0fdf834640e45565da93f913ce93451a298f7840279f9342"
+  },
+  {
+    "name": "cut-offset-restored/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "7c8dbaee9593a7f9d41601c2aa18f85f77046a4894556290916df3f377715db1"
+  },
+  {
+    "name": "cut-offset-restored/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "f27cecdb2fdc97369abbd6f7cfbd5416e8d4d8a37b9f1b775fdb38da2218a467"
+  },
+  {
+    "name": "cut-offset-restored/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "51dbd94a0e19e5b99b10a45c5a25ae3a70db6da72fe011fe9821f81b5344261f"
+  },
+  {
+    "name": "signed-shear/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "c219093217247326c07398c1cd7dbeccc9ad98d94a4c878428c01eb8a37518a7"
+  },
+  {
+    "name": "signed-shear/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "18b6dd74cea229ee54e3ff1f21e5534b95307affafcd7621cef1502f433aa21c"
+  },
+  {
+    "name": "signed-shear/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "d46687d8a6224d3056bb3499f4f8178ba20743fa7479b386fc92e64534f403c6"
+  },
+  {
+    "name": "signed-shear-restored/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "c0a3e46462781eb2fa53160ed2cd62bb8b72db19ecd833e01e223d5c552986cb"
+  },
+  {
+    "name": "signed-shear-restored/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "0a9edaf83bce01f4153296afe4bb0b588f8f86a61b22c249fd438a418e1d6385"
+  },
+  {
+    "name": "signed-shear-restored/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "c2f43194423385da7ee68d7c3e64aa544ad8a051f84725f4ad72f3659b8db4d2"
+  },
+  {
+    "name": "wrong-unit/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "99ea6b8ece8e759d77b15b9eaf967236de5f93e977866f4d718ace00284d5ce4"
+  },
+  {
+    "name": "wrong-unit/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "dfe83b13a7a4ec3cf1d6ca25ffaa62a893c2ab7e85cf1f245108217854b731a0"
+  },
+  {
+    "name": "wrong-unit/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "511ff1a77643b3022c04765608df2af56f479b7ad785da80037e1dda941218d8"
+  },
+  {
+    "name": "wrong-unit-restored/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "8cff07f54eed03c72b9e24f063d8558d39fcf764e10b21ba2dc299030aafc24a"
+  },
+  {
+    "name": "wrong-unit-restored/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "a4b760bcbc1cd40c9c5f33db9db294194bc210520664bc997b902e4d177b861e"
+  },
+  {
+    "name": "wrong-unit-restored/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "a0ce9d1f085200a57a34998d2756873a5af7340ab6f511276062052708a659ad"
+  },
+  {
+    "name": "ray-disabled/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "95c3dddea325c694545845e37c69c97eb72db3352e8a6952da84608d18ac85c8"
+  },
+  {
+    "name": "ray-disabled/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "a5ac120e06fc6694b90badf455e2c1c8c849bfe8d1703cf6815963ae71e87d93"
+  },
+  {
+    "name": "ray-disabled/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "22336a019a5b475218090f494e8508f98dd058741cf0e6548c714b2db8a209eb"
+  },
+  {
+    "name": "ray-disabled-restored/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "7aae4e4f42e18cc1c830194bf9be7b3031d7be6bfe190a165ac59b08f57cdadd"
+  },
+  {
+    "name": "ray-disabled-restored/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "bbe7e8ca3569af1b842eada7949f948d7dba1b3abd3487532f714cb2a1da20de"
+  },
+  {
+    "name": "ray-disabled-restored/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "6fccd9a1b5271b9fcb301e20b2537c9c5f43bac559521ecca7dee3d50fc4706d"
+  },
+  {
+    "name": "event-no-select/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "0f980636e8a04e521bcffc05236fad88de79116b3b8a63cbdcbc171a830d345c"
+  },
+  {
+    "name": "event-no-select/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "e01cafa173275c353041727562eba41696117c52f703a10e30fb8c7b199bc751"
+  },
+  {
+    "name": "event-no-select/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "4bc366c85937a95e4a546e0e5bb9b1d26bf907364815d629d113c17ee0fdfb7b"
+  },
+  {
+    "name": "event-no-select-restored/qa/pdf/station-QA-UDL-1.5.pdf",
+    "sha256": "bfa6b19a2bf210ef274ef38c28467578b75e6d79b10b2c6b9fa2c4f6e97ab150"
+  },
+  {
+    "name": "event-no-select-restored/qa/pdf/station-QA-UDL-4.5.pdf",
+    "sha256": "aecc84b3990b1e21dafbbf1a301baf5f8ca16300a7618595322bde164a9a487d"
+  },
+  {
+    "name": "event-no-select-restored/qa/pdf/station-QA-HALF-1.5.pdf",
+    "sha256": "af3581bbfcb62c1046f46bfcf1d0f488f0fb6a0934aec0b5178b9e0b42b0a445"
+  }
+]

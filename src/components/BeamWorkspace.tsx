@@ -50,7 +50,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
 function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   // Cursor changes belong only to the diagrams and cutting-plane bridge.
   const beamStore = useBeamStore(useShallow((state) => {
-    const { hoverX: _hover, ...workspace } = state;
+    const { hoverX: _hover, selectedSection: _section, ...workspace } = state;
     return workspace;
   }));
   const t = UI_STRINGS[lang];
@@ -561,13 +561,15 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   );
 }
 
-function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX'>) {
+function BeamViewportBridge(props: Omit<React.ComponentProps<typeof BeamViewport3D>, 'hoverX' | 'selectedSection'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
-  return <BeamViewport3D {...props} hoverX={hoverX} onSelectStation={useBeamStore.getState().setHoverX} />;
+  const selectedSection = useBeamStore((state) => state.selectedSection);
+  return <BeamViewport3D {...props} hoverX={hoverX} selectedSection={selectedSection} onSelectStation={useBeamStore.getState().setHoverX} />;
 }
 
-function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX'>) {
+function BeamDiagramsBridge(props: Omit<React.ComponentProps<typeof ForceDiagrams>, 'hoverX' | 'selectedSection'>) {
   const hoverX = useBeamStore((state) => state.hoverX);
+  const selectedSection = useBeamStore((state) => state.selectedSection);
   useEffect(() => { useBeamStore.getState().setHoverX(null); }, [props.result.totalLengthM, props.inputs.widthMm, props.inputs.depthMm]);
-  return <ForceDiagrams {...props} hoverX={hoverX} />;
+  return <ForceDiagrams {...props} hoverX={hoverX} selectedSection={selectedSection} onSelectSection={useBeamStore.getState().setSelectedSection} />;
 }

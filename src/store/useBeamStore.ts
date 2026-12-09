@@ -1,3 +1,4 @@
+import type { BeamSectionIdentity } from '../engine/beamSectionSelection';
 import { create } from 'zustand';
 import type {
   ActiveElement,
@@ -186,6 +187,7 @@ interface BeamStoreState {
   showNeutralAxis: boolean;
   showLoadArrows: boolean;
   hoverX: number | null;
+  selectedSection: BeamSectionIdentity | null;
   selectedStepId: string | null;
   changelogOpen: boolean;
 
@@ -202,6 +204,7 @@ interface BeamStoreState {
   toggleNeutralAxis: () => void;
   toggleLoadArrows: () => void;
   setHoverX: (x: number | null) => void;
+  setSelectedSection: (section: (BeamSectionIdentity & { sample: { x: number } }) | null) => void;
   setSelectedStepId: (id: string | null) => void;
   setChangelogOpen: (open: boolean) => void;
   flushInputsPersistence: () => void;
@@ -218,6 +221,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   showNeutralAxis: false,
   showLoadArrows: true,
   hoverX: null,
+  selectedSection: null,
   selectedStepId: initialStep(),
   changelogOpen: false,
 
@@ -401,8 +405,9 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     const state = get();
     const inputs = inputValuesEqual(state.inputs, migrated) ? state.inputs : migrated;
     if (inputs !== state.inputs || presetKey !== state.activePreset) {
-      set({ inputs, activePreset: presetKey });
+      set({ inputs, activePreset: presetKey, selectedSection: null });
     }
+    set({ selectedSection: null });
     beamPersistence.flush();
   },
 
@@ -417,7 +422,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
     const state = get();
     const inputs = inputValuesEqual(state.inputs, cloned) ? state.inputs : cloned;
     if (inputs !== state.inputs || presetKey !== state.activePreset || state.hoverX !== null) {
-      set({ inputs, activePreset: presetKey, hoverX: null });
+      set({ inputs, activePreset: presetKey, hoverX: null, selectedSection: null });
     }
     beamPersistence.flush();
   },
@@ -425,7 +430,8 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
   setViewMode3D: (mode) => set({ viewMode3D: mode }),
   toggleNeutralAxis: () => set((s) => ({ showNeutralAxis: !s.showNeutralAxis })),
   toggleLoadArrows: () => set((s) => ({ showLoadArrows: !s.showLoadArrows })),
-  setHoverX: (x) => set((state) => Object.is(state.hoverX, x) ? state : { hoverX: x }),
+  setHoverX: (x) => set((state) => Object.is(state.hoverX, x) && !state.selectedSection ? state : { hoverX: x, selectedSection: null }),
+  setSelectedSection: (section) => set({ hoverX: section?.sample.x ?? null, selectedSection: section ? { revision: section.revision, caseId: section.caseId, index: section.index, side: section.side } : null }),
   setSelectedStepId: (id) => set({ selectedStepId: id }),
   setChangelogOpen: (open) => set({ changelogOpen: open }),
 
@@ -442,6 +448,7 @@ export const useBeamStore = create<BeamStoreState>((set, get) => ({
 const beamPersistence = createDeferredLocalStorage(STORAGE_KEY, () => useBeamStore.getState().inputs);
 useBeamStore.subscribe((state, prev) => {
   if (state.inputs !== prev.inputs) {
+    if (state.selectedSection) useBeamStore.setState({ selectedSection: null });
     if (invalidSectionGeometry('beam', state.inputs)) useBeamStore.setState({ hoverX: null, selectedStepId: null });
     beamPersistence.schedule();
   }

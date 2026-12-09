@@ -1,0 +1,66 @@
+
+> hk-struct-viz@0.16.6 test
+> vitest run src/engine/__tests__/beamJumpSelection.test.ts
+
+
+ RUN  v2.1.9 /home/ubuntu/hksv-jump-fix
+
+ ❯ src/engine/__tests__/beamJumpSelection.test.ts (4 tests | 3 failed) 46ms
+   × D5 real solved jump-side selection > one Previous moves center point right to left, Next returns exact right identity 26ms
+     → expected 'right' to be 'left' // Object.is equality
+   × D5 real solved jump-side selection > real two-span support has -18.75/+18.75 kN and -11.25 kN·m at x=3 9ms
+     → expected 'right' to be 'left' // Object.is equality
+   × D5 real solved jump-side selection > rejects stale revision, case, index and side without inventing a limit 5ms
+     → resolveBeamSection is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/beamJumpSelection.test.ts > D5 real solved jump-side selection > one Previous moves center point right to left, Next returns exact right identity
+AssertionError: expected 'right' to be 'left' // Object.is equality
+
+Expected: "left"
+Received: "right"
+
+ ❯ src/engine/__tests__/beamJumpSelection.test.ts:15:54
+     13|     expect(right.sample.V).toBeCloseTo(-30, 8);
+     14|     const left = adjacent(r, right, -1)!;
+     15|     expect(left.sample.x).toBe(3); expect(left.side).toBe('left');
+       |                                                      ^
+     16|     expect(left.sample.V).toBeCloseTo(30, 8); expect(left.sample.M).to…
+     17|     expect(right.sample.M).toBeCloseTo(135, 8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/engine/__tests__/beamJumpSelection.test.ts > D5 real solved jump-side selection > real two-span support has -18.75/+18.75 kN and -11.25 kN·m at x=3
+AssertionError: expected 'right' to be 'left' // Object.is equality
+
+Expected: "left"
+Received: "right"
+
+ ❯ src/engine/__tests__/beamJumpSelection.test.ts:24:54
+     22|     const r = analyzeBeam({ ...inputs, supportType: 'continuous', span…
+     23|     const right = selection.selectBeamSection(r, 3)!, left = adjacent(…
+     24|     expect(left.sample.x).toBe(3); expect(left.side).toBe('left'); exp…
+       |                                                      ^
+     25|     expect(left.sample.V).toBeCloseTo(-18.75, 8); expect(right.sample.…
+     26|     expect(left.sample.M).toBeCloseTo(-11.25, 8); expect(right.sample.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/engine/__tests__/beamJumpSelection.test.ts > D5 real solved jump-side selection > rejects stale revision, case, index and side without inventing a limit
+TypeError: resolveBeamSection is not a function
+ ❯ src/engine/__tests__/beamJumpSelection.test.ts:37:22
+     35|   it('rejects stale revision, case, index and side without inventing a…
+     36|     const r = point(), selected = selection.selectBeamSection(r, 3)!;
+     37|     expect(selection.resolveBeamSection(point(), 3, selected)).toBeNul…
+       |                      ^
+     38|     expect(selection.resolveBeamSection(r, 3, { ...selected, caseId: '…
+     39|     expect(selection.resolveBeamSection(r, 3, { ...selected, index: -1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  10:59:50
+   Duration  747ms (transform 268ms, setup 0ms, collect 292ms, tests 46ms, environment 0ms, prepare 71ms)
+

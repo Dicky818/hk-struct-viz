@@ -1,0 +1,141 @@
+{
+  "exitCode": 1,
+  "browser": {
+    "base": "https://dicky818.github.io/hk-struct-viz/",
+    "version": "156.0.8078.73",
+    "title": "HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台",
+    "bodyVersion": [
+      "v0.16.5",
+      "v0.6.1"
+    ]
+  },
+  "totals": {
+    "replacement-four": {
+      "pass": 4,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 4,
+      "rows": 4
+    },
+    "ordinary-regressions": {
+      "pass": 3,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 3,
+      "rows": 3
+    },
+    "new-jump": {
+      "pass": 12,
+      "fail": 16,
+      "unavailable": 0,
+      "executed": 28,
+      "rows": 28
+    },
+    "runtime": {
+      "pass": 1,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 1,
+      "rows": 1
+    }
+  },
+  "formalOldMatrix": {
+    "original44": {
+      "executed": 0,
+      "denominator": 44
+    },
+    "additionalAutomatic116": {
+      "executed": 0,
+      "denominator": 116
+    },
+    "additionalAll117": {
+      "executed": 0,
+      "denominator": 117
+    },
+    "note": "This isolated focused run does not rerun or change formal D5 totals. Four replacement IDs above are independent observations only."
+  },
+  "plannedFocused": {
+    "replacement-four": 4,
+    "ordinary-regressions": 3,
+    "new-jump": 28,
+    "runtime": 1
+  },
+  "runnerSHA256": "38c455fb7c0bfa7f7ad8ea708930bd18889a493a17f3a18aee330b48e50496e9",
+  "fixtureSHA256": {
+    "w4.hkstruct.json": "a9853404ab34766f3a864913db7f4f99190f80a9ccc6ba275c4f4e5d9815abf7",
+    "point.hkstruct.json": "07f63c950e0554780d7100bffe736538ed2707f49d6caeab87cc8cb59d6ec984",
+    "continuous.hkstruct.json": "3ec77cf23516b0257ebd78e66a54bfd37d0281d897fe9c90ff3e9aabc47d87d5",
+    "independent-expected.json": "82efe55d7d54f34817af9c0c5b18db6f82b8037747eff123980c61690dd631e6"
+  },
+  "leftSideVisits": {
+    "successful": 0,
+    "attempted": 2
+  },
+  "pdfFiles": [
+    "w4-ordinary.pdf",
+    "point-right.pdf",
+    "point-left.pdf",
+    "continuous-right.pdf",
+    "continuous-left.pdf"
+  ],
+  "failures": [
+    "point-PREVIOUS-LEFT",
+    "point-LEFT-VALUES",
+    "point-LEFT-3D",
+    "point-LEFT-PDF",
+    "point-NEXT-RIGHT",
+    "point-JUMP-CONTINUITY",
+    "point-CASE-LEFT-IDENTITY",
+    "point-CASE-LEFT-3D",
+    "continuous-PREVIOUS-LEFT",
+    "continuous-LEFT-VALUES",
+    "continuous-LEFT-3D",
+    "continuous-LEFT-PDF",
+    "continuous-NEXT-RIGHT",
+    "continuous-JUMP-CONTINUITY",
+    "continuous-CASE-LEFT-IDENTITY",
+    "continuous-CASE-LEFT-3D"
+  ],
+  "fullEvidence": "/tmp/d5-jumpe2e/red-final/evidence.json",
+  "independentMechanics": {
+    "method": "Unfactored linear elastic statics; constant EI, ext rotations free, vertical support translations restrained; zero moment redistribution. No design-code constants used.",
+    "point": {
+      "case": "QA-JUMP",
+      "L": 6.0,
+      "x": 3.0,
+      "M": 135.0,
+      "Vleft": 30.0,
+      "Vright": -30.0,
+      "N": 100,
+      "reactions": [
+        60.0,
+        60.0
+      ],
+      "jump": -60.0
+    },
+    "continuous": {
+      "case": "QA-SUPPORT",
+      "L": 12.0,
+      "x": 6.0,
+      "M": -45.0,
+      "Vleft": -37.5,
+      "Vright": 37.5,
+      "N": 100,
+      "reactions": [
+        22.5,
+        75.0,
+        22.5
+      ],
+      "jump": 75.0
+    },
+    "checks": {
+      "point_force_balance": true,
+      "continuous_force_balance": true,
+      "continuous_inner_moment": true,
+      "continuous_shear_jump": true
+    },
+    "raw_tolerance": 0.0001,
+    "display_tolerance": 0.0051,
+    "world_tolerance_m": 1e-05
+  }
+}

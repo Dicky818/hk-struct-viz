@@ -1,0 +1,4 @@
+Same section /           同一截面
+                        · QA-SUPPORT · #66 / right · x=6.00 m
+ M=-45.00 kN·m · V=37.50 kN · N=100.00 kN (+C/−T)
+

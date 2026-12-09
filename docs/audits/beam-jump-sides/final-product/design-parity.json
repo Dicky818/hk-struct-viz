@@ -1,0 +1,86 @@
+{
+  "originalRevision": "feaca59b2ebf4692f223f446b721a80baf58b581",
+  "candidateRevision": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "purpose": "Exact before/after comparison of existing fields, not independent structural certification.",
+  "passed": 7,
+  "executed": 7,
+  "cases": [
+    {
+      "id": "single-UDL",
+      "inputSHA256": "57dd9cb8a17f81725748e7f93c7b19e57361150f9060551eb6f43d6f61967d7e",
+      "existingScalarFields": 2281,
+      "stationRows": 65,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "point-60",
+      "inputSHA256": "e29c2a880268a6f00a578892dae398740c3921eccb00bb43c8436deee0d02598",
+      "existingScalarFields": 2267,
+      "stationRows": 65,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "point-60-half-case",
+      "inputSHA256": "f7b4c9bd858ecb25a0b764a46a0182136e05afd12ea52b2950775eb3b6e4846a",
+      "existingScalarFields": 2267,
+      "stationRows": 65,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "point-60-envelope",
+      "inputSHA256": "13be3806310fc25f961ba38a23918487ede135d74bf7c5b3f9165b9989b8e3b8",
+      "existingScalarFields": 2267,
+      "stationRows": 65,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "two-equal",
+      "inputSHA256": "ae60d2a28543c193e1fa21bdf028e8def0d4e50f676351773fca288a4158f067",
+      "existingScalarFields": 3999,
+      "stationRows": 131,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "two-unequal",
+      "inputSHA256": "d0bc1a767263ac5aec6517d701993dd589dfeefa388f7b0c5e62fefb5ac024da",
+      "existingScalarFields": 4016,
+      "stationRows": 132,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    },
+    {
+      "id": "transfer-envelope",
+      "inputSHA256": "7238023a1c13d5eccaeda036ff6749cd8101cb298336c63a73ba8d80d4b773eb",
+      "existingScalarFields": 2522,
+      "stationRows": 65,
+      "addedMetadataPaths": [
+        "result.loadCaseResults[*].stations[*].side",
+        "result.stations[*].side"
+      ],
+      "differences": []
+    }
+  ]
+}

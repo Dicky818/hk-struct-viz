@@ -1,0 +1,3190 @@
+{
+  "exitCode": 1,
+  "browser": {
+    "base": "https://dicky818.github.io/hk-struct-viz/",
+    "version": "156.0.8078.73",
+    "title": "HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台",
+    "bodyVersion": [
+      "v0.16.5",
+      "v0.6.1"
+    ]
+  },
+  "totals": {
+    "replacement-four": {
+      "pass": 4,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 4,
+      "rows": 4
+    },
+    "ordinary-regressions": {
+      "pass": 3,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 3,
+      "rows": 3
+    },
+    "new-jump": {
+      "pass": 12,
+      "fail": 16,
+      "unavailable": 0,
+      "executed": 28,
+      "rows": 28
+    },
+    "runtime": {
+      "pass": 1,
+      "fail": 0,
+      "unavailable": 0,
+      "executed": 1,
+      "rows": 1
+    }
+  },
+  "formalOldMatrix": {
+    "original44": {
+      "executed": 0,
+      "denominator": 44
+    },
+    "additionalAutomatic116": {
+      "executed": 0,
+      "denominator": 116
+    },
+    "additionalAll117": {
+      "executed": 0,
+      "denominator": 117
+    },
+    "note": "This isolated focused run does not rerun or change formal D5 totals. Four replacement IDs above are independent observations only."
+  },
+  "plannedFocused": {
+    "replacement-four": 4,
+    "ordinary-regressions": 3,
+    "new-jump": 28,
+    "runtime": 1
+  },
+  "rows": [
+    {
+      "group": "replacement-four",
+      "id": "D5-STATION-3D",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "label": "pick-1.5",
+          "x": 1.5,
+          "stationId": "1:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "index": 16,
+          "side": "sample",
+          "text": "x=1.50m · QA-UDL · #16 / sample",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "1:QA-UDL:16:sample",
+          "actualCutWorld": [
+            -1.5,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "replacement-four",
+      "id": "D5-STATION-VALUES",
+      "status": "PASS",
+      "detail": {
+        "label": "pick-1.5",
+        "x": 1.5,
+        "stationId": "1:QA-UDL:16:sample",
+        "caseId": "QA-UDL",
+        "index": 16,
+        "side": "sample",
+        "text": "x=1.50m · QA-UDL · #16 / sample",
+        "M": 33.75,
+        "MText": "M=33.75 kN·m",
+        "V": 15.0,
+        "VText": "V=15.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "replacement-four",
+      "id": "D5-STATION-UNITS",
+      "status": "PASS",
+      "detail": {
+        "stationId": "1:QA-UDL:16:sample",
+        "dom": "Same section / 同一截面 · QA-UDL · #16 / sample · x=1.50 m\nM=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)",
+        "bound": "Same section /           同一截面\n                        · QA-UDL · #16 / sample · x=1.50 m\n M=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)\n",
+        "parsed": {
+          "M": {
+            "value": 33.75,
+            "unit": "kN·m"
+          },
+          "V": {
+            "value": 15.0,
+            "unit": "kN"
+          },
+          "N": {
+            "value": 100.0,
+            "unit": "kN"
+          }
+        },
+        "expectedSide": "sample",
+        "expectedIndex": 16,
+        "pdf": "w4-ordinary.pdf"
+      }
+    },
+    {
+      "group": "replacement-four",
+      "id": "D5-STATION-REVERSE",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "label": "canvas-right",
+          "x": 4.5,
+          "stationId": "1:QA-UDL:48:sample",
+          "caseId": "QA-UDL",
+          "index": 48,
+          "side": "sample",
+          "text": "x=4.50m · QA-UDL · #48 / sample",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": -15.0,
+          "VText": "V=-15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                390.5
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                390.5
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                390.5
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "1:QA-UDL:48:sample",
+          "actualCutWorld": [
+            1.5,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        },
+        "events": [
+          {
+            "type": "beam-station-selection",
+            "source": "canvas",
+            "before": {
+              "sample": {
+                "x": 1.5,
+                "M": 33.75,
+                "V": 15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": 15,
+                "V_envMin": 7.5,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870345,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 16,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:16:sample",
+              "worldX": -1.5
+            },
+            "after": {
+              "sample": {
+                "x": 4.5,
+                "M": 33.75,
+                "V": -15,
+                "N": 100,
+                "M_envMax": 33.75,
+                "M_envMin": 16.875,
+                "V_envMax": -7.5,
+                "V_envMin": -15,
+                "N_envMax": 100,
+                "N_envMin": -100,
+                "deltaMm": 0.005929457400870344,
+                "utilFlexure": 0.002154291815541164,
+                "utilShear": 0.0010547535518892414
+              },
+              "index": 48,
+              "side": "sample",
+              "revision": 1,
+              "caseId": "QA-UDL",
+              "stationId": "1:QA-UDL:48:sample",
+              "worldX": 1.5
+            },
+            "hit": {
+              "point": [
+                1.5000001230211253,
+                -1.3455220848612726e-07,
+                0.5
+              ],
+              "distance": 4.420052508686042,
+              "object": "beam-analytical-picking-envelope",
+              "travel": 0,
+              "client": [
+                860.4881591796875,
+                611.6702270507812
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "group": "ordinary-regressions",
+      "id": "W4-ACTIVE-CASE",
+      "status": "PASS",
+      "detail": {
+        "label": "w4-half",
+        "x": 1.5,
+        "stationId": "2:QA-HALF:16:sample",
+        "caseId": "QA-HALF",
+        "index": 16,
+        "side": "sample",
+        "text": "x=1.50m · QA-HALF · #16 / sample",
+        "M": 16.875,
+        "MText": "M=16.88 kN·m",
+        "V": 7.5,
+        "VText": "V=7.50 kN",
+        "N": -100.0,
+        "NText": "N=-100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              163.5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "ordinary-regressions",
+      "id": "W4-HALF-3D",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "label": "w4-half",
+          "x": 1.5,
+          "stationId": "2:QA-HALF:16:sample",
+          "caseId": "QA-HALF",
+          "index": 16,
+          "side": "sample",
+          "text": "x=1.50m · QA-HALF · #16 / sample",
+          "M": 16.875,
+          "MText": "M=16.88 kN·m",
+          "V": 7.5,
+          "VText": "V=7.50 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "2:QA-HALF:16:sample",
+          "actualCutWorld": [
+            -1.5,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "ordinary-regressions",
+      "id": "W4-ORDINARY-NAV",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "label": "pick-1.5",
+          "x": 1.5,
+          "stationId": "3:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "index": 16,
+          "side": "sample",
+          "text": "x=1.50m · QA-UDL · #16 / sample",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            }
+          ]
+        },
+        "next": {
+          "label": "next",
+          "x": 1.6,
+          "stationId": "3:QA-UDL:17:sample",
+          "caseId": "QA-UDL",
+          "index": 17,
+          "side": "sample",
+          "text": "x=1.60m · QA-UDL · #17 / sample",
+          "M": 35.2,
+          "MText": "M=35.20 kN·m",
+          "V": 14.0,
+          "VText": "V=14.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                171.06666666666666
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                171.06666666666666
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                171.06666666666666
+              ]
+            }
+          ]
+        },
+        "previous": {
+          "label": "previous",
+          "x": 1.5,
+          "stationId": "3:QA-UDL:16:sample",
+          "caseId": "QA-UDL",
+          "index": 16,
+          "side": "sample",
+          "text": "x=1.50m · QA-UDL · #16 / sample",
+          "M": 33.75,
+          "MText": "M=33.75 kN·m",
+          "V": 15.0,
+          "VText": "V=15.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                163.5
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-SUPPORT-LOAD-SETTINGS",
+      "status": "PASS",
+      "detail": {
+        "leftSupport": "pinned",
+        "rightSupport": "roller",
+        "spanLengthsM": [
+          6
+        ],
+        "supportPositionsM": [
+          0,
+          6
+        ],
+        "globalDesignWd": 14,
+        "globalDesignPd": 84,
+        "loads": [
+          {
+            "totalUdl": 10,
+            "point": 60,
+            "selfWeight": 0,
+            "gammaG": 1,
+            "gammaQ": 0
+          }
+        ],
+        "Nd": 100,
+        "reactions": [
+          60,
+          60
+        ],
+        "case": "QA-JUMP",
+        "stations": [
+          {
+            "index": 31,
+            "x": 3,
+            "M": 135,
+            "V": 30,
+            "N": 100
+          },
+          {
+            "index": 32,
+            "x": 3,
+            "M": 135,
+            "V": -30,
+            "N": 100
+          },
+          {
+            "index": 33,
+            "x": 3,
+            "M": 135,
+            "V": -30,
+            "N": 100
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-REACTIONS",
+      "status": "PASS",
+      "detail": {
+        "actual": [
+          60,
+          60
+        ],
+        "expected": [
+          60.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-SOLVED-LIMITS",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "index": 31,
+            "x": 3,
+            "M": 135,
+            "V": 30,
+            "N": 100
+          },
+          {
+            "index": 32,
+            "x": 3,
+            "M": 135,
+            "V": -30,
+            "N": 100
+          },
+          {
+            "index": 33,
+            "x": 3,
+            "M": 135,
+            "V": -30,
+            "N": 100
+          }
+        ],
+        "independent": {
+          "case": "QA-JUMP",
+          "L": 6.0,
+          "x": 3.0,
+          "M": 135.0,
+          "Vleft": 30.0,
+          "Vright": -30.0,
+          "N": 100,
+          "reactions": [
+            60.0,
+            60.0
+          ],
+          "jump": -60.0
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-RIGHT-VALUES",
+      "status": "PASS",
+      "detail": {
+        "label": "pick-3.0",
+        "x": 3.0,
+        "stationId": "4:QA-JUMP:33:right",
+        "caseId": "QA-JUMP",
+        "index": 33,
+        "side": "right",
+        "text": "x=3.00m · QA-JUMP · #33 / right",
+        "M": 135.0,
+        "MText": "M=135.00 kN·m",
+        "V": -30.0,
+        "VText": "V=-30.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-RIGHT-3D",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "label": "pick-3.0",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "4:QA-JUMP:33:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-RIGHT-PDF",
+      "status": "PASS",
+      "detail": {
+        "stationId": "4:QA-JUMP:33:right",
+        "dom": "Same section / 同一截面 · QA-JUMP · #33 / right · x=3.00 m\nM=135.00 kN·m · V=-30.00 kN · N=100.00 kN (+C/−T)",
+        "bound": "Same section /            同一截面\n                        · QA-JUMP · #33 / right · x=3.00 m\n M=135.00 kN·m · V=-30.00 kN · N=100.00 kN (+C/−T)\n",
+        "parsed": {
+          "M": {
+            "value": 135.0,
+            "unit": "kN·m"
+          },
+          "V": {
+            "value": -30.0,
+            "unit": "kN"
+          },
+          "N": {
+            "value": 100.0,
+            "unit": "kN"
+          }
+        },
+        "expectedSide": "right",
+        "expectedIndex": 33,
+        "pdf": "point-right.pdf"
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-PREVIOUS-LEFT",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "pick-3.0",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "previous",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "expectedIndex": 31
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-LEFT-VALUES",
+      "status": "FAIL",
+      "detail": {
+        "label": "previous",
+        "x": 3.0,
+        "stationId": "4:QA-JUMP:33:right",
+        "caseId": "QA-JUMP",
+        "index": 33,
+        "side": "right",
+        "text": "x=3.00m · QA-JUMP · #33 / right",
+        "M": 135.0,
+        "MText": "M=135.00 kN·m",
+        "V": -30.0,
+        "VText": "V=-30.00 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-LEFT-3D",
+      "status": "FAIL",
+      "detail": {
+        "state": {
+          "label": "previous",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "4:QA-JUMP:33:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-LEFT-PDF",
+      "status": "FAIL",
+      "detail": {
+        "stationId": "4:QA-JUMP:33:right",
+        "dom": "Same section / 同一截面 · QA-JUMP · #33 / right · x=3.00 m\nM=135.00 kN·m · V=-30.00 kN · N=100.00 kN (+C/−T)",
+        "bound": "Same section /            同一截面\n                        · QA-JUMP · #33 / right · x=3.00 m\n M=135.00 kN·m · V=-30.00 kN · N=100.00 kN (+C/−T)\n",
+        "parsed": {
+          "M": {
+            "value": 135.0,
+            "unit": "kN·m"
+          },
+          "V": {
+            "value": -30.0,
+            "unit": "kN"
+          },
+          "N": {
+            "value": 100.0,
+            "unit": "kN"
+          }
+        },
+        "expectedSide": "left",
+        "expectedIndex": 31,
+        "pdf": "point-left.pdf"
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-NEXT-RIGHT",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "previous",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "next",
+          "x": 3.1,
+          "stationId": "4:QA-JUMP:34:sample",
+          "caseId": "QA-JUMP",
+          "index": 34,
+          "side": "sample",
+          "text": "x=3.10m · QA-JUMP · #34 / sample",
+          "M": 131.95,
+          "MText": "M=131.95 kN·m",
+          "V": -31.0,
+          "VText": "V=-31.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-JUMP-CONTINUITY",
+      "status": "FAIL",
+      "detail": {
+        "left": {
+          "label": "previous",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "right": {
+          "label": "next",
+          "x": 3.1,
+          "stationId": "4:QA-JUMP:34:sample",
+          "caseId": "QA-JUMP",
+          "index": 34,
+          "side": "sample",
+          "text": "x=3.10m · QA-JUMP · #34 / sample",
+          "M": 131.95,
+          "MText": "M=131.95 kN·m",
+          "V": -31.0,
+          "VText": "V=-31.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                284.5666666666667
+              ]
+            }
+          ]
+        },
+        "expectedJump": -60.0
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-CASE-LEFT-IDENTITY",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "previous",
+          "x": 3.0,
+          "stationId": "4:QA-JUMP:33:right",
+          "caseId": "QA-JUMP",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-JUMP · #33 / right",
+          "M": 135.0,
+          "MText": "M=135.00 kN·m",
+          "V": -30.0,
+          "VText": "V=-30.00 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "point-half-left",
+          "x": 3.0,
+          "stationId": "5:QA-HALF:33:right",
+          "caseId": "QA-HALF",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-HALF · #33 / right",
+          "M": 67.5,
+          "MText": "M=67.50 kN·m",
+          "V": -15.0,
+          "VText": "V=-15.00 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "point-CASE-LEFT-3D",
+      "status": "FAIL",
+      "detail": {
+        "state": {
+          "label": "point-half-left",
+          "x": 3.0,
+          "stationId": "5:QA-HALF:33:right",
+          "caseId": "QA-HALF",
+          "index": 33,
+          "side": "right",
+          "text": "x=3.00m · QA-HALF · #33 / right",
+          "M": 67.5,
+          "MText": "M=67.50 kN·m",
+          "V": -15.0,
+          "VText": "V=-15.00 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "5:QA-HALF:33:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 1.5,
+              "world": [
+                -1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                492.51159385828583,
+                529.0887144905718
+              ]
+            },
+            {
+              "x": 4.5,
+              "world": [
+                1.5,
+                0,
+                0.5
+              ],
+              "client": [
+                860.4881405992436,
+                611.6702014312889
+              ]
+            },
+            {
+              "x": 6,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-SUPPORT-LOAD-SETTINGS",
+      "status": "PASS",
+      "detail": {
+        "leftSupport": "pinned",
+        "rightSupport": "roller",
+        "spanLengthsM": [
+          6,
+          6
+        ],
+        "supportPositionsM": [
+          0,
+          6,
+          12
+        ],
+        "globalDesignWd": 14,
+        "globalDesignPd": 0,
+        "loads": [
+          {
+            "totalUdl": 10,
+            "point": 0,
+            "selfWeight": 0,
+            "gammaG": 1,
+            "gammaQ": 0
+          },
+          {
+            "totalUdl": 10,
+            "point": 0,
+            "selfWeight": 0,
+            "gammaG": 1,
+            "gammaQ": 0
+          }
+        ],
+        "Nd": 100,
+        "reactions": [
+          22.5,
+          75,
+          22.5
+        ],
+        "case": "QA-SUPPORT",
+        "stations": [
+          {
+            "index": 64,
+            "x": 6,
+            "M": -45,
+            "V": -37.5,
+            "N": 100
+          },
+          {
+            "index": 65,
+            "x": 6,
+            "M": -45,
+            "V": 37.5,
+            "N": 100
+          },
+          {
+            "index": 66,
+            "x": 6,
+            "M": -45,
+            "V": 37.5,
+            "N": 100
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-REACTIONS",
+      "status": "PASS",
+      "detail": {
+        "actual": [
+          22.5,
+          75,
+          22.5
+        ],
+        "expected": [
+          22.5,
+          75.0,
+          22.5
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-SOLVED-LIMITS",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "index": 64,
+            "x": 6,
+            "M": -45,
+            "V": -37.5,
+            "N": 100
+          },
+          {
+            "index": 65,
+            "x": 6,
+            "M": -45,
+            "V": 37.5,
+            "N": 100
+          },
+          {
+            "index": 66,
+            "x": 6,
+            "M": -45,
+            "V": 37.5,
+            "N": 100
+          }
+        ],
+        "independent": {
+          "case": "QA-SUPPORT",
+          "L": 12.0,
+          "x": 6.0,
+          "M": -45.0,
+          "Vleft": -37.5,
+          "Vright": 37.5,
+          "N": 100,
+          "reactions": [
+            22.5,
+            75.0,
+            22.5
+          ],
+          "jump": 75.0
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-RIGHT-VALUES",
+      "status": "PASS",
+      "detail": {
+        "label": "pick-6.0",
+        "x": 6.0,
+        "stationId": "6:QA-SUPPORT:66:right",
+        "caseId": "QA-SUPPORT",
+        "index": 66,
+        "side": "right",
+        "text": "x=6.00m · QA-SUPPORT · #66 / right",
+        "M": -45.0,
+        "MText": "M=-45.00 kN·m",
+        "V": 37.5,
+        "VText": "V=37.50 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-RIGHT-3D",
+      "status": "PASS",
+      "detail": {
+        "state": {
+          "label": "pick-6.0",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "6:QA-SUPPORT:66:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -6,
+                0,
+                0.5
+              ],
+              "client": [
+                197.54063243832746,
+                462.8911787668045
+              ]
+            },
+            {
+              "x": 3,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 9,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            },
+            {
+              "x": 12,
+              "world": [
+                6,
+                0,
+                0.5
+              ],
+              "client": [
+                2420.102937509383,
+                961.6797608020688
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-RIGHT-PDF",
+      "status": "PASS",
+      "detail": {
+        "stationId": "6:QA-SUPPORT:66:right",
+        "dom": "Same section / 同一截面 · QA-SUPPORT · #66 / right · x=6.00 m\nM=-45.00 kN·m · V=37.50 kN · N=100.00 kN (+C/−T)",
+        "bound": "Same section /           同一截面\n                        · QA-SUPPORT · #66 / right · x=6.00 m\n M=-45.00 kN·m · V=37.50 kN · N=100.00 kN (+C/−T)\n",
+        "parsed": {
+          "M": {
+            "value": -45.0,
+            "unit": "kN·m"
+          },
+          "V": {
+            "value": 37.5,
+            "unit": "kN"
+          },
+          "N": {
+            "value": 100.0,
+            "unit": "kN"
+          }
+        },
+        "expectedSide": "right",
+        "expectedIndex": 66,
+        "pdf": "continuous-right.pdf"
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-PREVIOUS-LEFT",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "pick-6.0",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "previous",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "expectedIndex": 64
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-LEFT-VALUES",
+      "status": "FAIL",
+      "detail": {
+        "label": "previous",
+        "x": 6.0,
+        "stationId": "6:QA-SUPPORT:66:right",
+        "caseId": "QA-SUPPORT",
+        "index": 66,
+        "side": "right",
+        "text": "x=6.00m · QA-SUPPORT · #66 / right",
+        "M": -45.0,
+        "MText": "M=-45.00 kN·m",
+        "V": 37.5,
+        "VText": "V=37.50 kN",
+        "N": 100.0,
+        "NText": "N=100.00 kN (+C/−T)",
+        "cursors": [
+          {
+            "diagram": "BMD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "SFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          },
+          {
+            "diagram": "AFD",
+            "viewBox": "0 0 520 148",
+            "lines": [
+              277
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-LEFT-3D",
+      "status": "FAIL",
+      "detail": {
+        "state": {
+          "label": "previous",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "6:QA-SUPPORT:66:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -6,
+                0,
+                0.5
+              ],
+              "client": [
+                197.54063243832746,
+                462.8911787668045
+              ]
+            },
+            {
+              "x": 3,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 9,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            },
+            {
+              "x": 12,
+              "world": [
+                6,
+                0,
+                0.5
+              ],
+              "client": [
+                2420.102937509383,
+                961.6797608020688
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-LEFT-PDF",
+      "status": "FAIL",
+      "detail": {
+        "stationId": "6:QA-SUPPORT:66:right",
+        "dom": "Same section / 同一截面 · QA-SUPPORT · #66 / right · x=6.00 m\nM=-45.00 kN·m · V=37.50 kN · N=100.00 kN (+C/−T)",
+        "bound": "Same section /           同一截面\n                        · QA-SUPPORT · #66 / right · x=6.00 m\n M=-45.00 kN·m · V=37.50 kN · N=100.00 kN (+C/−T)\n",
+        "parsed": {
+          "M": {
+            "value": -45.0,
+            "unit": "kN·m"
+          },
+          "V": {
+            "value": 37.5,
+            "unit": "kN"
+          },
+          "N": {
+            "value": 100.0,
+            "unit": "kN"
+          }
+        },
+        "expectedSide": "left",
+        "expectedIndex": 64,
+        "pdf": "continuous-left.pdf"
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-NEXT-RIGHT",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "previous",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "next",
+          "x": 6.1,
+          "stationId": "6:QA-SUPPORT:67:sample",
+          "caseId": "QA-SUPPORT",
+          "index": 67,
+          "side": "sample",
+          "text": "x=6.10m · QA-SUPPORT · #67 / sample",
+          "M": -41.30000000000001,
+          "MText": "M=-41.30 kN·m",
+          "V": 36.5,
+          "VText": "V=36.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-JUMP-CONTINUITY",
+      "status": "FAIL",
+      "detail": {
+        "left": {
+          "label": "previous",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "right": {
+          "label": "next",
+          "x": 6.1,
+          "stationId": "6:QA-SUPPORT:67:sample",
+          "caseId": "QA-SUPPORT",
+          "index": 67,
+          "side": "sample",
+          "text": "x=6.10m · QA-SUPPORT · #67 / sample",
+          "M": -41.30000000000001,
+          "MText": "M=-41.30 kN·m",
+          "V": 36.5,
+          "VText": "V=36.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                280.7833333333333
+              ]
+            }
+          ]
+        },
+        "expectedJump": 75.0
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-CASE-LEFT-IDENTITY",
+      "status": "FAIL",
+      "detail": {
+        "before": {
+          "label": "previous",
+          "x": 6.0,
+          "stationId": "6:QA-SUPPORT:66:right",
+          "caseId": "QA-SUPPORT",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-SUPPORT · #66 / right",
+          "M": -45.0,
+          "MText": "M=-45.00 kN·m",
+          "V": 37.5,
+          "VText": "V=37.50 kN",
+          "N": 100.0,
+          "NText": "N=100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "after": {
+          "label": "continuous-half-left",
+          "x": 6.0,
+          "stationId": "7:QA-HALF:66:right",
+          "caseId": "QA-HALF",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-HALF · #66 / right",
+          "M": -22.5,
+          "MText": "M=-22.50 kN·m",
+          "V": 18.75,
+          "VText": "V=18.75 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "new-jump",
+      "id": "continuous-CASE-LEFT-3D",
+      "status": "FAIL",
+      "detail": {
+        "state": {
+          "label": "continuous-half-left",
+          "x": 6.0,
+          "stationId": "7:QA-HALF:66:right",
+          "caseId": "QA-HALF",
+          "index": 66,
+          "side": "right",
+          "text": "x=6.00m · QA-HALF · #66 / right",
+          "M": -22.5,
+          "MText": "M=-22.50 kN·m",
+          "V": 18.75,
+          "VText": "V=18.75 kN",
+          "N": -100.0,
+          "NText": "N=-100.00 kN (+C/−T)",
+          "cursors": [
+            {
+              "diagram": "BMD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "SFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            },
+            {
+              "diagram": "AFD",
+              "viewBox": "0 0 520 148",
+              "lines": [
+                277
+              ]
+            }
+          ]
+        },
+        "scene": {
+          "stationId": "7:QA-HALF:66:right",
+          "actualCutWorld": [
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            {
+              "x": 0,
+              "world": [
+                -6,
+                0,
+                0.5
+              ],
+              "client": [
+                197.54063243832746,
+                462.8911787668045
+              ]
+            },
+            {
+              "x": 3,
+              "world": [
+                -3,
+                0,
+                0.5
+              ],
+              "client": [
+                371.6853433515987,
+                501.97282485932857
+              ]
+            },
+            {
+              "x": 9,
+              "world": [
+                3,
+                0,
+                0.5
+              ],
+              "client": [
+                1160.952411634135,
+                679.1005485400335
+              ]
+            },
+            {
+              "x": 12,
+              "world": [
+                6,
+                0,
+                0.5
+              ],
+              "client": [
+                2420.102937509383,
+                961.6797608020688
+              ]
+            }
+          ],
+          "camera": [
+            2.7039999999999997,
+            1.7680000000000007,
+            4.367999999999999
+          ]
+        }
+      }
+    },
+    {
+      "group": "runtime",
+      "id": "PAGEERRORS",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "pick-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "index": 16,
+      "side": "sample",
+      "text": "x=1.50m · QA-UDL · #16 / sample",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "canvas-right",
+      "x": 4.5,
+      "stationId": "1:QA-UDL:48:sample",
+      "caseId": "QA-UDL",
+      "index": 48,
+      "side": "sample",
+      "text": "x=4.50m · QA-UDL · #48 / sample",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": -15.0,
+      "VText": "V=-15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            390.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            390.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            390.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pick-1.5",
+      "x": 1.5,
+      "stationId": "1:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "index": 16,
+      "side": "sample",
+      "text": "x=1.50m · QA-UDL · #16 / sample",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "w4-half",
+      "x": 1.5,
+      "stationId": "2:QA-HALF:16:sample",
+      "caseId": "QA-HALF",
+      "index": 16,
+      "side": "sample",
+      "text": "x=1.50m · QA-HALF · #16 / sample",
+      "M": 16.875,
+      "MText": "M=16.88 kN·m",
+      "V": 7.5,
+      "VText": "V=7.50 kN",
+      "N": -100.0,
+      "NText": "N=-100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pick-1.5",
+      "x": 1.5,
+      "stationId": "3:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "index": 16,
+      "side": "sample",
+      "text": "x=1.50m · QA-UDL · #16 / sample",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "next",
+      "x": 1.6,
+      "stationId": "3:QA-UDL:17:sample",
+      "caseId": "QA-UDL",
+      "index": 17,
+      "side": "sample",
+      "text": "x=1.60m · QA-UDL · #17 / sample",
+      "M": 35.2,
+      "MText": "M=35.20 kN·m",
+      "V": 14.0,
+      "VText": "V=14.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            171.06666666666666
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            171.06666666666666
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            171.06666666666666
+          ]
+        }
+      ]
+    },
+    {
+      "label": "previous",
+      "x": 1.5,
+      "stationId": "3:QA-UDL:16:sample",
+      "caseId": "QA-UDL",
+      "index": 16,
+      "side": "sample",
+      "text": "x=1.50m · QA-UDL · #16 / sample",
+      "M": 33.75,
+      "MText": "M=33.75 kN·m",
+      "V": 15.0,
+      "VText": "V=15.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            163.5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pick-3.0",
+      "x": 3.0,
+      "stationId": "4:QA-JUMP:33:right",
+      "caseId": "QA-JUMP",
+      "index": 33,
+      "side": "right",
+      "text": "x=3.00m · QA-JUMP · #33 / right",
+      "M": 135.0,
+      "MText": "M=135.00 kN·m",
+      "V": -30.0,
+      "VText": "V=-30.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "previous",
+      "x": 3.0,
+      "stationId": "4:QA-JUMP:33:right",
+      "caseId": "QA-JUMP",
+      "index": 33,
+      "side": "right",
+      "text": "x=3.00m · QA-JUMP · #33 / right",
+      "M": 135.0,
+      "MText": "M=135.00 kN·m",
+      "V": -30.0,
+      "VText": "V=-30.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "next",
+      "x": 3.1,
+      "stationId": "4:QA-JUMP:34:sample",
+      "caseId": "QA-JUMP",
+      "index": 34,
+      "side": "sample",
+      "text": "x=3.10m · QA-JUMP · #34 / sample",
+      "M": 131.95,
+      "MText": "M=131.95 kN·m",
+      "V": -31.0,
+      "VText": "V=-31.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            284.5666666666667
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            284.5666666666667
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            284.5666666666667
+          ]
+        }
+      ]
+    },
+    {
+      "label": "previous",
+      "x": 3.0,
+      "stationId": "4:QA-JUMP:33:right",
+      "caseId": "QA-JUMP",
+      "index": 33,
+      "side": "right",
+      "text": "x=3.00m · QA-JUMP · #33 / right",
+      "M": 135.0,
+      "MText": "M=135.00 kN·m",
+      "V": -30.0,
+      "VText": "V=-30.00 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "point-half-left",
+      "x": 3.0,
+      "stationId": "5:QA-HALF:33:right",
+      "caseId": "QA-HALF",
+      "index": 33,
+      "side": "right",
+      "text": "x=3.00m · QA-HALF · #33 / right",
+      "M": 67.5,
+      "MText": "M=67.50 kN·m",
+      "V": -15.0,
+      "VText": "V=-15.00 kN",
+      "N": -100.0,
+      "NText": "N=-100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "pick-6.0",
+      "x": 6.0,
+      "stationId": "6:QA-SUPPORT:66:right",
+      "caseId": "QA-SUPPORT",
+      "index": 66,
+      "side": "right",
+      "text": "x=6.00m · QA-SUPPORT · #66 / right",
+      "M": -45.0,
+      "MText": "M=-45.00 kN·m",
+      "V": 37.5,
+      "VText": "V=37.50 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "previous",
+      "x": 6.0,
+      "stationId": "6:QA-SUPPORT:66:right",
+      "caseId": "QA-SUPPORT",
+      "index": 66,
+      "side": "right",
+      "text": "x=6.00m · QA-SUPPORT · #66 / right",
+      "M": -45.0,
+      "MText": "M=-45.00 kN·m",
+      "V": 37.5,
+      "VText": "V=37.50 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "next",
+      "x": 6.1,
+      "stationId": "6:QA-SUPPORT:67:sample",
+      "caseId": "QA-SUPPORT",
+      "index": 67,
+      "side": "sample",
+      "text": "x=6.10m · QA-SUPPORT · #67 / sample",
+      "M": -41.30000000000001,
+      "MText": "M=-41.30 kN·m",
+      "V": 36.5,
+      "VText": "V=36.50 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            280.7833333333333
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            280.7833333333333
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            280.7833333333333
+          ]
+        }
+      ]
+    },
+    {
+      "label": "previous",
+      "x": 6.0,
+      "stationId": "6:QA-SUPPORT:66:right",
+      "caseId": "QA-SUPPORT",
+      "index": 66,
+      "side": "right",
+      "text": "x=6.00m · QA-SUPPORT · #66 / right",
+      "M": -45.0,
+      "MText": "M=-45.00 kN·m",
+      "V": 37.5,
+      "VText": "V=37.50 kN",
+      "N": 100.0,
+      "NText": "N=100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "label": "continuous-half-left",
+      "x": 6.0,
+      "stationId": "7:QA-HALF:66:right",
+      "caseId": "QA-HALF",
+      "index": 66,
+      "side": "right",
+      "text": "x=6.00m · QA-HALF · #66 / right",
+      "M": -22.5,
+      "MText": "M=-22.50 kN·m",
+      "V": 18.75,
+      "VText": "V=18.75 kN",
+      "N": -100.0,
+      "NText": "N=-100.00 kN (+C/−T)",
+      "cursors": [
+        {
+          "diagram": "BMD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "SFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        },
+        {
+          "diagram": "AFD",
+          "viewBox": "0 0 520 148",
+          "lines": [
+            277
+          ]
+        }
+      ]
+    }
+  ],
+  "pageerrors": [],
+  "runnerSHA256": "38c455fb7c0bfa7f7ad8ea708930bd18889a493a17f3a18aee330b48e50496e9",
+  "fixtureSHA256": {
+    "w4.hkstruct.json": "a9853404ab34766f3a864913db7f4f99190f80a9ccc6ba275c4f4e5d9815abf7",
+    "point.hkstruct.json": "07f63c950e0554780d7100bffe736538ed2707f49d6caeab87cc8cb59d6ec984",
+    "continuous.hkstruct.json": "3ec77cf23516b0257ebd78e66a54bfd37d0281d897fe9c90ff3e9aabc47d87d5",
+    "independent-expected.json": "82efe55d7d54f34817af9c0c5b18db6f82b8037747eff123980c61690dd631e6"
+  }
+}

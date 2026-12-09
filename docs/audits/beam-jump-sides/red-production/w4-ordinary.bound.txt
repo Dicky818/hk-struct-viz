@@ -1,0 +1,4 @@
+Same section /           同一截面
+                        · QA-UDL · #16 / sample · x=1.50 m
+ M=33.75 kN·m · V=15.00 kN · N=100.00 kN (+C/−T)
+

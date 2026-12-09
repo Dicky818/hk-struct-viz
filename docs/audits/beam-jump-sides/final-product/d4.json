@@ -1,0 +1,136 @@
+{
+  "product": "9c3397f57746a60a3f9fbbdbc4af29b6cb029e3b",
+  "phaseEvidence": "2ce6a522241947d141c7664c40ef3e959125112f",
+  "humanApproval": false,
+  "mutations": [
+    {
+      "id": "M1",
+      "target": "PILOT-A (A2 SW=ON, extra=7, SW=3)",
+      "expectedFailures": [
+        "PILOT-A (A2 SW=ON, extra=7, SW=3)"
+      ],
+      "observed": [
+        "PILOT-A (A2 SW=ON, extra=7, SW=3)"
+      ],
+      "exits": [
+        2,
+        0
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    },
+    {
+      "id": "M2",
+      "target": "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+      "expectedFailures": [
+        "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))"
+      ],
+      "observed": [
+        "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))"
+      ],
+      "exits": [
+        2,
+        0
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    },
+    {
+      "id": "M3",
+      "target": "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+      "expectedFailures": [
+        "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))",
+        "PILOT-B ((14.99, 15.01) -> SLENDER Y)"
+      ],
+      "observed": [
+        "PILOT-B ((15.00, 14.99) -> SLENDER X)",
+        "PILOT-B ((14.99, 15.00) -> SLENDER Y (reversed))",
+        "PILOT-B ((14.99, 15.01) -> SLENDER Y)"
+      ],
+      "exits": [
+        2,
+        0
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    },
+    {
+      "id": "M4",
+      "target": "PILOT-C (Combined Case C governs & order-invariant)",
+      "expectedFailures": [
+        "PILOT-C (Combined Case C governs & order-invariant)",
+        "PILOT-C (Equal-DCR tie rule)"
+      ],
+      "observed": [
+        "PILOT-C (Combined Case C governs & order-invariant)",
+        "PILOT-C (Equal-DCR tie rule)"
+      ],
+      "exits": [
+        2,
+        0
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    },
+    {
+      "id": "M5",
+      "target": "D4-M5-GLOBAL-NOT_ASSESSED",
+      "expectedFailures": [
+        "D4-M5-GLOBAL-NOT_ASSESSED"
+      ],
+      "observed": [
+        "D4-M5-GLOBAL-NOT_ASSESSED"
+      ],
+      "exits": [
+        0,
+        2
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    },
+    {
+      "id": "M6",
+      "target": "D4-M6-ABOVE-LOCAL",
+      "expectedFailures": [
+        "D4-M6-ABOVE-LOCAL"
+      ],
+      "observed": [
+        "D4-M6-ABOVE-LOCAL"
+      ],
+      "exits": [
+        0,
+        2
+      ],
+      "targetReason": true,
+      "inputsUnchanged": true,
+      "complete": true,
+      "detected": true,
+      "restored": true
+    }
+  ],
+  "harnessSHA256": "ae9599829ef7d2a9322f4a057dff02a217ca0c04126f7555449c022b018a00cf",
+  "packageLockSHA256": "67920beaab9fcd21ae3468e98929682e3835410c1927ce3fe227e30bba40fb48",
+  "control": {
+    "old": 20,
+    "added": 13,
+    "green": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "build": "feaca59",
+  "browser": "Chromium 156.0.8078.73",
+  "parentFixture": "docs/audits/remediation-w4/station.hkstruct.json",
+  "overrides": {
+    "pointLoadGk": 60,
+    "pointLoadPosM": 3
+  },
+  "activeCase": "QA-UDL",
+  "expectedFromStatics": {
+    "leftV_kN": 30.0,
+    "rightV_kN": -30.0,
+    "M_kNm": 135.0
+  },
+  "before": {
+    "id": "1:QA-UDL:33:right",
+    "x": "3",
+    "V": "V=-30.00 kN",
+    "M": "M=135.00 kN·m"
+  },
+  "afterOnePreviousSampleClick": {
+    "id": "1:QA-UDL:33:right",
+    "x": "3",
+    "V": "V=-30.00 kN",
+    "M": "M=135.00 kN·m"
+  },
+  "scope": "One browser interaction; no physical iPhone or PDF test in this observation."
+}

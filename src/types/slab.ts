@@ -410,6 +410,15 @@ export interface SlabLoadWorkings {
 
 export interface SlabAnalysisResult extends TraceableResultLike {
   slabType: SlabType;
+  /** Held modes expose numbers only for incident diagnosis, not engineering use.
+   * Input-mode product gates must not depend on this optional runtime field.
+   */
+  shearRelianceHold?: {
+    incidentId: 'D2-SLAB-01';
+    status: 'NOT_ASSESSED';
+    diagnosticOnly: true;
+    engineeringReliancePermitted: false;
+  };
   // Loading summary
   loadWorkings: SlabLoadWorkings;
   selfWeightKPa: number;

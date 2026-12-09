@@ -1,4 +1,5 @@
 import { assertSectionGeometry } from './geometryValidation';
+import { isSlabShearRelianceHeld, SLAB_SHEAR_HOLD_ZH, SLAB_SHEAR_HOLD_EN } from './slabShearReliance';
 import {
   barAreaMm2,
   calcTable63Vc,
@@ -377,7 +378,7 @@ function solvePunchingShear(params: {
   }
   const Veff_kN = Vt_kN * betaMomentFactor;
 
-  // Table 6.3 concrete shear strength vc (fcu capped at 40 MPa, size floor 1.0 for slab without links)
+  // Conditional Table 6.3: cap80, no-links depth floor0.67; effective-steel model remains on hold.
   const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);
 
   // Perimeter length helper respecting Cl. 6.1.5.7(h) Fig. 6.15 free edge / corner truncation
@@ -959,8 +960,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   const warnings: string[] = [];
   const warningsEn: string[] = [];
   if (inputs.slabType !== 'one-way') {
-    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');
-    warningsEn.push('Independent shear review required: two-way directional/support reinforcement pairing, flat-slab punching and waffle shear remain unaudited and use the legacy Table 6.3 helper. A PASS is not a verified shear design.');
+    warnings.push(SLAB_SHEAR_HOLD_ZH);
+    warningsEn.push(SLAB_SHEAR_HOLD_EN);
   } else {
     warnings.push('本輪僅覆核固定單向實心板荷載→抗彎→線剪力鏈；最大彎矩／集中荷載區較嚴間距（Cl. 9.3.1.1(b)(iii)–(iv)）、端支承頂筋詳圖及既有 SLS／參考撓度模型未完成本輪獨立驗證。線剪力 PASS 不代表整板規範驗證完成。');
     warningsEn.push('This audit covers the fixed one-way solid-slab load→flexure→linear-shear chain only. Stricter maximum-moment/concentrated-load spacing (Cl. 9.3.1.1(b)(iii)–(iv)), end-support top detailing and existing SLS/reference-deflection models remain outside this independent audit. A linear-shear PASS is not whole-slab verification.');
@@ -1999,7 +2000,10 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     cracking.status === 'WARN' ||
     warnings.length > 0;
 
-  const overallStatus: 'PASS' | 'WARN' | 'FAIL' = anyFail ? 'FAIL' : anyWarn ? 'WARN' : 'PASS';
+  // Local calculations below are diagnostics only for held models. Never
+  // let a local PASS (or zero link demand) communicate a global safe design.
+  const overallStatus: SlabAnalysisResult['overallStatus'] = anyFail ? 'FAIL'
+    : isSlabShearRelianceHeld(inputs) ? 'NOT_ASSESSED' : anyWarn ? 'WARN' : 'PASS';
 
   // ------------------------------------------------------------
   // HK BD CoP TRACEABLE STEPS (EXACT CLAUSE, EQUATION & PDF PAGE)
@@ -2223,7 +2227,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       sourcePages: solidSlabShear ? [48, 49, 60, 140] : undefined,
       formulaLatex: solidSlabShear
         ? String.raw`v=V/(bd),\quad v_c=\frac{0.79}{1.25}\rho^{1/3}k_d k_f,\quad \rho=\min(3,\max(0.15,100A_{s,eff}/bd)),\quad k_d=\max(0.67,(400/d)^{1/4}),\quad k_f=\begin{cases}1&f_{cu}\le25\\(\min(f_{cu},80)/25)^{1/3}&f_{cu}>25\end{cases}`
-        : String.raw`v = \frac{V}{b d},\quad v_c=\text{legacy Table 6.3 helper (unaudited)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
+        : String.raw`v = \frac{V}{b d},\quad v_c=\text{conditional Table 6.3 (model on hold)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
       substitutionLatex: String.raw`v = \frac{${(maxShearKNPerM * 1000).toFixed(3)}}{1000 \times ${shearD.toFixed(1)}} = ${slabShearStressMPa.toFixed(6)}\text{ MPa},\quad v_c = ${slabVcMPa.toFixed(6)}\text{ MPa}`,
       status: slabShearStatus,
       workingGroups: solidSlabShear ? [
@@ -2232,7 +2236,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         { id: 'demand-regime', title: '③ 需求／上限／剪力筋設計參考', note: `${solidSlabShear.regime}; 未提供已驗證剪力筋，不自動換用有箍筋承載力。`, lines: [String.raw`v=${slabShearStressMPa.toFixed(6)},\quad v_c=${slabVcMPa.toFixed(6)},\quad v_{max}=\min(0.8\sqrt{${inputs.fcu}},7)=${slabVmaxMPa.toFixed(6)}\,\mathrm{MPa}`, String.raw`v_{c,links}=${solidSlabShear.vcWithMinimumLinksMPa.toFixed(6)},\quad v_r=${solidSlabShear.vrMPa.toFixed(6)}\,\mathrm{MPa},\quad (A_{sv}/s)_{design\ aid}=${solidSlabShear.linkDesignAsvPerS.toFixed(6)}\,\mathrm{mm^2/mm}`] },
       ] : undefined,
       note: solidSlabShear ? '無剪力筋分支；實配受拉筋不是所需 As。Table 6.8 及 Cl. 9.3.2：厚度 <200 mm 不應採剪力筋。未減去支承近區荷載、未作近支承 vc 增強；取支承反力為保守全剪力。假設有最小箍筋時 kd 下限為 1，必須另核實箍筋實配／錨固／間距。' : '本類板線剪力仍未核對 Table 6.3／方向配對；不作規範已驗證聲明。',
-      noteEn: solidSlabShear ? 'No-links branch; effective PROVIDED tension steel, not required As. Table 6.8 / Cl. 9.3.2 advise against links for h<200 mm. Full support reaction used without near-support reduction/enhancement. Hypothetical minimum-link branch has kd>=1; actual links, anchorage and spacing need separate verification.' : 'Legacy unaudited Table 6.3 / directional pairing; not a verified code check.',
+      noteEn: solidSlabShear ? 'No-links branch; effective PROVIDED tension steel, not required As. Table 6.8 / Cl. 9.3.2 advise against links for h<200 mm. Full support reaction used without near-support reduction/enhancement. Hypothetical minimum-link branch has kd>=1; actual links, anchorage and spacing need separate verification.' : 'Corrected Table 6.3 constants; section/directional pairing remains on hold. Engineering reliance prohibited.',
       copSource: makeCopRef(
         'Section 6 — Solid Slab Shear',
         'Cl. 6.1.3.5(a)–(b) & Cl. 9.3.2',
@@ -2299,6 +2303,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
 
   return {
     slabType: inputs.slabType,
+    shearRelianceHold: isSlabShearRelianceHeld(inputs) ? { incidentId: 'D2-SLAB-01', status: 'NOT_ASSESSED', diagnosticOnly: true, engineeringReliancePermitted: false } : undefined,
     loadWorkings,
     selfWeightKPa,
     gkTotalKPa,

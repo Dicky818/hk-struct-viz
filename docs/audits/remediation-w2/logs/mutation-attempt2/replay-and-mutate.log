@@ -1,0 +1,7 @@
+Replaying corrected test harness on fixed old product
+Checking clean candidate before mutation
+Running M-cap
+Running M-floor
+Running M-steel
+Running M-threshold
+4/4 designated mutants detected and each restored suite green.

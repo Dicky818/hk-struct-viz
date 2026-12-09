@@ -77,10 +77,10 @@ describe('v0.6.1 fixed ONE solid slab fixture — independent hand-calculated ch
     }
   });
 
-  it('unresolved slab modes keep legacy risk warnings', () => {
+  it('unresolved slab modes retain engineering reliance hold after constant repair', () => {
     const r = analyzeSlab({ ...inputs, slabType: 'two-way' });
     expect(r.solidSlabShear).toBeUndefined();
-    expect(r.warningsEn.some(w => w.includes('legacy Table 6.3'))).toBe(true);
+    expect(r.warningsEn.some(w => w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
   });
 });
 

@@ -1,0 +1,571 @@
+
+ RUN  v2.1.9 /home/ubuntu/hksv-repair-w2
+
+stderr | src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > ordinary one-way is not inadvertently blocked by the W2 hold
+Warning: useLayoutEffect does nothing on the server, because its effect cannot be encoded into the server renderer's output format. This will lead to a mismatch between the initial, non-hydrated UI and the intended UI. To avoid this, useLayoutEffect should only be used in components that render exclusively on the client. See https://reactjs.org/link/uselayouteffect-ssr for common fixes.
+    at SlabWorkspace (/home/ubuntu/hksv-repair-w2/src/components/SlabWorkspace.tsx:42:26)
+
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx (65 tests | 51 failed) 175ms
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d200-linksFalse' 8ms
+     → expected 0.46706607571167524 to be close to 0.5031316780251457, received difference is 0.036065602313470446, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d200-linksTrue' 1ms
+     → expected 0.46706607571167524 to be close to 0.5031316780251457, received difference is 0.036065602313470446, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d400-linksFalse' 1ms
+     → expected 0.3927541887525678 to be close to 0.42308162445193115, received difference is 0.03032743569936336, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d400-linksTrue' 1ms
+     → expected 0.3927541887525678 to be close to 0.42308162445193115, received difference is 0.03032743569936336, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d1000-linksFalse' 1ms
+     → expected 0.3927541887525678 to be close to 0.3364644318058349, received difference is 0.05628975694673288, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d1000-linksTrue' 1ms
+     → expected 0.3123459099155663 to be close to 0.42308162445193115, received difference is 0.11073571453636483, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d3000-linksFalse' 1ms
+     → expected 0.3927541887525678 to be close to 0.2834646883827939, received difference is 0.10928950036977392, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C20-d3000-linksTrue' 0ms
+     → expected 0.2631453064642204 to be close to 0.42308162445193115, received difference is 0.15993631798771074, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C25-d1000-linksFalse' 1ms
+     → expected 0.42308162445193115 to be close to 0.3364644318058349, received difference is 0.08661719264609624, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C25-d1000-linksTrue' 1ms
+     → expected 0.3364644318058349 to be close to 0.42308162445193115, received difference is 0.08661719264609624, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C25-d3000-linksFalse' 0ms
+     → expected 0.42308162445193115 to be close to 0.2834646883827939, received difference is 0.13961693606913728, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C25-d3000-linksTrue' 0ms
+     → expected 0.2834646883827939 to be close to 0.42308162445193115, received difference is 0.13961693606913728, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C40-d1000-linksFalse' 1ms
+     → expected 0.4948392698437444 to be close to 0.3935311867511898, received difference is 0.10130808309255457, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C40-d1000-linksTrue' 1ms
+     → expected 0.3935311867511898 to be close to 0.4948392698437444, received difference is 0.10130808309255457, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C40-d3000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.33154231079530877, received difference is 0.1632969590484356, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C40-d3000-linksTrue' 0ms
+     → expected 0.33154231079530877 to be close to 0.4948392698437444, received difference is 0.1632969590484356, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d200-linksFalse' 0ms
+     → expected 0.5884663804809322 to be close to 0.6736258470003311, received difference is 0.08515946651939887, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d200-linksTrue' 0ms
+     → expected 0.5884663804809322 to be close to 0.6736258470003311, received difference is 0.08515946651939887, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d400-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.5664495599648256, received difference is 0.07161029012108122, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d400-linksTrue' 0ms
+     → expected 0.4948392698437444 to be close to 0.5664495599648256, received difference is 0.07161029012108122, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d1000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.450480754363002, received difference is 0.04435851548074238, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d1000-linksTrue' 0ms
+     → expected 0.3935311867511898 to be close to 0.5664495599648256, received difference is 0.1729183732136358, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d3000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.3795212051764332, received difference is 0.1153180646673112, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C60-d3000-linksTrue' 0ms
+     → expected 0.33154231079530877 to be close to 0.5664495599648256, received difference is 0.23490724916951683, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d200-linksFalse' 0ms
+     → expected 0.5884663804809322 to be close to 0.741421179923372, received difference is 0.15295479944243973, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d200-linksTrue' 0ms
+     → expected 0.5884663804809322 to be close to 0.741421179923372, received difference is 0.15295479944243973, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d400-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.6234584123907428, received difference is 0.12861914254699847, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d400-linksTrue' 0ms
+     → expected 0.4948392698437444 to be close to 0.6234584123907428, received difference is 0.12861914254699847, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d1000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.49581822597793446, received difference is 0.0009789561341900788, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d1000-linksTrue' 0ms
+     → expected 0.3935311867511898 to be close to 0.6234584123907428, received difference is 0.22992722563955303, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d3000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.41771713630179774, received difference is 0.07712213354194664, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C80-d3000-linksTrue' 0ms
+     → expected 0.33154231079530877 to be close to 0.6234584123907428, received difference is 0.2919161015954341, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d200-linksFalse' 0ms
+     → expected 0.5884663804809322 to be close to 0.741421179923372, received difference is 0.15295479944243973, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d200-linksTrue' 2ms
+     → expected 0.5884663804809322 to be close to 0.741421179923372, received difference is 0.15295479944243973, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d400-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.6234584123907428, received difference is 0.12861914254699847, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d400-linksTrue' 0ms
+     → expected 0.4948392698437444 to be close to 0.6234584123907428, received difference is 0.12861914254699847, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d1000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.49581822597793446, received difference is 0.0009789561341900788, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d1000-linksTrue' 0ms
+     → expected 0.3935311867511898 to be close to 0.6234584123907428, received difference is 0.22992722563955303, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d3000-linksFalse' 0ms
+     → expected 0.4948392698437444 to be close to 0.41771713630179774, received difference is 0.07712213354194664, but expected 5e-11
+   × W2 Table6.3 guards — independent pre-sealed expected > 'C100-d3000-linksTrue' 0ms
+     → expected 0.33154231079530877 to be close to 0.6234584123907428, received difference is 0.2919161015954341, but expected 5e-11
+   × D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'flat-C40-deep' same-section resistance and unchanged demand 7ms
+     → expected 0.5587991540728293 to be close to 0.47634880333019824, received difference is 0.08245035074263107, but expected 5e-11
+   × D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'flat-C80-shallow' same-section resistance and unchanged demand 1ms
+     → expected 0.8085156046610721 to be close to 1.018665829480966, received difference is 0.21015022481989398, but expected 5e-11
+   × D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'waffle-C40-deep-one-way' same-section resistance and unchanged demand 2ms
+     → expected 0.42913563252009146 to be close to 0.39495567350285377, received difference is 0.03417995901723769, but expected 5e-11
+   × D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > conditional drop edge uses slab depth, NOT thickened column depth; no 0.75 assumption approval 1ms
+     → expected 0.510526491280817 to be close to 0.4370128550498648, received difference is 0.07351363623095214, but expected 5e-11
+   × D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > punching uses specified top steel, not bottom or load-derived required As 1ms
+     → expected 0.5619071109475648 to be close to 0.4809948847354622, received difference is 0.08091222621210264, but expected 5e-11
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold +0 4ms
+     → expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 1 2ms
+     → expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 2 1ms
+     → expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 3 1ms
+     → expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 4 2ms
+     → expected 'FAIL' to be 'NOT_ASSESSED' // Object.is equality
+   × W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 5 1ms
+     → expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 51 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d200-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d200-linksTrue'
+AssertionError: expected 0.46706607571167524 to be close to 0.5031316780251457, received difference is 0.036065602313470446, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d400-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d400-linksTrue'
+AssertionError: expected 0.3927541887525678 to be close to 0.42308162445193115, received difference is 0.03032743569936336, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d1000-linksFalse'
+AssertionError: expected 0.3927541887525678 to be close to 0.3364644318058349, received difference is 0.05628975694673288, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d1000-linksTrue'
+AssertionError: expected 0.3123459099155663 to be close to 0.42308162445193115, received difference is 0.11073571453636483, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d3000-linksFalse'
+AssertionError: expected 0.3927541887525678 to be close to 0.2834646883827939, received difference is 0.10928950036977392, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C20-d3000-linksTrue'
+AssertionError: expected 0.2631453064642204 to be close to 0.42308162445193115, received difference is 0.15993631798771074, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C25-d1000-linksFalse'
+AssertionError: expected 0.42308162445193115 to be close to 0.3364644318058349, received difference is 0.08661719264609624, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C25-d1000-linksTrue'
+AssertionError: expected 0.3364644318058349 to be close to 0.42308162445193115, received difference is 0.08661719264609624, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C25-d3000-linksFalse'
+AssertionError: expected 0.42308162445193115 to be close to 0.2834646883827939, received difference is 0.13961693606913728, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C25-d3000-linksTrue'
+AssertionError: expected 0.2834646883827939 to be close to 0.42308162445193115, received difference is 0.13961693606913728, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C40-d1000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.3935311867511898, received difference is 0.10130808309255457, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C40-d1000-linksTrue'
+AssertionError: expected 0.3935311867511898 to be close to 0.4948392698437444, received difference is 0.10130808309255457, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C40-d3000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.33154231079530877, received difference is 0.1632969590484356, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C40-d3000-linksTrue'
+AssertionError: expected 0.33154231079530877 to be close to 0.4948392698437444, received difference is 0.1632969590484356, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d200-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d200-linksTrue'
+AssertionError: expected 0.5884663804809322 to be close to 0.6736258470003311, received difference is 0.08515946651939887, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d400-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d400-linksTrue'
+AssertionError: expected 0.4948392698437444 to be close to 0.5664495599648256, received difference is 0.07161029012108122, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d1000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.450480754363002, received difference is 0.04435851548074238, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d1000-linksTrue'
+AssertionError: expected 0.3935311867511898 to be close to 0.5664495599648256, received difference is 0.1729183732136358, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d3000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.3795212051764332, received difference is 0.1153180646673112, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C60-d3000-linksTrue'
+AssertionError: expected 0.33154231079530877 to be close to 0.5664495599648256, received difference is 0.23490724916951683, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d200-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d200-linksTrue'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d200-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d200-linksTrue'
+AssertionError: expected 0.5884663804809322 to be close to 0.741421179923372, received difference is 0.15295479944243973, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d400-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d400-linksTrue'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d400-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d400-linksTrue'
+AssertionError: expected 0.4948392698437444 to be close to 0.6234584123907428, received difference is 0.12861914254699847, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d1000-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d1000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.49581822597793446, received difference is 0.0009789561341900788, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d1000-linksTrue'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d1000-linksTrue'
+AssertionError: expected 0.3935311867511898 to be close to 0.6234584123907428, received difference is 0.22992722563955303, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d3000-linksFalse'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d3000-linksFalse'
+AssertionError: expected 0.4948392698437444 to be close to 0.41771713630179774, received difference is 0.07712213354194664, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C80-d3000-linksTrue'
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 Table6.3 guards — independent pre-sealed expected > 'C100-d3000-linksTrue'
+AssertionError: expected 0.33154231079530877 to be close to 0.6234584123907428, received difference is 0.2919161015954341, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:14:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'flat-C40-deep' same-section resistance and unchanged demand
+AssertionError: expected 0.5587991540728293 to be close to 0.47634880333019824, received difference is 0.08245035074263107, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:22:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'flat-C80-shallow' same-section resistance and unchanged demand
+AssertionError: expected 0.8085156046610721 to be close to 1.018665829480966, received difference is 0.21015022481989398, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:22:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > 'waffle-C40-deep-one-way' same-section resistance and unchanged demand
+AssertionError: expected 0.42913563252009146 to be close to 0.39495567350285377, received difference is 0.03417995901723769, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:22:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > conditional drop edge uses slab depth, NOT thickened column depth; no 0.75 assumption approval
+AssertionError: expected 0.510526491280817 to be close to 0.4370128550498648, received difference is 0.07351363623095214, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:43:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > D2-SLAB-01 original IDs — corrected conditional arithmetic, not approval > punching uses specified top steel, not bottom or load-derived required As
+AssertionError: expected 0.5619071109475648 to be close to 0.4809948847354622, received difference is 0.08091222621210264, but expected 5e-11
+ ❯ near src/engine/__tests__/slabRemediationW2.test.tsx:10:67
+      8| import { useSlabStore } from '../../store/useSlabStore';
+      9| import type { SlabInputs } from '../../types/slab';
+     10| const near = (actual: number, expected: number) => expect(actual).toBe…
+       |                                                                   ^
+     11| const cases = frozen.cases;
+     12| // Pre-sealed archive / independent Python arithmetic, never computed …
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:49:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold +0
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 1
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 2
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 3
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 5
+AssertionError: expected 'WARN' to be 'NOT_ASSESSED' // Object.is equality
+
+Expected: "NOT_ASSESSED"
+Received: "WARN"
+
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:65:29
+     63|   it.each(affected.map((input,index)=>({input,index})))('mode/unequal-…
+     64|     const r=analyzeSlab(input);
+     65|     expect(r.overallStatus).toBe('NOT_ASSESSED');
+       |                             ^
+     66|     useSlabStore.setState({inputs:input});
+     67|     const html=renderToStaticMarkup(<SlabWorkspace lang="en" version="…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/51]⎯
+
+ FAIL  src/engine/__tests__/slabRemediationW2.test.tsx > W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety > mode/unequal-direction hold 4
+AssertionError: expected 'FAIL' to be 'NOT_ASSESSED' // Object.is equality
+
+Expected: "NOT_ASSESSED"
+Received: "FAIL"
+
+ ❯ src/engine/__tests__/slabRemediationW2.test.tsx:65:29
+     63|   it.each(affected.map((input,index)=>({input,index})))('mode/unequal-…
+     64|     const r=analyzeSlab(input);
+     65|     expect(r.overallStatus).toBe('NOT_ASSESSED');
+       |                             ^
+     66|     useSlabStore.setState({inputs:input});
+     67|     const html=renderToStaticMarkup(<SlabWorkspace lang="en" version="…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/51]⎯
+
+ Test Files  1 failed (1)
+      Tests  51 failed | 14 passed (65)
+   Start at  09:33:11
+   Duration  2.13s (transform 928ms, setup 0ms, collect 1.33s, tests 175ms, environment 0ms, prepare 115ms)
+

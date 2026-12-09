@@ -1,0 +1,29 @@
+{
+  "method": "exact v0.15.1 importElementJsonPayload -> useBeamStore.setInputs; Node headless, no browser/print",
+  "proof": [
+    {
+      "name": "BEAM-centre",
+      "accepted": true,
+      "active": "beam",
+      "storedInputsExactlyEqual": true
+    },
+    {
+      "name": "BEAM-offset",
+      "accepted": true,
+      "active": "beam",
+      "storedInputsExactlyEqual": true
+    },
+    {
+      "name": "BEAM-below",
+      "accepted": true,
+      "active": "beam",
+      "storedInputsExactlyEqual": true
+    },
+    {
+      "name": "BEAM-above",
+      "accepted": true,
+      "active": "beam",
+      "storedInputsExactlyEqual": true
+    }
+  ]
+}

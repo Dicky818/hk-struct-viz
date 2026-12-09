@@ -1,0 +1,916 @@
+{
+  "TP01-reference": {
+    "scenario": {
+      "description": "Repeated interior square tributary cells; global forces require approved analysis"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 18362.8576,
+      "Vcut": 13367.67801994,
+      "beta": 1.15,
+      "v0": 2.1181678542770017,
+      "v1": 0.24900614659733938,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.5818050617826841,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP02-min-face-above": {
+    "scenario": {
+      "description": "Only top steel spacing changes; As_top / (0.25% bh) = 1.0001"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 5500.549999999999,
+      "Vface": 18362.8576,
+      "Vcut": 13367.67801994,
+      "beta": 1.15,
+      "v0": 2.1181678542770017,
+      "v1": 0.24900614659733938,
+      "vc": 0.34260346654595525,
+      "vcQualifyingLinks": 0.5113484575312764,
+      "ratio": 0.7268056832809041,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 5500.549999999999,
+      "topY": 5500.549999999999,
+      "topRatioOfRequired": 1.0000999999999998,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP03-min-face-below": {
+    "scenario": {
+      "description": "Only top steel spacing changes; As_top / (0.25% bh) = 0.9999"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 5499.449999999999,
+      "Vface": 18362.8576,
+      "Vcut": 13367.67801994,
+      "beta": 1.15,
+      "v0": 2.1181678542770017,
+      "v1": 0.24900614659733938,
+      "vc": 0.3425806270761002,
+      "vcQualifyingLinks": 0.5113143687702987,
+      "ratio": 0.726854138608444,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 5499.449999999999,
+      "topY": 5499.449999999999,
+      "topRatioOfRequired": 0.9998999999999998,
+      "status": "FAIL_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP04-corner": {
+    "scenario": {
+      "description": "Isolated square plate, four flush corner supporting footprints; central upper action; equal reactions by symmetry",
+      "isolated": true
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 4590.7144,
+      "reactionTributaryArea": 17.64
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 2400,
+      "u1": 8631.0,
+      "A1": 18.62354025,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 4590.7144,
+      "Vcut": 2906.028948985,
+      "beta": 1.25,
+      "v0": 1.1511781816722837,
+      "v1": 0.20263400870624454,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.4734561518485393,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "NOT_ASSESSED_OVERLAPPING_LOADED_FOOTPRINT",
+      "applicability": "Upper column action partly enclosed; cannot omit it or assume independent punching cones"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied",
+      "actualCornerRadialOffset": 5091.168824543141,
+      "actualCornerThetaDeg": 19.12486473543124
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP05-edge": {
+    "scenario": {
+      "description": "Local flush-edge perimeter demonstration; independently prescribed symmetric support reaction total/4",
+      "isolated": true
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 4590.7144,
+      "reactionTributaryArea": 17.64
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 3600,
+      "u1": 16062.0,
+      "A1": 32.0684805,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 4590.7144,
+      "Vcut": 1689.7996539700002,
+      "beta": 1.4,
+      "v0": 0.8595463756486384,
+      "v1": 0.07091320829540707,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.16568933778263004,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "NOT_ASSESSED_OVERLAPPING_LOADED_FOOTPRINT",
+      "applicability": "Upper column action partly enclosed; cannot omit it or assume independent punching cones"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied",
+      "actualCornerRadialOffset": 5091.168824543141,
+      "actualCornerThetaDeg": 19.12486473543124
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP06-top-depth40": {
+    "scenario": {
+      "description": "Top T40 versus bottom T32: lower punching must use top centroid depth"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 90,
+      "centroidX": 115.0,
+      "dx": 2085.0,
+      "dy": 2045.0,
+      "d": 2065.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29580.0,
+      "A1": 54.686025,
+      "d": 2065.0,
+      "As": 16755.160819145563,
+      "Vface": 18362.8576,
+      "Vcut": 13415.9597785,
+      "beta": 1.15,
+      "v0": 2.130476820016142,
+      "v1": 0.25258139776524285,
+      "vc": 0.4975973526005944,
+      "vcQualifyingLinks": 0.7426826158217826,
+      "ratio": 0.5076019726495248,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 16755.160819145563,
+      "topY": 16755.160819145563,
+      "topRatioOfRequired": 3.046392876208284,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP07-exact-moment": {
+    "scenario": {
+      "description": "Imposed slab-column transfer moment 50000 kNm; evaluate per-face and per-ring Eq.6.40"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 18362.8576,
+      "Vcut": 13367.67801994,
+      "beta": 1.15,
+      "v0": 2.1181678542770017,
+      "v1": 0.24900614659733938,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.5818050617826841,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": {
+      "M": 50000,
+      "xFaceM": 1.2,
+      "xRingM": 7.431,
+      "VeffFace": 80862.8576,
+      "VeffRing": 23460.532279124498,
+      "vFace": 8.110943026801477,
+      "vRing": 0.3800092009887612,
+      "faceVerdict": "FAIL"
+    },
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "PROTECTIVE_HOLD_UNSUPPORTED_JSON_ACCEPTED"
+  },
+  "TP08-opening": {
+    "scenario": {
+      "description": "800mm opening within 6d of lower column; radial ineffective perimeter must be considered"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 11980.0,
+      "surfaceArea": 70.56,
+      "surfaceTotal": 6382.857599999999,
+      "total": 18362.8576,
+      "reactionLower": 18362.8576,
+      "reactionTributaryArea": 70.56
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 3600,
+      "u1": 28524.0,
+      "A1": 50.851161,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 11980.0,
+      "Vcut": 16579.996024059998,
+      "beta": 1,
+      "v0": 1.6022040335954635,
+      "v1": 0.27985785283787745,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.6538903460242952,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 18362.8576,
+      "Vcut": 13367.67801994,
+      "beta": 1.15,
+      "v0": 2.1181678542770017,
+      "v1": 0.24900614659733938,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.5818050617826841,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "exactMoment": null,
+    "opening": {
+      "halfShadowAngleDeg": 12.528807709151511,
+      "radius": 3715.5,
+      "uDeduct": 1651.3333333333333,
+      "uEffective": 28072.666666666668,
+      "vRing": 0.26365356698541814,
+      "note": "Rectangular radial projection, lower column only; full load-area correction around hole separately required"
+    },
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 5905.213715526457,
+      "verticalPerLeg": 2995.0,
+      "sumVertical": 11980.0,
+      "horizontalPerLeg": 5089.353989067943,
+      "tieBetweenOpposingNodes": 5089.353989067943,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP09-upper-no-links-below": {
+    "scenario": {
+      "description": "Concentrated action plus same-sign enclosed surface load at upper 1.5d; v/vc = 0.9999"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 23135.698860489203,
+      "surfaceArea": 144,
+      "surfaceTotal": 13026.24,
+      "total": 36161.9388604892,
+      "reactionLower": 36161.9388604892,
+      "reactionTributaryArea": 144
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 8000,
+      "u1": 32924.0,
+      "A1": 67.749361,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 23135.698860489203,
+      "Vcut": 29264.3060565492,
+      "beta": 1,
+      "v0": 1.3923747508720032,
+      "v1": 0.4279461667449004,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 0.9998999999999998,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "PASS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 36161.9388604892,
+      "Vcut": 31166.7592804292,
+      "beta": 1.15,
+      "v0": 4.171303732302457,
+      "v1": 0.5805581656567589,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 1.3564792839615045,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "FAIL_NO_LINKS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 11404.11070361024,
+      "verticalPerLeg": 5783.924715122301,
+      "sumVertical": 23135.698860489203,
+      "horizontalPerLeg": 9828.527653214142,
+      "tieBetweenOpposingNodes": 9828.527653214142,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  },
+  "TP10-upper-no-links-above": {
+    "scenario": {
+      "description": "Concentrated action plus same-sign enclosed surface load at upper 1.5d; v/vc = 1.0001"
+    },
+    "loads": {
+      "selfWeight": 53.9,
+      "wULS": 90.46,
+      "Nupper": 23141.55230704517,
+      "surfaceArea": 144,
+      "surfaceTotal": 13026.24,
+      "total": 36167.79230704517,
+      "reactionLower": 36167.79230704517,
+      "reactionTributaryArea": 144
+    },
+    "bottomDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "topDepth": {
+      "pitch": 82,
+      "centroidX": 107.0,
+      "dx": 2093.0,
+      "dy": 2061.0,
+      "d": 2077.0
+    },
+    "upper": {
+      "u0": 8000,
+      "u1": 32924.0,
+      "A1": 67.749361,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 23141.55230704517,
+      "Vcut": 29270.15950310517,
+      "beta": 1,
+      "v0": 1.3927270285896225,
+      "v1": 0.4280317645380287,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 1.0001,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "FAIL_NO_LINKS"
+    },
+    "lower": {
+      "u0": 4800,
+      "u1": 29724.0,
+      "A1": 55.219761,
+      "d": 2077.0,
+      "As": 10723.30292425316,
+      "Vface": 36167.79230704517,
+      "Vcut": 31172.61272698517,
+      "beta": 1.15,
+      "v0": 4.171978931261229,
+      "v1": 0.5806672006117483,
+      "vc": 0.4279889656414646,
+      "vcQualifyingLinks": 0.6387895009574098,
+      "ratio": 1.3567340450972876,
+      "faceLimit": 5.656854249492381,
+      "localNoLinks": "FAIL_NO_LINKS"
+    },
+    "exactMoment": null,
+    "opening": null,
+    "minSteel": {
+      "requiredEachFaceEachDirection": 5500.0,
+      "bottomX": 10723.30292425316,
+      "bottomY": 10723.30292425316,
+      "topX": 10723.30292425316,
+      "topY": 10723.30292425316,
+      "topRatioOfRequired": 1.9496914407733017,
+      "status": "PASS_CONDITIONAL_ASSUMPTION",
+      "basis": "Conditional conservative EACH FACE gross bh denominator; BD wording does not explicitly state denominator/split; Engineering Lead interpretation required"
+    },
+    "fourStrutForceOnly": {
+      "zAssumed": 1765.45,
+      "aAssumed": 3000,
+      "thetaDeg": 30.476102007526038,
+      "angleAdmissible": true,
+      "CperLeg": 11406.996000178304,
+      "verticalPerLeg": 5785.388076761293,
+      "sumVertical": 23141.55230704517,
+      "horizontalPerLeg": 9831.014319456162,
+      "tieBetweenOpposingNodes": 9831.014319456162,
+      "equilibriumResidual": 0.0,
+      "strengthVerdict": "NOT_ASSESSED: support coordinates, nodes, ties and anchorage not supplied"
+    },
+    "engineeringOverall": "NOT_ASSESSED_GLOBAL"
+  }
+}

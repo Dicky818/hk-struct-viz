@@ -1,0 +1,40 @@
+| Browser / engine | Element | Viewport | First numerical card y | KPI y | Transfer banner y | First scroll Δy | Observed numerical-result scrollY |
+|---|---|---:|---:|---:|---:|---:|---:|
+| chromium | beam | 390×844 | 2096.50 | 3355.75 | 3621.25 | 509 | 1349 |
+| chromium | slab | 390×844 | 1891.81 | 2153.14 | 2307.14 | 405 | 1245 |
+| chromium | beam | 360×800 | 2228.00 | 3487.25 | 3800.25 | 467 | 1727 |
+| chromium | slab | 360×800 | 1957.56 | 2218.89 | 2392.89 | 446 | 1286 |
+| webkit | beam | 390×844 | 2148.50 | 3434.75 | 3700.25 | 420 | 1680 |
+| webkit | slab | 390×844 | 1915.81 | 2177.14 | 2331.14 | 420 | 1260 |
+| webkit | beam | 360×800 | 2280.00 | 3566.25 | 3879.25 | 420 | 1680 |
+| webkit | slab | 360×800 | 1981.56 | 2242.89 | 2416.89 | 420 | 1260 |
+{
+  "completeCoreScenarios": "8/8",
+  "initialVisibleMeaningfulNumericalResult": "0/8",
+  "firstScrollVisibleMeaningfulResult": "0/8",
+  "noHorizontalOverflow": "8/8",
+  "initial3DUnactivatedNoCanvas": "8/8",
+  "fullNetworkNoVendorThreeR3fViewportAtTop": "4/4",
+  "realChromiumTouchContinuousDrag": "2/2",
+  "webkitMouseContinuousDrag": "2/2",
+  "chromiumTouchOrbitChangedNoScroll": "2/2",
+  "webkitMouseOrbitChangedNoScroll": "2/2",
+  "nativeChromiumPdfVersionCurrentGeometryWorkings": "2/2",
+  "webkitNativePDF": "unsupported API (2 attempted)",
+  "webkitWindowPrintNativeEvents": "0/2; no native print output",
+  "webkitSimulatedBeforeAfterHooks": "2/2",
+  "physicalIPhoneSafariTested": "0/6 planned checks",
+  "runtimePageErrors": 0,
+  "slabTabTrueTouchHit": "2/2",
+  "beamWorkingsTitleOccluded": "2/2"
+}
+headerPercent390 30.864928909952603 headerPercent360 36.5625
+chromium-beam-390 alignedKPIscroll 3087.25 bannerAlignedScroll 3352.75
+chromium-slab-390 alignedKPIscroll 1884.640625 bannerAlignedScroll 2038.640625
+chromium-beam-360 alignedKPIscroll 3186.75 bannerAlignedScroll 3499.75
+chromium-slab-360 alignedKPIscroll 1918.390625 bannerAlignedScroll 2092.390625
+webkit-beam-390 alignedKPIscroll 3166.25 bannerAlignedScroll 3431.75
+webkit-slab-390 alignedKPIscroll 1908.640625 bannerAlignedScroll 2062.640625
+webkit-beam-360 alignedKPIscroll 3265.75 bannerAlignedScroll 3578.75
+webkit-slab-360 alignedKPIscroll 1942.390625 bannerAlignedScroll 2116.390625
+finalStatus 

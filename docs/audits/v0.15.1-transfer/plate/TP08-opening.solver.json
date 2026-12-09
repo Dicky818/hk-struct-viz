@@ -1,0 +1,1177 @@
+{
+  "source": "Actual v0.15.1 analyzeSlab after actual importElementJsonPayload; not browser download",
+  "imported": true,
+  "activeElement": "slab",
+  "inputs": {
+    "slabType": "transfer-slab",
+    "lxM": 8.4,
+    "lyM": 8.4,
+    "thicknessMm": 2200,
+    "coverMm": 50,
+    "oneWaySupport": "continuous",
+    "oneWaySpanCount": 3,
+    "twoWayCase": "case1_interior",
+    "columnLocation": "internal",
+    "colWidthXmm": 1200,
+    "colWidthYmm": 1200,
+    "hasDropPanel": false,
+    "dropSizeXmm": 2800,
+    "dropSizeYmm": 2800,
+    "dropExtraDepthMm": 0,
+    "hasColumnHead": false,
+    "columnHeadDiaMm": 1200,
+    "useExactMomentTransfer": false,
+    "mtTransferKNm": 0,
+    "applyFlatSlab09Factor": false,
+    "hasOpening": true,
+    "openingOffsetXmm": 2200,
+    "openingOffsetYmm": 0,
+    "openingWidthXmm": 800,
+    "openingWidthYmm": 800,
+    "waffleDirection": "two-way",
+    "toppingMm": 100,
+    "ribWidthMm": 175,
+    "ribSpacingMm": 900,
+    "solidHeadSizeMm": 2700,
+    "fcu": 50,
+    "mainSteelGrade": "500B",
+    "linkSteelGrade": "500B",
+    "barDiaX": 32,
+    "barSpacingXmm": 150,
+    "barDiaY": 32,
+    "barSpacingYmm": 150,
+    "topBarDia": 32,
+    "topBarSpacingMm": 150,
+    "waffleBarsPerRib": 2,
+    "punchLinkDia": 16,
+    "includeSelfWeight": true,
+    "gkFinishesKPa": 5,
+    "qkImposedKPa": 5,
+    "crackLimitMm": 0.3,
+    "transferUpperLoadGkKN": 6500,
+    "transferUpperLoadQkKN": 1800,
+    "transferUpperColXmm": 900,
+    "transferUpperColYmm": 900,
+    "transferEccXmm": 0,
+    "transferEccYmm": 0,
+    "transferStrutOffsetMm": 3000,
+    "transferBarLayers": 2,
+    "transferStoreyHeightBelowM": 6
+  },
+  "result": {
+    "slabType": "transfer-slab",
+    "loadWorkings": {
+      "unitWeightKNPerM3": 24.5,
+      "gammaG": 1.4,
+      "gammaQ": 1.6,
+      "analyticalStripWidthM": 1,
+      "equivalentThicknessM": 2.2,
+      "geometry": {
+        "overallDepthMm": 2200,
+        "toppingMm": 2200,
+        "ribDepthMm": 0,
+        "ribSpacingMm": 0,
+        "ribWidthMm": 0,
+        "ribVolumeFraction": 0
+      },
+      "current": {
+        "selfWeightKPa": 53.900000000000006,
+        "gkTotalKPa": 58.900000000000006,
+        "qkKPa": 5,
+        "nUlsKPa": 90.46000000000001,
+        "nSlsKPa": 63.900000000000006,
+        "stripLineLoadKNPerM": 90.46000000000001
+      },
+      "selfWeightOn": {
+        "selfWeightKPa": 53.900000000000006,
+        "gkTotalKPa": 58.900000000000006,
+        "qkKPa": 5,
+        "nUlsKPa": 90.46000000000001,
+        "nSlsKPa": 63.900000000000006,
+        "stripLineLoadKNPerM": 90.46000000000001
+      },
+      "selfWeightOff": {
+        "selfWeightKPa": 0,
+        "gkTotalKPa": 5,
+        "qkKPa": 5,
+        "nUlsKPa": 15,
+        "nSlsKPa": 10,
+        "stripLineLoadKNPerM": 15
+      }
+    },
+    "selfWeightKPa": 53.900000000000006,
+    "gkTotalKPa": 58.900000000000006,
+    "qkKPa": 5,
+    "nUlsKPa": 90.46000000000001,
+    "nSlsKPa": 63.900000000000006,
+    "dxMm": 2093,
+    "dyMm": 2061,
+    "alphaMin": 1.0857670466379625,
+    "rhoMinPct": 0.14114971606293514,
+    "strips": [
+      {
+        "id": "tp-hog-x",
+        "label": "X向支座柱帶負彎矩 (Top X)",
+        "labelEn": "X-Dir Lower Column Strip Hogging (Top)",
+        "momentKNmPerM": 1774.2624900000003,
+        "widthMm": 1000,
+        "dEffMm": 2093,
+        "K": 0.008100454932591039,
+        "Kprime": 0.12,
+        "zMm": 1988.35,
+        "xMm": 261.6250000000002,
+        "AsReqMm2PerM": 3105.293753384573,
+        "AsMinMm2PerM": 3105.293753384573,
+        "AsProvMm2PerM": 10723.302924253161,
+        "barLabel": "2L-T32@150",
+        "utilRatio": 0.2895837015255116,
+        "status": "PASS"
+      },
+      {
+        "id": "tp-sag-x",
+        "label": "X向上層轉換柱帶正彎矩 (Bot X)",
+        "labelEn": "X-Dir Upper Transfer Band Sagging (Bot)",
+        "momentKNmPerM": 1258.1134020000002,
+        "widthMm": 1000,
+        "dEffMm": 2093,
+        "K": 0.005743958952200919,
+        "Kprime": 0.12,
+        "zMm": 1988.35,
+        "xMm": 261.6250000000002,
+        "AsReqMm2PerM": 3105.293753384573,
+        "AsMinMm2PerM": 3105.293753384573,
+        "AsProvMm2PerM": 10723.302924253161,
+        "barLabel": "2L-T32@150",
+        "utilRatio": 0.2895837015255116,
+        "status": "PASS"
+      },
+      {
+        "id": "tp-hog-y",
+        "label": "Y向支座柱帶負彎矩 (Top Y)",
+        "labelEn": "Y-Dir Lower Column Strip Hogging (Top)",
+        "momentKNmPerM": 1774.2624900000003,
+        "widthMm": 1000,
+        "dEffMm": 2061,
+        "K": 0.008353950224131953,
+        "Kprime": 0.12,
+        "zMm": 1957.9499999999998,
+        "xMm": 257.62500000000045,
+        "AsReqMm2PerM": 3105.293753384573,
+        "AsMinMm2PerM": 3105.293753384573,
+        "AsProvMm2PerM": 10723.302924253161,
+        "barLabel": "2L-T32@150",
+        "utilRatio": 0.2895837015255116,
+        "status": "PASS"
+      },
+      {
+        "id": "tp-sag-y",
+        "label": "Y向上層轉換柱帶正彎矩 (Bot Y)",
+        "labelEn": "Y-Dir Upper Transfer Band Sagging (Bot)",
+        "momentKNmPerM": 1258.1134020000002,
+        "widthMm": 1000,
+        "dEffMm": 2061,
+        "K": 0.00592371015892993,
+        "Kprime": 0.12,
+        "zMm": 1957.9499999999998,
+        "xMm": 257.62500000000045,
+        "AsReqMm2PerM": 3105.293753384573,
+        "AsMinMm2PerM": 3105.293753384573,
+        "AsProvMm2PerM": 10723.302924253161,
+        "barLabel": "2L-T32@150",
+        "utilRatio": 0.2895837015255116,
+        "status": "PASS"
+      }
+    ],
+    "governingStrip": {
+      "id": "tp-hog-x",
+      "label": "X向支座柱帶負彎矩 (Top X)",
+      "labelEn": "X-Dir Lower Column Strip Hogging (Top)",
+      "momentKNmPerM": 1774.2624900000003,
+      "widthMm": 1000,
+      "dEffMm": 2093,
+      "K": 0.008100454932591039,
+      "Kprime": 0.12,
+      "zMm": 1988.35,
+      "xMm": 261.6250000000002,
+      "AsReqMm2PerM": 3105.293753384573,
+      "AsMinMm2PerM": 3105.293753384573,
+      "AsProvMm2PerM": 10723.302924253161,
+      "barLabel": "2L-T32@150",
+      "utilRatio": 0.2895837015255116,
+      "status": "PASS"
+    },
+    "maxMomentKNmPerM": 1774.2624900000003,
+    "maxShearKNPerM": 3825.595333333334,
+    "slabShearStressMPa": 0.3420537511953173,
+    "slabVcMPa": 0.4279889656414646,
+    "slabVmaxMPa": 5.656854249492381,
+    "slabShearStatus": "PASS",
+    "transferSlab": {
+      "applicable": true,
+      "barLayers": 2,
+      "layerPitchMm": 82,
+      "dxMultiMm": 2093,
+      "dyMultiMm": 2061,
+      "dAvgMm": 2077,
+      "plateSelfWeightKPa": 53.900000000000006,
+      "wUlsKPa": 90.46000000000001,
+      "N_up_Gk_kN": 6500,
+      "N_up_Qk_kN": 1800,
+      "N_up_ULS_kN": 11980,
+      "V_lower_ULS_kN": 18362.857600000003,
+      "M0x_udl_kNm": 5486.2180800000015,
+      "M0x_col_kNm": 12579,
+      "M0y_udl_kNm": 5486.2180800000015,
+      "M0y_col_kNm": 12579,
+      "alphaLoadShareX": 0.5,
+      "alphaLoadShareY": 0.5,
+      "upperPunching": {
+        "zoneLabel": "上層轉換柱向下沖切（板底受拉）",
+        "zoneLabelEn": "Upper Transferred Column Punching DOWN",
+        "colWidthXmm": 900,
+        "colWidthYmm": 900,
+        "Vt_kN": 11980,
+        "betaFactor": 1.15,
+        "Veff_kN": 13776.999999999998,
+        "u0Mm": 3600,
+        "v0FaceMPa": 1.8425346386347827,
+        "vMaxLimitMPa": 5.656854249492381,
+        "u1Mm": 28524,
+        "v1MPa": 0.23254538981507566,
+        "vcMPa": 0.4279889656414646,
+        "vcWithLinksMPa": 0.6387895009574098,
+        "v1OverVc": 0.5433443581110543,
+        "linksRequired": false,
+        "sumAsvReqMm2": 0,
+        "status": "PASS"
+      },
+      "lowerPunching": {
+        "zoneLabel": "下層支承柱向上沖切（板頂受拉）",
+        "zoneLabelEn": "Lower Supporting Podium Column Punching UP",
+        "colWidthXmm": 1200,
+        "colWidthYmm": 1200,
+        "Vt_kN": 18362.857600000003,
+        "betaFactor": 1.15,
+        "Veff_kN": 21117.28624,
+        "u0Mm": 4800,
+        "v0FaceMPa": 2.118167854277002,
+        "vMaxLimitMPa": 5.656854249492381,
+        "u1Mm": 29724,
+        "v1MPa": 0.3420537511953173,
+        "vcMPa": 0.4279889656414646,
+        "vcWithLinksMPa": 0.6387895009574098,
+        "v1OverVc": 0.7992116121093247,
+        "linksRequired": false,
+        "sumAsvReqMm2": 0,
+        "status": "PASS"
+      },
+      "governingPunchingZone": "lower",
+      "ahOffsetMm": 3000,
+      "zStmMm": 1765.45,
+      "thetaDeg": 30.476102007526038,
+      "thetaWithin25To60": true,
+      "strutForceTotalKN": 23620.85486210583,
+      "strutForcePerLegKN": 5905.213715526457,
+      "strutWidthMm": 440.2433521542657,
+      "sigmaStrutMPa": 14.90391289431217,
+      "fceStrutMPa": 16,
+      "strutUtilRatio": 0.9314945558945106,
+      "sigmaBearUpperMPa": 14.790123456790123,
+      "sigmaBearLowerMPa": 12.751984444444446,
+      "fcbBeddedMPa": 20,
+      "fceNodeCCCMPa": 22.5,
+      "fceNodeCTTMPa": 16,
+      "tieForcePerM_kN": 2423.5018995561636,
+      "AsTieReqMm2PerM": 5571.268734611871,
+      "AsProvBottomMm2PerM": 10723.302924253161,
+      "tieUtilRatio": 0.5195478271914891,
+      "rhoProvidedBothFacesPct": 0.9748457203866511,
+      "rhoStmMinPct": 0.25,
+      "stmMinSteelOk": true,
+      "isMassConcrete": true,
+      "lateralDriftLimitMm": 8.571428571428571,
+      "status": "PASS"
+    },
+    "punching": {
+      "applicable": true,
+      "location": "internal",
+      "dEffMm": 2077,
+      "hAtColMm": 2200,
+      "cxEffMm": 1200,
+      "cyEffMm": 1200,
+      "Vt_kN": 18362.857600000003,
+      "Mt_kNm": 0,
+      "betaMomentFactor": 1.15,
+      "Veff_kN": 21117.28624,
+      "vMaxFaceMPa": 2.118167854277002,
+      "vMaxLimitMPa": 5.656854249492381,
+      "vcMPa": 0.4279889656414646,
+      "vrMPa": 0.464158883361278,
+      "openingWithin6d": false,
+      "openingIgnoredSmall": false,
+      "openingAngleDeg": 0,
+      "perimeters": [
+        {
+          "ringIndex": 0,
+          "distanceOverD": 0,
+          "distanceMm": 0,
+          "rectWidthXmm": 1200,
+          "rectWidthYmm": 1200,
+          "uGrossMm": 4800,
+          "uOpeningDeductMm": 0,
+          "uEffMm": 4800,
+          "vMPa": 2.118167854277002,
+          "vcMPa": 5.656854249492381,
+          "vOverVc": 0.3744427133626567,
+          "regime": "SAFE_NO_LINKS",
+          "sumAsvReqMm2": 0,
+          "numLegsSuggested": 0,
+          "status": "PASS"
+        },
+        {
+          "ringIndex": 1,
+          "distanceOverD": 1.5,
+          "distanceMm": 3115.5,
+          "rectWidthXmm": 7431,
+          "rectWidthYmm": 7431,
+          "uGrossMm": 29724,
+          "uOpeningDeductMm": 0,
+          "uEffMm": 29724,
+          "vMPa": 0.3420537511953173,
+          "vcMPa": 0.4279889656414646,
+          "vOverVc": 0.7992116121093247,
+          "regime": "SAFE_NO_LINKS",
+          "sumAsvReqMm2": 0,
+          "numLegsSuggested": 0,
+          "status": "PASS"
+        }
+      ],
+      "linksRequired": false,
+      "thicknessUnder200Block": false,
+      "over2VcFailure": false,
+      "totalAsvReqMm2": 0,
+      "outermostSafeDistMm": 3115.5,
+      "status": "PASS"
+    },
+    "waffle": {
+      "applicable": false,
+      "direction": "two-way",
+      "clearRibGapMm": 0,
+      "ribDepthBelowFlangeMm": 0,
+      "maxRibDepthMm": 0,
+      "minToppingMm": 50,
+      "ribSpacingOk": true,
+      "ribDepthOk": true,
+      "toppingOk": true,
+      "neutralAxisInFlange": true,
+      "ribShearKN": 0,
+      "ribShearStressMPa": 0,
+      "ribVcMPa": 0,
+      "ribShearStatus": "PASS",
+      "toppingMeshMinMm2PerM": 0,
+      "bwOverB": 1
+    },
+    "deflection": {
+      "governingSpanM": 8.4,
+      "governingSpanLabel": "Transfer Plate Span max(Lx, Ly)",
+      "dEffMm": 2093,
+      "actualSpanOverD": 4.013377926421405,
+      "basicRatioTable73": 26,
+      "longSpanFactor": 1,
+      "flatSlabDropFactor": 1,
+      "tensionModTable74": 2,
+      "compModTable75": 1,
+      "serviceStressFsMPa": 96.52790050850386,
+      "allowableSpanOverD": 52,
+      "utilRatio": 0.07718034473887317,
+      "estDeflectionMm": 1.8671468999228198,
+      "limitL250Mm": 33.6,
+      "status": "PASS"
+    },
+    "cracking": {
+      "maxAllowSpacingMainMm": 400,
+      "maxAllowSpacingSecMm": 450,
+      "actualSpacingMainMm": 150,
+      "actualSpacingSecMm": 150,
+      "dtsSpacingOk": true,
+      "acrMm": 83.90495483208026,
+      "xCrackedMm": 665.2495624153496,
+      "eps1": 0.00022915205054434214,
+      "epsM": 0,
+      "wkMm": 0,
+      "wkLimitMm": 0.3,
+      "directCrackOk": true,
+      "spacingCurve": [
+        {
+          "spacingMm": 100,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 125,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 150,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 175,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 200,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 225,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 250,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 275,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 300,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 325,
+          "wkMm": 0
+        },
+        {
+          "spacingMm": 350,
+          "wkMm": 0
+        }
+      ],
+      "status": "PASS"
+    },
+    "stationsX": [
+      {
+        "posM": 0,
+        "M_kNmPerM": -1774.2624900000003,
+        "V_kNPerM": 1093.027238095238,
+        "deltaMm": 0
+      },
+      {
+        "posM": 0.21000000000000002,
+        "M_kNmPerM": -1478.6058405300003,
+        "V_kNPerM": 1038.3758761904762,
+        "deltaMm": 0.14649465735899345
+      },
+      {
+        "posM": 0.42000000000000004,
+        "M_kNmPerM": -1198.1110705200003,
+        "V_kNPerM": 983.7245142857142,
+        "deltaMm": 0.2920861264409518
+      },
+      {
+        "posM": 0.63,
+        "M_kNmPerM": -932.7781799700003,
+        "V_kNPerM": 929.0731523809524,
+        "deltaMm": 0.43587678742490843
+      },
+      {
+        "posM": 0.8400000000000001,
+        "M_kNmPerM": -682.60716888,
+        "V_kNPerM": 874.4217904761904,
+        "deltaMm": 0.5769801230706505
+      },
+      {
+        "posM": 1.05,
+        "M_kNmPerM": -447.59803725000006,
+        "V_kNPerM": 819.7704285714285,
+        "deltaMm": 0.7145261843923014
+      },
+      {
+        "posM": 1.26,
+        "M_kNmPerM": -227.7507850799998,
+        "V_kNPerM": 765.1190666666666,
+        "deltaMm": 0.8476669541831066
+      },
+      {
+        "posM": 1.47,
+        "M_kNmPerM": -23.065412370000104,
+        "V_kNPerM": 710.4677047619048,
+        "deltaMm": 0.9755815753235066
+      },
+      {
+        "posM": 1.6800000000000002,
+        "M_kNmPerM": 166.45808088000013,
+        "V_kNPerM": 655.8163428571428,
+        "deltaMm": 1.0974814116382436
+      },
+      {
+        "posM": 1.8900000000000001,
+        "M_kNmPerM": 340.8196946700002,
+        "V_kNPerM": 601.1649809523809,
+        "deltaMm": 1.212614910100628
+      },
+      {
+        "posM": 2.1,
+        "M_kNmPerM": 500.0194290000002,
+        "V_kNPerM": 546.513619047619,
+        "deltaMm": 1.3202722344068658
+      },
+      {
+        "posM": 2.3100000000000005,
+        "M_kNmPerM": 644.0572838700002,
+        "V_kNPerM": 491.86225714285706,
+        "deltaMm": 1.4197896413529163
+      },
+      {
+        "posM": 2.52,
+        "M_kNmPerM": 772.9332592799999,
+        "V_kNPerM": 437.2108952380952,
+        "deltaMm": 1.5105535730320605
+      },
+      {
+        "posM": 2.7300000000000004,
+        "M_kNmPerM": 886.6473552300001,
+        "V_kNPerM": 382.5595333333333,
+        "deltaMm": 1.5920044396234267
+      },
+      {
+        "posM": 2.94,
+        "M_kNmPerM": 985.19957172,
+        "V_kNPerM": 327.90817142857145,
+        "deltaMm": 1.6636400694493179
+      },
+      {
+        "posM": 3.1500000000000004,
+        "M_kNmPerM": 1068.58990875,
+        "V_kNPerM": 273.2568095238095,
+        "deltaMm": 1.725018805030593
+      },
+      {
+        "posM": 3.3600000000000003,
+        "M_kNmPerM": 1136.81836632,
+        "V_kNPerM": 218.60544761904754,
+        "deltaMm": 1.7757622260518926
+      },
+      {
+        "posM": 3.57,
+        "M_kNmPerM": 1189.8849444300004,
+        "V_kNPerM": 163.95408571428572,
+        "deltaMm": 1.8155574824487208
+      },
+      {
+        "posM": 3.7800000000000002,
+        "M_kNmPerM": 1227.7896430800004,
+        "V_kNPerM": 109.30272380952377,
+        "deltaMm": 1.8441592232321256
+      },
+      {
+        "posM": 3.9899999999999998,
+        "M_kNmPerM": 1250.5324622700002,
+        "V_kNPerM": 54.651361904761956,
+        "deltaMm": 1.861391109159133
+      },
+      {
+        "posM": 4.2,
+        "M_kNmPerM": 1258.1134020000002,
+        "V_kNPerM": 0,
+        "deltaMm": 1.8671468999228198
+      },
+      {
+        "posM": 4.41,
+        "M_kNmPerM": 1250.5324622700002,
+        "V_kNPerM": -54.651361904761956,
+        "deltaMm": 1.861391109159133
+      },
+      {
+        "posM": 4.620000000000001,
+        "M_kNmPerM": 1227.7896430800004,
+        "V_kNPerM": -109.30272380952391,
+        "deltaMm": 1.8441592232321253
+      },
+      {
+        "posM": 4.83,
+        "M_kNmPerM": 1189.8849444300001,
+        "V_kNPerM": -163.9540857142856,
+        "deltaMm": 1.815557482448721
+      },
+      {
+        "posM": 5.04,
+        "M_kNmPerM": 1136.81836632,
+        "V_kNPerM": -218.60544761904754,
+        "deltaMm": 1.7757622260518928
+      },
+      {
+        "posM": 5.25,
+        "M_kNmPerM": 1068.58990875,
+        "V_kNPerM": -273.2568095238095,
+        "deltaMm": 1.725018805030593
+      },
+      {
+        "posM": 5.460000000000001,
+        "M_kNmPerM": 985.19957172,
+        "V_kNPerM": -327.90817142857145,
+        "deltaMm": 1.663640069449318
+      },
+      {
+        "posM": 5.670000000000001,
+        "M_kNmPerM": 886.6473552300004,
+        "V_kNPerM": -382.55953333333343,
+        "deltaMm": 1.592004439623427
+      },
+      {
+        "posM": 5.88,
+        "M_kNmPerM": 772.9332592800001,
+        "V_kNPerM": -437.2108952380951,
+        "deltaMm": 1.5105535730320605
+      },
+      {
+        "posM": 6.09,
+        "M_kNmPerM": 644.0572838700002,
+        "V_kNPerM": -491.86225714285706,
+        "deltaMm": 1.4197896413529163
+      },
+      {
+        "posM": 6.300000000000001,
+        "M_kNmPerM": 500.0194290000002,
+        "V_kNPerM": -546.513619047619,
+        "deltaMm": 1.320272234406866
+      },
+      {
+        "posM": 6.510000000000001,
+        "M_kNmPerM": 340.81969466999976,
+        "V_kNPerM": -601.1649809523809,
+        "deltaMm": 1.2126149101006283
+      },
+      {
+        "posM": 6.720000000000001,
+        "M_kNmPerM": 166.45808087999967,
+        "V_kNPerM": -655.8163428571429,
+        "deltaMm": 1.0974814116382439
+      },
+      {
+        "posM": 6.93,
+        "M_kNmPerM": -23.06541236999965,
+        "V_kNPerM": -710.4677047619045,
+        "deltaMm": 0.9755815753235069
+      },
+      {
+        "posM": 7.14,
+        "M_kNmPerM": -227.75078508,
+        "V_kNPerM": -765.1190666666666,
+        "deltaMm": 0.8476669541831067
+      },
+      {
+        "posM": 7.3500000000000005,
+        "M_kNmPerM": -447.59803725000006,
+        "V_kNPerM": -819.7704285714285,
+        "deltaMm": 0.7145261843923016
+      },
+      {
+        "posM": 7.5600000000000005,
+        "M_kNmPerM": -682.60716888,
+        "V_kNPerM": -874.4217904761904,
+        "deltaMm": 0.5769801230706507
+      },
+      {
+        "posM": 7.7700000000000005,
+        "M_kNmPerM": -932.7781799700006,
+        "V_kNPerM": -929.0731523809525,
+        "deltaMm": 0.4358767874249087
+      },
+      {
+        "posM": 7.9799999999999995,
+        "M_kNmPerM": -1198.1110705199997,
+        "V_kNPerM": -983.7245142857141,
+        "deltaMm": 0.292086126440952
+      },
+      {
+        "posM": 8.19,
+        "M_kNmPerM": -1478.60584053,
+        "V_kNPerM": -1038.3758761904762,
+        "deltaMm": 0.14649465735899367
+      },
+      {
+        "posM": 8.4,
+        "M_kNmPerM": -1774.2624900000003,
+        "V_kNPerM": -1093.027238095238,
+        "deltaMm": 2.286595474528385e-16
+      }
+    ],
+    "stationsY": [
+      {
+        "posM": 0,
+        "M_kNmPerM": -1774.2624900000003,
+        "V_kNPerM": 1093.027238095238,
+        "deltaMm": 0
+      },
+      {
+        "posM": 0.21000000000000002,
+        "M_kNmPerM": -1478.6058405300003,
+        "V_kNPerM": 1038.3758761904762,
+        "deltaMm": 0.14649465735899345
+      },
+      {
+        "posM": 0.42000000000000004,
+        "M_kNmPerM": -1198.1110705200003,
+        "V_kNPerM": 983.7245142857142,
+        "deltaMm": 0.2920861264409518
+      },
+      {
+        "posM": 0.63,
+        "M_kNmPerM": -932.7781799700003,
+        "V_kNPerM": 929.0731523809524,
+        "deltaMm": 0.43587678742490843
+      },
+      {
+        "posM": 0.8400000000000001,
+        "M_kNmPerM": -682.60716888,
+        "V_kNPerM": 874.4217904761904,
+        "deltaMm": 0.5769801230706505
+      },
+      {
+        "posM": 1.05,
+        "M_kNmPerM": -447.59803725000006,
+        "V_kNPerM": 819.7704285714285,
+        "deltaMm": 0.7145261843923014
+      },
+      {
+        "posM": 1.26,
+        "M_kNmPerM": -227.7507850799998,
+        "V_kNPerM": 765.1190666666666,
+        "deltaMm": 0.8476669541831066
+      },
+      {
+        "posM": 1.47,
+        "M_kNmPerM": -23.065412370000104,
+        "V_kNPerM": 710.4677047619048,
+        "deltaMm": 0.9755815753235066
+      },
+      {
+        "posM": 1.6800000000000002,
+        "M_kNmPerM": 166.45808088000013,
+        "V_kNPerM": 655.8163428571428,
+        "deltaMm": 1.0974814116382436
+      },
+      {
+        "posM": 1.8900000000000001,
+        "M_kNmPerM": 340.8196946700002,
+        "V_kNPerM": 601.1649809523809,
+        "deltaMm": 1.212614910100628
+      },
+      {
+        "posM": 2.1,
+        "M_kNmPerM": 500.0194290000002,
+        "V_kNPerM": 546.513619047619,
+        "deltaMm": 1.3202722344068658
+      },
+      {
+        "posM": 2.3100000000000005,
+        "M_kNmPerM": 644.0572838700002,
+        "V_kNPerM": 491.86225714285706,
+        "deltaMm": 1.4197896413529163
+      },
+      {
+        "posM": 2.52,
+        "M_kNmPerM": 772.9332592799999,
+        "V_kNPerM": 437.2108952380952,
+        "deltaMm": 1.5105535730320605
+      },
+      {
+        "posM": 2.7300000000000004,
+        "M_kNmPerM": 886.6473552300001,
+        "V_kNPerM": 382.5595333333333,
+        "deltaMm": 1.5920044396234267
+      },
+      {
+        "posM": 2.94,
+        "M_kNmPerM": 985.19957172,
+        "V_kNPerM": 327.90817142857145,
+        "deltaMm": 1.6636400694493179
+      },
+      {
+        "posM": 3.1500000000000004,
+        "M_kNmPerM": 1068.58990875,
+        "V_kNPerM": 273.2568095238095,
+        "deltaMm": 1.725018805030593
+      },
+      {
+        "posM": 3.3600000000000003,
+        "M_kNmPerM": 1136.81836632,
+        "V_kNPerM": 218.60544761904754,
+        "deltaMm": 1.7757622260518926
+      },
+      {
+        "posM": 3.57,
+        "M_kNmPerM": 1189.8849444300004,
+        "V_kNPerM": 163.95408571428572,
+        "deltaMm": 1.8155574824487208
+      },
+      {
+        "posM": 3.7800000000000002,
+        "M_kNmPerM": 1227.7896430800004,
+        "V_kNPerM": 109.30272380952377,
+        "deltaMm": 1.8441592232321256
+      },
+      {
+        "posM": 3.9899999999999998,
+        "M_kNmPerM": 1250.5324622700002,
+        "V_kNPerM": 54.651361904761956,
+        "deltaMm": 1.861391109159133
+      },
+      {
+        "posM": 4.2,
+        "M_kNmPerM": 1258.1134020000002,
+        "V_kNPerM": 0,
+        "deltaMm": 1.8671468999228198
+      },
+      {
+        "posM": 4.41,
+        "M_kNmPerM": 1250.5324622700002,
+        "V_kNPerM": -54.651361904761956,
+        "deltaMm": 1.861391109159133
+      },
+      {
+        "posM": 4.620000000000001,
+        "M_kNmPerM": 1227.7896430800004,
+        "V_kNPerM": -109.30272380952391,
+        "deltaMm": 1.8441592232321253
+      },
+      {
+        "posM": 4.83,
+        "M_kNmPerM": 1189.8849444300001,
+        "V_kNPerM": -163.9540857142856,
+        "deltaMm": 1.815557482448721
+      },
+      {
+        "posM": 5.04,
+        "M_kNmPerM": 1136.81836632,
+        "V_kNPerM": -218.60544761904754,
+        "deltaMm": 1.7757622260518928
+      },
+      {
+        "posM": 5.25,
+        "M_kNmPerM": 1068.58990875,
+        "V_kNPerM": -273.2568095238095,
+        "deltaMm": 1.725018805030593
+      },
+      {
+        "posM": 5.460000000000001,
+        "M_kNmPerM": 985.19957172,
+        "V_kNPerM": -327.90817142857145,
+        "deltaMm": 1.663640069449318
+      },
+      {
+        "posM": 5.670000000000001,
+        "M_kNmPerM": 886.6473552300004,
+        "V_kNPerM": -382.55953333333343,
+        "deltaMm": 1.592004439623427
+      },
+      {
+        "posM": 5.88,
+        "M_kNmPerM": 772.9332592800001,
+        "V_kNPerM": -437.2108952380951,
+        "deltaMm": 1.5105535730320605
+      },
+      {
+        "posM": 6.09,
+        "M_kNmPerM": 644.0572838700002,
+        "V_kNPerM": -491.86225714285706,
+        "deltaMm": 1.4197896413529163
+      },
+      {
+        "posM": 6.300000000000001,
+        "M_kNmPerM": 500.0194290000002,
+        "V_kNPerM": -546.513619047619,
+        "deltaMm": 1.320272234406866
+      },
+      {
+        "posM": 6.510000000000001,
+        "M_kNmPerM": 340.81969466999976,
+        "V_kNPerM": -601.1649809523809,
+        "deltaMm": 1.2126149101006283
+      },
+      {
+        "posM": 6.720000000000001,
+        "M_kNmPerM": 166.45808087999967,
+        "V_kNPerM": -655.8163428571429,
+        "deltaMm": 1.0974814116382439
+      },
+      {
+        "posM": 6.93,
+        "M_kNmPerM": -23.06541236999965,
+        "V_kNPerM": -710.4677047619045,
+        "deltaMm": 0.9755815753235069
+      },
+      {
+        "posM": 7.14,
+        "M_kNmPerM": -227.75078508,
+        "V_kNPerM": -765.1190666666666,
+        "deltaMm": 0.8476669541831067
+      },
+      {
+        "posM": 7.3500000000000005,
+        "M_kNmPerM": -447.59803725000006,
+        "V_kNPerM": -819.7704285714285,
+        "deltaMm": 0.7145261843923016
+      },
+      {
+        "posM": 7.5600000000000005,
+        "M_kNmPerM": -682.60716888,
+        "V_kNPerM": -874.4217904761904,
+        "deltaMm": 0.5769801230706507
+      },
+      {
+        "posM": 7.7700000000000005,
+        "M_kNmPerM": -932.7781799700006,
+        "V_kNPerM": -929.0731523809525,
+        "deltaMm": 0.4358767874249087
+      },
+      {
+        "posM": 7.9799999999999995,
+        "M_kNmPerM": -1198.1110705199997,
+        "V_kNPerM": -983.7245142857141,
+        "deltaMm": 0.292086126440952
+      },
+      {
+        "posM": 8.19,
+        "M_kNmPerM": -1478.60584053,
+        "V_kNPerM": -1038.3758761904762,
+        "deltaMm": 0.14649465735899367
+      },
+      {
+        "posM": 8.4,
+        "M_kNmPerM": -1774.2624900000003,
+        "V_kNPerM": -1093.027238095238,
+        "deltaMm": 2.286595474528385e-16
+      }
+    ],
+    "mainRebarLabelX": "2L-T32@150",
+    "mainRebarLabelY": "2L-T32@150",
+    "topRebarLabel": "2L-T32@150 (T16)",
+    "overallStatus": "PASS",
+    "warnings": [
+      "大體積混凝土早期水化熱控制提示（h = 2200 mm ≥ 1000 mm，Cl. 7.2.4 & Cl. 5.5）：須規劃分段澆築順序、控制核心與表面溫差 ΔT ≤ 20°C、峰值溫度 ≤ 70°C，並設置板側面／中層溫度防裂鋼筋。"
+    ],
+    "warningsEn": [
+      "Mass concrete early thermal advisory (h = 2200 mm >= 1000 mm, Cl. 7.2.4 & Cl. 5.5): plan pouring sequence, control core-surface deltaT <= 20 C, peak <= 70 C, and provide perimeter/mid-depth thermal steel."
+    ],
+    "steps": [
+      {
+        "stepId": "slab.transfer.loads_depth",
+        "category": "LOAD",
+        "title": "轉換板厚板自重、上層轉換柱荷載與多層有效高度（Cl. 5.5）",
+        "titleEn": "Transfer Plate Self-Weight, Upper Column Load & Multi-Layer Effective Depth",
+        "symbol": "N_{up,u}, d_{avg}",
+        "value": "11980 kN · 2077 mm",
+        "unit": "2L",
+        "formulaKind": "geometry-load",
+        "sourcePages": [
+          11,
+          43
+        ],
+        "formulaLatex": "g_{sw} = 24.5\\,h,\\; w_u = 1.4(g_{sw}+g_{\\text{fin}}) + 1.6q_k,\\; N_{\\text{up},u} = 1.4G_{k,\\text{up}} + 1.6Q_{k,\\text{up}},\\; V_{\\text{low},u} = N_{\\text{up},u} + w_u L_x L_y",
+        "substitutionLatex": "g_{sw} = 53.90\\text{ kPa},\\; w_u = 90.46\\text{ kPa},\\; N_{\\text{up},u} = 11980\\text{ kN},\\; V_{\\text{low},u} = 18363\\text{ kN}",
+        "workingGroups": [
+          {
+            "id": "tp-depth",
+            "title": "① 多層重型鋼筋重心與有效高度 / Multi-layer rebar centroid & effective depth",
+            "lines": [
+              "\\text{Layers} = 2,\\quad \\text{pitch} = \\phi + \\max(\\phi, 50) = 82\\text{ mm},\\quad \\bar{y}_x = 50 + 16 + \\frac{1}{2}(82) = 107.0\\text{ mm}",
+              "d_x = 2200 - 107.0 = 2093.0\\text{ mm},\\quad d_y = 2061.0\\text{ mm},\\quad d_{\\text{avg}} = 2077.0\\text{ mm}"
+            ]
+          },
+          {
+            "id": "tp-loads",
+            "title": "② 轉換板總傳力與下層支承柱反力 / Transfer plate gravity & lower support reaction",
+            "lines": [
+              "N_{\\text{up},u} = 1.4(6500) + 1.6(1800) = 11980.0\\text{ kN}",
+              "V_{\\text{low},u} = 11980.0 + 90.46 \\times 8.40 \\times 8.40 = 18362.9\\text{ kN}",
+              "\\text{Cl. 5.5(g) 側向位移限值 } \\Delta_{\\text{lat}} \\le H_s / 700 = 6.00\\text{ m} / 700 = 8.6\\text{ mm}"
+            ]
+          }
+        ],
+        "status": "INFO",
+        "note": "厚板自重佔轉換板總重極大比例（h = 2200 mm 自重 53.90 kPa）；依 Cl. 5.5 須同時評估澆築順序、下層柱軸向壓縮差與側向剛度突變。",
+        "noteEn": "Thick-plate self-weight is substantial (53.90 kPa at h = 2200 mm). Per Cl. 5.5, evaluate pouring sequence, differential column axial shortening, and Hs/700 lateral stiffness.",
+        "copSource": {
+          "codeId": "HK-BD-COP-CONC-2013",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (2020 Edition)",
+          "amendmentStatus": "2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.",
+          "section": "Section 5 — Transfer Structures",
+          "clause": "Cl. 5.5(a)–(i) & Table 2.1",
+          "tableOrFigure": "Cl. 5.5 (p. 43)",
+          "pdfPage": 43,
+          "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf"
+        }
+      },
+      {
+        "stepId": "slab.transfer.dual_punching",
+        "category": "SHEAR",
+        "title": "雙重沖切抗剪檢核：上層轉換柱向下 + 下層支承柱向上（Eq. 6.40–6.45）",
+        "titleEn": "Dual Punching Shear: Upper Column DOWN & Lower Column UP (Eq. 6.40–6.45)",
+        "symbol": "v_0, v_1 / v_c",
+        "value": "Up 0.23 · Low 0.34",
+        "unit": "MPa",
+        "sourcePages": [
+          49,
+          71,
+          73
+        ],
+        "formulaLatex": "v_0 = \\frac{\\beta V_t}{u_0 d_{\\text{avg}}} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0)\\;(\\text{Eq. 6.42}),\\quad v_1 = \\frac{\\beta V_t}{(u_0 + 12 d_{\\text{avg}}) d_{\\text{avg}}} \\le v_c\\;(\\text{Table 6.3})",
+        "substitutionLatex": "\\text{Upper: } v_0=1.84,\\; v_1=0.23 / v_c=0.43;\\quad \\text{Lower: } v_0=2.12,\\; v_1=0.34 / v_c=0.43\\text{ MPa}",
+        "workingGroups": [
+          {
+            "id": "tp-punch-up",
+            "title": "① 上層轉換柱向下沖切（以板底實配多層受拉筋計 Table 6.3 vc）",
+            "lines": [
+              "u_{0,\\text{up}} = 2(900+900) = 3600\\text{ mm},\\quad v_{0,\\text{up}} = 1.843 \\le 5.657\\text{ MPa}",
+              "u_{1,\\text{up}} = 28524\\text{ mm},\\quad v_{1,\\text{up}} = 0.233\\text{ MPa} \\text{ vs } v_c = 0.428\\text{ MPa}\\;(\\text{Ratio } 0.54)"
+            ]
+          },
+          {
+            "id": "tp-punch-low",
+            "title": "② 下層支承柱向上沖切（以板頂實配多層受拉筋計 Table 6.3 vc）",
+            "lines": [
+              "u_{0,\\text{low}} = 2(1200+1200) = 4800\\text{ mm},\\quad v_{0,\\text{low}} = 2.118 \\le 5.657\\text{ MPa}",
+              "u_{1,\\text{low}} = 29724\\text{ mm},\\quad v_{1,\\text{low}} = 0.342\\text{ MPa} \\text{ vs } v_c = 0.428\\text{ MPa}\\;(\\text{Ratio } 0.80)"
+            ]
+          }
+        ],
+        "status": "PASS",
+        "note": "雙重沖切同時檢核上層轉換柱向下穿板（板底受拉）與下層支承柱向上頂穿（板頂受拉），fcu 上限 80 MPa、無剪力筋深度折減下限 kd ≥ 0.67（Table 6.3 Notes 1–3）。",
+        "noteEn": "Dual punching checks both upper transferred column punching DOWN (bottom tension steel) and lower supporting column punching UP (top tension steel), with Table 6.3 fcu <= 80 MPa and kd >= 0.67 floor.",
+        "copSource": {
+          "codeId": "HK-BD-COP-CONC-2013",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (2020 Edition)",
+          "amendmentStatus": "2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.",
+          "section": "Section 6 — Transfer Plate Dual Punching Shear",
+          "clause": "Cl. 6.1.5.6 – Cl. 6.1.5.7 & Table 6.3",
+          "equationNo": "Eq. 6.40 – 6.45",
+          "tableOrFigure": "Table 6.3 Notes 1–3 (p. 49) & Fig. 6.11 (p. 71)",
+          "pdfPage": 73,
+          "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf"
+        }
+      },
+      {
+        "stepId": "slab.transfer.stm_3d",
+        "category": "AXIAL",
+        "title": "轉換板三維壓拉桿直接傳力與承壓檢核（Cl. 6.9, 2024 年 4 月修訂）",
+        "titleEn": "Transfer Plate 3D Strut-and-Tie & Bearing Check (Cl. 6.9, Apr 2024 Amend.)",
+        "symbol": "θ, σ_s, A_{s,tie}",
+        "value": "30.5° · 14.90/16.0 MPa",
+        "unit": "PASS",
+        "formulaLatex": "\\theta = \\arctan\\!\\left(\\frac{0.85 d_{\\text{avg}}}{a_h}\\right) \\in [25^\\circ, 60^\\circ],\\; f_{ce,\\text{strut}} = 0.32 m f_{cu},\\; f_{cb} = 0.40 m f_{cu},\\; A_{s,\\text{tie}} = \\frac{T_{\\text{tie}}}{0.87 f_y}",
+        "substitutionLatex": "\\theta = 30.5^\\circ,\\; \\sigma_{\\text{strut}} = 14.90 \\le 16.00\\text{ MPa},\\; \\sigma_{b,\\text{up/low}} = 14.79/12.75 \\le 20.00\\text{ MPa}",
+        "workingGroups": [
+          {
+            "id": "tp-stm-strut",
+            "title": "① 三維斜壓桿幾何與壓應力（Cl. 6.9.2 & Eq. 6.74）",
+            "lines": [
+              "a_h = 3000\\text{ mm},\\quad z_{\\text{stm}} = 0.85(2077) = 1765\\text{ mm} \\Rightarrow \\theta = 30.48^\\circ",
+              "C_{s,\\text{leg}} = \\frac{N_{\\text{up},u}}{4\\sin\\theta} = 5905.2\\text{ kN},\\quad \\sigma_{\\text{strut}} = 14.90 \\le f_{ce} = 16.00\\text{ MPa}\\;(\\text{Util } 93.1\\%)"
+            ]
+          },
+          {
+            "id": "tp-stm-tie",
+            "title": "② 柱面承壓（Eq. 6.79）、底層拉桿（Eq. 6.81）與 0.25% 正交配筋（Cl. 6.9.3.5）",
+            "lines": [
+              "\\sigma_{b,\\text{up}} = 14.79\\text{ MPa},\\; \\sigma_{b,\\text{low}} = 12.75\\text{ MPa} \\le f_{cb} = 0.40(50) = 20.00\\text{ MPa}",
+              "T_{\\text{tie}} = 2423.5\\text{ kN/m} \\Rightarrow A_{s,\\text{tie,req}} = 5571\\text{ mm}^2/\\text{m} \\le A_{s,\\text{prov}} = 10723\\text{ mm}^2/\\text{m}",
+              "\\rho_{\\text{ortho,total}} = 0.975\\% \\ge 0.25\\%\\;(\\text{Cl. 6.9.3.5})"
+            ]
+          }
+        ],
+        "status": "PASS",
+        "note": "轉換板在近距傳力時呈三維壓拉桿拱效應：上層轉換柱底為 C-C-C 節點（0.45 fcu / 整澆承壓 0.40 fcu），板底雙向拉桿交會區屬 C-T-T 節點（0.32 fcu），底部多層主筋須延伸錨固至支承柱外。",
+        "noteEn": "3D STM direct arch action from upper transferred column (C-C-C / bedded bearing 0.40 fcu) down to lower podium columns, with orthogonal bottom tension tie (Eq. 6.81) and 0.25% minimum steel (Cl. 6.9.3.5).",
+        "copSource": {
+          "codeId": "HK-BD-COP-CONC-2013-A2024",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (Apr 2024 Amendment)",
+          "amendmentStatus": "April 2024 Amendment (Cl. 6.9 Strut-and-Tie System)",
+          "section": "Section 6 — Strut-and-Tie System (Apr 2024 Amend.)",
+          "clause": "Cl. 6.9.2, Cl. 6.9.3.1 – Cl. 6.9.3.5",
+          "equationNo": "Eq. 6.74 – 6.81",
+          "tableOrFigure": "Fig. 6.21 – 6.25 (Apr 2024 Amend. p. 5–10)",
+          "pdfPage": 7,
+          "pdfUrl": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e_amendment202404.pdf"
+        }
+      },
+      {
+        "stepId": "slab.flexure.governing",
+        "category": "FLEXURE",
+        "title": "轉換板多層抗彎配筋檢核（X向支座柱帶負彎矩 (Top X)）",
+        "titleEn": "Transfer Plate Multi-Layer Flexure (X-Dir Lower Column Strip Hogging (Top))",
+        "symbol": "K, As,prov",
+        "value": "3105 / 10723",
+        "unit": "mm²/m",
+        "sourcePages": [
+          46,
+          68,
+          136
+        ],
+        "formulaLatex": "M_{0} = M_{0,\\text{udl}} + \\alpha M_{0,\\text{col}},\\quad K = \\frac{M}{f_{cu} b d^2} \\le K',\\quad A_{s,\\text{req}} = \\max\\!\\left(\\frac{M}{0.87 f_y z},\\; 0.13\\alpha_{\\min}\\% b h\\right)",
+        "substitutionLatex": "M = 1774.3\\text{ kNm/m},\\; d = 2093\\text{ mm},\\; K = 0.0081 \\le 0.120,\\; A_{s,\\text{min}} = 3105\\text{ mm}^2/\\text{m}",
+        "status": "PASS",
+        "note": "表 9.1 轉換板最小配筋率 ρ_min = 0.141%（α_min = 1.086）對應 3105 mm²/m；現配 2 層主筋 2L-T32@150（10723 mm²/m）。",
+        "noteEn": "Table 9.1 minimum steel rho_min = 0.141% (3105 mm2/m); provided 2-layer 2L-T32@150 (10723 mm2/m).",
+        "copSource": {
+          "codeId": "BD_CoP_SUC_2013_2020Ed",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (2020 Edition)",
+          "amendmentStatus": "Incl. Amendments Feb 2022, Jun 2023 & Apr 2024",
+          "section": "Section 6 & 9 — Flexure & Min Steel",
+          "clause": "Cl. 6.1.2.4, Cl. 6.1.5.2 & Table 9.1",
+          "equationNo": "Eq. 6.11–6.12",
+          "tableOrFigure": "Table 6.10 & Table 9.1",
+          "pdfPage": 68
+        }
+      },
+      {
+        "stepId": "slab.sls.deflection",
+        "category": "SLS",
+        "title": "轉換板 SLS 撓度跨高比檢核（Table 7.3–7.5）",
+        "titleEn": "Transfer Plate SLS Span/Depth Check (Table 7.3–7.5)",
+        "symbol": "l / d",
+        "value": "4.0 / 52.0",
+        "unit": "PASS",
+        "formulaLatex": "\\left(\\frac{l}{d}\\right)_{\\text{act}} \\le \\left(\\frac{l}{d}\\right)_{\\text{basic}} \\cdot k_{\\text{long}} \\cdot M_{\\text{tens}}",
+        "substitutionLatex": "\\frac{8400}{2093} = 4.01 \\le 52.0",
+        "status": "PASS",
+        "note": "厚轉換板剛度高（l/d = 4.01），估算參考撓度 ≈ 1.9 mm（L/250 = 33.6 mm）；仍須依 Cl. 5.5(c)(f) 於整棟模型複核長期徐變與支承柱壓縮差。",
+        "noteEn": "Thick transfer plate stiffness l/d = 4.01, ref deflection ~ 1.9 mm; verify long-term creep & differential shortening per Cl. 5.5.",
+        "copSource": {
+          "codeId": "BD_CoP_SUC_2013_2020Ed",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (2020 Edition)",
+          "amendmentStatus": "Incl. Amendments Feb 2022, Jun 2023 & Apr 2024",
+          "section": "Section 7 — SLS Deflection",
+          "clause": "Cl. 7.3.4.2 – Cl. 7.3.4.5",
+          "tableOrFigure": "Table 7.3 – Table 7.5",
+          "pdfPage": 107
+        }
+      },
+      {
+        "stepId": "slab.sls.cracking",
+        "category": "SLS",
+        "title": "轉換板裂縫寬度與大體積早期熱裂縫檢核（Cl. 7.2.3 & Cl. 7.2.4）",
+        "titleEn": "Transfer Plate Crack Width (Eq. 7.1) & Early Thermal Cracking (Cl. 7.2.4)",
+        "symbol": "w_k",
+        "value": "0.000 / 0.30",
+        "unit": "mm",
+        "formulaLatex": "w_k = \\frac{3 a_{cr} \\varepsilon_m}{1 + 2\\left(\\frac{a_{cr} - c_{\\min}}{h - x}\\right)},\\quad s_{\\max,\\text{main}} = \\min(3h, 400\\text{ mm})",
+        "substitutionLatex": "a_{cr}=83.9\\text{ mm},\\; x=665.2\\text{ mm} \\Rightarrow w_k = 0.000\\text{ mm}",
+        "status": "PASS",
+        "note": "香港 Cl. 9.3.1.1(b) 主筋最大間距 400 mm（實配 150 mm）；h ≥ 1000 mm 須依 Cl. 7.2.4 控溫防裂（ΔT ≤ 20°C）。",
+        "noteEn": "HKCP Cl. 9.3.1.1(b) max spacing 400 mm; h >= 1000 mm requires Cl. 7.2.4 early thermal crack control (deltaT <= 20 C).",
+        "copSource": {
+          "codeId": "BD_CoP_SUC_2013_2020Ed",
+          "codeTitle": "Code of Practice for Structural Use of Concrete 2013 (2020 Edition)",
+          "amendmentStatus": "Incl. Amendments Feb 2022, Jun 2023 & Apr 2024",
+          "section": "Section 7 — Cracking & Early Thermal",
+          "clause": "Cl. 7.2.3, Cl. 7.2.4 & Cl. 9.3.1.1(b)",
+          "equationNo": "Eq. 7.1 – 7.2",
+          "tableOrFigure": "Cl. 7.2.4 (p. 105)",
+          "pdfPage": 105
+        }
+      }
+    ]
+  }
+}

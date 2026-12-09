@@ -1,0 +1,70 @@
+{
+  "frozenVersion": "0.15.1",
+  "frozenCommit": "7377333ac3e3ece53b9acd77e1cb4e498b469531",
+  "importContract": "element=slab, schemaVersion=2.0.0; Project workspace does NOT support transfer plates",
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "TP01-reference",
+      "importFile": "TP01-reference.hkstruct.json",
+      "solverFile": "TP01-reference.solver.json",
+      "description": "Repeated interior square tributary cells; global forces require approved analysis"
+    },
+    {
+      "id": "TP02-min-face-above",
+      "importFile": "TP02-min-face-above.hkstruct.json",
+      "solverFile": "TP02-min-face-above.solver.json",
+      "description": "Only top steel spacing changes; As_top / (0.25% bh) = 1.0001"
+    },
+    {
+      "id": "TP03-min-face-below",
+      "importFile": "TP03-min-face-below.hkstruct.json",
+      "solverFile": "TP03-min-face-below.solver.json",
+      "description": "Only top steel spacing changes; As_top / (0.25% bh) = 0.9999"
+    },
+    {
+      "id": "TP04-corner",
+      "importFile": "TP04-corner.hkstruct.json",
+      "solverFile": "TP04-corner.solver.json",
+      "description": "Isolated square plate, four flush corner supporting footprints; central upper action; equal reactions by symmetry",
+      "isolated": true
+    },
+    {
+      "id": "TP05-edge",
+      "importFile": "TP05-edge.hkstruct.json",
+      "solverFile": "TP05-edge.solver.json",
+      "description": "Local flush-edge perimeter demonstration; independently prescribed symmetric support reaction total/4",
+      "isolated": true
+    },
+    {
+      "id": "TP06-top-depth40",
+      "importFile": "TP06-top-depth40.hkstruct.json",
+      "solverFile": "TP06-top-depth40.solver.json",
+      "description": "Top T40 versus bottom T32: lower punching must use top centroid depth"
+    },
+    {
+      "id": "TP07-exact-moment",
+      "importFile": "TP07-exact-moment.hkstruct.json",
+      "solverFile": "TP07-exact-moment.solver.json",
+      "description": "Imposed slab-column transfer moment 50000 kNm; evaluate per-face and per-ring Eq.6.40"
+    },
+    {
+      "id": "TP08-opening",
+      "importFile": "TP08-opening.hkstruct.json",
+      "solverFile": "TP08-opening.solver.json",
+      "description": "800mm opening within 6d of lower column; radial ineffective perimeter must be considered"
+    },
+    {
+      "id": "TP09-upper-no-links-below",
+      "importFile": "TP09-upper-no-links-below.hkstruct.json",
+      "solverFile": "TP09-upper-no-links-below.solver.json",
+      "description": "Concentrated action plus same-sign enclosed surface load at upper 1.5d; v/vc = 0.9999"
+    },
+    {
+      "id": "TP10-upper-no-links-above",
+      "importFile": "TP10-upper-no-links-above.hkstruct.json",
+      "solverFile": "TP10-upper-no-links-above.solver.json",
+      "description": "Concentrated action plus same-sign enclosed surface load at upper 1.5d; v/vc = 1.0001"
+    }
+  ]
+}

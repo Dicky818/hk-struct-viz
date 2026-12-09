@@ -1,0 +1,267 @@
+{
+  "id": "chromium-slab-390",
+  "engine": "chromium",
+  "browserVersion": "156.0.8078.73",
+  "element": "slab",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "url": "https://dicky818.github.io/hk-struct-viz/",
+  "startedUTC": "2026-12-09T05:39:05Z",
+  "gestureMethod": "CDP browser touch",
+  "screenshots": [
+    "final-chromium-slab-390-top.png",
+    "final-chromium-slab-390-first-scroll.png",
+    "final-chromium-slab-390-first-value.png",
+    "final-chromium-slab-390-kpi.png"
+  ],
+  "httpStatus": 200,
+  "targetsAtTop": {
+    "firstComputedOrDecision": {
+      "text": "N_ULS = 90.46 KPA",
+      "y": 1891.8125,
+      "viewportY": 1891.8125,
+      "height": 13.328125,
+      "width": 112.234375,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "firstNumerical": {
+      "text": "N_ULS = 90.46 KPA",
+      "y": 1891.8125,
+      "viewportY": 1891.8125,
+      "height": 13.328125,
+      "width": 112.234375,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+      "y": 2153.140625,
+      "viewportY": 2153.140625,
+      "height": 144,
+      "width": 366,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "transferBanner": {
+      "text": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9\n上柱沖切 v₁=0.23 / 下柱 v₁=0.34 MPa\n3D STM θ=30.5° · σs=14.90/16.0 MPa\nCl. 5.5(g) Δ≤8.6 mm\nTP PASS",
+      "y": 2307.140625,
+      "viewportY": 2307.140625,
+      "height": 144.5,
+      "width": 366,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "flex"
+    }
+  },
+  "navs": [],
+  "top": {
+    "scrollY": 0,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    },
+    "threeRequests": []
+  },
+  "firstScroll": {
+    "scrollY": 405,
+    "early": {
+      "text": "N_ULS = 90.46 KPA",
+      "y": 1891.8125,
+      "viewportY": 1486.8125,
+      "height": 13.328125,
+      "width": 112.234375,
+      "scrollY": 405,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+      "y": 2153.140625,
+      "viewportY": 1748.140625,
+      "height": 144,
+      "width": 366,
+      "scrollY": 405,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    }
+  },
+  "firstValueReached": {
+    "additionalWheelSteps": 2,
+    "scrollPositions": [
+      825,
+      1245
+    ],
+    "target": {
+      "text": "N_ULS = 90.46 KPA",
+      "y": 1891.8125,
+      "viewportY": 646.8125,
+      "height": 13.328125,
+      "width": 112.234375,
+      "scrollY": 1245,
+      "headerBottom": 260.5,
+      "visiblePixels": 13.328125,
+      "display": "block"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    }
+  },
+  "drag": {
+    "before": "2200",
+    "after": "2750",
+    "inputEvents": [
+      {
+        "value": "2350",
+        "t": 5096.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2400",
+        "t": 5184.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2450",
+        "t": 5295.5,
+        "trusted": true
+      },
+      {
+        "value": "2500",
+        "t": 5378.89999999851,
+        "trusted": true
+      },
+      {
+        "value": "2550",
+        "t": 5463,
+        "trusted": true
+      },
+      {
+        "value": "2600",
+        "t": 5512.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2650",
+        "t": 5612.5,
+        "trusted": true
+      },
+      {
+        "value": "2700",
+        "t": 5712,
+        "trusted": true
+      },
+      {
+        "value": "2750",
+        "t": 5795.5,
+        "trusted": true
+      }
+    ],
+    "bannerChanged": true,
+    "slotAfter": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    }
+  },
+  "print": {
+    "beforeSlot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    },
+    "status": "actual Chromium PDF generated",
+    "pdf": "final-chromium-slab-390.pdf",
+    "bytes": 591915,
+    "events": [
+      {
+        "type": "beforeprint",
+        "trusted": true,
+        "t": 6311.5
+      },
+      {
+        "type": "afterprint",
+        "trusted": true,
+        "t": 7038.89999999851
+      }
+    ],
+    "hasVersion": true,
+    "hasCurrentGeometry": true,
+    "hasCalculationSteps": true,
+    "pages": "Title:           HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Wed Dec  9 05:39:12 2026 UTC\nModDate:         Wed Dec  9 05:39:12 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       595.92 x 842.88 pts (A4)\nPage rot:        0\nFile size:       591915 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "afterSlot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 2553.640625
+    }
+  },
+  "kpiDestination": {
+    "kpi": {
+      "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1886.6 kNm/m · 36%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.24 / 0.40 MPa\n撓度跨高比 SLS Deflection l/d\n3.2 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+      "y": 2153.140625,
+      "viewportY": 280.140625,
+      "height": 144,
+      "width": 366,
+      "scrollY": 1873,
+      "headerBottom": 260.5,
+      "visiblePixels": 144,
+      "display": "grid"
+    },
+    "slot": {
+      "activated": "true",
+      "visible": "true",
+      "canvas": 1,
+      "y": 2553.640625
+    }
+  },
+  "activation": {
+    "slot": {
+      "activated": "true",
+      "visible": "true",
+      "canvas": 1,
+      "y": 2553.640625
+    },
+    "threeRequests": [
+      {
+        "url": "https://dicky818.github.io/hk-struct-viz/assets/SlabViewport3D-Dn7pRJ7v.js",
+        "ms": 56436136
+      }
+    ]
+  },
+  "orbit": {
+    "imageChanged": true,
+    "beforeHash": "b26aca7c8c3d6a1233cf4b7c18e8e5f8c98b5895b1c8251972e5c2debb4da3d5",
+    "afterHash": "ffd1c4fc8f9c09f818fa035fc682c4178e01cb715e719c88c7f1589c0abdb637",
+    "scrollDelta": 0,
+    "method": "CDP browser touch"
+  },
+  "runtimeErrors": [],
+  "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+}

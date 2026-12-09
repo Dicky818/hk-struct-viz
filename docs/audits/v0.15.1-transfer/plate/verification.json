@@ -1,0 +1,175 @@
+{
+  "checksPassed": 42,
+  "checks": [
+    {
+      "name": "TP01-reference genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP01-reference all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP02-min-face-above genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP02-min-face-above all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP03-min-face-below genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP03-min-face-below all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP04-corner genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP04-corner all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP05-edge genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP05-edge all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP06-top-depth40 genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP06-top-depth40 all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP07-exact-moment genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP07-exact-moment all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP08-opening genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP08-opening all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP09-upper-no-links-below genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP09-upper-no-links-below all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "TP10-upper-no-links-above genuine import",
+      "passed": true
+    },
+    {
+      "name": "TP10-upper-no-links-above all provided inputs retained",
+      "passed": true
+    },
+    {
+      "name": "conditional steel above",
+      "passed": true
+    },
+    {
+      "name": "conditional steel below",
+      "passed": true
+    },
+    {
+      "name": "upper cut below boundary",
+      "passed": true
+    },
+    {
+      "name": "upper cut above boundary",
+      "passed": true
+    },
+    {
+      "name": "bottom and top different d",
+      "passed": true
+    },
+    {
+      "name": "corner short perimeter",
+      "passed": true
+    },
+    {
+      "name": "corner acceptance blocked for overlap",
+      "passed": true
+    },
+    {
+      "name": "unsupported JSON exact-M imported and ignored",
+      "passed": true
+    },
+    {
+      "name": "unsupported JSON true local face FAIL still overall PASS",
+      "passed": true
+    },
+    {
+      "name": "opening input accepted but deduction zero",
+      "passed": true
+    },
+    {
+      "name": "TP01-reference independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP02-min-face-above independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP03-min-face-below independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP04-corner independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP05-edge independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP06-top-depth40 independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP07-exact-moment independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP08-opening independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP09-upper-no-links-below independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "TP10-upper-no-links-above independent four-strut vertical equilibrium",
+      "passed": true
+    },
+    {
+      "name": "frozen commit unchanged",
+      "passed": true
+    },
+    {
+      "name": "frozen working tree clean",
+      "passed": true
+    }
+  ],
+  "productionMutationsRun": 0,
+  "browserTestsRun": 0
+}

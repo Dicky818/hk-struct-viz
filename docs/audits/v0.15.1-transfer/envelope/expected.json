@@ -1,0 +1,30 @@
+{
+  "LC-A": {
+    "Gk_kN": 500.0,
+    "Qk_kN": 0.0,
+    "additional_design_point_kN": 0,
+    "P_kN": 700.0,
+    "R_L_kN": 350.0,
+    "R_R_kN": 350.0,
+    "M_kNm": 1050.0,
+    "stress_MPa": 7.777777777777778,
+    "CCC_limit_MPa": 22.5,
+    "bedded_limit_MPa": 20.0,
+    "CCC_with_m1": "PASS",
+    "bedded_with_m1": "PASS"
+  },
+  "LC-B": {
+    "Gk_kN": 500.0,
+    "Qk_kN": 0.0,
+    "additional_design_point_kN": 1700,
+    "P_kN": 2400.0,
+    "R_L_kN": 1200.0,
+    "R_R_kN": 1200.0,
+    "M_kNm": 3600.0,
+    "stress_MPa": 26.666666666666668,
+    "CCC_limit_MPa": 22.5,
+    "bedded_limit_MPa": 20.0,
+    "CCC_with_m1": "FAIL",
+    "bedded_with_m1": "FAIL"
+  }
+}

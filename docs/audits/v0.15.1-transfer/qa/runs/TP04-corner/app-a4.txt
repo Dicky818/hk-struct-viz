@@ -1,0 +1,335 @@
+HKStructViz — Reinforced Concrete Slab Design Calculation
+Sheet (TRANSFER-SLAB)
+Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. +
+2022–2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+Panel: 8.40m × 8.40m | h=2200mm | Cover=50mm | C50 | n_ULS=90.46 kPa | Rebar X: 2L-
+T32@150 | Rebar Y: 2L-T32@150
+Version: v0.15.1
+(7377333)
+Date: 2026-12-09
+Status: PASS
+狀態圖例Status key
+PASS
+本項符合判據· Check satisfied
+INFO
+資料，非合格判定· Information only
+WARN
+需工程師覆核· Review needed
+FAIL
+未通過本項檢核· Check failed
+覆核· Review: 大體積混凝土早期水化熱控制提示（h = 2200 mm ≥ 1000 mm，Cl. 7.2.4 & Cl. 5.5）
+：須規劃分段澆築順序、控制核心與表面溫差ΔT
+≤ 20°C、峰值溫度≤ 70°C，並設置板側面／中層溫度防裂鋼筋。Mass concrete early thermal advisory (h = 2200 mm >= 1000 mm, Cl. 7.2.4 & Cl.
+5.5): plan pouring sequence, control core-surface deltaT <= 20 C, peak <= 70 C, and provide perimeter/mid-depth thermal steel.
+Design Strip
+M
+(kNm/m)
+d (mm)
+As,req
+(mm²/m)
+As,prov
+(mm²/m)
+Provided Status
+X-Dir Lower Column Strip Hogging (Top) 1774.26 2093.0 3105 10723
+2L-
+T32@150
+PASS
+X-Dir Upper Transfer Band Sagging
+(Bot)
+1258.11 2093.0 3105 10723
+2L-
+T32@150
+PASS
+Y-Dir Lower Column Strip Hogging (Top) 1774.26 2061.0 3105 10723
+2L-
+T32@150
+PASS
+Y-Dir Upper Transfer Band Sagging
+(Bot)
+1258.11 2061.0 3105 10723
+2L-
+T32@150
+PASS
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+轉換板厚板自重、上層轉換柱荷載與多層有效高度（Cl. 5.5）— [INFO]
+截面幾何與荷載組合· Section geometry & load combination
+厚板自重佔轉換板總重極大比例（h = 2200 mm 自重53.90 kPa）
+；依Cl. 5.5 須同時評估澆
+築順序、下層柱軸向壓縮差與側向剛度突變。
+Thick-plate self-weight is substantial (53.90 kPa at h = 2200 mm). Per Cl. 5.5, evaluate
+pouring sequence, differential column axial shortening, and Hs/700 lateral stiffness.
+Cl. 5.5(a)–(i) & Table 2.1
+Cl. 5.5 (p. 43)
+CoP p.43
+屋宇署原文 · BD original
+p.11 (PDF 25) p.43 (PDF 57)
+01 ①多層重型鋼筋重心與有效高度/ Multi-layer rebar centroid & effective depth
+02 ②轉換板總傳力與下層支承柱反力/ Transfer plate gravity & lower support reaction
+雙重沖切抗剪檢核：上層轉換柱向下+ 下層支承柱向上（Eq. 6.40–6.45）— [PASS] Cl. 6.1.5.6 – Cl. 6.1.5.7 &
+Table 6.3
+Eq. 6.40 – 6.45
+Table 6.3 Notes 1–3 (p. 49) &
+Fig. 6.11 (p. 71)
+g ​ =
+sw 24.5 h, w ​ =
+u 1.4(g ​ +
+sw g ​
+) +
+fin 1.6q ​
+, N ​ =
+k up,u 1.4G ​ +
+k,up
+1.6Q ​
+, V ​ =
+k,up low,u N ​ +
+up,u w ​
+L ​
+L ​
+u x y
+g ​ =
+sw 53.90 kPa, w ​ =
+u 90.46 kPa, N ​ =
+up,u 11980 kN, V ​ =
+low,u 18363 kN
+Layers = 2, pitch = ϕ + max(ϕ, 50) = 82 mm, ​ ​ =
+y
+ˉx 50 + 16 + ​ (82) =
+2
+1 107.0 mm
+d ​
+=
+x 2200 − 107.0 = 2093.0 mm, d ​
+=
+y 2061.0 mm, d ​
+=
+avg 2077.0 mm
+N ​ =
+up,u 1.4(6500) + 1.6(1800) = 11980.0 kN
+V ​ =
+low,u 11980.0 + 90.46 × 8.40 × 8.40 = 18362.9 kN
+Cl. 5.5(g) 側向位移限值Δ ​ ≤
+lat H ​
+/700 =
+s 6.00 m/700 = 8.6 mm
+v ​
+=
+0 ​ ≤
+u ​
+d ​
+0 avg
+βV ​
+t
+min(0.8 ​
+, 7.0) (Eq. 6.42), v ​
+=
+f ​
+cu 1 ​ ≤
+(u ​
++12d ​
+)d ​
+0 avg avg
+βV ​
+t
+v ​ (Table 6.3)
+c
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+雙重沖切同時檢核上層轉換柱向下穿板（板底受拉）與下層支承柱向上頂穿（板頂受拉）
+，
+fcu 上限80 MPa、無剪力筋深度折減下限kd ≥ 0.67（Table 6.3 Notes 1–3）
+。
+Dual punching checks both upper transferred column punching DOWN (bottom
+tension steel) and lower supporting column punching UP (top tension steel), with
+Table 6.3 fcu <= 80 MPa and kd >= 0.67 floor.
+CoP p.73
+屋宇署原文 · BD original
+p.49 (PDF 63) p.71 (PDF 85)
+p.73 (PDF 87)
+01 ①上層轉換柱向下沖切（以板底實配多層受拉筋計Table 6.3 vc）
+02 ②下層支承柱向上沖切（以板頂實配多層受拉筋計Table 6.3 vc）
+轉換板三維壓拉桿直接傳力與承壓檢核（Cl. 6.9, 2024 年4 月修訂）— [PASS]
+轉換板在近距傳力時呈三維壓拉桿拱效應：上層轉換柱底為C-C-C 節點（0.45 fcu / 整澆承
+壓0.40 fcu）
+，板底雙向拉桿交會區屬C-T-T 節點（0.32 fcu）
+，底部多層主筋須延伸錨固至
+支承柱外。
+3D STM direct arch action from upper transferred column (C-C-C / bedded bearing
+0.40 fcu) down to lower podium columns, with orthogonal bottom tension tie (Eq.
+6.81) and 0.25% minimum steel (Cl. 6.9.3.5).
+Cl. 6.9.2, Cl. 6.9.3.1 – Cl.
+6.9.3.5
+Eq. 6.74 – 6.81
+Fig. 6.21 – 6.25 (Apr 2024
+Amend. p. 5–10)
+CoP p.7
+01 ①三維斜壓桿幾何與壓應力（Cl. 6.9.2 & Eq. 6.74）
+02 ②柱面承壓（Eq. 6.79）
+、底層拉桿（Eq. 6.81）與0.25% 正交配筋（Cl. 6.9.3.5）
+轉換板多層抗彎配筋檢核（X向支座柱帶負彎矩(Top X)）— [PASS]
+表9.1 轉換板最小配筋率ρ_min = 0.141%（α_min = 1.086）對應3105 mm²/m；現配2
+層主筋2L-T32@150（10723 mm²/m）
+。
+Table 9.1 minimum steel rho_min = 0.141% (3105 mm2/m); provided 2-layer 2L-
+T32@150 (10723 mm2/m).
+Cl. 6.1.2.4, Cl. 6.1.5.2 &
+Table 9.1
+Eq. 6.11–6.12
+Table 6.10 & Table 9.1
+CoP p.68
+屋宇署原文 · BD original
+p.46 (PDF 60) p.68 (PDF 82)
+p.136 (PDF 150)
+轉換板SLS 撓度跨高比檢核（Table 7.3–7.5）— [PASS]
+厚轉換板剛度高（l/d = 4.01）
+，估算參考撓度≈ 1.9 mm（L/250 = 33.6 mm）
+；仍須依Cl.
+5.5(c)(f) 於整棟模型複核長期徐變與支承柱壓縮差。
+Cl. 7.3.4.2 – Cl. 7.3.4.5
+Table 7.3 – Table 7.5
+CoP p.107
+Upper: v ​ =
+0 1.84, v ​ =
+1 0.23/v ​ =
+c 0.43; Lower: v ​ =
+0 2.30, v ​ =
+1 0.37/v ​ =
+c
+0.43 MPa
+u ​ =
+0,up 2(900 + 900) = 3600 mm, v ​ =
+0,up 1.843 ≤ 5.657 MPa
+u ​ =
+1,up 28524 mm, v ​ =
+1,up 0.233 MPa vs v =
+c 0.428 MPa (Ratio 0.54)
+u ​ =
+0,low 2(1200 + 1200) = 4800 mm, v ​ =
+0,low 2.302 ≤ 5.657 MPa
+u ​ =
+1,low 29724 mm, v ​ =
+1,low 0.372 MPa vs v ​ =
+c 0.428 MPa (Ratio 0.87)
+θ = arctan ​ ∈
+( a ​
+h
+0.85d ​
+avg
+) [25 , 60 ], f ​
+=
+∘ ∘
+ce,strut 0.32mf ​
+, f ​
+=
+cu cb
+0.40mf ​
+, A ​ =
+cu s,tie ​
+0.87f ​
+y
+T ​
+tie
+θ = 30.5 , σ ​ =
+∘
+strut 14.90 ≤ 16.00 MPa, σ ​ =
+b,up/low 14.79/12.75 ≤ 20.00 MPa
+a ​
+=
+h 3000 mm, z ​
+=
+stm 0.85(2077) = 1765 mm ⇒ θ = 30.48∘
+C ​ =
+s,leg ​ =
+4 sin θ
+N ​
+up,u
+5905.2 kN, σ ​ =
+strut 14.90 ≤ f ​ =
+ce 16.00 MPa (Util 93.1%)
+σ ​ =
+b,up 14.79 MPa, σ ​ =
+b,low 12.75 MPa ≤ f ​ =
+cb 0.40(50) = 20.00 MPa
+T ​ =
+tie 2423.5 kN/m ⇒ A ​ =
+s,tie,req 5571 mm /m ≤
+2 A ​ =
+s,prov 10723 mm /m
+2
+ρ ​ =
+ortho,total 0.975% ≥ 0.25% (Cl. 6.9.3.5)
+M ​ =
+0 M ​ +
+0,udl αM ​
+, K =
+0,col ​
+≤
+f ​
+bd
+cu
+2
+M
+K , A ​ =
+′
+s,req
+max ​ , 0.13α ​
+%bh
+(0.87f ​
+z
+y
+M
+min )
+M = 1774.3 kNm/m, d = 2093 mm, K = 0.0081 ≤ 0.120, A ​ =
+s,min
+3105 mm /m
+2
+​ ​ ≤
+(d
+l
+)act
+​ ​ ⋅
+(d
+l
+)basic
+k ​ ⋅
+long M ​
+tens
+​ =
+2093
+8400
+4.01 ≤ 52.0
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+Thick transfer plate stiffness l/d = 4.01, ref deflection ~ 1.9 mm; verify long-term
+creep & differential shortening per Cl. 5.5.
+轉換板裂縫寬度與大體積早期熱裂縫檢核（Cl. 7.2.3 & Cl. 7.2.4）— [PASS]
+香港Cl. 9.3.1.1(b) 主筋最大間距400 mm（實配150 mm）
+；h ≥ 1000 mm 須依Cl. 7.2.4
+控溫防裂（ΔT ≤ 20°C）
+。
+HKCP Cl. 9.3.1.1(b) max spacing 400 mm; h >= 1000 mm requires Cl. 7.2.4 early
+thermal crack control (deltaT <= 20 C).
+Cl. 7.2.3, Cl. 7.2.4 & Cl.
+9.3.1.1(b)
+Eq. 7.1 – 7.2
+Cl. 7.2.4 (p. 105)
+CoP p.105
+Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural
+Engineer (RSE).
+w ​ =
+k ​
+, s ​
+=
+1+2 ​
+( h−x
+a ​
+−c ​
+cr min
+)
+3a ​
+ε ​
+cr m
+max,main min(3h, 400 mm)
+a ​
+=
+cr 83.9 mm, x = 665.2 mm ⇒ w ​
+=
+k 0.000 mm
+

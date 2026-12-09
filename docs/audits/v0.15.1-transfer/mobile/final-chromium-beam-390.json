@@ -1,0 +1,341 @@
+{
+  "id": "chromium-beam-390",
+  "engine": "chromium",
+  "browserVersion": "156.0.8078.73",
+  "element": "beam",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "url": "https://dicky818.github.io/hk-struct-viz/",
+  "startedUTC": "2026-12-09T05:38:44Z",
+  "gestureMethod": "CDP browser touch",
+  "screenshots": [
+    "final-chromium-beam-390-top.png",
+    "final-chromium-beam-390-first-scroll.png",
+    "final-chromium-beam-390-first-value.png",
+    "final-chromium-beam-390-kpi.png",
+    "final-chromium-beam-390-workings.png"
+  ],
+  "httpStatus": 200,
+  "targetsAtTop": {
+    "firstComputedOrDecision": {
+      "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 1882,
+      "viewportY": 1882,
+      "height": 312.5,
+      "width": 365,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "firstNumerical": {
+      "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2096.5,
+      "viewportY": 2096.5,
+      "height": 98,
+      "width": 365,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+      "y": 3355.75,
+      "viewportY": 3355.75,
+      "height": 154,
+      "width": 366,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "transferBanner": {
+      "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+      "y": 3621.25,
+      "viewportY": 3621.25,
+      "height": 120,
+      "width": 366,
+      "scrollY": 0,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "flex"
+    }
+  },
+  "navs": [
+    {
+      "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+      "y": 3519.75,
+      "links": [
+        {
+          "text": "有效深度 · d = 2514 mm",
+          "height": 26.5,
+          "width": 138.46875
+        },
+        {
+          "text": "荷載及內力 · UDL / M / V",
+          "height": 26.5,
+          "width": 140.5625
+        },
+        {
+          "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+          "height": 26.5,
+          "width": 219.375
+        },
+        {
+          "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+          "height": 26.5,
+          "width": 223.28125
+        }
+      ]
+    }
+  ],
+  "top": {
+    "scrollY": 0,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    },
+    "threeRequests": []
+  },
+  "firstScroll": {
+    "scrollY": 509,
+    "early": {
+      "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 1882,
+      "viewportY": 1373,
+      "height": 312.5,
+      "width": 365,
+      "scrollY": 509,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+      "y": 3355.75,
+      "viewportY": 2846.75,
+      "height": 154,
+      "width": 366,
+      "scrollY": 509,
+      "headerBottom": 260.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    }
+  },
+  "firstValueReached": {
+    "additionalWheelSteps": 2,
+    "scrollPositions": [
+      929,
+      1349
+    ],
+    "target": {
+      "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2096.5,
+      "viewportY": 747.5,
+      "height": 98,
+      "width": 365,
+      "scrollY": 1349,
+      "headerBottom": 260.5,
+      "visiblePixels": 96.5,
+      "display": "block"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    }
+  },
+  "drag": {
+    "before": "2600.00",
+    "after": "3100.00",
+    "inputEvents": [
+      {
+        "value": "2750",
+        "t": 5002.5,
+        "trusted": true
+      },
+      {
+        "value": "2775",
+        "t": 5102.20000000298,
+        "trusted": true
+      },
+      {
+        "value": "2800",
+        "t": 5224.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2825",
+        "t": 5302.20000000298,
+        "trusted": true
+      },
+      {
+        "value": "2850",
+        "t": 5368.89999999851,
+        "trusted": true
+      },
+      {
+        "value": "2875",
+        "t": 5435.60000000149,
+        "trusted": true
+      },
+      {
+        "value": "2900",
+        "t": 5502.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2925",
+        "t": 5585.60000000149,
+        "trusted": true
+      },
+      {
+        "value": "2950",
+        "t": 5669.10000000149,
+        "trusted": true
+      },
+      {
+        "value": "2975",
+        "t": 5774,
+        "trusted": true
+      },
+      {
+        "value": "3000",
+        "t": 5852.39999999851,
+        "trusted": true
+      },
+      {
+        "value": "3025",
+        "t": 5935.80000000447,
+        "trusted": true
+      },
+      {
+        "value": "3050",
+        "t": 6002.20000000298,
+        "trusted": true
+      },
+      {
+        "value": "3075",
+        "t": 6069.39999999851,
+        "trusted": true
+      },
+      {
+        "value": "3100",
+        "t": 6152.89999999851,
+        "trusted": true
+      }
+    ],
+    "bannerChanged": true,
+    "slotAfter": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    }
+  },
+  "print": {
+    "beforeSlot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    },
+    "status": "actual Chromium PDF generated",
+    "pdf": "final-chromium-beam-390.pdf",
+    "bytes": 1049389,
+    "events": [
+      {
+        "type": "beforeprint",
+        "trusted": true,
+        "t": 6905.5
+      },
+      {
+        "type": "afterprint",
+        "trusted": true,
+        "t": 9902
+      }
+    ],
+    "hasVersion": true,
+    "hasCurrentGeometry": true,
+    "hasCalculationSteps": true,
+    "pages": "Title:           HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Wed Dec  9 05:38:54 2026 UTC\nModDate:         Wed Dec  9 05:38:54 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           14\nEncrypted:       no\nPage size:       595.92 x 842.88 pts (A4)\nPage rot:        0\nFile size:       1049389 bytes\nOptimized:       no\nPDF version:     1.4\n",
+    "afterSlot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 3827.25
+    }
+  },
+  "kpiDestination": {
+    "kpi": {
+      "text": "包絡彎矩 Gov. MEd / Mu\n9863.98 / 18782.2 kNm\n配筋 As,req / As,prov\n7919 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n1.99 / 38.18",
+      "y": 3355.75,
+      "viewportY": 279.75,
+      "height": 154,
+      "width": 366,
+      "scrollY": 3076,
+      "headerBottom": 260.5,
+      "visiblePixels": 154,
+      "display": "grid"
+    },
+    "slot": {
+      "activated": "true",
+      "visible": "true",
+      "canvas": 1,
+      "y": 3827.25
+    }
+  },
+  "activation": {
+    "slot": {
+      "activated": "true",
+      "visible": "true",
+      "canvas": 1,
+      "y": 3827.25
+    },
+    "threeRequests": [
+      {
+        "url": "https://dicky818.github.io/hk-struct-viz/assets/BeamViewport3D-Cx-u1Cpc.js",
+        "ms": 56418686
+      }
+    ]
+  },
+  "orbit": {
+    "imageChanged": true,
+    "beforeHash": "33efe7b4bb86b594bf7211f0f4c4d3fa99384886aa121eba8aec7ecfd80b8044",
+    "afterHash": "2416b54f572c889e553c6075f36606b8b576a05e14c8782acb6c3b755a709d26",
+    "scrollDelta": 0,
+    "method": "CDP browser touch"
+  },
+  "workingsTap": {
+    "scrollY": 5539,
+    "focused": "INFO資料，非合格判定 / Information only有效深度與鋼筋重心（單層幾何假設）Effective depth & bar centroids (single-layer geometry assumption)d / d' = d = 3014 / d' = 82 mmCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18",
+    "target": {
+      "text": "INFO\n資料，非合格判定 / Information only\n有效深度與鋼筋重心（單層幾何假設）\nEffective depth & bar centroids (single-layer geometry assumption)\nd / d' = d = 3014 / d' = 82 mm\nCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18\n截面幾何與荷載組合 · SECTION GEOMETRY & LOAD COMBINATION\n𝑎\n𝑡\n=\n𝑐\n+\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n+\n𝜙\n𝑡\n2\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n=\nℎ\n−\n𝑎\n𝑡\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n′\n=\n𝑐\n+\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n+\n𝜙\n𝑐\n2\n\n\n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n=\nmax\n⁡\n(\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n,\n100\n mm\n)\na\nt\n\t​\n\n=c+ϕ\nlink\n\t​\n\n+\n2\nϕ\nt\n\t​\n\n\t​\n\nd\ngeom\n\t​\n\n=h−a\nt\n\t​\n\nd\ngeom\n′\n\t​\n\n=c+ϕ\nlink\n\t​\n\n+\n2\nϕ\nc\n\t​\n\n\t​\n\nd\nsolver\n\t​\n\n=max(d\ngeom\n\t​\n\n,100 mm)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nℎ\n=\n3100\n mm\n,\n \n𝑐\n=\n50\n mm\n\n\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n=\n16\n mm\n\n\n𝜙\n𝑡\n=\n40\n mm\n,\n \n𝜙\n𝑡\n/\n2\n=\n20\n mm\n\n\n𝑎\n𝑡\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n20\n)\n\n\n=\n86\n mm\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n=\n(\n3100\n)\n−\n(\n86\n)\n=\n3014\n mm\n\n\n𝜙\n𝑐\n=\n32\n mm\n,\n \n𝜙\n𝑐\n/\n2\n=\n16\n mm\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n′\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n16\n)\n\n\n=\n82\n mm\n\n\n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n=\n3014\n mm\n,\n \n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n′\n=\n82\n mm\nh=3100 mm, c=50 mm\nϕ\nlink\n\t​\n\n=16 mm\nϕ\nt\n\t​\n\n=40 mm, ϕ\nt\n\t​\n\n/2=20 mm\na\nt\n\t​\n\n=(50)+(16)+(20)\n=86 mm\nd\ngeom\n\t​\n\n=(3100)−(86)=3014 mm\nϕ\nc\n\t​\n\n=32 mm, ϕ\nc\n\t​\n\n/2=16 mm\nd\ngeom\n′\n\t​\n\n=(50)+(16)+(16)\n=82 mm\nd\nsolver\n\t​\n\n=3014 mm, d\nsolver\n′\n\t​\n\n=82 mm\n\t​\n\n\n規範定義：Cl. 1.5（印刷第 4 頁）d 為受拉鋼筋有效深度，d′ 為受壓鋼筋有效深度；本截面幾何模型由受壓面量至相應鋼筋重心。Cl. 4.2.4.1(a)（第 28 頁）名義保護層包括箍筋。上式由假定配筋位置推導，並非規範編號公式；100 mm 下限亦非規範要求。單層理想化：名義保護層 c 由混凝土表面量至包圍箍筋之外緣，主筋緊貼箍筋內側；未計算鋼筋層距或多層鋼筋面積加權重心。求解器兩區均按受力角色採用 mainBarDia 作受拉筋、compBarDia 作受壓／架立筋：正彎矩（+M）頂部受壓、底部受拉；負彎矩（−M）底部受壓、頂部受拉；不按彎矩正負交換直徑。並非實際多層配筋、耐久／防火保護層、排筋或間距驗證。\n\nCode definitions: Cl. 1.5 (printed p.4) defines d for tension reinforcement and d' for compression reinforcement; this section geometry model measures depth from the compression face to the relevant bar centroid. Cl. 4.2.4.1(a) (p.28) defines nominal cover including links. The subtraction is derived geometry, NOT a numbered code equation; the 100 mm floor is NOT a code requirement. Single-layer idealization: nominal cover c is measured from the concrete face to the OUTSIDE of the enclosing link; bars touch the inside of that link. No bar-layer spacing or area-weighted multilayer centroid is modelled. The solver uses mainBarDia for tension and compBarDia for compression/hanger roles in BOTH zones: sagging (+M) has top compression / bottom tension; hogging (-M) has bottom compression / top tension. Diameters are not swapped by moment sign. This is not verification of an actual multilayer layout, durability/fire cover, bar fit or spacing.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：Incl. Amendments Feb 2022, Jun 2023 & Apr 2024\n位置 Location：Section 1: General / Section 4: Durability → Cl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover)印刷 / Printed p.4 · PDF p.18\n有效深度符號 · Depth symbols: Cl. 1.5 (p.4)\n名義保護層（包括箍筋） · Cover including links: Cl. 4.2.4.1(a) (p.28)\n適用條件 Note：Derived single-layer geometry only; d and d′ measured from compression face. No numbered cover-to-depth equation; numerical floor is software-only.",
+      "y": 5538.71875,
+      "viewportY": -0.28125,
+      "height": 1235.53125,
+      "width": 369,
+      "scrollY": 5539,
+      "headerBottom": 260.5,
+      "visiblePixels": 583.5,
+      "display": "block"
+    },
+    "hash": ""
+  },
+  "runtimeErrors": [],
+  "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+}

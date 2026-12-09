@@ -1,0 +1,97 @@
+{
+  "case": "TP-M800",
+  "source": "https://dicky818.github.io/hk-struct-viz/",
+  "sha": "7377333",
+  "chromium": "156.0.8078.73",
+  "element": "slab",
+  "banner": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9 上柱沖切 v₁=0.49 / 下柱 v₁=0.84 MPa 3D STM θ=31.5° · σs=3.59/19.2 MPa Cl. 5.5(g) Δ≤8.6 mm TP PASS",
+  "overallOnA4": "PASS",
+  "nativePdfPages": 3,
+  "nativePdfSHA256": "82b14dd4b4f970b18f1d09ed4df997c0d90f092b739530354838dc7d18fc2e68",
+  "roundtripDelta": {},
+  "steps": {
+    "slab.transfer.loads_depth": {
+      "screen": [
+        "g_{sw} = 24.5\\,h,\\; w_u = 1.4(g_{sw}+g_{\\text{fin}}) + 1.6q_k,\\; N_{\\text{up},u} = 1.4G_{k,\\text{up}} + 1.6Q_{k,\\text{up}},\\; V_{\\text{low},u} = N_{\\text{up},u} + w_u L_x L_y",
+        "g_{sw} = 17.15\\text{ kPa},\\; w_u = 39.01\\text{ kPa},\\; N_{\\text{up},u} = 2600\\text{ kN},\\; V_{\\text{low},u} = 3575\\text{ kN}",
+        "\\text{Layers} = 2,\\quad \\text{pitch} = \\phi + \\max(\\phi, 50) = 82\\text{ mm},\\quad \\bar{y}_x = 50 + 16 + \\frac{1}{2}(82) = 107.0\\text{ mm}",
+        "d_x = 700 - 107.0 = 593.0\\text{ mm},\\quad d_y = 561.0\\text{ mm},\\quad d_{\\text{avg}} = 577.0\\text{ mm}",
+        "N_{\\text{up},u} = 1.4(1857) + 1.6(0) = 2600.0\\text{ kN}",
+        "V_{\\text{low},u} = 2600.0 + 39.01 \\times 5.00 \\times 5.00 = 3575.3\\text{ kN}",
+        "\\text{Cl. 5.5(g) 側向位移限值 } \\Delta_{\\text{lat}} \\le H_s / 700 = 6.00\\text{ m} / 700 = 8.6\\text{ mm}"
+      ],
+      "label": "INFO 資料，非合格判定 / Information only 轉換板厚板自重、上層轉換柱荷載與多層有效高度（Cl. 5.5） Transfer Plate Self-Weight, Upper Column Load & Multi-Layer Effective Depth N_{up,u}, d_{avg} = 2600 kN · 577 mm 2L Cl. 5.5(a)–(i) & Table 2.1 · Cl. 5.5 · CoP p.43",
+      "workings": [
+        "tp-depth",
+        "tp-loads"
+      ],
+      "paper": [
+        "g_{sw} = 24.5\\,h,\\; w_u = 1.4(g_{sw}+g_{\\text{fin}}) + 1.6q_k,\\; N_{\\text{up},u} = 1.4G_{k,\\text{up}} + 1.6Q_{k,\\text{up}},\\; V_{\\text{low},u} = N_{\\text{up},u} + w_u L_x L_y",
+        "g_{sw} = 17.15\\text{ kPa},\\; w_u = 39.01\\text{ kPa},\\; N_{\\text{up},u} = 2600\\text{ kN},\\; V_{\\text{low},u} = 3575\\text{ kN}",
+        "\\text{Layers} = 2,\\quad \\text{pitch} = \\phi + \\max(\\phi, 50) = 82\\text{ mm},\\quad \\bar{y}_x = 50 + 16 + \\frac{1}{2}(82) = 107.0\\text{ mm}",
+        "d_x = 700 - 107.0 = 593.0\\text{ mm},\\quad d_y = 561.0\\text{ mm},\\quad d_{\\text{avg}} = 577.0\\text{ mm}",
+        "N_{\\text{up},u} = 1.4(1857) + 1.6(0) = 2600.0\\text{ kN}",
+        "V_{\\text{low},u} = 2600.0 + 39.01 \\times 5.00 \\times 5.00 = 3575.3\\text{ kN}",
+        "\\text{Cl. 5.5(g) 側向位移限值 } \\Delta_{\\text{lat}} \\le H_s / 700 = 6.00\\text{ m} / 700 = 8.6\\text{ mm}"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "轉換板厚板自重、上層轉換柱荷載與多層有效高度（Cl. 5.5） — [INFO]",
+      "stepStatus": "INFO"
+    },
+    "slab.transfer.dual_punching": {
+      "screen": [
+        "v_0 = \\frac{\\beta V_t}{u_0 d_{\\text{avg}}} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0)\\;(\\text{Eq. 6.42}),\\quad v_1 = \\frac{\\beta V_t}{(u_0 + 12 d_{\\text{avg}}) d_{\\text{avg}}} \\le v_c\\;(\\text{Table 6.3})",
+        "\\text{Upper: } v_0=1.44,\\; v_1=0.49 / v_c=0.95;\\quad \\text{Lower: } v_0=4.45,\\; v_1=0.84 / v_c=0.95\\text{ MPa}",
+        "u_{0,\\text{up}} = 2(900+900) = 3600\\text{ mm},\\quad v_{0,\\text{up}} = 1.439 \\le 6.197\\text{ MPa}",
+        "u_{1,\\text{up}} = 10524\\text{ mm},\\quad v_{1,\\text{up}} = 0.492\\text{ MPa} \\text{ vs } v_c = 0.949\\text{ MPa}\\;(\\text{Ratio } 0.52)",
+        "u_{0,\\text{low}} = 2(400+400) = 1600\\text{ mm},\\quad v_{0,\\text{low}} = 4.454 \\le 6.197\\text{ MPa}",
+        "u_{1,\\text{low}} = 8524\\text{ mm},\\quad v_{1,\\text{low}} = 0.836\\text{ MPa} \\text{ vs } v_c = 0.949\\text{ MPa}\\;(\\text{Ratio } 0.88)"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 雙重沖切抗剪檢核：上層轉換柱向下 + 下層支承柱向上（Eq. 6.40–6.45） Dual Punching Shear: Upper Column DOWN & Lower Column UP (Eq. 6.40–6.45) v_0, v_1 / v_c = Up 0.49 · Low 0.84 MPa Cl. 6.1.5.6 – Cl. 6.1.5.7 & Table 6.3 · Eq. 6.40 – 6.45 · Table 6.3 Notes 1–3 · CoP p.73",
+      "workings": [
+        "tp-punch-up",
+        "tp-punch-low"
+      ],
+      "paper": [
+        "v_0 = \\frac{\\beta V_t}{u_0 d_{\\text{avg}}} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0)\\;(\\text{Eq. 6.42}),\\quad v_1 = \\frac{\\beta V_t}{(u_0 + 12 d_{\\text{avg}}) d_{\\text{avg}}} \\le v_c\\;(\\text{Table 6.3})",
+        "\\text{Upper: } v_0=1.44,\\; v_1=0.49 / v_c=0.95;\\quad \\text{Lower: } v_0=4.45,\\; v_1=0.84 / v_c=0.95\\text{ MPa}",
+        "u_{0,\\text{up}} = 2(900+900) = 3600\\text{ mm},\\quad v_{0,\\text{up}} = 1.439 \\le 6.197\\text{ MPa}",
+        "u_{1,\\text{up}} = 10524\\text{ mm},\\quad v_{1,\\text{up}} = 0.492\\text{ MPa} \\text{ vs } v_c = 0.949\\text{ MPa}\\;(\\text{Ratio } 0.52)",
+        "u_{0,\\text{low}} = 2(400+400) = 1600\\text{ mm},\\quad v_{0,\\text{low}} = 4.454 \\le 6.197\\text{ MPa}",
+        "u_{1,\\text{low}} = 8524\\text{ mm},\\quad v_{1,\\text{low}} = 0.836\\text{ MPa} \\text{ vs } v_c = 0.949\\text{ MPa}\\;(\\text{Ratio } 0.88)"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "雙重沖切抗剪檢核：上層轉換柱向下 + 下層支承柱向上（Eq. 6.40–6.45） — [PASS]",
+      "stepStatus": "PASS"
+    },
+    "slab.transfer.stm_3d": {
+      "screen": [
+        "\\theta = \\arctan\\!\\left(\\frac{0.85 d_{\\text{avg}}}{a_h}\\right) \\in [25^\\circ, 60^\\circ],\\; f_{ce,\\text{strut}} = 0.32 m f_{cu},\\; f_{cb} = 0.40 m f_{cu},\\; A_{s,\\text{tie}} = \\frac{T_{\\text{tie}}}{0.87 f_y}",
+        "\\theta = 31.5^\\circ,\\; \\sigma_{\\text{strut}} = 3.59 \\le 19.20\\text{ MPa},\\; \\sigma_{b,\\text{up/low}} = 3.21/22.35 \\le 24.00\\text{ MPa}",
+        "a_h = 800\\text{ mm},\\quad z_{\\text{stm}} = 0.85(577) = 490\\text{ mm} \\Rightarrow \\theta = 31.51^\\circ",
+        "C_{s,\\text{leg}} = \\frac{N_{\\text{up},u}}{4\\sin\\theta} = 1243.6\\text{ kN},\\quad \\sigma_{\\text{strut}} = 3.59 \\le f_{ce} = 19.20\\text{ MPa}\\;(\\text{Util } 18.7\\%)",
+        "\\sigma_{b,\\text{up}} = 3.21\\text{ MPa},\\; \\sigma_{b,\\text{low}} = 22.35\\text{ MPa} \\le f_{cb} = 0.40(60) = 24.00\\text{ MPa}",
+        "T_{\\text{tie}} = 1032.4\\text{ kN/m} \\Rightarrow A_{s,\\text{tie,req}} = 2373\\text{ mm}^2/\\text{m} \\le A_{s,\\text{prov}} = 10723\\text{ mm}^2/\\text{m}",
+        "\\rho_{\\text{ortho,total}} = 3.064\\% \\ge 0.25\\%\\;(\\text{Cl. 6.9.3.5})"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 轉換板三維壓拉桿直接傳力與承壓檢核（Cl. 6.9, 2024 年 4 月修訂） Transfer Plate 3D Strut-and-Tie & Bearing Check (Cl. 6.9, Apr 2024 Amend.) θ, σ_s, A_{s,tie} = 31.5° · 3.59/19.2 MPa PASS Cl. 6.9.2, Cl. 6.9.3.1 – Cl. 6.9.3.5 · Eq. 6.74 – 6.81 · Fig. 6.21 – 6.25 · CoP p.7",
+      "workings": [
+        "tp-stm-strut",
+        "tp-stm-tie"
+      ],
+      "paper": [
+        "\\theta = \\arctan\\!\\left(\\frac{0.85 d_{\\text{avg}}}{a_h}\\right) \\in [25^\\circ, 60^\\circ],\\; f_{ce,\\text{strut}} = 0.32 m f_{cu},\\; f_{cb} = 0.40 m f_{cu},\\; A_{s,\\text{tie}} = \\frac{T_{\\text{tie}}}{0.87 f_y}",
+        "\\theta = 31.5^\\circ,\\; \\sigma_{\\text{strut}} = 3.59 \\le 19.20\\text{ MPa},\\; \\sigma_{b,\\text{up/low}} = 3.21/22.35 \\le 24.00\\text{ MPa}",
+        "a_h = 800\\text{ mm},\\quad z_{\\text{stm}} = 0.85(577) = 490\\text{ mm} \\Rightarrow \\theta = 31.51^\\circ",
+        "C_{s,\\text{leg}} = \\frac{N_{\\text{up},u}}{4\\sin\\theta} = 1243.6\\text{ kN},\\quad \\sigma_{\\text{strut}} = 3.59 \\le f_{ce} = 19.20\\text{ MPa}\\;(\\text{Util } 18.7\\%)",
+        "\\sigma_{b,\\text{up}} = 3.21\\text{ MPa},\\; \\sigma_{b,\\text{low}} = 22.35\\text{ MPa} \\le f_{cb} = 0.40(60) = 24.00\\text{ MPa}",
+        "T_{\\text{tie}} = 1032.4\\text{ kN/m} \\Rightarrow A_{s,\\text{tie,req}} = 2373\\text{ mm}^2/\\text{m} \\le A_{s,\\text{prov}} = 10723\\text{ mm}^2/\\text{m}",
+        "\\rho_{\\text{ortho,total}} = 3.064\\% \\ge 0.25\\%\\;(\\text{Cl. 6.9.3.5})"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "轉換板三維壓拉桿直接傳力與承壓檢核（Cl. 6.9, 2024 年 4 月修訂） — [PASS]",
+      "stepStatus": "PASS"
+    }
+  },
+  "runtimeErrors": []
+}

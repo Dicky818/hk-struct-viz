@@ -1,0 +1,20 @@
+# Plate audit artifact manifest
+
+All authored artifacts are confined to `/home/ubuntu/transfer-audit151/plate/`. Frozen production checkout is clean at `7377333ac3e3ece53b9acd77e1cb4e498b469531`, package version 0.15.1. No production changes, commit, browser test or release operation.
+
+`plate.md` is the finished bilingual report, with HK Chinese prose, primary clause printed/PDF locators, explicit mechanical assumptions, and ten fully numbered numerical worked cases. `manifest.json` is the machine-readable case list. Each `TP*.hkstruct.json` is a complete **slab-element project import file**, not an invented transfer-plate Project workspace model. The actual importer was executed successfully for all ten files.
+
+`TP01-reference.hkstruct.json` reproduces the preset as a declared repeated interior tributary cell, not a certified isolated four-corner plate. `TP02-min-face-above.hkstruct.json` and `TP03-min-face-below.hkstruct.json` bracket 0.25% **under the conservative each-face gross-bh interpretation**; the BD excerpt does not explicitly define denominator or face split, so TP03 is not a categorical Code violation finding. `TP04-corner.hkstruct.json` and `TP05-edge.hkstruct.json` demonstrate truncated local perimeters and unsupported reaction/overlap geometry; they are not global solved models. `TP06-top-depth40.hkstruct.json` has top T40 and bottom T32, requiring distinct lower/upper effective depths.
+
+`TP07-exact-moment.hkstruct.json` is the decisive **accepted unsupported JSON input** case: exact Mt=50,000 kNm is imported and ignored, result Mt=0, local face stress under Eq.6.40 is 8.110943 MPa > 5.656854 MPa, while actual overall is PASS. This is not a transfer-tab slider-entry case; the flat-slab Mt editor max is 800 kNm and the transfer tab hides that control. Correct treatment of unsupported JSON may be refusal/BLOCKED rather than performing an unsupported model. Do not report this as a supported-UI-range engineering counterexample.
+
+`TP08-opening.hkstruct.json` demonstrates an accepted 800 mm opening within 6d for which transfer solver returns openingWithin6d=false and zero perimeter deduction. `TP09-upper-no-links-below.hkstruct.json` and `TP10-upper-no-links-above.hkstruct.json` use 12 m interior cells and upper 2000 mm square action to bracket v/vc=0.9999/1.0001 with enclosed **same-sign downward** surface action included. Solver upper status is PASS on both; overall is FAIL on both, not overall false PASS.
+
+`oracle.py` independently derives geometry, signed free-body loads, concrete capacity, conservative conditional minimum steel, exact moment face demand and force-only symmetric four-strut equilibrium. It does not import or call production code. `oracle-results.json` is the frozen expectation output. Upper Vcut=Nup+wAinside−reactionsInside; lower Vcut=Rlow−wAinside−upperActionsInside. Overlapping loaded footprints prevent a simple zero-upper-action deduction and are marked NOT_ASSESSED in corner/edge cases.
+
+`solver.ts` calls the actual frozen `importElementJsonPayload`, checks all supplied inputs, then calls frozen `analyzeSlab` and writes each `TP*.solver.json`. These are actual solver results serialized by the audit harness, **not UI-downloaded exports**. `solver-summary.json` and `solver-run.log` expose local and overall statuses. `build_report.py` generates prose and numerical substitutions from existing raw results only. `verify.py` and `verification.json` record 42/42 artifact/numerical checks, 0 browser tests, 0 production mutations. No claim of 4/4 mutation qualification or browser round-trip parity.
+
+
+Protective hold is recommended for reliance on Transfer Plate PASS until a named engineering lead approves load/reaction geometry and unsupported-input gating. This subaudit does not certify global transfer-plate compliance, node areas, tie anchorage, long-term deflection, prior issued projects or historical incident closure. The parent may independently supplement supported-range cases without changing these frozen expectations.
+
+官方文件只附[官方網址及頁碼](../sources/README.md)和指紋，不附全文。

@@ -1,0 +1,358 @@
+{
+  "runs": [
+    {
+      "element": "beam",
+      "repeat": 1,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 1006.03,
+      "firstFullyVisibleMs": 2870.82,
+      "top": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 2105.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      },
+      "end": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 425.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 1680,
+        "headerBottom": 260.5,
+        "visiblePixels": 16.5,
+        "display": "flex"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1873.39,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1685.5
+        },
+        {
+          "elapsedMs": 2213.22,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1265.5
+        },
+        {
+          "elapsedMs": 2525.74,
+          "scrollY": 1260,
+          "fullyVisible": false,
+          "viewportY": 845.5
+        },
+        {
+          "elapsedMs": 2848.08,
+          "scrollY": 1680,
+          "fullyVisible": true,
+          "viewportY": 425.5
+        }
+      ],
+      "screenshot": "final-timed-beam-1.png",
+      "humanTime": false
+    },
+    {
+      "element": "beam",
+      "repeat": 2,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 660.07,
+      "firstFullyVisibleMs": 2497.27,
+      "top": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 2105.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      },
+      "end": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 425.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 1680,
+        "headerBottom": 260.5,
+        "visiblePixels": 16.5,
+        "display": "flex"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1513.69,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1685.5
+        },
+        {
+          "elapsedMs": 1819.51,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1265.5
+        },
+        {
+          "elapsedMs": 2130.58,
+          "scrollY": 1260,
+          "fullyVisible": false,
+          "viewportY": 845.5
+        },
+        {
+          "elapsedMs": 2443.58,
+          "scrollY": 1680,
+          "fullyVisible": true,
+          "viewportY": 425.5
+        }
+      ],
+      "screenshot": "final-timed-beam-2.png",
+      "humanTime": false
+    },
+    {
+      "element": "beam",
+      "repeat": 3,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 624.47,
+      "firstFullyVisibleMs": 2408.95,
+      "top": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 2105.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      },
+      "end": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²",
+        "y": 2105.5,
+        "viewportY": 425.5,
+        "height": 16.5,
+        "width": 347,
+        "scrollY": 1680,
+        "headerBottom": 260.5,
+        "visiblePixels": 16.5,
+        "display": "flex"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1464.03,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1685.5
+        },
+        {
+          "elapsedMs": 1760.91,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1265.5
+        },
+        {
+          "elapsedMs": 2064.1,
+          "scrollY": 1260,
+          "fullyVisible": false,
+          "viewportY": 845.5
+        },
+        {
+          "elapsedMs": 2386.93,
+          "scrollY": 1680,
+          "fullyVisible": true,
+          "viewportY": 425.5
+        }
+      ],
+      "screenshot": "final-timed-beam-3.png",
+      "humanTime": false
+    },
+    {
+      "element": "slab",
+      "repeat": 1,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 591.18,
+      "firstFullyVisibleMs": 2119.97,
+      "top": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1891.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "end": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 631.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 1260,
+        "headerBottom": 260.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1457.39,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1471.8125
+        },
+        {
+          "elapsedMs": 1784.77,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1051.8125
+        },
+        {
+          "elapsedMs": 2097.37,
+          "scrollY": 1260,
+          "fullyVisible": true,
+          "viewportY": 631.8125
+        }
+      ],
+      "screenshot": "final-timed-slab-1.png",
+      "humanTime": false
+    },
+    {
+      "element": "slab",
+      "repeat": 2,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 591.63,
+      "firstFullyVisibleMs": 2113.09,
+      "top": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1891.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "end": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 631.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 1260,
+        "headerBottom": 260.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1445.32,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1471.8125
+        },
+        {
+          "elapsedMs": 1773.03,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1051.8125
+        },
+        {
+          "elapsedMs": 2085.81,
+          "scrollY": 1260,
+          "fullyVisible": true,
+          "viewportY": 631.8125
+        }
+      ],
+      "screenshot": "final-timed-slab-2.png",
+      "humanTime": false
+    },
+    {
+      "element": "slab",
+      "repeat": 3,
+      "start": "immediately before preset touchscreen tap (warm app already loaded)",
+      "engine": "Chromium",
+      "viewport": "390x844",
+      "protocol": "reset scroll top after preset; settle 500 ms; simulated scrollBy(0,420) every 250 ms until complete numerical row is below sticky header and above viewport bottom",
+      "domAttachedMs": 483.7,
+      "firstFullyVisibleMs": 1964.08,
+      "top": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1891.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "end": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 631.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 1260,
+        "headerBottom": 260.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "steps": [
+        {
+          "elapsedMs": 1335.51,
+          "scrollY": 420,
+          "fullyVisible": false,
+          "viewportY": 1471.8125
+        },
+        {
+          "elapsedMs": 1637.73,
+          "scrollY": 840,
+          "fullyVisible": false,
+          "viewportY": 1051.8125
+        },
+        {
+          "elapsedMs": 1935.23,
+          "scrollY": 1260,
+          "fullyVisible": true,
+          "viewportY": 631.8125
+        }
+      ],
+      "screenshot": "final-timed-slab-3.png",
+      "humanTime": false
+    }
+  ],
+  "summary": {
+    "beam": {
+      "n": 3,
+      "medianDomAttachedMs": 660.07,
+      "medianArtificiallyPacedVisibleMs": 2497.27
+    },
+    "slab": {
+      "n": 3,
+      "medianDomAttachedMs": 591.18,
+      "medianArtificiallyPacedVisibleMs": 2113.09
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "AB": {
+    "point_kN": 700,
+    "R_left_kN": 350,
+    "R_right_kN": 350,
+    "topBearingMPa": 7.777777777777778,
+    "strutStressMPa": 0.8375788730894209,
+    "tie_kN": 1684.6834199073423,
+    "env_M_kNm": 3600,
+    "overall": "PASS",
+    "transfer": "PASS",
+    "stepVerdicts": [
+      [
+        "beam.transfer.regime",
+        "PASS"
+      ],
+      [
+        "beam.transfer.stm_strut_nodes",
+        "PASS"
+      ],
+      [
+        "beam.transfer.stm_tie_web",
+        "PASS"
+      ],
+      [
+        "beam.transfer.short_shear",
+        "PASS"
+      ]
+    ],
+    "governingCaseSagging": "LC-B",
+    "governingCaseShear": "LC-B"
+  },
+  "BA": {
+    "point_kN": 700,
+    "R_left_kN": 1200,
+    "R_right_kN": 1200,
+    "topBearingMPa": 7.777777777777778,
+    "strutStressMPa": 2.8716989934494435,
+    "tie_kN": 1684.6834199073423,
+    "env_M_kNm": 3600,
+    "overall": "PASS",
+    "transfer": "PASS",
+    "stepVerdicts": [
+      [
+        "beam.transfer.regime",
+        "PASS"
+      ],
+      [
+        "beam.transfer.stm_strut_nodes",
+        "PASS"
+      ],
+      [
+        "beam.transfer.stm_tie_web",
+        "PASS"
+      ],
+      [
+        "beam.transfer.short_shear",
+        "PASS"
+      ]
+    ],
+    "governingCaseSagging": "LC-B",
+    "governingCaseShear": "LC-B"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "case": "TB-ENV-BA",
+  "source": "https://dicky818.github.io/hk-struct-viz/",
+  "sha": "7377333",
+  "chromium": "156.0.8078.73",
+  "element": "beam",
+  "banner": "TRANSFER BEAM · DEEP STM (Cl. 6.9) l₀/h = 1.92 · av/d = 0.93 上柱承壓 7.78/20.0 MPa Cl. 5.5(g) Δ≤7.9 mm STM PASS",
+  "overallOnA4": "PASS",
+  "nativePdfPages": 11,
+  "nativePdfSHA256": "6da0c7d9441641372a5ef6cd6d7ccfa9f693b51fd92de925785f4bae0068d01e",
+  "roundtripDelta": {},
+  "steps": {
+    "beam.transfer.regime": {
+      "screen": [
+        "\\frac{l_0}{h} \\le 2.0,\\quad a_v = x_p - \\frac{w_s + c_x}{2},\\quad z_{\\text{stm}} = \\min(0.85d, 0.72L),\\quad 25^\\circ \\le \\theta = \\arctan\\!\\left(\\frac{z_{\\text{stm}}}{x_p}\\right) \\le 60^\\circ",
+        "\\frac{l_0}{h} = \\frac{5000}{2600} = 1.92,\\; \\frac{a_{v,\\min}}{d} = \\frac{2350}{2514} = 0.93,\\; \\theta_L = 35.5^\\circ,\\; \\theta_R = 35.5^\\circ",
+        "l_0 = L - w_s = 6000 - 1000 = 5000\\text{ mm},\\quad l_0/h = 1.923",
+        "a_{v,L} = 2350\\text{ mm},\\quad a_{v,R} = 2350\\text{ mm},\\quad a_{v,\\min}/d = 0.935",
+        "z_{\\text{stm}} = \\min(0.85 \\times 2514.0,\\; 0.72 \\times 6000) = 2136.9\\text{ mm}",
+        "\\theta_L = \\arctan(2136.9 / 3000) = 35.46^\\circ,\\quad \\theta_R = 35.46^\\circ \\in [25^\\circ, 60^\\circ]"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 轉換梁深梁判別與壓拉桿傾角檢核（Cl. 5.2.1.1 & Cl. 6.9.2） Transfer Beam Deep-Beam Classification & STM Strut Angle (Cl. 5.2.1.1 & Cl. 6.9.2) l_0 / h, θ = 1.92 · 35.5° DEEP STM Cl. 5.2.1.1(a), Cl. 5.5(g), Cl. 6.1.2.1(a) & Cl. 6.9.2 · Fig. 6.21 – 6.22 · CoP p.5",
+      "workings": [
+        "tb-geom",
+        "tb-angle"
+      ],
+      "paper": [
+        "\\frac{l_0}{h} \\le 2.0,\\quad a_v = x_p - \\frac{w_s + c_x}{2},\\quad z_{\\text{stm}} = \\min(0.85d, 0.72L),\\quad 25^\\circ \\le \\theta = \\arctan\\!\\left(\\frac{z_{\\text{stm}}}{x_p}\\right) \\le 60^\\circ",
+        "\\frac{l_0}{h} = \\frac{5000}{2600} = 1.92,\\; \\frac{a_{v,\\min}}{d} = \\frac{2350}{2514} = 0.93,\\; \\theta_L = 35.5^\\circ,\\; \\theta_R = 35.5^\\circ",
+        "l_0 = L - w_s = 6000 - 1000 = 5000\\text{ mm},\\quad l_0/h = 1.923",
+        "a_{v,L} = 2350\\text{ mm},\\quad a_{v,R} = 2350\\text{ mm},\\quad a_{v,\\min}/d = 0.935",
+        "z_{\\text{stm}} = \\min(0.85 \\times 2514.0,\\; 0.72 \\times 6000) = 2136.9\\text{ mm}",
+        "\\theta_L = \\arctan(2136.9 / 3000) = 35.46^\\circ,\\quad \\theta_R = 35.46^\\circ \\in [25^\\circ, 60^\\circ]"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "轉換梁深梁判別與壓拉桿傾角檢核（Cl. 5.2.1.1 & Cl. 6.9.2） — [PASS]",
+      "stepStatus": "PASS"
+    },
+    "beam.transfer.stm_strut_nodes": {
+      "screen": [
+        "f_{ce,\\text{strut}} = 0.32 m f_{cu}\\;(\\text{Eq. 6.74}),\\quad f_{ce,\\text{CCC}} = 0.45 m f_{cu}\\;(\\text{Eq. 6.75}),\\quad f_{ce,\\text{CCT}} = f_{cb} = 0.40 m f_{cu}\\;(\\text{Eq. 6.76/6.79})",
+        "\\sigma_{\\text{strut}} = \\frac{2068\\times 10^3}{1000\\times 720} = 2.87 \\le 16.00\\text{ MPa},\\; \\sigma_{b,\\text{top}} = 7.78 \\le 20.00\\text{ MPa}",
+        "R_L = 1200.0\\text{ kN},\\; R_R = 1200.0\\text{ kN} \\Rightarrow C_{s,L} = 2068.4\\text{ kN},\\; C_{s,R} = 2068.4\\text{ kN}",
+        "w_{\\text{strut}} = w_s\\sin\\theta + w_t\\cos\\theta = 1000\\sin(35.5^\\circ) + 172\\cos(35.5^\\circ) = 720.3\\text{ mm}",
+        "\\sigma_{\\text{strut}} = 2.87\\text{ MPa} \\le f_{ce,\\text{strut}} = 0.32 \\times 1.0 \\times 50 = 16.00\\text{ MPa}\\quad(\\text{Util } 17.9\\%)",
+        "\\sigma_{b,\\text{top}} = \\frac{700.0\\times 10^3}{300\\times 300} = 7.78\\text{ MPa} \\le f_{cb} = 0.40\\times 50 = 20.00\\text{ MPa}\\;(f_{ce,\\text{CCC}} = 22.50\\text{ MPa})",
+        "\\sigma_{\\text{sup,CCT}} = \\frac{1200.0\\times 10^3}{1000\\times 1000} = 1.20\\text{ MPa} \\le f_{ce,\\text{CCT}} = 0.40\\times 50 = 20.00\\text{ MPa}"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 壓拉桿斜壓桿與 C-C-C / C-C-T 節點壓應力（Eq. 6.74–6.79） STM Strut, C-C-C / C-C-T Node & Bearing Stresses (Eq. 6.74–6.79) σ_s / f_ce = 2.87 / 16.00 MPa Cl. 6.9.3.1, Cl. 6.9.3.2 & Cl. 6.9.3.3 · Eq. 6.74 – 6.79 · Fig. 6.23 – 6.24 · CoP p.7",
+      "workings": [
+        "tb-strut",
+        "tb-nodes"
+      ],
+      "paper": [
+        "f_{ce,\\text{strut}} = 0.32 m f_{cu}\\;(\\text{Eq. 6.74}),\\quad f_{ce,\\text{CCC}} = 0.45 m f_{cu}\\;(\\text{Eq. 6.75}),\\quad f_{ce,\\text{CCT}} = f_{cb} = 0.40 m f_{cu}\\;(\\text{Eq. 6.76/6.79})",
+        "\\sigma_{\\text{strut}} = \\frac{2068\\times 10^3}{1000\\times 720} = 2.87 \\le 16.00\\text{ MPa},\\; \\sigma_{b,\\text{top}} = 7.78 \\le 20.00\\text{ MPa}",
+        "R_L = 1200.0\\text{ kN},\\; R_R = 1200.0\\text{ kN} \\Rightarrow C_{s,L} = 2068.4\\text{ kN},\\; C_{s,R} = 2068.4\\text{ kN}",
+        "w_{\\text{strut}} = w_s\\sin\\theta + w_t\\cos\\theta = 1000\\sin(35.5^\\circ) + 172\\cos(35.5^\\circ) = 720.3\\text{ mm}",
+        "\\sigma_{\\text{strut}} = 2.87\\text{ MPa} \\le f_{ce,\\text{strut}} = 0.32 \\times 1.0 \\times 50 = 16.00\\text{ MPa}\\quad(\\text{Util } 17.9\\%)",
+        "\\sigma_{b,\\text{top}} = \\frac{700.0\\times 10^3}{300\\times 300} = 7.78\\text{ MPa} \\le f_{cb} = 0.40\\times 50 = 20.00\\text{ MPa}\\;(f_{ce,\\text{CCC}} = 22.50\\text{ MPa})",
+        "\\sigma_{\\text{sup,CCT}} = \\frac{1200.0\\times 10^3}{1000\\times 1000} = 1.20\\text{ MPa} \\le f_{ce,\\text{CCT}} = 0.40\\times 50 = 20.00\\text{ MPa}"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "壓拉桿斜壓桿與 C-C-C / C-C-T 節點壓應力（Eq. 6.74–6.79） — [PASS]",
+      "stepStatus": "PASS"
+    },
+    "beam.transfer.stm_tie_web": {
+      "screen": [
+        "T_{\\text{tie}} = \\max\\!\\left(\\frac{M_{\\max}}{z_{\\text{stm}}},\\frac{P_d x_p (L-x_p)}{L z_{\\text{stm}}}\\right),\\quad A_{s,\\text{tie}} = \\frac{T_{\\text{tie}}}{0.87 f_y}\\;(\\text{Eq. 6.81}),\\quad \\rho_{\\text{web}} \\ge 0.25\\%",
+        "T_{\\text{tie}} = 1684.7\\text{ kN} \\Rightarrow A_{s,\\text{tie}} = 3873\\text{ mm}^2 \\le A_{s,\\text{prov}} = 15080\\text{ mm}^2,\\; \\rho_{\\text{web}} = 0.314\\%",
+        "T_{\\text{tie}} = 1684.7\\text{ kN},\\quad A_{s,\\text{tie,req}} = \\frac{1684.7\\times 10^3}{0.87 \\times 500} = 3872.8\\text{ mm}^2",
+        "A_{s,\\text{prov}} = 15079.6\\text{ mm}^2 \\Rightarrow \\text{Util}_{\\text{tie}} = 25.7\\%",
+        "\\text{Web Mesh: 2 faces }\\varnothing20\\text{@}200\\text{ mm} \\Rightarrow \\rho_{\\text{web}} = \\frac{2 \\times 314.2}{1000\\times 200} = 0.314\\% \\ge 0.25\\%"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 底部拉桿鋼筋（Eq. 6.81）與腹板 0.25% 正交防裂腰筋（Cl. 6.9.3.5） STM Bottom Tension Tie (Eq. 6.81) & 0.25% Orthogonal Web Steel (Cl. 6.9.3.5) A_{s,tie} = 3873 / 15080 mm² Cl. 6.9.3.4 & Cl. 6.9.3.5 · Eq. 6.81 · Fig. 6.25 · CoP p.9",
+      "workings": [
+        "tb-tie",
+        "tb-web"
+      ],
+      "paper": [
+        "T_{\\text{tie}} = \\max\\!\\left(\\frac{M_{\\max}}{z_{\\text{stm}}},\\frac{P_d x_p (L-x_p)}{L z_{\\text{stm}}}\\right),\\quad A_{s,\\text{tie}} = \\frac{T_{\\text{tie}}}{0.87 f_y}\\;(\\text{Eq. 6.81}),\\quad \\rho_{\\text{web}} \\ge 0.25\\%",
+        "T_{\\text{tie}} = 1684.7\\text{ kN} \\Rightarrow A_{s,\\text{tie}} = 3873\\text{ mm}^2 \\le A_{s,\\text{prov}} = 15080\\text{ mm}^2,\\; \\rho_{\\text{web}} = 0.314\\%",
+        "T_{\\text{tie}} = 1684.7\\text{ kN},\\quad A_{s,\\text{tie,req}} = \\frac{1684.7\\times 10^3}{0.87 \\times 500} = 3872.8\\text{ mm}^2",
+        "A_{s,\\text{prov}} = 15079.6\\text{ mm}^2 \\Rightarrow \\text{Util}_{\\text{tie}} = 25.7\\%",
+        "\\text{Web Mesh: 2 faces }\\varnothing20\\text{@}200\\text{ mm} \\Rightarrow \\rho_{\\text{web}} = \\frac{2 \\times 314.2}{1000\\times 200} = 0.314\\% \\ge 0.25\\%"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "底部拉桿鋼筋（Eq. 6.81）與腹板 0.25% 正交防裂腰筋（Cl. 6.9.3.5） — [PASS]",
+      "stepStatus": "PASS"
+    },
+    "beam.transfer.short_shear": {
+      "screen": [
+        "v_{c,\\text{enh}} = \\begin{cases} v_c \\cdot \\dfrac{2d}{a_v} & a_v < 2d \\\\ v_c & a_v \\ge 2d \\end{cases},\\quad v = \\frac{V}{b_w d} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0)\\;(\\text{Eq. 6.19})",
+        "a_{v,\\min} = 2350\\text{ mm},\\; v = 0.48 \\le v_{\\max} = 5.66\\text{ MPa},\\; v_{c,\\text{enh}} = 1.44\\text{ MPa}",
+        "v_c = 0.672\\text{ MPa},\\quad \\frac{2d}{a_{v,\\min}} = 2.140 \\Rightarrow v_{c,\\text{enh}} = 1.437\\text{ MPa}",
+        "v_{\\text{sup}} = 0.477\\text{ MPa} \\le v_{\\max} = \\min(0.8\\sqrt{50}, 7.0) = 5.657\\text{ MPa}",
+        "s_{v,\\text{ductility}} \\le \\min(150\\text{ mm},\\; 8 d_b) = 150\\text{ mm}\\quad(\\text{現配 } s_v = 150\\text{ mm})"
+      ],
+      "label": "PASS 本項符合判據 / Check satisfied 短剪跨近支座增強抗剪與延性箍筋檢核（Cl. 6.1.2.5(g) & Cl. 9.9.1.3(b)） Short-Shear-Span Enhancement (Cl. 6.1.2.5(g)) & Ductility Links (Cl. 9.9.1.3(b)) v / v_{c,enh} = 0.48 / 1.44 MPa Cl. 6.1.2.5(g)–(h) & Cl. 9.9.1.3(b) · Eq. 6.19 – 6.20 · Fig. 6.3 · CoP p.51",
+      "workings": [
+        "tb-enh-shear",
+        "tb-ductility"
+      ],
+      "paper": [
+        "v_{c,\\text{enh}} = \\begin{cases} v_c \\cdot \\dfrac{2d}{a_v} & a_v < 2d \\\\ v_c & a_v \\ge 2d \\end{cases},\\quad v = \\frac{V}{b_w d} \\le \\min(0.8\\sqrt{f_{cu}}, 7.0)\\;(\\text{Eq. 6.19})",
+        "a_{v,\\min} = 2350\\text{ mm},\\; v = 0.48 \\le v_{\\max} = 5.66\\text{ MPa},\\; v_{c,\\text{enh}} = 1.44\\text{ MPa}",
+        "v_c = 0.672\\text{ MPa},\\quad \\frac{2d}{a_{v,\\min}} = 2.140 \\Rightarrow v_{c,\\text{enh}} = 1.437\\text{ MPa}",
+        "v_{\\text{sup}} = 0.477\\text{ MPa} \\le v_{\\max} = \\min(0.8\\sqrt{50}, 7.0) = 5.657\\text{ MPa}",
+        "s_{v,\\text{ductility}} \\le \\min(150\\text{ mm},\\; 8 d_b) = 150\\text{ mm}\\quad(\\text{現配 } s_v = 150\\text{ mm})"
+      ],
+      "missingFromPaper": [],
+      "paperHeading": "短剪跨近支座增強抗剪與延性箍筋檢核（Cl. 6.1.2.5(g) & Cl. 9.9.1.3(b)） — [PASS]",
+      "stepStatus": "PASS"
+    }
+  },
+  "runtimeErrors": []
+}

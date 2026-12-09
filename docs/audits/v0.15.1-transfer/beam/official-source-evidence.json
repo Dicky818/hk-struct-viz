@@ -1,0 +1,41 @@
+[
+  {
+    "baseline": "/tmp/hk_cop/CoP_SUC2013e.pdf",
+    "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf",
+    "sha256": "2af81851e1db0a7ce9bdd96d6714885d7d6fc408861060aeec247935da1e5664",
+    "verified_pdf_pages": [
+      50,
+      57,
+      58,
+      62,
+      65,
+      131,
+      132
+    ]
+  },
+  {
+    "baseline": "/tmp/hk_cop/amend202404.pdf",
+    "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e_amendment202404.pdf",
+    "sha256": "19835165b297115767c08c2b57ae4acfbbebdbbec41c0b7501e315640a713e7e",
+    "verified_pdf_pages": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  {
+    "baseline": "/tmp/wall-manual-audit/ha-manual.pdf",
+    "url": "https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf",
+    "sha256": "52863c89a775a1bd41b34f16255770e488a6f32a1638b0e65d0ba234f316b249",
+    "verified_pdf_pages": [
+      6,
+      25,
+      26
+    ],
+    "manual_secondary": true,
+    "official_bytes_match": true
+  }
+]

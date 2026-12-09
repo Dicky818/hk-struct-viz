@@ -1,0 +1,1811 @@
+[
+  {
+    "id": "chromium-beam-390",
+    "engine": "chromium",
+    "browserVersion": "156.0.8078.73",
+    "element": "beam",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:38:44Z",
+    "gestureMethod": "CDP browser touch",
+    "screenshots": [
+      "final-chromium-beam-390-top.png",
+      "final-chromium-beam-390-first-scroll.png",
+      "final-chromium-beam-390-first-value.png",
+      "final-chromium-beam-390-kpi.png",
+      "final-chromium-beam-390-workings.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 1882,
+        "viewportY": 1882,
+        "height": 312.5,
+        "width": 365,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2096.5,
+        "viewportY": 2096.5,
+        "height": 98,
+        "width": 365,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3355.75,
+        "viewportY": 3355.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+        "y": 3621.25,
+        "viewportY": 3621.25,
+        "height": 120,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [
+      {
+        "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+        "y": 3519.75,
+        "links": [
+          {
+            "text": "有效深度 · d = 2514 mm",
+            "height": 26.5,
+            "width": 138.46875
+          },
+          {
+            "text": "荷載及內力 · UDL / M / V",
+            "height": 26.5,
+            "width": 140.5625
+          },
+          {
+            "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+            "height": 26.5,
+            "width": 219.375
+          },
+          {
+            "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+            "height": 26.5,
+            "width": 223.28125
+          }
+        ]
+      }
+    ],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 509,
+      "early": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 1882,
+        "viewportY": 1373,
+        "height": 312.5,
+        "width": 365,
+        "scrollY": 509,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3355.75,
+        "viewportY": 2846.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 509,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 2,
+      "scrollPositions": [
+        929,
+        1349
+      ],
+      "target": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2096.5,
+        "viewportY": 747.5,
+        "height": 98,
+        "width": 365,
+        "scrollY": 1349,
+        "headerBottom": 260.5,
+        "visiblePixels": 96.5,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      }
+    },
+    "drag": {
+      "before": "2600.00",
+      "after": "3100.00",
+      "inputEvents": [
+        {
+          "value": "2750",
+          "t": 5002.5,
+          "trusted": true
+        },
+        {
+          "value": "2775",
+          "t": 5102.20000000298,
+          "trusted": true
+        },
+        {
+          "value": "2800",
+          "t": 5224.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2825",
+          "t": 5302.20000000298,
+          "trusted": true
+        },
+        {
+          "value": "2850",
+          "t": 5368.89999999851,
+          "trusted": true
+        },
+        {
+          "value": "2875",
+          "t": 5435.60000000149,
+          "trusted": true
+        },
+        {
+          "value": "2900",
+          "t": 5502.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2925",
+          "t": 5585.60000000149,
+          "trusted": true
+        },
+        {
+          "value": "2950",
+          "t": 5669.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2975",
+          "t": 5774,
+          "trusted": true
+        },
+        {
+          "value": "3000",
+          "t": 5852.39999999851,
+          "trusted": true
+        },
+        {
+          "value": "3025",
+          "t": 5935.80000000447,
+          "trusted": true
+        },
+        {
+          "value": "3050",
+          "t": 6002.20000000298,
+          "trusted": true
+        },
+        {
+          "value": "3075",
+          "t": 6069.39999999851,
+          "trusted": true
+        },
+        {
+          "value": "3100",
+          "t": 6152.89999999851,
+          "trusted": true
+        }
+      ],
+      "bannerChanged": true,
+      "slotAfter": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      }
+    },
+    "print": {
+      "beforeSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      },
+      "status": "actual Chromium PDF generated",
+      "pdf": "final-chromium-beam-390.pdf",
+      "bytes": 1049389,
+      "events": [
+        {
+          "type": "beforeprint",
+          "trusted": true,
+          "t": 6905.5
+        },
+        {
+          "type": "afterprint",
+          "trusted": true,
+          "t": 9902
+        }
+      ],
+      "hasVersion": true,
+      "hasCurrentGeometry": true,
+      "hasCalculationSteps": true,
+      "pages": "Title:           HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Wed Dec  9 05:38:54 2026 UTC\nModDate:         Wed Dec  9 05:38:54 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           14\nEncrypted:       no\nPage size:       595.92 x 842.88 pts (A4)\nPage rot:        0\nFile size:       1049389 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "afterSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3827.25
+      }
+    },
+    "kpiDestination": {
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9863.98 / 18782.2 kNm\n配筋 As,req / As,prov\n7919 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n1.99 / 38.18",
+        "y": 3355.75,
+        "viewportY": 279.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 3076,
+        "headerBottom": 260.5,
+        "visiblePixels": 154,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 3827.25
+      }
+    },
+    "activation": {
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 3827.25
+      },
+      "threeRequests": [
+        {
+          "url": "https://dicky818.github.io/hk-struct-viz/assets/BeamViewport3D-Cx-u1Cpc.js",
+          "ms": 56418686
+        }
+      ]
+    },
+    "orbit": {
+      "imageChanged": true,
+      "beforeHash": "33efe7b4bb86b594bf7211f0f4c4d3fa99384886aa121eba8aec7ecfd80b8044",
+      "afterHash": "2416b54f572c889e553c6075f36606b8b576a05e14c8782acb6c3b755a709d26",
+      "scrollDelta": 0,
+      "method": "CDP browser touch"
+    },
+    "workingsTap": {
+      "scrollY": 5539,
+      "focused": "INFO資料，非合格判定 / Information only有效深度與鋼筋重心（單層幾何假設）Effective depth & bar centroids (single-layer geometry assumption)d / d' = d = 3014 / d' = 82 mmCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18",
+      "target": {
+        "text": "INFO\n資料，非合格判定 / Information only\n有效深度與鋼筋重心（單層幾何假設）\nEffective depth & bar centroids (single-layer geometry assumption)\nd / d' = d = 3014 / d' = 82 mm\nCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18\n截面幾何與荷載組合 · SECTION GEOMETRY & LOAD COMBINATION\n𝑎\n𝑡\n=\n𝑐\n+\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n+\n𝜙\n𝑡\n2\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n=\nℎ\n−\n𝑎\n𝑡\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n′\n=\n𝑐\n+\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n+\n𝜙\n𝑐\n2\n\n\n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n=\nmax\n⁡\n(\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n,\n100\n mm\n)\na\nt\n\t​\n\n=c+ϕ\nlink\n\t​\n\n+\n2\nϕ\nt\n\t​\n\n\t​\n\nd\ngeom\n\t​\n\n=h−a\nt\n\t​\n\nd\ngeom\n′\n\t​\n\n=c+ϕ\nlink\n\t​\n\n+\n2\nϕ\nc\n\t​\n\n\t​\n\nd\nsolver\n\t​\n\n=max(d\ngeom\n\t​\n\n,100 mm)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nℎ\n=\n3100\n mm\n,\n \n𝑐\n=\n50\n mm\n\n\n𝜙\n𝑙\n𝑖\n𝑛\n𝑘\n=\n16\n mm\n\n\n𝜙\n𝑡\n=\n40\n mm\n,\n \n𝜙\n𝑡\n/\n2\n=\n20\n mm\n\n\n𝑎\n𝑡\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n20\n)\n\n\n=\n86\n mm\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n=\n(\n3100\n)\n−\n(\n86\n)\n=\n3014\n mm\n\n\n𝜙\n𝑐\n=\n32\n mm\n,\n \n𝜙\n𝑐\n/\n2\n=\n16\n mm\n\n\n𝑑\n𝑔\n𝑒\n𝑜\n𝑚\n′\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n16\n)\n\n\n=\n82\n mm\n\n\n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n=\n3014\n mm\n,\n \n𝑑\n𝑠\n𝑜\n𝑙\n𝑣\n𝑒\n𝑟\n′\n=\n82\n mm\nh=3100 mm, c=50 mm\nϕ\nlink\n\t​\n\n=16 mm\nϕ\nt\n\t​\n\n=40 mm, ϕ\nt\n\t​\n\n/2=20 mm\na\nt\n\t​\n\n=(50)+(16)+(20)\n=86 mm\nd\ngeom\n\t​\n\n=(3100)−(86)=3014 mm\nϕ\nc\n\t​\n\n=32 mm, ϕ\nc\n\t​\n\n/2=16 mm\nd\ngeom\n′\n\t​\n\n=(50)+(16)+(16)\n=82 mm\nd\nsolver\n\t​\n\n=3014 mm, d\nsolver\n′\n\t​\n\n=82 mm\n\t​\n\n\n規範定義：Cl. 1.5（印刷第 4 頁）d 為受拉鋼筋有效深度，d′ 為受壓鋼筋有效深度；本截面幾何模型由受壓面量至相應鋼筋重心。Cl. 4.2.4.1(a)（第 28 頁）名義保護層包括箍筋。上式由假定配筋位置推導，並非規範編號公式；100 mm 下限亦非規範要求。單層理想化：名義保護層 c 由混凝土表面量至包圍箍筋之外緣，主筋緊貼箍筋內側；未計算鋼筋層距或多層鋼筋面積加權重心。求解器兩區均按受力角色採用 mainBarDia 作受拉筋、compBarDia 作受壓／架立筋：正彎矩（+M）頂部受壓、底部受拉；負彎矩（−M）底部受壓、頂部受拉；不按彎矩正負交換直徑。並非實際多層配筋、耐久／防火保護層、排筋或間距驗證。\n\nCode definitions: Cl. 1.5 (printed p.4) defines d for tension reinforcement and d' for compression reinforcement; this section geometry model measures depth from the compression face to the relevant bar centroid. Cl. 4.2.4.1(a) (p.28) defines nominal cover including links. The subtraction is derived geometry, NOT a numbered code equation; the 100 mm floor is NOT a code requirement. Single-layer idealization: nominal cover c is measured from the concrete face to the OUTSIDE of the enclosing link; bars touch the inside of that link. No bar-layer spacing or area-weighted multilayer centroid is modelled. The solver uses mainBarDia for tension and compBarDia for compression/hanger roles in BOTH zones: sagging (+M) has top compression / bottom tension; hogging (-M) has bottom compression / top tension. Diameters are not swapped by moment sign. This is not verification of an actual multilayer layout, durability/fire cover, bar fit or spacing.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：Incl. Amendments Feb 2022, Jun 2023 & Apr 2024\n位置 Location：Section 1: General / Section 4: Durability → Cl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover)印刷 / Printed p.4 · PDF p.18\n有效深度符號 · Depth symbols: Cl. 1.5 (p.4)\n名義保護層（包括箍筋） · Cover including links: Cl. 4.2.4.1(a) (p.28)\n適用條件 Note：Derived single-layer geometry only; d and d′ measured from compression face. No numbered cover-to-depth equation; numerical floor is software-only.",
+        "y": 5538.71875,
+        "viewportY": -0.28125,
+        "height": 1235.53125,
+        "width": 369,
+        "scrollY": 5539,
+        "headerBottom": 260.5,
+        "visiblePixels": 583.5,
+        "display": "block"
+      },
+      "hash": ""
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+  },
+  {
+    "id": "chromium-slab-390",
+    "engine": "chromium",
+    "browserVersion": "156.0.8078.73",
+    "element": "slab",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:39:05Z",
+    "gestureMethod": "CDP browser touch",
+    "screenshots": [
+      "final-chromium-slab-390-top.png",
+      "final-chromium-slab-390-first-scroll.png",
+      "final-chromium-slab-390-first-value.png",
+      "final-chromium-slab-390-kpi.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1891.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1891.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2153.140625,
+        "viewportY": 2153.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9\n上柱沖切 v₁=0.23 / 下柱 v₁=0.34 MPa\n3D STM θ=30.5° · σs=14.90/16.0 MPa\nCl. 5.5(g) Δ≤8.6 mm\nTP PASS",
+        "y": 2307.140625,
+        "viewportY": 2307.140625,
+        "height": 144.5,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 405,
+      "early": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 1486.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 405,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2153.140625,
+        "viewportY": 1748.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 405,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 2,
+      "scrollPositions": [
+        825,
+        1245
+      ],
+      "target": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1891.8125,
+        "viewportY": 646.8125,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 1245,
+        "headerBottom": 260.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      }
+    },
+    "drag": {
+      "before": "2200",
+      "after": "2750",
+      "inputEvents": [
+        {
+          "value": "2350",
+          "t": 5096.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2400",
+          "t": 5184.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2450",
+          "t": 5295.5,
+          "trusted": true
+        },
+        {
+          "value": "2500",
+          "t": 5378.89999999851,
+          "trusted": true
+        },
+        {
+          "value": "2550",
+          "t": 5463,
+          "trusted": true
+        },
+        {
+          "value": "2600",
+          "t": 5512.10000000149,
+          "trusted": true
+        },
+        {
+          "value": "2650",
+          "t": 5612.5,
+          "trusted": true
+        },
+        {
+          "value": "2700",
+          "t": 5712,
+          "trusted": true
+        },
+        {
+          "value": "2750",
+          "t": 5795.5,
+          "trusted": true
+        }
+      ],
+      "bannerChanged": true,
+      "slotAfter": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      }
+    },
+    "print": {
+      "beforeSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      },
+      "status": "actual Chromium PDF generated",
+      "pdf": "final-chromium-slab-390.pdf",
+      "bytes": 591915,
+      "events": [
+        {
+          "type": "beforeprint",
+          "trusted": true,
+          "t": 6311.5
+        },
+        {
+          "type": "afterprint",
+          "trusted": true,
+          "t": 7038.89999999851
+        }
+      ],
+      "hasVersion": true,
+      "hasCurrentGeometry": true,
+      "hasCalculationSteps": true,
+      "pages": "Title:           HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析平台\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Wed Dec  9 05:39:12 2026 UTC\nModDate:         Wed Dec  9 05:39:12 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       595.92 x 842.88 pts (A4)\nPage rot:        0\nFile size:       591915 bytes\nOptimized:       no\nPDF version:     1.4\n",
+      "afterSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2553.640625
+      }
+    },
+    "kpiDestination": {
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1886.6 kNm/m · 36%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.24 / 0.40 MPa\n撓度跨高比 SLS Deflection l/d\n3.2 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2153.140625,
+        "viewportY": 280.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 1873,
+        "headerBottom": 260.5,
+        "visiblePixels": 144,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 2553.640625
+      }
+    },
+    "activation": {
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 2553.640625
+      },
+      "threeRequests": [
+        {
+          "url": "https://dicky818.github.io/hk-struct-viz/assets/SlabViewport3D-Dn7pRJ7v.js",
+          "ms": 56436136
+        }
+      ]
+    },
+    "orbit": {
+      "imageChanged": true,
+      "beforeHash": "b26aca7c8c3d6a1233cf4b7c18e8e5f8c98b5895b1c8251972e5c2debb4da3d5",
+      "afterHash": "ffd1c4fc8f9c09f818fa035fc682c4178e01cb715e719c88c7f1589c0abdb637",
+      "scrollDelta": 0,
+      "method": "CDP browser touch"
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+  },
+  {
+    "id": "chromium-beam-360",
+    "engine": "chromium",
+    "browserVersion": "156.0.8078.73",
+    "element": "beam",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:39:20Z",
+    "gestureMethod": "CDP browser touch",
+    "screenshots": [
+      "final-chromium-beam-360-top.png",
+      "final-chromium-beam-360-first-scroll.png",
+      "final-chromium-beam-360-first-value.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2013.5,
+        "viewportY": 2013.5,
+        "height": 312.5,
+        "width": 335,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2228,
+        "viewportY": 2228,
+        "height": 98,
+        "width": 335,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3487.25,
+        "viewportY": 3487.25,
+        "height": 169,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+        "y": 3800.25,
+        "viewportY": 3800.25,
+        "height": 120,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [
+      {
+        "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+        "y": 3666.25,
+        "links": [
+          {
+            "text": "有效深度 · d = 2514 mm",
+            "height": 26.5,
+            "width": 138.46875
+          },
+          {
+            "text": "荷載及內力 · UDL / M / V",
+            "height": 26.5,
+            "width": 140.5625
+          },
+          {
+            "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+            "height": 26.5,
+            "width": 219.375
+          },
+          {
+            "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+            "height": 26.5,
+            "width": 223.28125
+          }
+        ]
+      }
+    ],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4006.25
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 467,
+      "early": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2013.5,
+        "viewportY": 1546.5,
+        "height": 312.5,
+        "width": 335,
+        "scrollY": 467,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3487.25,
+        "viewportY": 3020.25,
+        "height": 169,
+        "width": 336,
+        "scrollY": 467,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4006.25
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 3,
+      "scrollPositions": [
+        887,
+        1307,
+        1727
+      ],
+      "target": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2228,
+        "viewportY": 501,
+        "height": 98,
+        "width": 335,
+        "scrollY": 1727,
+        "headerBottom": 292.5,
+        "visiblePixels": 98,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4006.25
+      }
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+  },
+  {
+    "id": "chromium-slab-360",
+    "engine": "chromium",
+    "browserVersion": "156.0.8078.73",
+    "element": "slab",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:39:25Z",
+    "gestureMethod": "CDP browser touch",
+    "screenshots": [
+      "final-chromium-slab-360-top.png",
+      "final-chromium-slab-360-first-scroll.png",
+      "final-chromium-slab-360-first-value.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1957.5625,
+        "viewportY": 1957.5625,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1957.5625,
+        "viewportY": 1957.5625,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2218.890625,
+        "viewportY": 2218.890625,
+        "height": 164,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9\n上柱沖切 v₁=0.23 / 下柱 v₁=0.34 MPa\n3D STM θ=30.5° · σs=14.90/16.0 MPa\nCl. 5.5(g) Δ≤8.6 mm\nTP PASS",
+        "y": 2392.890625,
+        "viewportY": 2392.890625,
+        "height": 144.5,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2639.390625
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 446,
+      "early": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1957.5625,
+        "viewportY": 1511.5625,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 446,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2218.890625,
+        "viewportY": 1772.890625,
+        "height": 164,
+        "width": 336,
+        "scrollY": 446,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2639.390625
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 2,
+      "scrollPositions": [
+        866,
+        1286
+      ],
+      "target": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1957.5625,
+        "viewportY": 671.5625,
+        "height": 13.328125,
+        "width": 112.234375,
+        "scrollY": 1286,
+        "headerBottom": 292.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2639.390625
+      }
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+  },
+  {
+    "id": "webkit-beam-390",
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "element": "beam",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:39:34Z",
+    "gestureMethod": "Playwright mouse drag; touchscreen tap supported; scroll simulated",
+    "screenshots": [
+      "final-webkit-beam-390-top.png",
+      "final-webkit-beam-390-first-scroll.png",
+      "final-webkit-beam-390-first-value.png",
+      "final-webkit-beam-390-kpi.png",
+      "final-webkit-beam-390-workings.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n\n受壓／頂筋支數 Comp. Bars\nbars\n\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 1934,
+        "viewportY": 1934,
+        "height": 312.5,
+        "width": 365,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2148.5,
+        "viewportY": 2148.5,
+        "height": 98,
+        "width": 365,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3434.75,
+        "viewportY": 3434.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+        "y": 3700.25,
+        "viewportY": 3700.25,
+        "height": 120,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [
+      {
+        "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+        "y": 3598.75,
+        "links": [
+          {
+            "text": "有效深度 · d = 2514 mm",
+            "height": 26.5,
+            "width": 138.46875
+          },
+          {
+            "text": "荷載及內力 · UDL / M / V",
+            "height": 26.5,
+            "width": 140.5625
+          },
+          {
+            "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+            "height": 26.5,
+            "width": 219.375
+          },
+          {
+            "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+            "height": 26.5,
+            "width": 223.28125
+          }
+        ]
+      }
+    ],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3906.25
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 420,
+      "early": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n\n受壓／頂筋支數 Comp. Bars\nbars\n\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 1934,
+        "viewportY": 1514,
+        "height": 312.5,
+        "width": 365,
+        "scrollY": 420,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3434.75,
+        "viewportY": 3014.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 420,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3906.25
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 3,
+      "scrollPositions": [
+        840,
+        1260,
+        1680
+      ],
+      "target": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2148.5,
+        "viewportY": 468.5,
+        "height": 98,
+        "width": 365,
+        "scrollY": 1680,
+        "headerBottom": 260.5,
+        "visiblePixels": 98,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3906.25
+      }
+    },
+    "drag": {
+      "before": "2600.00",
+      "after": "3125.00",
+      "inputEvents": [
+        {
+          "value": "2625",
+          "t": 7075,
+          "trusted": true
+        },
+        {
+          "value": "2650",
+          "t": 7348,
+          "trusted": true
+        },
+        {
+          "value": "2675",
+          "t": 7477,
+          "trusted": true
+        },
+        {
+          "value": "2700",
+          "t": 7557,
+          "trusted": true
+        },
+        {
+          "value": "2725",
+          "t": 7594,
+          "trusted": true
+        },
+        {
+          "value": "2750",
+          "t": 7630,
+          "trusted": true
+        },
+        {
+          "value": "2775",
+          "t": 7664,
+          "trusted": true
+        },
+        {
+          "value": "2800",
+          "t": 7698,
+          "trusted": true
+        },
+        {
+          "value": "2850",
+          "t": 7733,
+          "trusted": true
+        },
+        {
+          "value": "2900",
+          "t": 7803,
+          "trusted": true
+        },
+        {
+          "value": "2925",
+          "t": 7865,
+          "trusted": true
+        },
+        {
+          "value": "2950",
+          "t": 7948,
+          "trusted": true
+        },
+        {
+          "value": "2975",
+          "t": 8022,
+          "trusted": true
+        },
+        {
+          "value": "3000",
+          "t": 8090,
+          "trusted": true
+        },
+        {
+          "value": "3025",
+          "t": 8163,
+          "trusted": true
+        },
+        {
+          "value": "3050",
+          "t": 8203,
+          "trusted": true
+        },
+        {
+          "value": "3075",
+          "t": 8241,
+          "trusted": true
+        },
+        {
+          "value": "3100",
+          "t": 8280,
+          "trusted": true
+        },
+        {
+          "value": "3125",
+          "t": 8318,
+          "trusted": true
+        }
+      ],
+      "bannerChanged": true,
+      "slotAfter": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3906.25
+      }
+    },
+    "print": {
+      "beforeSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 3906.25
+      },
+      "nativeApi": "Page.pdf: PDF generation is only supported for Headless Chromium",
+      "windowPrintEvents": [],
+      "simulation": {
+        "rows": 14,
+        "hasVersion": true,
+        "remaining": 0
+      },
+      "status": "Linux WebKit hooks only; no native PDF / iOS AirPrint verified"
+    },
+    "kpiDestination": {
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9867.84 / 18938.0 kNm\n配筋 As,req / As,prov\n7857 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n1.97 / 38.52",
+        "y": 3434.75,
+        "viewportY": 280.75,
+        "height": 154,
+        "width": 366,
+        "scrollY": 3154,
+        "headerBottom": 260.5,
+        "visiblePixels": 154,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 3906.25
+      }
+    },
+    "activation": {
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 3906.25
+      },
+      "threeRequests": [
+        {
+          "url": "https://dicky818.github.io/hk-struct-viz/assets/BeamViewport3D-Cx-u1Cpc.js",
+          "ms": 56467547
+        }
+      ]
+    },
+    "orbit": {
+      "imageChanged": true,
+      "beforeHash": "d3f2904233d5fb485ff04c2d94abeec57b7137d4a3bee5761d56be3b384c6d13",
+      "afterHash": "d36126c30ea737c72dfb8f801a4d928858258dc21799787a944575a2cc42990e",
+      "scrollDelta": 0,
+      "method": "Playwright mouse drag; touchscreen tap supported; scroll simulated"
+    },
+    "workingsTap": {
+      "scrollY": 5615,
+      "focused": "INFO資料，非合格判定 / Information only有效深度與鋼筋重心（單層幾何假設）Effective depth & bar centroids (single-layer geometry assumption)d / d' = d = 3039 / d' = 82 mmCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18",
+      "target": {
+        "text": "INFO\n資料，非合格判定 / Information only\n有效深度與鋼筋重心（單層幾何假設）\nEffective depth & bar centroids (single-layer geometry assumption)\nd / d' = d = 3039 / d' = 82 mm\nCl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover) · 印刷 / Printed p.4 · PDF p.18\n截面幾何與荷載組合 · SECTION GEOMETRY & LOAD COMBINATION\na\nt\n=\nc\n+\nϕ\nl\ni\nn\nk\n+\nϕ\nt\n2\nd\ng\ne\no\nm\n=\nh\n−\na\nt\nd\ng\ne\no\nm\n′\n=\nc\n+\nϕ\nl\ni\nn\nk\n+\nϕ\nc\n2\nd\ns\no\nl\nv\ne\nr\n=\nmax\n⁡\n(\nd\ng\ne\no\nm\n,\n100\n mm\n)\n a \nt\n​\t\n =c+ϕ \nlink\n​\t\n +2\nϕ \nt\n​\t\n \n​\t\n d \ngeom\n​\t\n =h−a \nt\n​\t\n \nd \ngeom\n′\n​\t\n =c+ϕ \nlink\n​\t\n +2\nϕ \nc\n​\t\n \n​\t\n d \nsolver\n​\t\n =max(d \ngeom\n​\t\n ,100 mm)\n​\t\n \n當前數值代入 · LIVE SUBSTITUTION\nh\n=\n3125\n mm\n,\n \nc\n=\n50\n mm\nϕ\nl\ni\nn\nk\n=\n16\n mm\nϕ\nt\n=\n40\n mm\n,\n \nϕ\nt\n/\n2\n=\n20\n mm\na\nt\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n20\n)\n=\n86\n mm\nd\ng\ne\no\nm\n=\n(\n3125\n)\n−\n(\n86\n)\n=\n3039\n mm\nϕ\nc\n=\n32\n mm\n,\n \nϕ\nc\n/\n2\n=\n16\n mm\nd\ng\ne\no\nm\n′\n=\n(\n50\n)\n+\n(\n16\n)\n+\n(\n16\n)\n=\n82\n mm\nd\ns\no\nl\nv\ne\nr\n=\n3039\n mm\n,\n \nd\ns\no\nl\nv\ne\nr\n′\n=\n82\n mm\n h=3125 mm, c=50 mm\nϕ \nlink\n​\t\n =16 mm\nϕ \nt\n​\t\n =40 mm, ϕ \nt\n​\t\n /2=20 mm\na \nt\n​\t\n =(50)+(16)+(20)\n=86 mm\nd \ngeom\n​\t\n =(3125)−(86)=3039 mm\nϕ \nc\n​\t\n =32 mm, ϕ \nc\n​\t\n /2=16 mm\nd \ngeom\n′\n​\t\n =(50)+(16)+(16)\n=82 mm\nd \nsolver\n​\t\n =3039 mm, d \nsolver\n′\n​\t\n =82 mm\n​\t\n \n\n規範定義：Cl. 1.5（印刷第 4 頁）d 為受拉鋼筋有效深度，d′ 為受壓鋼筋有效深度；本截面幾何模型由受壓面量至相應鋼筋重心。Cl. 4.2.4.1(a)（第 28 頁）名義保護層包括箍筋。上式由假定配筋位置推導，並非規範編號公式；100 mm 下限亦非規範要求。單層理想化：名義保護層 c 由混凝土表面量至包圍箍筋之外緣，主筋緊貼箍筋內側；未計算鋼筋層距或多層鋼筋面積加權重心。求解器兩區均按受力角色採用 mainBarDia 作受拉筋、compBarDia 作受壓／架立筋：正彎矩（+M）頂部受壓、底部受拉；負彎矩（−M）底部受壓、頂部受拉；不按彎矩正負交換直徑。並非實際多層配筋、耐久／防火保護層、排筋或間距驗證。\n\nCode definitions: Cl. 1.5 (printed p.4) defines d for tension reinforcement and d' for compression reinforcement; this section geometry model measures depth from the compression face to the relevant bar centroid. Cl. 4.2.4.1(a) (p.28) defines nominal cover including links. The subtraction is derived geometry, NOT a numbered code equation; the 100 mm floor is NOT a code requirement. Single-layer idealization: nominal cover c is measured from the concrete face to the OUTSIDE of the enclosing link; bars touch the inside of that link. No bar-layer spacing or area-weighted multilayer centroid is modelled. The solver uses mainBarDia for tension and compBarDia for compression/hanger roles in BOTH zones: sagging (+M) has top compression / bottom tension; hogging (-M) has bottom compression / top tension. Diameters are not swapped by moment sign. This is not verification of an actual multilayer layout, durability/fire cover, bar fit or spacing.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：Incl. Amendments Feb 2022, Jun 2023 & Apr 2024\n位置 Location：Section 1: General / Section 4: Durability → Cl. 1.5 (symbols); Cl. 4.2.4.1(a) (nominal cover)印刷 / Printed p.4 · PDF p.18\n有效深度符號 · Depth symbols: Cl. 1.5 (p.4)\n名義保護層（包括箍筋） · Cover including links: Cl. 4.2.4.1(a) (p.28)\n適用條件 Note：Derived single-layer geometry only; d and d′ measured from compression face. No numbered cover-to-depth equation; numerical floor is software-only.",
+        "y": 5615.3125,
+        "viewportY": 0.3125,
+        "height": 1235.53125,
+        "width": 369,
+        "scrollY": 5615,
+        "headerBottom": 260.5,
+        "visiblePixels": 583.5,
+        "display": "block"
+      },
+      "hash": ""
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "simulated scrollBy / scrollTo; mobile WebKit wheel unsupported"
+  },
+  {
+    "id": "webkit-slab-390",
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "element": "slab",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:39:52Z",
+    "gestureMethod": "Playwright mouse drag; touchscreen tap supported; scroll simulated",
+    "screenshots": [
+      "final-webkit-slab-390-top.png",
+      "final-webkit-slab-390-first-scroll.png",
+      "final-webkit-slab-390-first-value.png",
+      "final-webkit-slab-390-kpi.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1915.8125,
+        "viewportY": 1915.8125,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1915.8125,
+        "viewportY": 1915.8125,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2177.140625,
+        "viewportY": 2177.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9\n上柱沖切 v₁=0.23 / 下柱 v₁=0.34 MPa\n3D STM θ=30.5° · σs=14.90/16.0 MPa\nCl. 5.5(g) Δ≤8.6 mm\nTP PASS",
+        "y": 2331.140625,
+        "viewportY": 2331.140625,
+        "height": 144.5,
+        "width": 366,
+        "scrollY": 0,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2577.640625
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 420,
+      "early": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1915.8125,
+        "viewportY": 1495.8125,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 420,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2177.140625,
+        "viewportY": 1757.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 420,
+        "headerBottom": 260.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2577.640625
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 2,
+      "scrollPositions": [
+        840,
+        1260
+      ],
+      "target": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1915.8125,
+        "viewportY": 655.8125,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 1260,
+        "headerBottom": 260.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2577.640625
+      }
+    },
+    "drag": {
+      "before": "2200",
+      "after": "2750",
+      "inputEvents": [
+        {
+          "value": "2250",
+          "t": 6828,
+          "trusted": true
+        },
+        {
+          "value": "2300",
+          "t": 6911,
+          "trusted": true
+        },
+        {
+          "value": "2350",
+          "t": 6990,
+          "trusted": true
+        },
+        {
+          "value": "2400",
+          "t": 7032,
+          "trusted": true
+        },
+        {
+          "value": "2450",
+          "t": 7089,
+          "trusted": true
+        },
+        {
+          "value": "2500",
+          "t": 7142,
+          "trusted": true
+        },
+        {
+          "value": "2550",
+          "t": 7199,
+          "trusted": true
+        },
+        {
+          "value": "2600",
+          "t": 7253,
+          "trusted": true
+        },
+        {
+          "value": "2650",
+          "t": 7287,
+          "trusted": true
+        },
+        {
+          "value": "2700",
+          "t": 7367,
+          "trusted": true
+        },
+        {
+          "value": "2750",
+          "t": 7427,
+          "trusted": true
+        }
+      ],
+      "bannerChanged": true,
+      "slotAfter": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2577.640625
+      }
+    },
+    "print": {
+      "beforeSlot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2577.640625
+      },
+      "nativeApi": "Page.pdf: PDF generation is only supported for Headless Chromium",
+      "windowPrintEvents": [],
+      "simulation": {
+        "rows": 6,
+        "hasVersion": true,
+        "remaining": 0
+      },
+      "status": "Linux WebKit hooks only; no native PDF / iOS AirPrint verified"
+    },
+    "kpiDestination": {
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1886.6 kNm/m · 36%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.24 / 0.40 MPa\n撓度跨高比 SLS Deflection l/d\n3.2 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2177.140625,
+        "viewportY": 280.140625,
+        "height": 144,
+        "width": 366,
+        "scrollY": 1897,
+        "headerBottom": 260.5,
+        "visiblePixels": 144,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 2577.640625
+      }
+    },
+    "activation": {
+      "slot": {
+        "activated": "true",
+        "visible": "true",
+        "canvas": 1,
+        "y": 2577.640625
+      },
+      "threeRequests": [
+        {
+          "url": "https://dicky818.github.io/hk-struct-viz/assets/SlabViewport3D-Dn7pRJ7v.js",
+          "ms": 56483849
+        }
+      ]
+    },
+    "orbit": {
+      "imageChanged": true,
+      "beforeHash": "4caed0a011029c08fcae58c2635fa92a0007fadef73f4e990ae0ba1be6f68a66",
+      "afterHash": "226db3c3a078c2b87944157c997de6e6a8d64d786bf0225a67235d3d3508f1a3",
+      "scrollDelta": 0,
+      "method": "Playwright mouse drag; touchscreen tap supported; scroll simulated"
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "simulated scrollBy / scrollTo; mobile WebKit wheel unsupported"
+  },
+  {
+    "id": "webkit-beam-360",
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "element": "beam",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:40:05Z",
+    "gestureMethod": "Playwright mouse drag; touchscreen tap supported; scroll simulated",
+    "screenshots": [
+      "final-webkit-beam-360-top.png",
+      "final-webkit-beam-360-first-scroll.png",
+      "final-webkit-beam-360-first-value.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n\n受壓／頂筋支數 Comp. Bars\nbars\n\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2065.5,
+        "viewportY": 2065.5,
+        "height": 312.5,
+        "width": 335,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2280,
+        "viewportY": 2280,
+        "height": 98,
+        "width": 335,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3566.25,
+        "viewportY": 3566.25,
+        "height": 169,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+        "y": 3879.25,
+        "viewportY": 3879.25,
+        "height": 120,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [
+      {
+        "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+        "y": 3745.25,
+        "links": [
+          {
+            "text": "有效深度 · d = 2514 mm",
+            "height": 26.5,
+            "width": 138.46875
+          },
+          {
+            "text": "荷載及內力 · UDL / M / V",
+            "height": 26.5,
+            "width": 140.5625
+          },
+          {
+            "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+            "height": 26.5,
+            "width": 219.375
+          },
+          {
+            "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+            "height": 26.5,
+            "width": 223.28125
+          }
+        ]
+      }
+    ],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4085.25
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 420,
+      "early": {
+        "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n\n受壓／頂筋支數 Comp. Bars\nbars\n\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2065.5,
+        "viewportY": 1645.5,
+        "height": 312.5,
+        "width": 335,
+        "scrollY": 420,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+        "y": 3566.25,
+        "viewportY": 3146.25,
+        "height": 169,
+        "width": 336,
+        "scrollY": 420,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4085.25
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 3,
+      "scrollPositions": [
+        840,
+        1260,
+        1680
+      ],
+      "target": {
+        "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+        "y": 2280,
+        "viewportY": 600,
+        "height": 98,
+        "width": 335,
+        "scrollY": 1680,
+        "headerBottom": 292.5,
+        "visiblePixels": 98,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 4085.25
+      }
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "simulated scrollBy / scrollTo; mobile WebKit wheel unsupported"
+  },
+  {
+    "id": "webkit-slab-360",
+    "engine": "webkit",
+    "browserVersion": "27.2",
+    "element": "slab",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "url": "https://dicky818.github.io/hk-struct-viz/",
+    "startedUTC": "2026-12-09T05:40:11Z",
+    "gestureMethod": "Playwright mouse drag; touchscreen tap supported; scroll simulated",
+    "screenshots": [
+      "final-webkit-slab-360-top.png",
+      "final-webkit-slab-360-first-scroll.png",
+      "final-webkit-slab-360-first-value.png"
+    ],
+    "httpStatus": 200,
+    "targetsAtTop": {
+      "firstComputedOrDecision": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1981.5625,
+        "viewportY": 1981.5625,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "firstNumerical": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1981.5625,
+        "viewportY": 1981.5625,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2242.890625,
+        "viewportY": 2242.890625,
+        "height": 164,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "transferBanner": {
+        "text": "TRANSFER PLATE · 2L · Cl. 5.5 & 6.9\n上柱沖切 v₁=0.23 / 下柱 v₁=0.34 MPa\n3D STM θ=30.5° · σs=14.90/16.0 MPa\nCl. 5.5(g) Δ≤8.6 mm\nTP PASS",
+        "y": 2416.890625,
+        "viewportY": 2416.890625,
+        "height": 144.5,
+        "width": 336,
+        "scrollY": 0,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "flex"
+      }
+    },
+    "navs": [],
+    "top": {
+      "scrollY": 0,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2663.390625
+      },
+      "threeRequests": []
+    },
+    "firstScroll": {
+      "scrollY": 420,
+      "early": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1981.5625,
+        "viewportY": 1561.5625,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 420,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "block"
+      },
+      "kpi": {
+        "text": "主控板帶彎矩 Gov. Flexure (M / Util)\n1774.3 kNm/m · 29%\n沖切剪應力 Punching v₁ / vc (1.5d)\n0.34 / 0.43 MPa\n撓度跨高比 SLS Deflection l/d\n4.0 / 52.0\n設計裂縫寬度 Crack Width wk (Eq. 7.1)\n0.000 / 0.30 mm",
+        "y": 2242.890625,
+        "viewportY": 1822.890625,
+        "height": 164,
+        "width": 336,
+        "scrollY": 420,
+        "headerBottom": 292.5,
+        "visiblePixels": 0,
+        "display": "grid"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2663.390625
+      }
+    },
+    "firstValueReached": {
+      "additionalWheelSteps": 2,
+      "scrollPositions": [
+        840,
+        1260
+      ],
+      "target": {
+        "text": "N_ULS = 90.46 KPA",
+        "y": 1981.5625,
+        "viewportY": 721.5625,
+        "height": 13.328125,
+        "width": 112.21875,
+        "scrollY": 1260,
+        "headerBottom": 292.5,
+        "visiblePixels": 13.328125,
+        "display": "block"
+      },
+      "slot": {
+        "activated": "false",
+        "visible": "false",
+        "canvas": 0,
+        "y": 2663.390625
+      }
+    },
+    "runtimeErrors": [],
+    "scrollMethod": "simulated scrollBy / scrollTo; mobile WebKit wheel unsupported"
+  }
+]

@@ -1,0 +1,243 @@
+{
+  "release": "v0.15.1",
+  "sha": "7377333ac3e3ece53b9acd77e1cb4e498b469531",
+  "role": "Independent checker; not production author",
+  "productModified": false,
+  "browserPrint": "parent owned; not exercised here",
+  "cases": [
+    {
+      "id": "BEAM-centre",
+      "file": "BEAM-centre.hkstruct.json",
+      "sha256": "8189cd5e00c4ebd2d0296f4eea6ca439d1969e7e0827c1f4b8f5407195c05e99",
+      "changed_fields_from_centre": [],
+      "independent_local_tie_DCR": 0.14823091740296632,
+      "independent_local_tie_status": "PASS",
+      "independent_overall_status": "NOT_ASSESSED",
+      "expected_actual": {
+        "overallStatus": "PASS",
+        "transfer_status": "PASS",
+        "regime": "DEEP_BEAM_STM",
+        "Pd_kN": 1400,
+        "LC_Pd_kN": 1000,
+        "R_L_signed_kN": 500,
+        "R_R_signed_kN": 500,
+        "Mmax_kNm": 1500,
+        "theta_L_deg": 35.462270806659305,
+        "theta_R_deg": 35.462270806659305,
+        "strut_C_L_kN": 861.8212129005236,
+        "strut_C_R_kN": 861.8212129005236,
+        "T_tie_kN": 982.7319949459497,
+        "tie_DCR": 0.22472220507213708,
+        "strut_DCR": 0.07478382795441257,
+        "top_bearing_DCR": 0.08641975308641975,
+        "support_node_DCR": 0.025,
+        "mainBarLabel": "8T40",
+        "compBarLabel": "4T32",
+        "linkLabel": "T16-150 (2L)",
+        "traceStatuses": [
+          {
+            "stepId": "beam.transfer.regime",
+            "status": "PASS",
+            "value": "1.92 · 35.5°",
+            "unit": "DEEP STM"
+          },
+          {
+            "stepId": "beam.transfer.stm_strut_nodes",
+            "status": "PASS",
+            "value": "1.20 / 16.00",
+            "unit": "MPa"
+          },
+          {
+            "stepId": "beam.transfer.stm_tie_web",
+            "status": "PASS",
+            "value": "2259 / 10053",
+            "unit": "mm²"
+          },
+          {
+            "stepId": "beam.transfer.short_shear",
+            "status": "PASS",
+            "value": "0.20 / 1.44",
+            "unit": "MPa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BEAM-offset",
+      "file": "BEAM-offset.hkstruct.json",
+      "sha256": "a32f61fcdbef59330c7c12ed9be50f5306c29a03124bc857450e68606cf472c5",
+      "changed_fields_from_centre": [
+        "pointLoadPosM"
+      ],
+      "independent_local_tie_DCR": 0.1317608154693034,
+      "independent_local_tie_status": "PASS",
+      "independent_overall_status": "NOT_ASSESSED",
+      "expected_actual": {
+        "overallStatus": "PASS",
+        "transfer_status": "PASS",
+        "regime": "DEEP_BEAM_STM",
+        "Pd_kN": 1400,
+        "LC_Pd_kN": 1000,
+        "R_L_signed_kN": 666.6666666666666,
+        "R_R_signed_kN": 333.33333333333337,
+        "Mmax_kNm": 1333.3333333333333,
+        "theta_L_deg": 46.89536387859356,
+        "theta_R_deg": 28.112247176592998,
+        "strut_C_L_kN": 913.1081865799214,
+        "strut_C_R_kN": 707.4130526544867,
+        "T_tie_kN": 873.5395510630665,
+        "tie_DCR": 0.19975307117523297,
+        "strut_DCR": 0.06732722107843445,
+        "top_bearing_DCR": 0.08641975308641975,
+        "support_node_DCR": 0.03333333333333333,
+        "mainBarLabel": "8T40",
+        "compBarLabel": "4T32",
+        "linkLabel": "T16-150 (2L)",
+        "traceStatuses": [
+          {
+            "stepId": "beam.transfer.regime",
+            "status": "PASS",
+            "value": "1.92 · 46.9°",
+            "unit": "DEEP STM"
+          },
+          {
+            "stepId": "beam.transfer.stm_strut_nodes",
+            "status": "PASS",
+            "value": "1.08 / 16.00",
+            "unit": "MPa"
+          },
+          {
+            "stepId": "beam.transfer.stm_tie_web",
+            "status": "PASS",
+            "value": "2008 / 10053",
+            "unit": "mm²"
+          },
+          {
+            "stepId": "beam.transfer.short_shear",
+            "status": "PASS",
+            "value": "0.27 / 2.81",
+            "unit": "MPa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BEAM-below",
+      "file": "BEAM-below.hkstruct.json",
+      "sha256": "e3a3f47fbbe08e4fb1afbbf45c7f4451c3d004f24096f216422887e6dab0a791",
+      "changed_fields_from_centre": [
+        "pointLoadGk"
+      ],
+      "independent_local_tie_DCR": 0.9998999999999999,
+      "independent_local_tie_status": "PASS",
+      "independent_overall_status": "NOT_ASSESSED",
+      "expected_actual": {
+        "overallStatus": "FAIL",
+        "transfer_status": "FAIL",
+        "regime": "DEEP_BEAM_STM",
+        "Pd_kN": 9443.77883187807,
+        "LC_Pd_kN": 6745.556308484336,
+        "R_L_signed_kN": 3372.7781542421676,
+        "R_R_signed_kN": 3372.7781542421685,
+        "Mmax_kNm": 10118.334462726503,
+        "theta_L_deg": 35.462270806659305,
+        "theta_R_deg": 35.462270806659305,
+        "strut_C_L_kN": 5813.463519466748,
+        "strut_C_R_kN": 5813.46351946675,
+        "T_tie_kN": 6629.074008057048,
+        "tie_DCR": 1.5158762880808647,
+        "strut_DCR": 0.5044585224304952,
+        "top_bearing_DCR": 0.5829493106097574,
+        "support_node_DCR": 0.16863890771210843,
+        "mainBarLabel": "8T40",
+        "compBarLabel": "4T32",
+        "linkLabel": "T16-150 (2L)",
+        "traceStatuses": [
+          {
+            "stepId": "beam.transfer.regime",
+            "status": "PASS",
+            "value": "1.92 · 35.5°",
+            "unit": "DEEP STM"
+          },
+          {
+            "stepId": "beam.transfer.stm_strut_nodes",
+            "status": "PASS",
+            "value": "8.07 / 16.00",
+            "unit": "MPa"
+          },
+          {
+            "stepId": "beam.transfer.stm_tie_web",
+            "status": "FAIL",
+            "value": "15239 / 10053",
+            "unit": "mm²"
+          },
+          {
+            "stepId": "beam.transfer.short_shear",
+            "status": "PASS",
+            "value": "1.34 / 1.44",
+            "unit": "MPa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BEAM-above",
+      "file": "BEAM-above.hkstruct.json",
+      "sha256": "19d7ed6d2762c04e758efd5a24744b21c0cdd3c7c6bf443cacf2d31e3ca328a7",
+      "changed_fields_from_centre": [
+        "pointLoadGk"
+      ],
+      "independent_local_tie_DCR": 1.0001,
+      "independent_local_tie_status": "FAIL",
+      "independent_overall_status": "NOT_ASSESSED",
+      "expected_actual": {
+        "overallStatus": "FAIL",
+        "transfer_status": "FAIL",
+        "regime": "DEEP_BEAM_STM",
+        "Pd_kN": 9445.66777653891,
+        "LC_Pd_kN": 6746.905554670651,
+        "R_L_signed_kN": 3373.4527773353257,
+        "R_R_signed_kN": 3373.4527773353257,
+        "Mmax_kNm": 10120.358332005977,
+        "theta_L_deg": 35.462270806659305,
+        "theta_R_deg": 35.462270806659305,
+        "strut_C_L_kN": 5814.626328451541,
+        "strut_C_R_kN": 5814.626328451541,
+        "T_tie_kN": 6630.399955453398,
+        "tie_DCR": 1.5161794936590387,
+        "strut_DCR": 0.5045594242251605,
+        "top_bearing_DCR": 0.5830659121320315,
+        "support_node_DCR": 0.16867263886676628,
+        "mainBarLabel": "8T40",
+        "compBarLabel": "4T32",
+        "linkLabel": "T16-150 (2L)",
+        "traceStatuses": [
+          {
+            "stepId": "beam.transfer.regime",
+            "status": "PASS",
+            "value": "1.92 · 35.5°",
+            "unit": "DEEP STM"
+          },
+          {
+            "stepId": "beam.transfer.stm_strut_nodes",
+            "status": "PASS",
+            "value": "8.07 / 16.00",
+            "unit": "MPa"
+          },
+          {
+            "stepId": "beam.transfer.stm_tie_web",
+            "status": "FAIL",
+            "value": "15242 / 10053",
+            "unit": "mm²"
+          },
+          {
+            "stepId": "beam.transfer.short_shear",
+            "status": "PASS",
+            "value": "1.34 / 1.44",
+            "unit": "MPa"
+          }
+        ]
+      }
+    }
+  ]
+}

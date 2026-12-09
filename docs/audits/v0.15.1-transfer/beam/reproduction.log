@@ -1,0 +1,54 @@
+
+  compiled/utils/elementTransfer.js  288.1kb
+
+⚡ Done in 28ms
+BEAM-centre {"overallStatus":"PASS","transferStatus":"PASS","reactions":[500,500],"Mmax":1500,"d":2514,"tie":982.7319949459497,"tieDCR":0.22472220507213708,"strutDCR":0.07478382795441257,"theta":[35.462270806659305,35.462270806659305],"labels":["8T40","4T32","T16-150 (2L)"]}
+BEAM-offset {"overallStatus":"PASS","transferStatus":"PASS","reactions":[666.6666666666666,333.33333333333337],"Mmax":1333.3333333333333,"d":2514,"tie":873.5395510630665,"tieDCR":0.19975307117523297,"strutDCR":0.06732722107843445,"theta":[46.89536387859356,28.112247176592998],"labels":["8T40","4T32","T16-150 (2L)"]}
+BEAM-below {"overallStatus":"FAIL","transferStatus":"FAIL","reactions":[3372.7781542421676,3372.7781542421685],"Mmax":10118.334462726503,"d":2514,"tie":6629.074008057048,"tieDCR":1.5158762880808647,"strutDCR":0.5044585224304952,"theta":[35.462270806659305,35.462270806659305],"labels":["8T40","4T32","T16-150 (2L)"]}
+BEAM-above {"overallStatus":"FAIL","transferStatus":"FAIL","reactions":[3373.4527773353257,3373.4527773353257],"Mmax":10120.358332005977,"d":2514,"tie":6630.399955453398,"tieDCR":1.5161794936590387,"strutDCR":0.5045594242251605,"theta":[35.462270806659305,35.462270806659305],"labels":["8T40","4T32","T16-150 (2L)"]}
+4 import cases; independent local tie crossing 0.9999/1.0001; exact app labels recorded; offset differs only position.
+
+  import-proof.mjs  228.7kb
+
+⚡ Done in 26ms
+[
+  {
+    name: 'BEAM-centre',
+    accepted: true,
+    active: 'beam',
+    storedInputsExactlyEqual: true
+  },
+  {
+    name: 'BEAM-offset',
+    accepted: true,
+    active: 'beam',
+    storedInputsExactlyEqual: true
+  },
+  {
+    name: 'BEAM-below',
+    accepted: true,
+    active: 'beam',
+    storedInputsExactlyEqual: true
+  },
+  {
+    name: 'BEAM-above',
+    accepted: true,
+    active: 'beam',
+    storedInputsExactlyEqual: true
+  }
+]
+[
+  {
+    rawDCR: 0.9999994999999999,
+    overall: 'PASS',
+    transfer: 'PASS',
+    tieTrace: 'PASS'
+  },
+  {
+    rawDCR: 1.0000005000000003,
+    overall: 'PASS',
+    transfer: 'PASS',
+    tieTrace: 'FAIL'
+  }
+]
+Complete. Product files were read only; no Git/CI/publishing operations.

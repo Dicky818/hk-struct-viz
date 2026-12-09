@@ -1,0 +1,36 @@
+[
+  {
+    "box": {
+      "x": 182.21875,
+      "y": 67.5,
+      "width": 73.734375,
+      "height": 26
+    },
+    "hitTag": "BUTTON",
+    "hitText": "樓板 Slab",
+    "insideButton": true,
+    "isMobile": true,
+    "engine": "chromium",
+    "actualTouchTap": "Playwright touchscreen.tap via Locator.tap",
+    "slabWorkspaceAttached": true,
+    "presetButtonMatchedCN": 1,
+    "originalFailedRegexMatched": 0
+  },
+  {
+    "box": {
+      "x": 182.21875,
+      "y": 67.5,
+      "width": 73.734375,
+      "height": 26
+    },
+    "hitTag": "BUTTON",
+    "hitText": "樓板 Slab",
+    "insideButton": true,
+    "isMobile": true,
+    "engine": "webkit",
+    "actualTouchTap": "Playwright touchscreen.tap via Locator.tap",
+    "slabWorkspaceAttached": true,
+    "presetButtonMatchedCN": 1,
+    "originalFailedRegexMatched": 0
+  }
+]

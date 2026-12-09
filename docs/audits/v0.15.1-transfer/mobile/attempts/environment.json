@@ -1,0 +1,10 @@
+{
+  "localSHA": "7377333ac3e3ece53b9acd77e1cb4e498b469531",
+  "localVersion": "0.15.1",
+  "localStatus": "",
+  "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+  "publicURL": "https://dicky818.github.io/hk-struct-viz/",
+  "physicalDeviceAccessible": false,
+  "scope": "Read-only mobile UX; not independent solver certification",
+  "priorLogsUsed": "touch.txt and webkit.txt inspected as context only; new measurements are fresh"
+}

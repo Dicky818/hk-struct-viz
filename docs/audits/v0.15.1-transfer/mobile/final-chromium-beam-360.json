@@ -1,0 +1,163 @@
+{
+  "id": "chromium-beam-360",
+  "engine": "chromium",
+  "browserVersion": "156.0.8078.73",
+  "element": "beam",
+  "viewport": {
+    "width": 360,
+    "height": 800
+  },
+  "url": "https://dicky818.github.io/hk-struct-viz/",
+  "startedUTC": "2026-12-09T05:39:20Z",
+  "gestureMethod": "CDP browser touch",
+  "screenshots": [
+    "final-chromium-beam-360-top.png",
+    "final-chromium-beam-360-first-scroll.png",
+    "final-chromium-beam-360-first-value.png"
+  ],
+  "httpStatus": 200,
+  "targetsAtTop": {
+    "firstComputedOrDecision": {
+      "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2013.5,
+      "viewportY": 2013.5,
+      "height": 312.5,
+      "width": 335,
+      "scrollY": 0,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "firstNumerical": {
+      "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2228,
+      "viewportY": 2228,
+      "height": 98,
+      "width": 335,
+      "scrollY": 0,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+      "y": 3487.25,
+      "viewportY": 3487.25,
+      "height": 169,
+      "width": 336,
+      "scrollY": 0,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "transferBanner": {
+      "text": "TRANSFER BEAM · DEEP STM (Cl. 6.9)\nl₀/h = 1.92 · av/d = 0.82\n上柱承壓 7.51/20.0 MPa\nCl. 5.5(g) Δ≤7.9 mm\nSTM PASS",
+      "y": 3800.25,
+      "viewportY": 3800.25,
+      "height": 120,
+      "width": 336,
+      "scrollY": 0,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "flex"
+    }
+  },
+  "navs": [
+    {
+      "text": "逐步驗算 · Workings\n有效深度 · d = 2514 mm\n荷載及內力 · UDL / M / V\n壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa\n底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+      "y": 3666.25,
+      "links": [
+        {
+          "text": "有效深度 · d = 2514 mm",
+          "height": 26.5,
+          "width": 138.46875
+        },
+        {
+          "text": "荷載及內力 · UDL / M / V",
+          "height": 26.5,
+          "width": 140.5625
+        },
+        {
+          "text": "壓拉桿 STM · θ=35.5° · σs=8.3/16.0 MPa",
+          "height": 26.5,
+          "width": 219.375
+        },
+        {
+          "text": "底拉桿 As,tie=10529 mm² · ρweb=0.31%",
+          "height": 26.5,
+          "width": 223.28125
+        }
+      ]
+    }
+  ],
+  "top": {
+    "scrollY": 0,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 4006.25
+    },
+    "threeRequests": []
+  },
+  "firstScroll": {
+    "scrollY": 467,
+    "early": {
+      "text": "實配面積校核 PROVIDED STEEL (AS,PROV)\n足夠 PASS\n自動優化 Auto\n自訂支數 Manual\n受拉主筋支數 Tension Bars\nbars\n受壓／頂筋支數 Comp. Bars\nbars\n需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2013.5,
+      "viewportY": 1546.5,
+      "height": 312.5,
+      "width": 335,
+      "scrollY": 467,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "block"
+    },
+    "kpi": {
+      "text": "包絡彎矩 Gov. MEd / Mu\n9786.81 / 15666.4 kNm\n配筋 As,req / As,prov\n9420 / 15080 mm² (12T40)\n抗剪箍筋 Shear Links (Cl. 6.1.2.5)\nT16-150 (2L) · 500B\n跨高比 Span/Depth L/d (Cl. 7.3.4)\n2.39 / 31.06",
+      "y": 3487.25,
+      "viewportY": 3020.25,
+      "height": 169,
+      "width": 336,
+      "scrollY": 467,
+      "headerBottom": 292.5,
+      "visiblePixels": 0,
+      "display": "grid"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 4006.25
+    }
+  },
+  "firstValueReached": {
+    "additionalWheelSteps": 3,
+    "scrollPositions": [
+      887,
+      1307,
+      1727
+    ],
+    "target": {
+      "text": "需配 As,req / 最小 As,min:\n9420.3 / 3669.9 mm²\n實配 As,prov (12T40):\n15079.6 mm² (160%)\n受壓 As′,prov (6T32):\n4825.5 mm² (req 0.0)\n正彎 M+ As,req: 9420\n負彎 M- As,req: 0",
+      "y": 2228,
+      "viewportY": 501,
+      "height": 98,
+      "width": 335,
+      "scrollY": 1727,
+      "headerBottom": 292.5,
+      "visiblePixels": 98,
+      "display": "block"
+    },
+    "slot": {
+      "activated": "false",
+      "visible": "false",
+      "canvas": 0,
+      "y": 4006.25
+    }
+  },
+  "runtimeErrors": [],
+  "scrollMethod": "first swipe: CDP touch; later wheel / destination JS clearly stated"
+}

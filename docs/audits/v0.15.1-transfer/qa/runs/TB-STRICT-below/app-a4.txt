@@ -1,0 +1,1025 @@
+HKStructViz — Reinforced Concrete Beam Design Calculation
+Sheet
+Design Standard: HK Buildings Department CoP for Structural Use of Concrete 2013 (2020 Ed. + 2022–
+2024 Amend.) & CoP DIL 2011 (2021 Ed.)
+Section: RECTANGULAR bw=1000×h=2600 mm | Supports: PINNED–ROLLER | Spans: [6.00m] | C50
+| Main: Grade 500B (8T40) | Links: Grade 500B (T16-150 (2L))
+Version:
+v0.15.1
+(7377333)
+Date: 2026-12-
+09
+Status: PASS
+狀態圖例Status key
+PASS
+本項符合判據· Check satisfied
+INFO
+資料，非合格判定· Information only
+WARN
+需工程師覆核· Review needed
+FAIL
+未通過本項檢核· Check failed
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+極限荷載組合與多工況包絡ULS Load Cases & Envelope — [INFO]
+截面幾何與荷載組合· Section geometry & load combination
+顯示選擇與設計包絡· Display selector vs design envelope
+所選工況· Selected case: ORACLE
+工況· Case ORACLE
+工況/ 跨
+Case / span
+g
+特徵恆載·
+Permanent
+kN/m
+q
+特徵活載·
+Imposed
+kN/m
+γ
+恆載系數· G
+factor
+—
+γ
+活載系數· Q
+factor
+—
+w
+重力設計UDL ·
+Gravity
+kN/m
+ORACLE /
+1
+0 0 1.4 0 0
+Concrete Cl. 2.3.2.1 & DIL
+Cl. 2.2.1.1 + Appendix A
+(printed p. 20)
+Concrete Table 2.1 (printed
+p. 11); DIL Appendix A (24.5
+kN/m³, printed p. 20)
+印刷 / Printed p.11 · PDF p.25
+荷載尺寸 · DIL 2.2.1.1 (p.2)
+容重 · DIL App. A (p.20)
+有效翼緣 · Concrete
+5.2.1.2(a) (p.37)
+荷載分項 · Concrete Table 2.1
+(p.11)
+數值來源與代入· Value sources and substitution
+工況· Case: ORACLE: single design column load only / 單一設計柱荷載
+ORACLE / 跨· Span 1 (6 m)
+自重特徵值· Self-weight g = 0 kN/m · 不包括 · Excluded
+額外恆載輸入· Extra G input g = 0 kN/m
+特徵恆載合計· Permanent sum g = 0 + (0) = 0 kN/m
+特徵活載輸入· Imposed input q = 0 kN/m
+恆載系數來源· G factor origin 工況選項 · Case option γ = 1.4
+活載系數來源· Q factor origin 工況選項 · Case option γ = 0
+重力設計UDL · Gravity substitution w = 1.4 × (0) + 0 × (0) = 0 kN/m
+截面及自重計算· Section area & self-weight
+w ​ =
+d γ ​
+(g ​
+) +
+g k γ ​
+(q ​
+)
+q k
+k k g q d
+k,self
+k,extra
+k
+k
+g
+q
+d
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+自重不包括；幾何面積公式並非Code Eq. 5.1。矩形自重幾何採用bw × h；任何翼緣自重寬度輸入均不採用。矩形截面：b_eff =
+bw。支座：PINNED – ROLLER｜跨長：[6.00m]（總長6.00 m）｜1 個荷載工況；容重依DIL Cl. 2.2.1.1 + Appendix A（印刷第
+20 頁）
+；荷載系數依Concrete Cl. 2.3.2.1, Table 2.1（印刷第11 頁）
+。
+Self-weight EXCLUDED; area formula is geometry, not Code Eq. 5.1. Rectangular weight geometry uses bw × h; any flange
+weight width input is ignored. Rectangular section: b_eff = bw. Supports: PINNED – ROLLER | Spans: [6.00m] | 1 active load
+case(s). Density: DIL Cl. 2.2.1.1 + Appendix A (printed p. 20); factors: Concrete Cl. 2.3.2.1, Table 2.1 (printed p. 11).
+彎矩、剪力及包絡驗算· Moment, shear & envelope workings
+Env M+/M-/V = +9344.9 / 0.0 kNm · 3115.0 kN
+01 設計包絡讀法· Reading the design envelope
+顯示Display: ORACLE: single design column load only / 單一設計柱荷載; 截面設計仍按全部已啟用工況包絡Section design
+still uses ALL enabled cases.
+02 ORACLE: single design column load only / 單一設計柱荷載· 跨Span 1 · 固端荷載彎矩Fixed-end load
+moments
+CCW+ element end actions; not sagging sign. TDL coefficients are exact integration for specified shape, not numbered
+CoP equations. 逆時針正；指定三角形精確積分。
+03 ORACLE: single design column load only / 單一設計柱荷載· 直接剛度求解Direct stiffness solve
+Uniform EI; t=EIθ (not rotation itself). Fixed DOF t=0; released ends/joints satisfy moment equilibrium. Software method,
+not numbered CoP equation. 均勻EI；固定端t=0，節點彎矩平衡。
+b ​ = 1 m, h = 2.6 m
+w
+h ​ = 0 m, b ​ = 1 m
+f sw
+b ​ = 1 m
+eff
+A ​ = 1 × 2.6 = 2.6 m
+sw
+2
+G ​
+= 24.5 × 2.6
+k,self,calc
+= 63.7 kN/m
+I ​ = 0 EXCLUDED
+sw
+G ​ = 0 × (24.5 × 2.6)
+k,self
+= 0 kN/m
+c ​ =
+A 0.05208333333, c ​ =
+B 0.05208333333, b = L − a = 3 m
+f ​
+=
+A w ​
+L /12 +
+applied
+2
+c ​
+q ​
+L +
+A T,peak
+2
+P ​
+ab /L
+d
+2 2
+f ​ =
+A (0)(6) /12
+2
+f ​ =
+A + (0.05208333333)(0)(6)2
+f ​ =
+A + (6229.910834)(3)(3) /(6)
+2 2
+f ​ =
+A 4672.433125 kNm
+f ​
+=
+B −[w ​
+L /12 +
+applied
+2
+c ​
+q ​
+L +
+B T,peak
+2
+P ​
+a b/L ]
+d
+2 2
+f ​ =
+B −[(0)(6) /12
+2
+f ​ =
+B + (0.05208333333)(0)(6)2
+f ​ =
+B + (6229.910834)(3) (3)/(6) ]
+2 2
+f ​ =
+B −4672.433125 kNm
+k ​ =
+e L ​ ​
+−1 [
+4
+2
+2
+4
+]
+Kt = F, F = − f ​
+∑ FE
+(0.666666667)t ​ +
+0 (0.333333333)t ​ =
+1 −4672.43313
+t ​ =
+0 −14017.2994
+(0.333333333)t ​ +
+0 (0.666666667)t ​ =
+1 4672.43313
+t ​ =
+1 14017.2994
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+04 ORACLE: single design column load only / 單一設計柱荷載· 跨Span 1 · 荷載Loads
+不利滿載Adverse/loaded; TDL symmetric; UDL extra already factored 額外均布已分項
+05 ORACLE: single design column load only / 單一設計柱荷載· 跨Span 1 · 平衡Equilibrium
+正彎矩為下緣受拉；V=dM/dx。Sagging positive; local x from span left. End moments are solved/redistributed values, not
+SS coefficients.
+06 ORACLE: single design column load only / 單一設計柱荷載· 整體豎向平衡Global equilibrium
+f ​ =
+A,1 4672.43313, f ​ =
+B,1 −4672.43313 kNm
+M ​
+=
+A −[f ​
++
+A 2(2t ​
++
+A t ​
+)/L]
+B
+M ​ =
+A,1,el −[4672.43313 + 2(2(−14017.2994) + (14017.2994))/6]
+M ​ =
+B f ​ +
+B 2(t ​ +
+A 2t ​
+)/L
+B
+M ​ =
+B,1,el −4672.43313 + 2((−14017.2994) + 2(14017.2994))/6
+r ​ =
+redist 1
+M ​
+=
+A,1,final 0, M ​
+=
+B,1,final 0 kNm
+γ ​ =
+G 1.4, γ ​ =
+Q 0 (applied)
+w ​
+=
+extra,d 0 kN/m
+G ​ =
+k,self 0, G =
+k,extra 0, Q ​ =
+k 0 kN/m
+w ​ =
+applied 1.4(0 + 0)
+w ​ =
+applied + 0(0) + (0)
+w ​ =
+applied 0 kN/m
+q ​
+=
+T,peak 1.4(0) + 0(0)
+q ​ =
+T,peak 0 kN/m
+W ​ =
+U 0(6) = 0 kN
+W ​ =
+T ​ (0)(6) =
+2
+1
+0 kN
+​ =
+x
+ˉT 3 m
+P ​
+=
+d 1.4(4449.93631) + 0(0) + (0)
+P ​ =
+d 6229.910834 kN, a = 3 m
+M ​
+=
+A 0, M ​
+=
+B 0 kNm
+R ​
+=
+A ​
+L
+M ​
+−M ​
++W ​
+L/2+W ​
+(L− ​
+)+P ​
+(L−a)
+B A U T x
+ˉT d
+R ​ =
+A ​
+6
+0−(0)
+R ​ =
+A + ​
+6
+0(3)+0(3)
+R ​ =
+A + ​ =
+6
+6229.910834(3)
+3114.955417 kN
+R ​ =
+B 6229.910834 − (3114.955417) = 3114.955417 kN
+A ​
+(x) =
+T ​ q ​
+(u) du
+∫0
+x
+T
+J ​
+(x) =
+T ​ q ​
+(u)(x −
+∫0
+x
+T u) du
+V (x) = R ​
+−
+A w ​
+x −
+applied A ​
+(x) −
+T P ​
+H(x −
+d a)
+M(x) = M ​ +
+A R ​
+x −
+A w ​
+x /2 −
+applied
+2 J ​
+(x) −
+T P ​
+⟨x −
+d a⟩
+R =
+∑ (3114.955417) + (3114.955417)
+R =
+∑ 6229.910834 kN
+W =
+∑ 6229.910834 kN
+R −
+∑ W =
+∑ 0 kN
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+07 ORACLE: single design column load only / 單一設計柱荷載· M+ · 跨Span 1
+全梁x=3 m; 左側x− / left limit; exact piecewise load integration 精確分段積分
+08 ORACLE: single design column load only / 單一設計柱荷載· 無負彎矩No hogging
+無相應非零內力，不指派虛構位置。No nonzero action; no fictitious location.
+09 ORACLE: single design column load only / 單一設計柱荷載· |V| · 跨Span 1
+全梁x=0 m; 右側x+ / right limit; exact piecewise load integration 精確分段積分
+10 設計包絡Design envelope · M+ · ORACLE: single design column load only / 單一設計柱荷載
+跨Span 1; left; 見該工況平衡See case equilibrium above.
+11 設計包絡Design envelope · M−
+無相應非零內力；不指派位置。No nonzero action / no location.
+12 設計包絡Design envelope · |V| · ORACLE: single design column load only / 單一設計柱荷載
+跨Span 1; right; 見該工況平衡See case equilibrium above.
+有效深度與鋼筋重心（單層幾何假設）— [INFO]
+截面幾何與荷載組合· Section geometry & load combination
+Cl. 1.5 (symbols); Cl.
+4.2.4.1(a) (nominal cover)
+印刷 / Printed p.4 · PDF p.18
+有效深度符號 · Depth symbols:
+Cl. 1.5 (p.4)
+名義保護層（包括箍筋） · Cover
+including links: Cl.
+4.2.4.1(a) (p.28)
+x ​ =
+local 3 m
+q ​ =
+T 0 ⇒ A ​ =
+T J ​ =
+T 0
+A ​
+=
+T 0 kN, J ​
+=
+T 0 kNm
+M = 0 + (3114.955417)(3)
+M = − (0)(3) /2
+2
+M = − (0) − (6229.910834)(0)
+M = 9344.866251 kNm
+M =
+− 0
+x ​
+=
+local 0 m
+q ​ =
+T 0 ⇒ A ​ =
+T J ​ =
+T 0
+A ​ =
+T 0 kN, J ​ =
+T 0 kNm
+V = 3114.955417 − (0)(0)
+V = − (0) − (0) = 3114.955417 kN
+∣V ∣ = 3114.955417 kN
+M =
++ 9344.866251 kNm
+x = 3 m
+M =
+− 0
+∣V ∣ = 3114.955417 kN
+x = 0 m
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+規範定義：Cl. 1.5（印刷第4 頁）d 為受拉鋼筋有效深度，d′ 為受壓鋼筋有效深度；本截面
+幾何模型由受壓面量至相應鋼筋重心。Cl. 4.2.4.1(a)（第28 頁）名義保護層包括箍筋。上
+式由假定配筋位置推導，並非規範編號公式；100 mm 下限亦非規範要求。單層理想化：名
+義保護層c 由混凝土表面量至包圍箍筋之外緣，主筋緊貼箍筋內側；未計算鋼筋層距或多層
+鋼筋面積加權重心。求解器兩區均按受力角色採用mainBarDia 作受拉筋、compBarDia 作
+受壓／架立筋：正彎矩（+M）頂部受壓、底部受拉；負彎矩（−M）底部受壓、頂部受拉；
+不按彎矩正負交換直徑。並非實際多層配筋、耐久／防火保護層、排筋或間距驗證。
+Code definitions: Cl. 1.5 (printed p.4) defines d for tension reinforcement and d' for
+compression reinforcement; this section geometry model measures depth from the
+compression face to the relevant bar centroid. Cl. 4.2.4.1(a) (p.28) defines nominal
+cover including links. The subtraction is derived geometry, NOT a numbered code
+equation; the 100 mm floor is NOT a code requirement. Single-layer idealization:
+nominal cover c is measured from the concrete face to the OUTSIDE of the enclosing
+link; bars touch the inside of that link. No bar-layer spacing or area-weighted
+multilayer centroid is modelled. The solver uses mainBarDia for tension and
+compBarDia for compression/hanger roles in BOTH zones: sagging (+M) has top
+compression / bottom tension; hogging (-M) has bottom compression / top tension.
+Diameters are not swapped by moment sign. This is not verification of an actual
+multilayer layout, durability/fire cover, bar fit or spacing.
+梁軸力忽略門檻Axial Thrust Limit Check — [PASS]
+A_c,eff 保留原有效設計截面面積；自重條帶寬度不會增加軸力門檻、剛度或截面抗力。
+A_c,eff retains the legacy effective DESIGN section area; weight strip width does not
+increase the axial threshold, stiffness or section resistance.
+Clause 6.1.2.4(a)
+Beam section analysis
+assumptions
+印刷 / Printed p.46 · PDF p.60
+受彎係數與單／雙筋判別Flexural K vs K′ / βf — [PASS]
+K ≤ K′，屬單筋矩形截面（Singly Reinforced，不需配置受壓鋼筋）
+。
+K <= K': Singly reinforced section; compression steel not required.
+Clause 6.1.2.4(b)-(c)
+Eq. 6.7 & Eq. 6.8
+Figure 6.1 (p. 46)
+印刷 / Printed p.47 · PDF p.61
+內力臂與中性軸深度Lever Arm z & Neutral Axis x — [PASS]
+中性軸換算係數0.40（0.45 / 0.40 / 0.36）直接載於CoP Concrete 2013 Cl. 6.1.2.4(c) Eq.
+6.11（單筋）與Eq. 6.14（雙筋，官方書頁p. 47）
+，源自Fig. 6.1（p. 46）矩形壓應力塊深
+度s = 0.9x / 0.8x / 0.72x 之合力形心s/2。
+Neutral axis factor 0.40 (0.45 / 0.40 / 0.36) comes from Cl. 6.1.2.4(c) Eq. 6.11 & Eq. 6.14
+(p. 47), derived from Fig. 6.1 (p. 46) stress block centroid 0.5*s (s = 0.9x / 0.8x / 0.72x).
+Clause 6.1.2.4(c)
+Eq. 6.10 & Eq. 6.11
+Figure 6.1 (p. 46)
+印刷 / Printed p.47 · PDF p.61
+​
+a ​ = c + ϕ ​ + ​
+t link
+2
+ϕ ​
+t
+d ​ = h − a ​
+geom t
+d ​ = c + ϕ ​ + ​
+geom
+′
+link
+2
+ϕ ​
+c
+d ​ = max(d ​
+, 100 mm)
+solver geom
+​
+h = 2600 mm, c = 50 mm
+ϕ ​ = 16 mm
+link
+ϕ ​ = 40 mm, ϕ ​
+/2 = 20 mm
+t t
+a ​ = (50) + (16) + (20)
+t
+= 86 mm
+d ​ = (2600) − (86) = 2514 mm
+geom
+ϕ ​ = 32 mm, ϕ ​
+/2 = 16 mm
+c c
+d ​ = (50) + (16) + (16)
+geom
+′
+= 82 mm
+d ​ = 2514 mm, d ​ = 82 mm
+solver solver
+′
+∣N ​
+∣ ≤
+d 0.1f ​
+A ​
+cu c,eff
+A ​ =
+c,eff 2600000 mm , 0.00 ≤
+2
+0.1 × 50 × 2600000 × 10 =
+−3
+13000.00 kN
+K = ​ , K ≤
+bd f ​
+2
+cu
+M
+K ⇒
+′
+Singly Reinforced (Eq. 6.10–6.12)
+K = ​ =
+1000×2514.00 ×50
+2
+9344.87×106
+0.0296 ≤ K =
+′
+0.120 (Singly)
+z = d 0.5 + ​ ≤
+( 0.25 − ​
+0.9
+K
+) 0.95d, x = ​
+0.40
+d−z
+s = 0.80x ⇒ ​
+=
+2
+s
+0.40x, z = 2388.30 mm (0.95d), x = 314.25 mm (0.13d)
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+縱向配筋需求與實配校核Flexural Steel (As,req vs As,prov) — [PASS]
+主控區：跨中正彎區Sagging｜正彎需筋8994.9 mm² / 負彎需筋0.0 mm²｜實配承載力
+Mu = 10444.27 kNm｜受壓／架立筋4T32 = 3217.0 mm²。
+Governing: sagging | Sagging As,req = 8994.9 mm², Hogging As,req = 0.0 mm² | Mu
+= 10444.27 kNm.
+Cl. 3.2.3, Cl. 6.1.2.4(c)-(d)
+& Cl. 9.2.1.1
+Eq. 6.12
+Table 3.3 (p. 20) & Table 9.1
+(p. 136)
+印刷 / Printed p.47 · PDF p.61
+峰值剪應力上限與臨界剪應力Peak Ceiling & Critical Shear — [PASS]
+峰值包絡主控工況：ORACLE；上限以Vmax檢核。箍筋需求取距支座座標≥d的網格剪力
+（Vmax=3115.0 → Vcrit=3115.0 kN）
+；此座標不是已輸入的實際支座面，未處理有限支座
+寬或離網格d位置，臨界工況亦未單獨識別。bv=bw=1000 mm。
+Peak governing case: ORACLE; ceiling uses Vmax. Links use sampled shear at
+distance ≥d from support coordinates (Vmax=3115.0 -> Vcrit=3115.0 kN). Coordinates
+are not verified support faces; finite support width, off-grid d locations and separate
+critical-case identity are not resolved. bv=bw=1000 mm.
+Clause 6.1.2.5(a)
+Eq. 6.19
+Table 6.2
+印刷 / Printed p.48 · PDF p.62
+混凝土抗剪：Table 6.3 守衛與代入— [INFO]
+規範強度乘數上限為80，並非40 N/mm²。此步先決定有效As、尺寸及強度守衛，再計vc，
+最後才於下一步判別箍筋。未核實錨固、截斷及橫向箍腳間距，不代表整體設計通過。
+Official strength multiplier cap is 80, not 40 N/mm². Resolve As, depth and strength
+guards before vc and link classification. Anchorage, curtailment and transverse leg
+spacing remain unverified; not a whole-design approval.
+Cl. 6.1.2.5(c)-(d)
+Table 6.3 Notes 1–3 (printed
+p.49)
+印刷 / Printed p.49 · PDF p.63
+屋宇署原文 · BD original
+p.49 (PDF 63)
+01 ①輸入與連續受拉筋Input & continuous tension steel
+As uses the engine provided tension steel; continuation ≥d and support anchorage are assumptions, not checked
+detailing. As 採引擎實配受拉筋；延伸≥d及支座錨固須另行核實。
+02 ②Table 6.3 候選、上限與控制項Candidates & guards
+Table ≤0.15 row is retained as the software lower-row convention; Note 2 caps ρ at 3. Size floor 1 requires qualifying
+minimum links (provided by this beam model), not the no-links 0.67 branch. 表內≤0.15列保留為軟件下限慣例；有最小箍筋
+才採尺寸係數下限1。
+03 ③規範代入與結果Code substitution & result
+混凝土抗剪與箍筋配置Shear Links (vc, vr & fyv) — [PASS] Cl. 3.2.3 & Cl. 6.1.2.5(b)-
+(d)
+A ​ =
+s,req ​ , A ​ ≥
+0.87f ​
+z
+y
+M
+s,prov max(A ​
+, A ​
+)
+s,req s,min
+A ​ =
+s,req 8994.9, A ​ =
+s,min 3669.9, A (8T40) =
+s,prov 10053.1 mm (111.8%)
+2
+v ​ =
+peak ​ ≤
+b ​
+d
+v
+V ​
+max min 0.8 ​
+, 7.0 N/mm
+( f ​
+cu
+2
+)
+v ​ =
+peak ​ =
+1000(2514)
+3114.95541696×103
+1.23904352305 ≤ 5.65685424949N/mm2
+v ​ =
+crit ​
+=
+1000(2514)
+3114.95541696×103
+1.23904352305N/mm2
+v ​
+=
+c ​ ​ ​
+1.25
+0.79
+( b ​
+d
+v
+100A ​
+s
+)
+1/3
+( d
+400
+)
+1/4
+( 25
+f ​
+cu,vc
+)
+1/3
+v ​ =
+c (0.79/1.25)(0.399884506424) (1)(1.25992104989) =
+1/3
+0.586640356704N/mm2
+A ​ =
+s 10053.0964915mm , b ​ =
+2
+v 1000mm, d = 2514mm, f ​ =
+cu 50N/mm2
+ρ ​
+=
+raw 100(10053.0964915)/(1000(2514)) = 0.399884506424
+ρ = min(max(0.399884506424, 0.15), 3) = 0.399884506424
+F ​ =
+d,raw (400/2514) =
+1/4 0.631573180364, F ​ =
+d max(0.631573180364, 1) = 1
+f ​ =
+cu,vc min(max(50, 25), 80) = 50N/mm2
+F ​ =
+f (50/25) =
+1/3 1.25992104989
+v ​ =
+c (0.79/1.25)(0.399884506424) (1)(1.25992104989) =
+1/3 0.586640356704N/mm2
+​
+≥
+s ​
+v
+A ​
+sv
+​ , s ​ ≤
+0.87f ​
+yv
+b ​
+(v−v ​
+)
+v c
+v 0.75d
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+狀態：DESIGN_LINKS；vc 守衛及代入見前一步。實配As,prov = 10053.1 mm² 須滿足延
+伸及錨固。2023 年6 月修訂Cl. 9.9.1.3(b) Fig. 9.6a 延性箍筋細節未由此間距計算核實。
+Status: DESIGN_LINKS; vc guards are shown in the preceding step. As,prov = 10053.1
+mm² requires continuity/anchorage. Jun 2023 Cl.9.9.1.3(b) Fig.9.6a ductility detailing
+is not verified by this spacing calculation.
+Table 3.3, Table 6.2 & Table
+6.3
+印刷 / Printed p.48 · PDF p.62
+屋宇署原文 · BD original
+p.48 (PDF 62) p.49 (PDF 63)
+01 ①實際抗剪判別Actual shear classification
+02 ②箍筋面積與間距Link area & spacing
+0.75d is the code spanwise limit. 300 mm cap, 25 mm rounding and 75 mm floor are software conventions, not CoP
+equations; floor may be inadequate for very high demand. Transverse leg spacing/ductility/anchorage not checked.
+300mm上限、25mm取整及75mm下限屬軟件慣例，高需求時下限未必足夠；未核實橫向箍腳、延性及錨固。
+正常使用跨高比檢核SLS Deflection (L/d) — [PASS]
+最長跨Lmax = 6.00 m｜使用應力fs = 298.2 MPa｜最大彈性撓度δ ≈ 0.99 mm
+(L/6075)。
+Governing span Lmax = 6.00 m | fs = 298.2 MPa | Elastic deflection delta = 0.99 mm.
+Cl. 7.3.4.2 – 7.3.4.5
+Table 7.3, Table 7.4 & Table
+7.5
+印刷 / Printed p.107 · PDF
+p.121
+轉換梁深梁判別與壓拉桿傾角檢核（Cl. 5.2.1.1 & Cl. 6.9.2）— [PASS]
+屬深轉換梁／D 區（l₀/h ≤ 限值或av/d ≤ 2.0）
+，必須以屋宇署2024 年4 月修訂Cl. 6.9 壓
+拉桿模型（STM）控制。另依Cl. 5.5(g)，轉換層相對於下層（Hs = 5.50 m）之相對側向位
+移不得超過Hs/700 = 7.9 mm。
+Classified as Deep Transfer Beam / D-Region; HK BD Apr 2024 Amend. Cl. 6.9 STM
+governs. Per Cl. 5.5(g), relative lateral drift <= Hs/700 = 7.9 mm.
+Cl. 5.2.1.1(a), Cl. 5.5(g),
+Cl. 6.1.2.1(a) & Cl. 6.9.2
+Fig. 6.21 – 6.22 (Apr 2024
+Amend. p. 5–6)
+CoP p.5
+屋宇署原文 · BD original
+p.36 (PDF 50) p.45 (PDF 59)
+01 ①淨跨與淨剪跨幾何/ Clear span & shear-span geometry
+02 ②壓拉桿內力臂與傾角（Cl. 6.9.2 2024 年4 月修訂）
+f ​ =
+yv 500 MPa, v ​ =
+c 0.587, v ​ =
+r 0.464 MPa ⇒ ​ =
+s ​
+v
+A ​
+sv
+1.500 ⇒ T16 −
+150(2L)
+v = 1.23904352305, 0.5v ​ =
+c 0.293320178352
+v ​ +
+c v ​ =
+r 0.586640356704 + 0.464158883361 = 1.05079924007 N/mm2
+v ​ =
+max 5.65685424949 N/mm , DESIGN LINKS
+2
+r ​ =
+min v ​
+b ​
+/(0.87f ​
+) =
+r v yv 0.464158883361(1000)/(0.87(500)) = 1.06703191577 mm /mm
+2
+r ​ =
+design 1.49977739391 mm /mm
+2
+A ​ =
+sv 2π(16) /4 =
+2 402.123859659 mm2
+s ​ =
+code 0.75(2514) = 1885.5 mm
+s ​ =
+provided 150 mm, r ​ =
+provided 2.68082573106 mm /mm
+2
+r ​
+=
+required 1.49977739391 mm /mm, PROVISION OK
+2
+​ ​
+≤
+( d
+L
+)act
+​ ​
+×
+( d
+L
+)basic
+MF ​ ×
+t MF ​ ×
+c MF ​
+>10m
+2.39 ≤ 20.0 × 1.18 × 1.04 × 1.00 = 24.49
+​ ≤
+h
+l ​
+0
+2.0, a ​ =
+v x ​ −
+p ​ , z ​ =
+2
+w ​
++c ​
+s x
+stm min(0.85d, 0.72L), 25 ≤
+∘
+θ =
+arctan ​ ≤
+( x ​
+p
+z ​
+stm
+) 60∘
+​ =
+h
+l ​
+0
+​
+=
+2600
+5000
+1.92, ​ =
+d
+a ​
+v,min
+​
+=
+2514
+2050
+0.82, θ ​ =
+L 35.5 , θ ​ =
+∘
+R 35.5∘
+l ​ =
+0 L − w =
+s 6000 − 1000 = 5000 mm, l ​
+/h =
+0 1.923
+a ​ =
+v,L 2050 mm, a ​ =
+v,R 2050 mm, a ​
+/d =
+v,min 0.815
+z ​ =
+stm min(0.85 × 2514.0, 0.72 × 6000) = 2136.9 mm
+θ ​ =
+L arctan(2136.9/3000) = 35.46 , θ ​ =
+∘
+R 35.46 ∈
+∘ [25 , 60 ]
+∘ ∘
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+壓拉桿斜壓桿與C-C-C / C-C-T 節點壓應力（Eq. 6.74–6.79）— [PASS]
+保守取約束係數m = 1.00（未計入立體約束放大）
+；上層轉換柱整澆界面採用Eq. 6.79 墊層
+承壓限值0.40 m fcu（嚴於C-C-C 節點0.45 m fcu）
+。
+Conservative confinement factor m = 1.00; upper monolithic column interface
+governed by Eq. 6.79 bedded bearing 0.40 m fcu (stricter than C-C-C 0.45 m fcu).
+Cl. 6.9.3.1, Cl. 6.9.3.2 &
+Cl. 6.9.3.3
+Eq. 6.74 – 6.79
+Fig. 6.23 – 6.24 (Apr 2024
+Amend. p. 6–8)
+CoP p.7
+01 ①斜壓桿力與壓應力（Eq. 6.74，保守取約束係數m = 1.0）
+02 ②上層轉換柱C-C-C 節點承壓（Eq. 6.75 & 6.79）與支座C-C-T 節點（Eq. 6.76）
+底部拉桿鋼筋（Eq. 6.81）與腹板0.25% 正交防裂腰筋（Cl. 6.9.3.5）— [PASS]
+依Cl. 6.9.3.4(c) Fig. 6.25，底部拉桿主筋必須由斜壓桿邊緣與支座承壓面交點起算並延伸至
+支座節點外完成Cl. 8.4 全錨固。
+Per Cl. 6.9.3.4(c) Fig. 6.25, bottom tie bars must achieve full Cl. 8.4 anchorage starting
+where the strut edge meets the bearing surface.
+Cl. 6.9.3.4 & Cl. 6.9.3.5
+Eq. 6.81
+Fig. 6.25 (Apr 2024 Amend. p.
+9–10)
+CoP p.9
+01 ①壓拉桿底部受拉筋需求與錨固（Eq. 6.81 & Fig. 6.25）
+02 ②腹板雙面正交防裂腰筋（Cl. 6.9.3.5 ≥ 0.25%）
+短剪跨近支座增強抗剪與延性箍筋檢核（Cl. 6.1.2.5(g) & Cl. 9.9.1.3(b)）— [PASS]
+短剪跨抗剪增強（Cl. 6.1.2.5(g)）僅於底筋通過潛在斜裂面後滿足至少d 延伸或等效錨固時
+有效；任何情況下支座面剪應力不得超過Eq. 6.19 上限5.66 MPa。
+Short-shear-span enhancement (Cl. 6.1.2.5(g)) requires tension steel anchored by >=
+d past the inclined crack; support face stress must never exceed Eq. 6.19 limit 5.66
+MPa.
+Cl. 6.1.2.5(g)–(h) & Cl.
+9.9.1.3(b)
+Eq. 6.19 – 6.20
+Fig. 6.3 (p. 51) & Fig. 9.7
+(p. 148)
+CoP p.51
+屋宇署原文 · BD original
+p.48 (PDF 62) p.51 (PDF 65)
+p.146 (PDF 160)
+01 ①Cl. 6.1.2.5(g) 近支座抗剪增強與Eq. 6.19 腹板壓碎上限
+f ​ =
+ce,strut 0.32mf ​ (Eq. 6.74), f ​ =
+cu ce,CCC 0.45mf ​ (Eq. 6.75), f ​ =
+cu ce,CCT
+f ​ =
+cb 0.40mf ​ (Eq. 6.76/6.79)
+cu
+σ ​ =
+strut ​ =
+1000×720
+5369×103
+7.45 ≤ 16.00 MPa, σ ​ =
+b,top 7.69 ≤ 20.00 MPa
+R ​ =
+L 3115.0 kN, R ​ =
+R 3115.0 kN ⇒ C ​ =
+s,L 5369.1 kN, C ​ =
+s,R 5369.1 kN
+w ​
+=
+strut w ​
+sin θ +
+s w ​
+cos θ =
+t 1000 sin(35.5 ) +
+∘
+172 cos(35.5 ) =
+∘
+720.3 mm
+σ ​ =
+strut 7.45 MPa ≤ f ​ =
+ce,strut 0.32 × 1.0 × 50 = 16.00 MPa (Util 46.6%)
+σ ​ =
+b,top ​
+=
+900×900
+6229.9×103
+7.69 MPa ≤ f ​ =
+cb 0.40 × 50 = 20.00 MPa (f ​ =
+ce,CCC 22.50 MPa)
+σ ​ =
+sup,CCT ​ =
+1000×1000
+3115.0×103
+3.11 MPa ≤ f ​ =
+ce,CCT 0.40 × 50 = 20.00 MPa
+T ​ =
+tie max ​ , ​ , A ​ =
+( z ​
+stm
+M ​
+max
+Lz ​
+stm
+P ​
+x ​
+(L−x ​
+)
+d p p
+) s,tie ​ (Eq. 6.81), ρ ​ ≥
+0.87f ​
+y
+T ​
+tie
+web 0.25%
+T ​
+=
+tie 4373.1 kN ⇒ A ​
+=
+s,tie 10053 mm ≤
+2
+A ​
+=
+s,prov 10053 mm , ρ ​
+=
+2
+web
+0.314%
+T ​ =
+tie 4373.1 kN, A ​ =
+s,tie,req ​ =
+0.87×500
+4373.1×103
+10053.1 mm2
+A ​ =
+s,prov 10053.1 mm ⇒
+2 Util ​ =
+tie 100.0%
+Web Mesh: 2 faces ∅20@200 mm ⇒ ρ ​ =
+web ​ =
+1000×200
+2×314.2
+0.314% ≥ 0.25%
+v ​ =
+c,enh ​ ​ ​ , v =
+⎩
+⎨
+⎧v ​ ⋅ ​
+c
+a ​
+v
+2d
+v ​
+c
+a ​
+< 2d
+v
+a ​ ≥ 2d
+v
+​ ≤
+b ​
+d
+w
+V
+min(0.8 ​
+, 7.0) (Eq. 6.19)
+f ​
+cu
+a ​ =
+v,min 2050 mm, v = 1.24 ≤ v ​ =
+max 5.66 MPa, v =
+c,enh 1.44 MPa
+v ​ =
+c 0.587 MPa, ​ =
+a ​
+v,min
+2d 2.453 ⇒ v ​ =
+c,enh 1.439 MPa
+v ​ =
+sup 1.239 MPa ≤ v ​ =
+max min(0.8 ​
+, 7.0) =
+50 5.657 MPa
+Calculation Steps & Numerical Substitution HK BD CoP Reference
+02 ②Cl. 9.9.1.3(b) 關鍵區延性箍筋間距（2023 年6 月修訂）
+Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural
+Engineer (RSE).
+s ​ ≤
+v,ductility min(150 mm, 8d ​
+) =
+b 150 mm (現配s ​ =
+v 150 mm)
+

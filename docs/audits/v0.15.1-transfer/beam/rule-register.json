@@ -1,0 +1,56 @@
+{
+  "total": 12,
+  "verified": 2,
+  "discrepancy_open": 9,
+  "unverified": 1,
+  "rules": [
+    {
+      "id": "frame_equilibrium",
+      "status": "verified"
+    },
+    {
+      "id": "truss_equilibrium",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "angle",
+      "status": "verified"
+    },
+    {
+      "id": "tie_resistance_threshold",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "both_strut_stress_governing",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "regime",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "nodal_plastic_geometry",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "bearing_type_and_weak_surface",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "anchorage",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "web_each_face_and_direction",
+      "status": "unverified"
+    },
+    {
+      "id": "clause_5_5",
+      "status": "discrepancy open"
+    },
+    {
+      "id": "provenance_pages",
+      "status": "discrepancy open"
+    }
+  ]
+}

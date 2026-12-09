@@ -1,0 +1,12 @@
+{
+  "beam": {
+    "n": 3,
+    "medianDomAttachedMs": 660.07,
+    "medianArtificiallyPacedVisibleMs": 2497.27
+  },
+  "slab": {
+    "n": 3,
+    "medianDomAttachedMs": 591.18,
+    "medianArtificiallyPacedVisibleMs": 2113.09
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "TB-STRICT-below": {
+    "ratio": 0.9999995,
+    "rawAppRatio": 0.9999994999999999,
+    "engLocal": "PASS",
+    "overall": "PASS",
+    "transfer": "PASS",
+    "local": "PASS",
+    "top_MPa": 7.691247943103976
+  },
+  "TB-STRICT-above": {
+    "ratio": 1.0000005,
+    "rawAppRatio": 1.0000005000000003,
+    "engLocal": "FAIL",
+    "overall": "PASS",
+    "transfer": "PASS",
+    "local": "FAIL",
+    "top_MPa": 7.691255634355764
+  }
+}

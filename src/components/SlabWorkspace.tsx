@@ -15,6 +15,7 @@ import { CalculationWorkings } from './CalculationWorkings';
 import { copPageLabel } from '../data/copPageLabel';
 import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
+import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
 
 const SlabViewport3D = lazy(() =>
@@ -76,12 +77,28 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
               {slabResult.mainRebarLabelX} | Rebar Y: {slabResult.mainRebarLabelY}
             </p>
           </div>
-          <div className="text-right font-mono text-[11px]">
+          <div className="text-right font-mono text-[11px] whitespace-nowrap shrink-0 pl-3">
             <div>Version: v{version} ({sha})</div>
             <div>Date: {new Date().toISOString().slice(0, 10)}</div>
-            <div>Status: {slabResult.overallStatus}</div>
+            <div data-testid="slab-print-status">Status: {slabResult.overallStatus.replace('_', ' ')}</div>
           </div>
         </div>
+
+        {slabResult.transferSlab && (
+          <div data-testid="transfer-slab-print-scope" className="border border-slate-800 bg-slate-50 p-2.5 mb-3 text-[10px] space-y-1">
+            <div className="font-bold">
+              Transfer Plate Scope &amp; Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [{slabResult.overallStatus.replace('_', ' ')}] (Local Checks: [{slabResult.transferSlab.localCheckStatus.replace('_', ' ')}])
+            </div>
+            <div className="font-mono">
+              d_bot={slabResult.transferSlab.dBotAvgMm.toFixed(1)} mm · d_top={slabResult.transferSlab.dTopAvgMm.toFixed(1)} mm | Upper v0/v1={slabResult.transferSlab.upperPunching.v0FaceMPa.toFixed(2)}/{slabResult.transferSlab.upperPunching.v1MPa.toFixed(3)} MPa [{slabResult.transferSlab.upperPunching.status}] | Lower ({slabStore.inputs.columnLocation}) v0/v1={slabResult.transferSlab.lowerPunching.v0FaceMPa.toFixed(2)}/{slabResult.transferSlab.lowerPunching.v1MPa.toFixed(3)} MPa [{slabResult.transferSlab.lowerPunching.status}]
+              {slabResult.transferSlab.lowerPunching.useExactMomentTransfer ? ` | Mt=${slabResult.transferSlab.lowerPunching.Mt_kNm.toFixed(1)} kNm` : ''}
+              {slabResult.transferSlab.openingDeductMm > 0 ? ` | Opening -${slabResult.transferSlab.openingDeductMm.toFixed(1)} mm` : ''}
+            </div>
+            <div>
+              <strong>未評估項目 Unassessed (RSE verification required):</strong> {slabResult.transferSlab.unassessedItems.join('；')}
+            </div>
+          </div>
+        )}
 
         <ProvenanceKey />
         {slabResult.warnings.map((w, i) => (
@@ -204,7 +221,115 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
         data-testid="slab-workspace"
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0"
       >
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}
+        <section
+          data-testid="slab-mobile-summary"
+          aria-label="手機首屏結果摘要 Mobile Engineering Summary"
+          className="lg:hidden border-b border-slate-800 bg-slate-900/90 px-3 py-2.5 space-y-2"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs font-bold text-slate-100 leading-tight">
+              {slabResult.transferSlab ? '轉換板 · Transfer Plate (Cl. 5.5 / 6.1.5 / 6.9)' : `樓板 · Slab (${slabStore.inputs.slabType})`}
+            </div>
+            <span
+              data-testid="slab-mobile-verdict"
+              className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold border ${
+                slabResult.overallStatus === 'FAIL'
+                  ? 'bg-red-500/20 text-red-300 border-red-500/50'
+                  : slabResult.overallStatus === 'BLOCKED'
+                  ? 'bg-rose-500/20 text-rose-200 border-rose-500/50'
+                  : slabResult.overallStatus === 'NOT_ASSESSED'
+                  ? 'bg-amber-500/20 text-amber-200 border-amber-500/50'
+                  : slabResult.overallStatus === 'WARN'
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+              }`}
+            >
+              {slabResult.overallStatus.replace('_', ' ')}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
+            {slabResult.transferSlab ? (
+              <>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">下柱面剪 v₀ / v_max</div>
+                  <div className={slabResult.transferSlab.lowerPunching.status === 'FAIL' ? 'font-bold text-red-400' : 'font-bold text-sky-300'}>
+                    {slabResult.transferSlab.lowerPunching.v0FaceMPa.toFixed(2)} / {slabResult.transferSlab.lowerPunching.vMaxLimitMPa.toFixed(2)} MPa
+                  </div>
+                </div>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">上下 1.5d v₁ / v_c</div>
+                  <div className={slabResult.punching.status === 'FAIL' ? 'font-bold text-red-400' : 'font-bold text-amber-200'}>
+                    {slabResult.transferSlab.upperPunching.v1MPa.toFixed(2)} / {slabResult.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa
+                  </div>
+                </div>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">有效深度 d_bot / d_top</div>
+                  <div className="font-bold text-slate-200">
+                    {slabResult.transferSlab.dBotAvgMm.toFixed(0)} / {slabResult.transferSlab.dTopAvgMm.toFixed(0)} mm
+                  </div>
+                </div>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">3D STM σ_s / f_ce</div>
+                  <div className={slabResult.transferSlab.strutUtilRatio > 1 ? 'font-bold text-red-400' : 'font-bold text-emerald-300'}>
+                    {slabResult.transferSlab.sigmaStrutMPa.toFixed(2)} / {slabResult.transferSlab.fceStrutMPa.toFixed(1)} MPa
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">主控彎矩 M_max</div>
+                  <div className="font-bold text-rose-300">{slabResult.maxMomentKNmPerM.toFixed(1)} kNm/m</div>
+                </div>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">抗剪／沖切 v / vc</div>
+                  <div className="font-bold text-emerald-300">
+                    {slabResult.punching.applicable
+                      ? `${(slabResult.punching.perimeters[1]?.vMPa ?? 0).toFixed(2)} / ${slabResult.punching.vcMPa.toFixed(2)} MPa`
+                      : `${slabResult.slabShearStressMPa.toFixed(2)} / ${slabResult.slabVcMPa.toFixed(2)} MPa`}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+          {slabResult.transferSlab && (
+            <p className="text-[11px] text-amber-200/90 leading-snug">
+              局部檢核 {slabResult.transferSlab.localCheckStatus.replace('_', ' ')}；整板支承反力、3D STM 節點及 Cl. 5.5 側移未評估，不發全局 PASS。
+            </p>
+          )}
+          <div className="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollElementBelowHeader(document.getElementById('slab-inputs-pane'))}
+              className="rounded-md border border-slate-700 bg-slate-950 px-2 min-h-[44px] text-xs font-semibold text-slate-200 active:bg-slate-800"
+            >
+              參數 Inputs
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollElementBelowHeader(document.getElementById('slab-results-pane'))}
+              className="rounded-md border border-sky-500/40 bg-sky-500/15 px-2 min-h-[44px] text-xs font-semibold text-sky-200 active:bg-sky-500/25"
+            >
+              結果 Results
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const targetId = slabResult.transferSlab ? 'slab.transfer.dual_punching' : 'slab.load';
+                slabStore.setSelectedStepId(targetId);
+                requestAnimationFrame(() => {
+                  scrollElementBelowHeader(document.getElementById(`trace-${targetId}`) ?? document.getElementById('slab-workings-pane'));
+                });
+              }}
+              className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 min-h-[44px] text-xs font-semibold text-amber-200 active:bg-amber-500/25"
+            >
+              詳算 Workings
+            </button>
+          </div>
+        </section>
+
+        <div id="slab-inputs-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <SlabParamSidebar
             lang={lang}
             inputs={slabStore.inputs}
@@ -215,7 +340,7 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
           />
         </div>
 
-        <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+        <section id="slab-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
           <a className="self-start text-xs text-sky-300 underline underline-offset-2" href="?example=slab-uls">
             核對自重開／關 · Worked 4 m slab example
           </a>
@@ -245,7 +370,8 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
                 className={`font-mono text-sm font-bold ${
                   (slabResult.punching.applicable ? slabResult.punching.status : slabResult.slabShearStatus) === 'FAIL'
                     ? 'text-red-400'
-                    : (slabResult.punching.applicable ? slabResult.punching.status : slabResult.slabShearStatus) === 'WARN'
+                    : (slabResult.punching.applicable ? slabResult.punching.status : slabResult.slabShearStatus) === 'WARN' ||
+                      (slabResult.punching.applicable ? slabResult.punching.status : slabResult.slabShearStatus) === 'NOT_ASSESSED'
                     ? 'text-amber-300'
                     : 'text-emerald-300'
                 }`}
@@ -285,6 +411,51 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
             </div>
           </div>
 
+          <nav aria-label="樓板計算步驟 Slab calculation steps" className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="mr-1 text-slate-400">逐步驗算 · Workings</span>
+            {(slabResult.transferSlab
+              ? [
+                  {
+                    id: 'slab.transfer.loads_depth',
+                    name: `雙深度 d_bot/top = ${slabResult.transferSlab.dBotAvgMm.toFixed(0)}/${slabResult.transferSlab.dTopAvgMm.toFixed(0)} mm`,
+                  },
+                  {
+                    id: 'slab.transfer.dual_punching',
+                    name: `雙重沖切 · v₀=${slabResult.transferSlab.lowerPunching.v0FaceMPa.toFixed(2)} · v₁=${slabResult.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa`,
+                  },
+                  {
+                    id: 'slab.transfer.stm_3d',
+                    name: `3D STM · θ=${slabResult.transferSlab.thetaDeg.toFixed(1)}°`,
+                  },
+                  {
+                    id: 'slab.transfer.scope_gate',
+                    name: `範圍判定 · ${slabResult.overallStatus.replace('_', ' ')}`,
+                  },
+                ]
+              : [
+                  { id: 'slab.load', name: `荷載 ULS = ${slabResult.nUlsKPa.toFixed(2)} kPa` },
+                  { id: 'slab.flexure.governing', name: `主控抗彎 M = ${slabResult.maxMomentKNmPerM.toFixed(1)} kNm/m` },
+                ]
+            ).map(({ id, name }) => (
+              <button
+                key={id}
+                type="button"
+                aria-controls={`trace-${id}`}
+                className="rounded border border-slate-700 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 font-medium text-sky-200 hover:border-sky-500 focus-visible:outline-sky-400"
+                onClick={() => {
+                  slabStore.setSelectedStepId(id);
+                  requestAnimationFrame(() => {
+                    const card = document.getElementById(`trace-${id}`);
+                    scrollElementBelowHeader(card);
+                    card?.querySelector('button')?.focus({ preventScroll: true });
+                  });
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </nav>
+
           {slabResult.transferSlab && (
             <div
               data-testid="transfer-slab-banner"
@@ -295,25 +466,30 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
                   TRANSFER PLATE · {slabResult.transferSlab.barLayers}L · Cl. 5.5 &amp; 6.9
                 </span>
                 <span className="font-mono text-slate-200">
-                  上柱沖切 v₁={slabResult.transferSlab.upperPunching.v1MPa.toFixed(2)} / 下柱 v₁={slabResult.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa
+                  d_bot/top={slabResult.transferSlab.dBotAvgMm.toFixed(0)}/{slabResult.transferSlab.dTopAvgMm.toFixed(0)}mm · 下柱({slabStore.inputs.columnLocation}) v₀={slabResult.transferSlab.lowerPunching.v0FaceMPa.toFixed(2)} / v₁={slabResult.transferSlab.lowerPunching.v1MPa.toFixed(2)} MPa
                 </span>
                 <span className="font-mono text-slate-300">
                   3D STM θ={slabResult.transferSlab.thetaDeg.toFixed(1)}° · σs={slabResult.transferSlab.sigmaStrutMPa.toFixed(2)}/{slabResult.transferSlab.fceStrutMPa.toFixed(1)} MPa
                 </span>
-                <span className="font-mono text-slate-400">
-                  Cl. 5.5(g) Δ≤{slabResult.transferSlab.lateralDriftLimitMm.toFixed(1)} mm
-                </span>
+                {slabResult.transferSlab.openingDeductMm > 0 && (
+                  <span className="font-mono text-rose-300">
+                    Fig. 6.14 開孔 -{slabResult.transferSlab.openingDeductMm.toFixed(1)} mm
+                  </span>
+                )}
               </div>
               <span
+                data-testid="transfer-slab-verdict-badge"
                 className={`font-mono font-bold px-2 py-0.5 rounded border ${
                   slabResult.transferSlab.status === 'FAIL'
                     ? 'border-red-500/50 bg-red-950/60 text-red-300'
-                    : slabResult.transferSlab.status === 'WARN'
-                    ? 'border-amber-500/50 bg-amber-950/60 text-amber-300'
-                    : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300'
+                    : slabResult.transferSlab.status === 'BLOCKED'
+                    ? 'border-rose-500/50 bg-rose-950/60 text-rose-200'
+                    : 'border-amber-500/50 bg-amber-950/60 text-amber-200'
                 }`}
               >
-                TP {slabResult.transferSlab.status}
+                {slabResult.transferSlab.status === 'NOT_ASSESSED'
+                  ? `LOCAL ${slabResult.transferSlab.localCheckStatus} · GLOBAL NOT ASSESSED`
+                  : `TP ${slabResult.transferSlab.status}`}
               </span>
             </div>
           )}
@@ -389,7 +565,7 @@ export function SlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
           />
         </section>
 
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="slab-workings-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <CopDrawer
             lang={lang}
             result={slabResult}

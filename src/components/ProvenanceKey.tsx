@@ -1,4 +1,5 @@
 import { CheckCircle2, Info, AlertTriangle, XCircle } from 'lucide-react';
+import { Ban, HelpCircle } from 'lucide-react';
 import type { TraceableStep } from '../types/structural';
 
 type Status = TraceableStep['status'];
@@ -7,13 +8,16 @@ const meanings = {
   INFO: { icon: Info, color: 'text-sky-400', zh: '資料，非合格判定', en: 'Information only' },
   WARN: { icon: AlertTriangle, color: 'text-amber-400', zh: '需工程師覆核', en: 'Review needed' },
   FAIL: { icon: XCircle, color: 'text-red-400', zh: '未通過本項檢核', en: 'Check failed' },
+  NOT_ASSESSED: { icon: HelpCircle, color: 'text-slate-300', zh: '範圍外／尚未完成全面檢核', en: 'Not assessed / partial scope' },
+  BLOCKED: { icon: Ban, color: 'text-red-400', zh: '條件不支援或輸入已封鎖', en: 'Blocked / unsupported' },
 } as const;
 
 export function StatusMark({ status, compact = false }: { status: Status; compact?: boolean }) {
   const { icon: Icon, color, zh, en } = meanings[status];
+  const label = status === 'NOT_ASSESSED' ? 'NOT ASSESSED' : status;
   return <span className={`inline-flex items-center gap-1 font-semibold leading-tight ${color} print:text-black`} title={`${status} · ${zh} / ${en}`}>
     <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-    <span className="text-[10px]">{status}</span>
+    <span className="text-[10px]">{label}</span>
     {compact && <span className="sr-only">{zh} / {en}</span>}
   </span>;
 }
@@ -22,7 +26,7 @@ export function ProvenanceKey() {
   return <section aria-label="狀態圖例 Status key" className="rounded-lg border border-slate-700 bg-slate-950/55 p-2.5 print:bg-white print:border-slate-400 print:mb-3 print:break-inside-avoid">
     <h3 className="text-xs font-semibold text-slate-200 print:text-black">狀態圖例 <span className="font-normal">Status key</span></h3>
     <dl className="mt-1.5 grid grid-cols-2 gap-x-2 gap-y-1.5">
-      {(Object.keys(meanings) as Status[]).map((s) => <div key={s} className="min-w-0">
+      {(['PASS', 'INFO', 'WARN', 'FAIL'] as Status[]).map((s) => <div key={s} className="min-w-0">
         <dt><StatusMark status={s} /></dt>
         <dd className="text-[10px] leading-snug text-slate-300 print:text-black">{meanings[s].zh} · {meanings[s].en}</dd>
       </div>)}

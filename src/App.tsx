@@ -168,124 +168,130 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
       {/* Top Header Bar (hidden on print) */}
-      <header className="print:hidden sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow">
-              <Box className="h-4.5 w-4.5 text-white" />
+      <header
+        data-testid="app-sticky-header"
+        className="print:hidden sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur px-2.5 py-1.5 lg:px-3 lg:py-2 flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2"
+      >
+        <div className="flex items-center justify-between gap-2 min-w-0 lg:contents">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="h-7 w-7 lg:h-8 lg:w-8 rounded-lg bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow shrink-0">
+              <Box className="h-4 w-4 lg:h-4.5 lg:w-4.5 text-white" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-sm font-bold tracking-tight text-white leading-tight">
                 HKStructViz
               </h1>
-              <p className="text-[10px] text-slate-400">{t.appSubtitle}</p>
+              <p className="hidden lg:block text-[10px] text-slate-400">{t.appSubtitle}</p>
             </div>
           </div>
 
-          <nav aria-label="構件 / Elements" className="flex max-w-full flex-wrap items-center gap-1 pl-2 border-l border-slate-800">
-            {elementTabs.map((tab) => {
-              const isSelected = tab.id === activeElement;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-current={isSelected ? 'page' : undefined}
-                  onMouseEnter={() => {
-                    void PRELOADERS[tab.id]();
-                  }}
-                  onClick={() => setActiveElement(tab.id)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold border transition-colors ${
-                    isSelected
-                      ? 'bg-sky-500/20 text-sky-300 border-sky-500/50 shadow-sm'
-                      : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0 lg:order-3 lg:flex-wrap lg:overflow-visible">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,.hkstruct.json"
+              onChange={handleImportJson}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
+            >
+              <Upload className="h-3.5 w-3.5" /> {t.btnImport}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleExportJson()}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
+            >
+              <Download className="h-3.5 w-3.5" /> {t.btnExport}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleShareUrl()}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
+            >
+              {copiedUrl ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" /> {t.btnCopied}
+                </>
+              ) : (
+                <>
+                  <Share2 className="h-3.5 w-3.5" /> {t.btnShare}
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
+            >
+              <Printer className="h-3.5 w-3.5" /> {t.btnPrint}
+            </button>
+
+            <button
+              type="button"
+              data-testid="open-worked-examples"
+              onClick={handleOpenExamples}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 hover:text-sky-100 transition-colors"
+            >
+              <BookMarked className="h-3.5 w-3.5" /> 算例庫 Examples
+            </button>
+
+            <a
+              href={MANUAL_PDF_URL}
+              download={MANUAL_PDF_FILENAME}
+              target="_blank"
+              rel="noreferrer"
+              data-testid="download-user-manual"
+              title="下載香港結構工程師完整使用說明書 PDF / Download HKStructViz User Manual (PDF)"
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition-colors"
+            >
+              <BookOpen className="h-3.5 w-3.5" /> {t.btnManual}
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setChangelogOpen(true)}
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-md border border-violet-500/40 bg-violet-500/15 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-mono font-semibold text-violet-300 hover:bg-violet-500/25 transition-colors"
+            >
+              <GitBranch className="h-3.5 w-3.5" />
+              v{LATEST_VERSION}
+              <span className="hidden sm:inline text-[10px] text-violet-400">· {t.btnChangelog}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,.hkstruct.json"
-            onChange={handleImportJson}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-          >
-            <Upload className="h-3.5 w-3.5" /> {t.btnImport}
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleExportJson()}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-          >
-            <Download className="h-3.5 w-3.5" /> {t.btnExport}
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleShareUrl()}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-          >
-            {copiedUrl ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-400" /> {t.btnCopied}
-              </>
-            ) : (
-              <>
-                <Share2 className="h-3.5 w-3.5" /> {t.btnShare}
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-700 hover:text-white"
-          >
-            <Printer className="h-3.5 w-3.5" /> {t.btnPrint}
-          </button>
-
-          <button
-            type="button"
-            data-testid="open-worked-examples"
-            onClick={handleOpenExamples}
-            className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 hover:text-sky-100 transition-colors"
-          >
-            <BookMarked className="h-3.5 w-3.5" /> 算例庫 Examples
-          </button>
-
-          <a
-            href={MANUAL_PDF_URL}
-            download={MANUAL_PDF_FILENAME}
-            target="_blank"
-            rel="noreferrer"
-            data-testid="download-user-manual"
-            title="下載香港結構工程師完整使用說明書 PDF / Download HKStructViz User Manual (PDF)"
-            className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200 transition-colors"
-          >
-            <BookOpen className="h-3.5 w-3.5" /> {t.btnManual}
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setChangelogOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-mono font-semibold text-violet-300 hover:bg-violet-500/25 transition-colors"
-          >
-            <GitBranch className="h-3.5 w-3.5" />
-            v{LATEST_VERSION}
-            <span className="hidden sm:inline text-[10px] text-violet-400">· {t.btnChangelog}</span>
-          </button>
-        </div>
+        <nav
+          aria-label="構件 / Elements"
+          className="flex max-w-full flex-nowrap overflow-x-auto no-scrollbar items-center gap-1 lg:order-2 lg:flex-wrap lg:overflow-visible lg:pl-2 lg:border-l lg:border-slate-800"
+        >
+          {elementTabs.map((tab) => {
+            const isSelected = tab.id === activeElement;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={isSelected ? 'page' : undefined}
+                onMouseEnter={() => {
+                  void PRELOADERS[tab.id]();
+                }}
+                onClick={() => setActiveElement(tab.id)}
+                className={`shrink-0 whitespace-nowrap rounded-md px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-semibold border transition-colors ${
+                  isSelected
+                    ? 'bg-sky-500/20 text-sky-300 border-sky-500/50 shadow-sm'
+                    : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </nav>
       </header>
 
-      <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs">
+      <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex items-center gap-x-3 overflow-x-auto no-scrollbar whitespace-nowrap border-b border-slate-800 bg-slate-900/50 px-3 py-1 text-[11px] lg:text-xs">
         <span className="text-slate-400">
           {elementTabs.find((tab) => tab.id === activeElement)?.label} · {activeElement === 'staircase' ? 'v0.7.0' : 'v0.6.1'} 驗算 / Audit
         </span>

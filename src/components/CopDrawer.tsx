@@ -13,11 +13,12 @@ import { CalculationWorkings } from './CalculationWorkings';
 import { BeamUlsOverview } from './BeamUlsOverview';
 import { BeamUlsValueDerivation } from './BeamUlsFactors';
 import { BeamDepthSources, BeamWeightSources, ConcretePageLinks, derivedFormulaTitle, ProvenanceKey, StatusMark } from './ProvenanceKey';
+import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 
 function jumpToWorking(root: HTMLElement, groupId: string) {
   const card = root.closest('[data-step]');
   const target = Array.from(card?.querySelectorAll<HTMLElement>('[data-working]') ?? []).find(el => el.dataset.working === groupId);
-  target?.scrollIntoView({ block: 'start' });
+  scrollElementBelowHeader(target ?? null, 12);
   target?.focus({ preventScroll: true });
 }
 
@@ -53,10 +54,12 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
               : result.overallStatus === 'WARN'
               ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+              : result.overallStatus === 'NOT_ASSESSED'
+              ? 'bg-slate-700/70 text-slate-200 border border-slate-500/60'
               : 'bg-red-500/20 text-red-300 border border-red-500/40'
           }`}
         >
-          {result.overallStatus}
+          {result.overallStatus === 'NOT_ASSESSED' ? 'NOT ASSESSED' : result.overallStatus}
         </span>
       </div>
 
@@ -103,7 +106,7 @@ export function CopDrawer({ lang, result, selectedStepId, onSelectStep, beamResu
               key={step.stepId}
               id={`trace-${step.stepId}`}
               data-step={step.stepId}
-              className={`rounded-lg border overflow-hidden transition-colors ${
+              className={`rounded-lg border overflow-hidden transition-colors scroll-mt-32 ${
                 isOpen
                   ? 'border-amber-500/60 bg-slate-900'
                   : 'border-slate-800 bg-slate-900/50 hover:border-slate-700'

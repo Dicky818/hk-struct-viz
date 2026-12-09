@@ -22,6 +22,7 @@ import { BeamUlsOverview } from './BeamUlsOverview';
 import { copPageLabel } from '../data/copPageLabel';
 import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
+import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
 
 const BeamViewport3D = lazy(() =>
@@ -95,12 +96,26 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
               </p>
             )}
           </div>
-          <div className="text-right font-mono text-[11px]">
+          <div className="text-right font-mono text-[11px] whitespace-nowrap shrink-0 pl-3">
             <div>Version: v{version} ({sha})</div>
             <div>Date: {new Date().toISOString().slice(0, 10)}</div>
-            <div>Status: {beamResult.overallStatus}</div>
+            <div data-testid="beam-print-status">Status: {beamResult.overallStatus.replace('_', ' ')}</div>
           </div>
         </div>
+
+        {beamResult.transferBeam && (
+          <div data-testid="transfer-beam-print-scope" className="border border-slate-800 bg-slate-50 p-2.5 mb-3 text-[10px] space-y-1">
+            <div className="font-bold">
+              Transfer Beam Scope &amp; Governing Cases · 轉換梁判定聲明 — Global Verdict: [{beamResult.overallStatus.replace('_', ' ')}] (Local Checks: [{beamResult.transferBeam.localCheckStatus.replace('_', ' ')}])
+            </div>
+            <div className="font-mono">
+              Governing STM Case(s): top={beamResult.transferBeam.governingCaseIds.topBearing}, strut={beamResult.transferBeam.governingCaseIds.strut}, sup={beamResult.transferBeam.governingCaseIds.supBearing}, tie={beamResult.transferBeam.governingCaseIds.tie} | Governing Strut Side: {beamResult.transferBeam.governingStrutSide.toUpperCase()} (σ_s={beamResult.transferBeam.sigmaStrutMPa.toFixed(2)}/{beamResult.transferBeam.fceStrutMPa.toFixed(2)} MPa) | Bearing Top={beamResult.transferBeam.sigmaNodeTopCCC_MPa.toFixed(2)}/{beamResult.transferBeam.fcbBedded_MPa.toFixed(2)} MPa
+            </div>
+            <div>
+              <strong>未評估項目 Unassessed (RSE verification required):</strong> {beamResult.transferBeam.unassessedItems.join('；')}
+            </div>
+          </div>
+        )}
 
         <ProvenanceKey />
         {beamResult.warnings.map((w, i) => (
@@ -210,7 +225,104 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
         data-testid="beam-workspace"
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[315px_1fr_360px] xl:grid-cols-[335px_1fr_400px] min-h-0"
       >
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        {/* Mobile-only first-screen engineering summary & quick-jump bar (shows verdicts without scrolling or activating 3D) */}
+        <section
+          data-testid="beam-mobile-summary"
+          aria-label="手機首屏結果摘要 Mobile Engineering Summary"
+          className="lg:hidden border-b border-slate-800 bg-slate-900/90 px-3 py-2.5 space-y-2"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs font-bold text-slate-100 leading-tight">
+              {beamResult.transferBeam ? '轉換梁 · Transfer Beam (Cl. 5.5 / 6.9)' : '鋼筋混凝土梁 · RC Beam'}
+            </div>
+            <span
+              data-testid="beam-mobile-verdict"
+              className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold border ${
+                beamResult.overallStatus === 'FAIL'
+                  ? 'bg-red-500/20 text-red-300 border-red-500/50'
+                  : beamResult.overallStatus === 'BLOCKED'
+                  ? 'bg-rose-500/20 text-rose-200 border-rose-500/50'
+                  : beamResult.overallStatus === 'NOT_ASSESSED'
+                  ? 'bg-amber-500/20 text-amber-200 border-amber-500/50'
+                  : beamResult.overallStatus === 'WARN'
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+              }`}
+            >
+              {beamResult.overallStatus.replace('_', ' ')}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
+            <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+              <div className="text-[10px] text-slate-400">主控彎矩 M_gov</div>
+              <div className="font-bold text-rose-300">{beamResult.governingMoment_kNm.toFixed(1)} kNm</div>
+            </div>
+            <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+              <div className="text-[10px] text-slate-400">
+                {beamResult.transferBeam ? '上柱承壓 σ_bear / f_cb' : '配筋 As,req / prov'}
+              </div>
+              <div className="font-bold text-sky-300">
+                {beamResult.transferBeam
+                  ? `${beamResult.transferBeam.sigmaNodeTopCCC_MPa.toFixed(2)} / ${beamResult.transferBeam.fcbBedded_MPa.toFixed(1)} MPa`
+                  : `${beamResult.flexure.As_req_mm2.toFixed(0)} / ${beamResult.flexure.As_prov_mm2.toFixed(0)} mm²`}
+              </div>
+            </div>
+            {beamResult.transferBeam && (
+              <>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">
+                    斜壓桿 ({beamResult.transferBeam.governingStrutSide === 'left' ? '左 L' : '右 R'}) σ_s / f_ce
+                  </div>
+                  <div className={beamResult.transferBeam.strutUtilRatio > 1 ? 'font-bold text-red-400' : 'font-bold text-emerald-300'}>
+                    {beamResult.transferBeam.sigmaStrutMPa.toFixed(2)} / {beamResult.transferBeam.fceStrutMPa.toFixed(1)} MPa
+                  </div>
+                </div>
+                <div className="rounded border border-slate-800 bg-slate-950/80 px-2 py-1.5">
+                  <div className="text-[10px] text-slate-400">主控工況 Gov. Case</div>
+                  <div className="font-bold text-amber-200 truncate">
+                    {Array.from(new Set(Object.values(beamResult.transferBeam.governingCaseIds))).join(', ')}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+          {beamResult.transferBeam && (
+            <p className="text-[11px] text-amber-200/90 leading-snug">
+              局部檢核 {beamResult.transferBeam.localCheckStatus.replace('_', ' ')}；節點詳圖／錨固／Cl. 5.5 側移未評估，不發全局 PASS。
+            </p>
+          )}
+          <div className="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollElementBelowHeader(document.getElementById('beam-inputs-pane'))}
+              className="rounded-md border border-slate-700 bg-slate-950 px-2 min-h-[44px] text-xs font-semibold text-slate-200 active:bg-slate-800"
+            >
+              參數 Inputs
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollElementBelowHeader(document.getElementById('beam-results-pane'))}
+              className="rounded-md border border-sky-500/40 bg-sky-500/15 px-2 min-h-[44px] text-xs font-semibold text-sky-200 active:bg-sky-500/25"
+            >
+              結果 Results
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const targetId = beamResult.transferBeam ? 'beam.transfer.stm_strut_nodes' : 'beam.load.uls';
+                beamStore.setSelectedStepId(targetId);
+                requestAnimationFrame(() => {
+                  scrollElementBelowHeader(document.getElementById(`trace-${targetId}`) ?? document.getElementById('beam-workings-pane'));
+                });
+              }}
+              className="rounded-md border border-amber-500/40 bg-amber-500/15 px-2 min-h-[44px] text-xs font-semibold text-amber-200 active:bg-amber-500/25"
+            >
+              詳算 Workings
+            </button>
+          </div>
+        </section>
+
+        <div id="beam-inputs-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <ParamSidebar
             lang={lang}
             inputs={beamStore.inputs}
@@ -226,7 +338,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           />
         </div>
 
-        <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+        <section id="beam-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
               <div className="text-[10px] text-slate-400">{t.kpiMoment}</div>
@@ -279,11 +391,15 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
                 ? [
                     {
                       id: 'beam.transfer.stm_strut_nodes',
-                      name: `壓拉桿 STM · θ=${beamResult.transferBeam.thetaLeftDeg.toFixed(1)}° · σs=${beamResult.transferBeam.sigmaStrutMPa.toFixed(1)}/${beamResult.transferBeam.fceStrutMPa.toFixed(1)} MPa`,
+                      name: `壓拉桿 STM (${beamResult.transferBeam.governingStrutSide === 'left' ? 'L' : 'R'}) · σs=${beamResult.transferBeam.sigmaStrutMPa.toFixed(1)}/${beamResult.transferBeam.fceStrutMPa.toFixed(1)} MPa`,
                     },
                     {
                       id: 'beam.transfer.stm_tie_web',
                       name: `底拉桿 As,tie=${beamResult.transferBeam.As_tie_req_mm2.toFixed(0)} mm² · ρweb=${beamResult.transferBeam.webRhoProvidedPct.toFixed(2)}%`,
+                    },
+                    {
+                      id: 'beam.transfer.scope_gate',
+                      name: `範圍判定 · ${beamResult.overallStatus.replace('_', ' ')}`,
                     },
                   ]
                 : []),
@@ -292,12 +408,12 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
                 key={id}
                 type="button"
                 aria-controls={`trace-${id}`}
-                className="rounded border border-slate-700 bg-slate-900 px-2 py-1 font-medium text-sky-200 hover:border-sky-500 focus-visible:outline-sky-400"
+                className="rounded border border-slate-700 bg-slate-900 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 font-medium text-sky-200 hover:border-sky-500 focus-visible:outline-sky-400"
                 onClick={() => {
                   beamStore.setSelectedStepId(id);
                   requestAnimationFrame(() => {
                     const card = document.getElementById(`trace-${id}`);
-                    card?.scrollIntoView({ block: 'nearest' });
+                    scrollElementBelowHeader(card);
                     card?.querySelector('button')?.focus({ preventScroll: true });
                   });
                 }}
@@ -314,28 +430,31 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 font-mono font-bold text-amber-200">
-                  {beamResult.transferBeam.isDeepBeam ? 'TRANSFER BEAM · DEEP STM (Cl. 6.9)' : 'TRANSFER BEAM · FLEXURAL + D-REGION'}
+                  {beamResult.transferBeam.isDeepBeamCl5211 ? 'TRANSFER BEAM · DEEP STM (Cl. 5.2.1.1 / 6.9)' : 'TRANSFER BEAM · D-REGION STM'}
                 </span>
                 <span className="font-mono text-slate-200">
-                  l₀/h = {beamResult.transferBeam.l0OverH.toFixed(2)} · av/d = {beamResult.transferBeam.avOverD.toFixed(2)}
+                  L/h = {beamResult.transferBeam.spanOverH.toFixed(2)} · Gov: {Array.from(new Set(Object.values(beamResult.transferBeam.governingCaseIds))).join(', ')}
                 </span>
                 <span className="font-mono text-slate-300">
-                  上柱承壓 {beamResult.transferBeam.sigmaNodeTopCCC_MPa.toFixed(2)}/{beamResult.transferBeam.fcbBedded_MPa.toFixed(1)} MPa
+                  上柱承壓 {beamResult.transferBeam.sigmaNodeTopCCC_MPa.toFixed(2)}/{beamResult.transferBeam.fcbBedded_MPa.toFixed(1)} MPa · 斜壓桿({beamResult.transferBeam.governingStrutSide === 'left' ? 'L' : 'R'}) {beamResult.transferBeam.sigmaStrutMPa.toFixed(2)}/{beamResult.transferBeam.fceStrutMPa.toFixed(1)} MPa
                 </span>
                 <span className="font-mono text-slate-400">
-                  Cl. 5.5(g) Δ≤{beamResult.transferBeam.lateralDriftLimitMm.toFixed(1)} mm
+                  Cl. 5.5(g) Δ≤{beamResult.transferBeam.lateralDriftLimitMm.toFixed(1)} mm (未評估)
                 </span>
               </div>
               <span
+                data-testid="transfer-beam-verdict-badge"
                 className={`font-mono font-bold px-2 py-0.5 rounded border ${
                   beamResult.transferBeam.status === 'FAIL'
                     ? 'border-red-500/50 bg-red-950/60 text-red-300'
-                    : beamResult.transferBeam.status === 'WARN'
-                    ? 'border-amber-500/50 bg-amber-950/60 text-amber-300'
-                    : 'border-emerald-500/50 bg-emerald-950/60 text-emerald-300'
+                    : beamResult.transferBeam.status === 'BLOCKED'
+                    ? 'border-rose-500/50 bg-rose-950/60 text-rose-200'
+                    : 'border-amber-500/50 bg-amber-950/60 text-amber-200'
                 }`}
               >
-                STM {beamResult.transferBeam.status}
+                {beamResult.transferBeam.status === 'NOT_ASSESSED'
+                  ? `LOCAL ${beamResult.transferBeam.localCheckStatus} · GLOBAL NOT ASSESSED`
+                  : `TB ${beamResult.transferBeam.status}`}
               </span>
             </div>
           )}
@@ -411,7 +530,7 @@ export function BeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           />
         </section>
 
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="beam-workings-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
           <CopDrawer
             lang={lang}
             result={beamResult}

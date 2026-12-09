@@ -2248,7 +2248,9 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
 
   // Optional Hong Kong Transfer Beam (Deep Beam / Cl. 6.9 STM + Cl. 6.1.2.5(g) Enhanced Shear)
   let transferBeam: TransferBeamResult | undefined;
-  let finalOverallStatus = overallStatus;
+  let finalOverallStatus: BeamAnalysisResult['overallStatus'] = overallStatus;
+  let resolvedPd_kN = Pd_kN;
+  let resolvedReactions_kN = primaryCase.reactions_kN;
   if (inputs.isTransferBeam) {
     const tbEval = evaluateTransferBeam({
       inputs,
@@ -2263,19 +2265,24 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
       maxSagging_kNm,
       maxShear_kN,
       reactions_kN: primaryCase.reactions_kN,
+      loadCaseResults,
       As_prov_bottom_mm2: saggingFlexure.As_prov_mm2,
       vc_base_MPa: shear.vc_MPa,
       v_max_MPa: shear.v_max_MPa,
       linkSpacing_mm: shear.sv_mm,
     });
     transferBeam = tbEval.result;
+    resolvedPd_kN = tbEval.result.Pd_col_kN;
+    resolvedReactions_kN = tbEval.governingReactions_kN;
     steps.push(...tbEval.steps);
     warnings.push(...tbEval.warnings);
     warningsEn.push(...tbEval.warningsEn);
-    if (tbEval.result.status === 'FAIL') {
+    if (finalOverallStatus === 'FAIL' || tbEval.result.status === 'FAIL') {
       finalOverallStatus = 'FAIL';
-    } else if (tbEval.result.status === 'WARN' && finalOverallStatus === 'PASS') {
-      finalOverallStatus = 'WARN';
+    } else if (tbEval.result.status === 'BLOCKED') {
+      finalOverallStatus = 'BLOCKED';
+    } else {
+      finalOverallStatus = 'NOT_ASSESSED';
     }
   }
 
@@ -2303,9 +2310,9 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
     selfWeight_kNm,
     wd_kNm,
     tdlPeakWd_kNm,
-    Pd_kN,
+    Pd_kN: resolvedPd_kN,
     Nd_kN: signedGovNd_kN,
-    reactions_kN: primaryCase.reactions_kN,
+    reactions_kN: resolvedReactions_kN,
     maxSagging_kNm,
     maxHogging_kNm,
     maxShear_kN,

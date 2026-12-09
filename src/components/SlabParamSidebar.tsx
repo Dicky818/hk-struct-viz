@@ -353,6 +353,123 @@ export function SlabParamSidebar({
                 onChange={(v) => onChange('transferStoreyHeightBelowM', v)}
               />
             </div>
+
+            {/* Lower column location (Fig. 6.15 truncated edge/corner perimeters) */}
+            <div className="space-y-1 pt-1 border-t border-amber-500/20">
+              <div className="text-[11px] font-semibold text-amber-200">
+                {isEn ? 'Lower Column Location (Fig. 6.15)' : '下層支承柱位置 (Fig. 6.15)'}
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {(
+                  [
+                    ['internal', '中柱 Int.', 'Internal'],
+                    ['edge', '邊柱 Edge', 'Edge'],
+                    ['corner', '角柱 Cor.', 'Corner'],
+                  ] as [ColumnLocationType, string, string][]
+                ).map(([loc, zh, en]) => (
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => onChange('columnLocation', loc)}
+                    className={`rounded px-2 py-1.5 min-h-[38px] lg:min-h-0 text-[11px] font-semibold border ${
+                      inputs.columnLocation === loc
+                        ? 'bg-amber-500/25 border-amber-400 text-amber-100'
+                        : 'bg-slate-950 border-slate-800 text-slate-400'
+                    }`}
+                  >
+                    {isEn ? en : zh}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Exact Moment Transfer Mt (Eq. 6.40/6.41) */}
+            <div className="space-y-2 pt-1.5 border-t border-amber-500/20">
+              <label className="flex items-center justify-between text-xs cursor-pointer">
+                <span className="text-slate-200 font-medium">
+                  {isEn ? 'Exact Mt Transfer (Eq. 6.40/6.41)' : '精確不平衡彎矩 Mt (Eq. 6.40/6.41)'}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={inputs.useExactMomentTransfer}
+                  onChange={(e) => onChange('useExactMomentTransfer', e.target.checked)}
+                  className="accent-amber-500 h-4 w-4"
+                />
+              </label>
+              {inputs.useExactMomentTransfer && (
+                <NumericParamField
+                  label={isEn ? 'Lower Col Transfer Mt' : '下柱傳遞彎矩 Mt'}
+                  value={inputs.mtTransferKNm}
+                  min={0}
+                  max={100000}
+                  step={50}
+                  unit="kNm"
+                  onChange={(v) => onChange('mtTransferKNm', v)}
+                />
+              )}
+            </div>
+
+            {/* MEP Opening within 6d (Fig. 6.14) */}
+            <div className="space-y-2 pt-1.5 border-t border-amber-500/20">
+              <label className="flex items-center justify-between text-xs cursor-pointer">
+                <span className="flex items-center gap-1.5 font-semibold text-rose-200">
+                  <SquareDashed className="h-3.5 w-3.5 text-rose-400" />
+                  {isEn ? 'Opening Deduction (Fig. 6.14)' : '板面開孔沖切折減 (Fig. 6.14)'}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={inputs.hasOpening}
+                  onChange={(e) => onChange('hasOpening', e.target.checked)}
+                  className="accent-rose-500 h-4 w-4"
+                />
+              </label>
+              {inputs.hasOpening && (
+                <div className="space-y-2 pt-1">
+                  <NumericParamField
+                    label={isEn ? 'Offset X (from lower col)' : '開孔中心 X 偏移'}
+                    value={inputs.openingOffsetXmm}
+                    min={-5000}
+                    max={5000}
+                    step={50}
+                    unit="mm"
+                    integerOnly
+                    onChange={(v) => onChange('openingOffsetXmm', v)}
+                  />
+                  <NumericParamField
+                    label={isEn ? 'Offset Y (from lower col)' : '開孔中心 Y 偏移'}
+                    value={inputs.openingOffsetYmm}
+                    min={-5000}
+                    max={5000}
+                    step={50}
+                    unit="mm"
+                    integerOnly
+                    onChange={(v) => onChange('openingOffsetYmm', v)}
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <NumericParamField
+                      label={isEn ? 'Hole Wx' : '孔寬 Wx'}
+                      value={inputs.openingWidthXmm}
+                      min={100}
+                      max={2500}
+                      step={50}
+                      unit="mm"
+                      integerOnly
+                      onChange={(v) => onChange('openingWidthXmm', v)}
+                    />
+                    <NumericParamField
+                      label={isEn ? 'Hole Wy' : '孔長 Wy'}
+                      value={inputs.openingWidthYmm}
+                      min={100}
+                      max={2500}
+                      step={50}
+                      unit="mm"
+                      integerOnly
+                      onChange={(v) => onChange('openingWidthYmm', v)}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}

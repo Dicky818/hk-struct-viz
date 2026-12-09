@@ -868,7 +868,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         status: tpDeflStatus,
         note: `厚轉換板剛度高（l/d = ${tpActualSpanOverD.toFixed(2)}），估算參考撓度 ≈ ${tpEstDeflMm.toFixed(1)} mm（L/250 = ${tpLimitL250Mm.toFixed(1)} mm）；仍須依 Cl. 5.5(c)(f) 於整棟模型複核長期徐變與支承柱壓縮差。`,
         noteEn: `Thick transfer plate stiffness l/d = ${tpActualSpanOverD.toFixed(2)}, ref deflection ~ ${tpEstDeflMm.toFixed(1)} mm; verify long-term creep & differential shortening per Cl. 5.5.`,
-        copSource: makeCopRef('Section 7 — SLS Deflection', 'Cl. 7.3.4.2 – Cl. 7.3.4.5', 107, undefined, 'Table 7.3 – Table 7.5'),
+        sourcePages: [107],
+        copSource: makeCopRef('Section 7 — SLS Deflection', 'Cl. 7.3.4.2 – Cl. 7.3.4.5', 121, undefined, 'Table 7.3 – Table 7.5 (printed p.107 / PDF p.121)'),
       },
       {
         stepId: 'slab.sls.cracking',
@@ -883,16 +884,17 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         status: tpCrackStatus,
         note: `香港 Cl. 9.3.1.1(b) 主筋最大間距 ${tpMaxAllowSpacingMain} mm（實配 ${inputs.barSpacingXmm} mm）；h ≥ 1000 mm 須依 Cl. 7.2.4 控溫防裂（ΔT ≤ 20°C）。`,
         noteEn: `HKCP Cl. 9.3.1.1(b) max spacing ${tpMaxAllowSpacingMain} mm; h >= 1000 mm requires Cl. 7.2.4 early thermal crack control (deltaT <= 20 C).`,
-        copSource: makeCopRef('Section 7 — Cracking & Early Thermal', 'Cl. 7.2.3, Cl. 7.2.4 & Cl. 9.3.1.1(b)', 105, 'Eq. 7.1 – 7.2', 'Cl. 7.2.4 (p. 105)'),
+        sourcePages: [105],
+        copSource: makeCopRef('Section 7 — Cracking & Early Thermal', 'Cl. 7.2.3, Cl. 7.2.4 & Cl. 9.3.1.1(b)', 119, 'Eq. 7.1 – 7.2', 'Cl. 7.2.4 (printed p.105 / PDF p.119)'),
       },
     ];
 
-    const tpOverallStatus: 'PASS' | 'WARN' | 'FAIL' =
+    const tpOverallStatus: SlabAnalysisResult['overallStatus'] =
       tp.status === 'FAIL' || tpDeflStatus === 'FAIL' || tpCrackStatus === 'FAIL'
         ? 'FAIL'
-        : tp.status === 'WARN' || tpDeflStatus === 'WARN' || tpCrackStatus === 'WARN'
-        ? 'WARN'
-        : 'PASS';
+        : tp.status === 'BLOCKED'
+        ? 'BLOCKED'
+        : 'NOT_ASSESSED';
 
     const govPunch = tp.governingPunchingZone === 'upper' ? tp.upperPunching : tp.lowerPunching;
     const emptyWaffle: WaffleCheckResult = {
@@ -933,7 +935,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       slabShearStressMPa: govPunch.v1MPa,
       slabVcMPa: govPunch.vcMPa,
       slabVmaxMPa: govPunch.vMaxLimitMPa,
-      slabShearStatus: govPunch.status,
+      slabShearStatus: govPunch.status === 'FAIL' ? 'FAIL' : govPunch.status === 'PASS' ? 'PASS' : 'WARN',
       transferSlab: tp,
       punching: tpEval.punching,
       waffle: emptyWaffle,

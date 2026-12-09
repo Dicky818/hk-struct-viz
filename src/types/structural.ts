@@ -77,14 +77,14 @@ export interface TraceableStep {
   substitutionLatex: string;
   /** Ordered solver-derived workings. Titles and notes are plain text; lines are KaTeX. */
   workingGroups?: { id: string; title: string; note?: string; lines: string[] }[];
-  status: 'PASS' | 'FAIL' | 'WARN' | 'INFO';
+  status: 'PASS' | 'FAIL' | 'WARN' | 'INFO' | 'NOT_ASSESSED' | 'BLOCKED';
   note?: string;
   noteEn?: string;
   copSource: CopSourceRef;
 }
 
 export interface TraceableResultLike {
-  overallStatus: 'PASS' | 'WARN' | 'FAIL';
+  overallStatus: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
   warnings: string[];
   warningsEn: string[];
   steps: TraceableStep[];
@@ -298,9 +298,11 @@ export interface TransferBeamResult {
   applicable: boolean;
   regime: 'DEEP_BEAM_STM' | 'FLEXURAL_TRANSFER';
   clearSpanMm: number;
+  spanOverH: number;                    // Full effective span L / h (Cl. 5.2.1.1(a))
   l0OverH: number;
   deepBeamLimit: number;                // 2.0 (simply supported) or 2.5 (continuous), Cl. 5.2.1.1(a)
   isDeepBeam: boolean;
+  isDeepBeamCl5211: boolean;            // Strict Cl. 5.2.1.1(a): span < 2h (SS) or < 2.5h (continuous)
   avLeftMm: number;
   avRightMm: number;
   avMinMm: number;
@@ -324,9 +326,16 @@ export interface TransferBeamResult {
   // Concrete Strut & Node Stresses (Eq. 6.74 - 6.79)
   confinementFactorM: number;           // m = sqrt(A2/A1) <= 2.0 (conservative m = 1.0 in web)
   wStrutMm: number;
+  wStrutLeftMm: number;
+  wStrutRightMm: number;
   sigmaStrutMPa: number;
+  sigmaStrutLeftMPa: number;
+  sigmaStrutRightMPa: number;
   fceStrutMPa: number;                  // Eq. 6.74: 0.32 * m * fcu
   strutUtilRatio: number;
+  strutUtilLeft: number;
+  strutUtilRight: number;
+  governingStrutSide: 'left' | 'right';
   sigmaNodeTopCCC_MPa: number;          // Bearing/CCC node under upper transferred column
   fceNodeCCC_MPa: number;               // Eq. 6.75: 0.45 * m * fcu
   fcbBedded_MPa: number;                // Eq. 6.79: 0.40 * m * fcu (monolithic bearing)
@@ -334,6 +343,34 @@ export interface TransferBeamResult {
   sigmaNodeSupCCT_MPa: number;          // CCT node over supporting podium column
   fceNodeCCT_MPa: number;               // Eq. 6.76: 0.40 * m * fcu
   supBearingUtilRatio: number;
+  // Multi-load-case coexistent envelope traceability
+  governingCaseIds: {
+    topBearing: string;
+    strut: string;
+    supBearing: string;
+    tie: string;
+    shear: string;
+  };
+  caseResults: {
+    caseId: string;
+    Pd_kN: number;
+    wd_kNm: number;
+    R_left_kN: number;
+    R_right_kN: number;
+    Cs_left_kN: number;
+    Cs_right_kN: number;
+    sigmaStrutLeftMPa: number;
+    sigmaStrutRightMPa: number;
+    sigmaStrutMPa: number;
+    governingStrutSide: 'left' | 'right';
+    sigmaTopMPa: number;
+    sigmaSupMPa: number;
+    T_tie_kN: number;
+    As_tie_req_mm2: number;
+    tieUtilRatio: number;
+    vSupportMPa: number;
+    upliftBlocked: boolean;
+  }[];
   // Cl. 6.1.2.5(g) Enhanced Shear Near Supports
   shortShearSpanApplicable: boolean;    // av < 2d
   vcBaseMPa: number;
@@ -346,7 +383,12 @@ export interface TransferBeamResult {
   webSteelOk: boolean;
   ductilityMaxLinkSpacingMm: number;    // min(150 mm, 8 * db) per Cl. 9.9.1.3(b)
   lateralDriftLimitMm: number;          // Hs / 700 per Cl. 5.5(g)
-  status: 'PASS' | 'WARN' | 'FAIL';
+  // Scoped local vs global honesty (P0)
+  localCheckStatus: 'PASS' | 'WARN' | 'FAIL' | 'BLOCKED';
+  globalVerdict: 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
+  unassessedItems: string[];
+  unassessedItemsEn: string[];
+  status: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
 }
 
 export interface BeamAnalysisResult extends TraceableResultLike {

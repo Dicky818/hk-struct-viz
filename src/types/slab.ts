@@ -176,7 +176,7 @@ export interface PunchingCheckResult {
     vcSlabMPa: number;
     status: 'PASS' | 'FAIL';
   };
-  status: 'PASS' | 'WARN' | 'FAIL';
+  status: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
 }
 
 export interface WaffleCheckResult {
@@ -276,12 +276,23 @@ export interface TransferPlatePunchingZone {
   zoneLabelEn: string;
   colWidthXmm: number;
   colWidthYmm: number;
+  dAvgMm: number;
   Vt_kN: number;
+  Vcut1_kN: number;
+  AinsideM2: number;
+  Mt_kNm: number;
+  useExactMomentTransfer: boolean;
   betaFactor: number;
+  betaFace: number;
+  beta15d: number;
   Veff_kN: number;
+  VeffFace_kN: number;
+  Veff15d_kN: number;
   u0Mm: number;
   v0FaceMPa: number;
   vMaxLimitMPa: number;
+  u1GrossMm: number;
+  u1OpeningDeductMm: number;
   u1Mm: number;
   v1MPa: number;
   vcMPa: number;
@@ -289,16 +300,24 @@ export interface TransferPlatePunchingZone {
   v1OverVc: number;
   linksRequired: boolean;
   sumAsvReqMm2: number;
-  status: 'PASS' | 'WARN' | 'FAIL';
+  overlappingLoadedFootprint: boolean;
+  notAssessedReason?: string;
+  notAssessedReasonEn?: string;
+  status: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
 }
 
 export interface TransferSlabResult {
   applicable: boolean;
   barLayers: number;
   layerPitchMm: number;
+  layerPitchTopMm: number;
   dxMultiMm: number;
   dyMultiMm: number;
   dAvgMm: number;
+  dBotAvgMm: number;
+  dxTopMultiMm: number;
+  dyTopMultiMm: number;
+  dTopAvgMm: number;
   // Gravity & Transferred Loads
   plateSelfWeightKPa: number;
   wUlsKPa: number;
@@ -341,9 +360,21 @@ export interface TransferSlabResult {
   rhoProvidedBothFacesPct: number;
   rhoStmMinPct: number;                 // 0.25% (Cl. 6.9.3.5)
   stmMinSteelOk: boolean;
+  rhoEachFaceMinPct: number;
+  rhoBotProvidedPct: number;
+  rhoTopProvidedPct: number;
+  eachFaceMinSteelOk: boolean;
+  openingWithin6d: boolean;
+  openingIgnoredSmall: boolean;
+  openingDeductMm: number;
+  overlappingFootprints: boolean;
   isMassConcrete: boolean;              // h >= 1000 mm -> Cl. 7.2.4 early thermal cracking advisory
   lateralDriftLimitMm: number;          // Hs / 700 per Cl. 5.5(g)
-  status: 'PASS' | 'WARN' | 'FAIL';
+  localCheckStatus: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
+  globalVerdict: 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
+  unassessedItems: string[];
+  unassessedItemsEn: string[];
+  status: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
 }
 
 /** Area loading and dimensional conversion; not a whole-panel or per-rib action. */

@@ -1,0 +1,48 @@
+{
+  "qaInput": "",
+  "matrixRows": [
+    {
+      "label": "SLS 地基承壓 Bearing",
+      "status": "BLOCKED",
+      "text": "SLS 地基承壓 Bearing\nBLOCKED"
+    },
+    {
+      "label": "ULS X向抗彎 Flexure X",
+      "status": "BLOCKED",
+      "text": "ULS X向抗彎 Flexure X\nBLOCKED"
+    },
+    {
+      "label": "ULS Y向抗彎 Flexure Y",
+      "status": "BLOCKED",
+      "text": "ULS Y向抗彎 Flexure Y\nBLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 X",
+      "status": "BLOCKED",
+      "text": "ULS 1.0d 單向剪 X\nBLOCKED"
+    },
+    {
+      "label": "ULS 1.0d 單向剪 Y",
+      "status": "BLOCKED",
+      "text": "ULS 1.0d 單向剪 Y\nBLOCKED"
+    },
+    {
+      "label": "ULS 1.5d 沖切 Punching",
+      "status": "BLOCKED",
+      "text": "ULS 1.5d 沖切 Punching\nBLOCKED"
+    },
+    {
+      "label": "沉降 / 差異沉降 Cl.4.4.1",
+      "status": "NOT_ASSESSED",
+      "text": "沉降 / 差異沉降 Cl.4.4.1\nNOT_ASSESSED"
+    },
+    {
+      "label": "滑移 / 傾覆穩定 Cl.2.5.4",
+      "status": "NOT_ASSESSED",
+      "text": "滑移 / 傾覆穩定 Cl.2.5.4\nNOT_ASSESSED"
+    }
+  ],
+  "row": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+  "alert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。",
+  "workspaceText": "獨立基礎 · PAD FOOTING\n重設 PF1\n岩土承載力（必填）· SOIL BEARING\n容許承載力 qa (kPa)\n承壓基準 Basis\nGross 總壓應力\nNet 淨壓應力\n地質依據 / GI Reference (必填)\n幾何尺寸 · GEOMETRY\n基礎長 Lx\nm\n基礎寬 Ly\nm\n底板厚 h\nmm\n柱寬 cx\nmm\n柱深 cy\nmm\n底保護層 Cover\nmm\n回填覆土深 h_soil\nm\nSLS 計入底板自重 (24.5) 與覆土重 (18 kN/m³)\nSLS 服務荷載（地基承壓專用 · UNFACTORED）\nN_SLS (+向下)\nkN\nMx_SLS (沿 X 偏心)\nkNm\nMy_SLS (沿 Y 偏心)\nkNm\n容許開裂基底無拉力重分布 · Allow Cracked-Base Uplift\n整體抗傾覆與抗滑移 · STABILITY FOS\n啟用\n水平剪力 Hx_SLS\nkN\n水平剪力 Hy_SLS\nkN\n基底摩擦係數 μ\ntanδ\nULS 極限荷載（RC 配筋/抗剪專用 · FACTORED）\nN_ULS (+向下)\nkN\nMx_ULS (沿 X 偏心)\nkNm\nMy_ULS (沿 Y 偏心)\nkNm\n材料與底層雙向配筋 · MATERIALS & REBAR\n混凝土 fcu\nC30\nC35\nC40\nC45\nC50\nC60\nC70\nC80\nC90\nC100\n鋼筋等級 fy\nGrade 500B\nGrade 500C\nGrade 250\nX 向底筋直徑\nT10\nT12\nT16\nT20\nT25\nT32\nT40\nX 向間距 (mm)\nY 向底筋直徑\nT10\nT12\nT16\nT20\nT25\nT32\nT40\nY 向間距 (mm)\n獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。\nSLS 地基承壓 Bearing (gross)\n176.9 / — kPa\nq_min=176.9 kPa · BLOCKED\nULS 柱面彎矩 Flexure X / Y\nBLOCKED\nT16@150 · BLOCKED/BLOCKED\n1.0d 單向剪 One-Way v/vc\nBLOCKED\nX:BLOCKED · Y:BLOCKED\n1.5d 沖切剪應力 Punching v1/vc\nBLOCKED\nBLOCKED · d_avg=484mm\n3D 鋼筋與沖切模型\n僅顯示 2D 雲圖\n各檢核項目獨立誠實判定 · 不設虛假全基礎單一 PASS 徽章\n3D RC Pad (2.40m × 2.40m × 550mm) · 紅=X筋 / 藍=Y筋 / 框=1.5d 沖切周長\nSLS 基底總反力雲圖與臨界截面 · Bearing Heatmap & Critical Sections (kPa)\nq_max=176.9 · q_min=176.9 kPa (Gross)\nCOL\n176.9\n176.9\n176.9\n176.9\nLx = 2.40 m (X)\nLy = 2.40 m (Y)\n反力刻度 Scale (kPa)\n> qa (177+)\n85–100% qa\n65–85% qa\n35–65% qa\n0–35% qa\n< 0 脫空 Uplift\n臨界線 Critical Lines\n柱面抗彎 Cl. 6.7.1.2\n1.0d 單向剪 Cl. 6.7.2.4(a)\n1.5d 沖切 Cl. 6.7.2.4(b)\n獨立分項檢核總表 · Honest Per-Check Verdict Matrix (SLS vs ULS Strictly Separated)\nSLS 地基承壓 Bearing\nBLOCKED\nULS X向抗彎 Flexure X\nBLOCKED\nULS Y向抗彎 Flexure Y\nBLOCKED\nULS 1.0d 單向剪 X\nBLOCKED\nULS 1.0d 單向剪 Y\nBLOCKED\nULS 1.5d 沖切 Punching\nBLOCKED\n沉降 / 差異沉降 Cl.4.4.1\nNOT_ASSESSED\n滑移 / 傾覆穩定 Cl.2.5.4\nNOT_ASSESSED\n屋宇署 CoP 公式溯源 · Pad Footing Provenance\n\nFoundation Code 2017 (2024 Ed. + Sep 2025) Cl. 4.2–4.4.1 · Concrete CoP 2013 Cl. 6.7\n\nBLOCKED\nSLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗\nULS 淨基底反力（僅柱分項荷載，與 SLS 嚴格分開）\nULS Net Soil Reaction (Factored Column Actions Only)\nPASS\n𝑝\nULS\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nULS\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nULS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nULS\n𝐿\n𝑥\n𝐿\n𝑦\n2\np\nULS\n\t​\n\n(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nULS\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,ULS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,ULS\n\t​\n\n\t​\n\nN_ULS=1320.0 kN, Mx_ULS=0.0 kNm, My_ULS=0.0 kNm → p_avg=229.17, p_max=229.17, p_min=229.17 kPa\n基礎自重與均布回填土重直接垂直自平衡，不產生底板抗彎與抗剪內力；線性反力假設依 Cl. 6.7.1.1 僅適用於 p_min ≥ 0 全接觸狀態。\nHK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)\nCl. 6.7.1.1 · PDF p. 111 · 官方 PDF ↗\nX 向柱面抗彎配筋（無彎矩重分佈）\nX-Direction Column-Face Flexure (No Redistribution)\nBLOCKED\n𝑀\n𝑢\n𝑥\n=\n𝐿\n𝑦\n𝑎\n𝑥\n2\n(\n𝑝\nface\n6\n+\n𝑝\nedge\n3\n)\n,\n𝐴\n𝑠\n,\nreq\n=\n𝑀\n𝑢\n𝑥\n0.87\n𝑓\n𝑦\n𝑧\nM\nux\n\t​\n\n=L\ny\n\t​\n\na\nx\n2\n\t​\n\n(\n6\np\nface\n\t​\n\n\t​\n\n+\n3\np\nedge\n\t​\n\n\t​\n\n),A\ns,req\n\t​\n\n=\n0.87f\ny\n\t​\n\nz\nM\nux\n\t​\n\n\t​\n\na_x=0.975 m, d_x=492.0 mm → M_ux=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)\nK=0.0129 (K'=0.156), z=467.4 mm, Table 9.1 As,min=1716 mm² (0.130%). Cl. 6.7.2.2 集中配筋：無須集中，可均布。\nHK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)\nCl. 6.7.1.2, 6.7.2.1–6.7.2.2 & Table 9.1 · PDF p. 111 · 官方 PDF ↗\nY 向柱面抗彎配筋（無彎矩重分佈）\nY-Direction Column-Face Flexure (No Redistribution)\nBLOCKED\n𝑀\n𝑢\n𝑦\n=\n𝐿\n𝑥\n𝑎\n𝑦\n2\n(\n𝑝\nface\n6\n+\n𝑝\nedge\n3\n)\n,\n𝐴\n𝑠\n,\nreq\n=\n𝑀\n𝑢\n𝑦\n0.87\n𝑓\n𝑦\n𝑧\nM\nuy\n\t​\n\n=L\nx\n\t​\n\na\ny\n2\n\t​\n\n(\n6\np\nface\n\t​\n\n\t​\n\n+\n3\np\nedge\n\t​\n\n\t​\n\n),A\ns,req\n\t​\n\n=\n0.87f\ny\n\t​\n\nz\nM\nuy\n\t​\n\n\t​\n\na_y=0.975 m, d_y=476.0 mm → M_uy=261.42 kNm (108.93 kNm/m), As,gov=1716 vs As,prov=3217 mm² (T16@150)\nK=0.0137 (K'=0.156), z=452.2 mm, Table 9.1 As,min=1716 mm². Cl. 6.7.2.2 集中配筋：無須集中，可均布。\nHK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)\nCl. 6.7.1.2, 6.7.2.1–6.7.2.2 & Table 9.1 · PDF p. 111 · 官方 PDF ↗\n柱面外 1.0d 雙向全寬單向抗剪檢核\nOne-Way Beam Shear at 1.0d from Column Face (X & Y)\nBLOCKED\n𝑣\n1\n𝑤\n=\n𝑉\n1\n𝑤\n𝑏\n \n𝑑\n≤\n𝑣\n𝑐\n (Table 6.3, \n(\n400\n/\n𝑑\n)\n0.25\n≥\n0.67\n)\nv\n1w\n\t​\n\n=\nbd\nV\n1w\n\t​\n\n\t​\n\n≤v\nc\n\t​\n\n (Table 6.3, (400/d)\n0.25\n≥0.67)\nX向: V=0.00 kN, v=0.000 / vc=0.435 MPa (BLOCKED) | Y向: V=0.00 kN, v=0.000 / vc=0.444 MPa (BLOCKED)\nX向懸挑餘長 a_x−d_x=0.483 m；Y向懸挑餘長 a_y−d_y=0.499 m。Table 6.3 混凝土強度上限 80 N/mm²（註 3）。\nHK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)\nCl. 6.7.2.3–6.7.2.4(a) & Cl. 6.1.3.5 · PDF p. 111 · 官方 PDF ↗\n柱面最大剪應力及 1.5d 沖切抗剪檢核\nColumn-Face Max Shear & 1.5d Punching Shear Check\nBLOCKED\n𝑣\nmax\n⁡\n=\n𝑁\nULS\n𝑢\n0\n𝑑\navg\n≤\nmin\n⁡\n(\n0.8\n𝑓\n𝑐\n𝑢\n,\n7.0\n)\n,\n𝑣\n1\n=\n𝑁\nULS\n−\n𝑝\navg\n𝐴\nin\n𝑢\n1\n𝑑\navg\n≤\n𝑣\n𝑐\nv\nmax\n\t​\n\n=\nu\n0\n\t​\n\nd\navg\n\t​\n\nN\nULS\n\t​\n\n\t​\n\n≤min(0.8\nf\ncu\n\t​\n\n\t​\n\n,7.0),v\n1\n\t​\n\n=\nu\n1\n\t​\n\nd\navg\n\t​\n\nN\nULS\n\t​\n\n−p\navg\n\t​\n\nA\nin\n\t​\n\n\t​\n\n≤v\nc\n\t​\n\nu0=1800 mm, vmax=1.515 / 4.73 MPa | u1=7608 mm, V_punch=490.97 kN, v1=0.133 / vc=0.439 MPa (BLOCKED)\n輸入或基底脫空已封鎖，不輸出沖切結論 / Blocked. d_avg=484.0 mm, ρ_avg=√(ρx·ρy)=0.277%, A_in=3.618 m²。\nHK BD CoP for Structural Use of Concrete 2013 (2020 Ed.) (Incl. Feb 2022, Jun 2023 & Apr 2024 Amendments)\nCl. 6.7.2.4(b), Cl. 6.1.5.6–6.1.5.7 · PDF p. 111 · 官方 PDF ↗"
+}

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py", line 96, in main
+    with socket.socket() as s: s.bind(('127.0.0.1',4297))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+FAIL TB-ENV-AB-import
+FAIL TB-ENV-AB-screen
+FAIL TB-ENV-AB-pdf
+FAIL TB-ENV-BA-import
+FAIL TB-ENV-BA-screen
+FAIL TB-ENV-BA-pdf
+FAIL TB-ENV-B-disabled-import
+FAIL TB-ENV-B-disabled-screen
+FAIL TB-ENV-B-disabled-pdf
+FAIL TP08-opening-import
+FAIL TP08-opening-screen
+FAIL TP08-opening-pdf
+FAIL TP08-off-import
+FAIL TP08-off-screen
+FAIL TP08-off-pdf
+FAIL TP04-overlap-import
+FAIL TP04-overlap-screen
+FAIL TP04-overlap-pdf
+FAIL PF1-valid-import
+FAIL PF1-valid-screen
+FAIL PF1-valid-pdf
+FAIL PF1-null-import
+FAIL PF1-null-screen
+FAIL PF1-null-pdf
+FAIL PF1-restored-import
+FAIL PF1-restored-screen
+FAIL PF1-restored-pdf
+{"FAIL": 27}

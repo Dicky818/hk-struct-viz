@@ -1,0 +1,1155 @@
+{
+  "frozenUTC": "2026-12-09T08:17:49Z",
+  "candidateSHA": "fb20e044d92899b7af4e8c4acc94c5d4745a411d",
+  "kind": "C1 supplemental chromium; not signed gate",
+  "humanSignatureCount": 0,
+  "frozenD5DenominatorUnchanged": 117,
+  "supplementalDenominator": 27,
+  "fixtureSource": "docs/audits/phase-1-d3/engineering/fixtures",
+  "fixturesSHA256": {
+    "TB-ENV-AB.hkstruct.json": "9c78fda95fb4659481ddb55e6356ec7eadafeceed948826cb42ea74ead4defb0",
+    "TB-ENV-BA.hkstruct.json": "f990a2cf8486c7a2ad95a544234ff10677f1717cdf35f611405bece983df3ccb",
+    "TB-ENV-B-disabled.hkstruct.json": "120bdc3ddd7b16becf3e36a991f1d94654489d61ef5a165653057437e907ead3",
+    "TP08-opening.hkstruct.json": "3dea0bf3a8eee3ff7a88316584d6a1f336613c61546382c5c5779f68f76831a9",
+    "TP08-off.hkstruct.json": "8cc5e8fc162ec2e50fe49477e71f843fbeea1fc2760189f38146713b88260e2b",
+    "TP04-overlap.hkstruct.json": "fd5f9db9b0bf4752d68ff28e8465303cf5a833007fb3e6ed012f9de8ad75fadb",
+    "PF1-valid.hkstruct.json": "9f98d043de2f37521e407c0511af6c200d6416a8c004cc8f51d2fe2af2d33bf8",
+    "PF1-null.hkstruct.json": "3070e5e045e9c4e2cccf9d99986cfb518f021ac36ccaebb810fd51450b00dc4f",
+    "PF1-restored.hkstruct.json": "bbf9f5f52309bfc8d63f520ba4b402629f69973b815104543d3fcebc6ab8fdcb"
+  },
+  "expectedSHA256": "35dd38b638448dd9306a3e8e76fdfeb064049ce423f666329bffccc9524f4669",
+  "planSHA256": "fd142b9674892f26b9ff98ef223932b0da04205152b7a97e4892fc22d07d97db",
+  "rows": [
+    {
+      "id": "TB-ENV-AB-import",
+      "case": "TB-ENV-AB",
+      "track": "import",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-AB-screen",
+      "case": "TB-ENV-AB",
+      "track": "screen",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-AB-pdf",
+      "case": "TB-ENV-AB",
+      "track": "pdf",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-BA-import",
+      "case": "TB-ENV-BA",
+      "track": "import",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-BA-screen",
+      "case": "TB-ENV-BA",
+      "track": "screen",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-BA-pdf",
+      "case": "TB-ENV-BA",
+      "track": "pdf",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          },
+          "LC-B": {
+            "Pd_kN": 20200.0,
+            "wd_kNm": 103.7,
+            "R_left_kN": 10411.1,
+            "R_right_kN": 10411.1,
+            "sigmaTopMPa": 24.938271604938272,
+            "M_mid_kNm": 30766.65
+          }
+        },
+        "governingTopBearing": "LC-B",
+        "Pd_kN": 20200.0,
+        "sigmaTopMPa": 24.938271604938272,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 1.2469135802469136,
+        "local": "FAIL",
+        "overall": "FAIL"
+      }
+    },
+    {
+      "id": "TB-ENV-B-disabled-import",
+      "case": "TB-ENV-B-disabled",
+      "track": "import",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          }
+        },
+        "governingTopBearing": "LC-A",
+        "Pd_kN": 6080.0,
+        "sigmaTopMPa": 7.506172839506172,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 0.3753086419753086,
+        "local": "PASS",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "TB-ENV-B-disabled-screen",
+      "case": "TB-ENV-B-disabled",
+      "track": "screen",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          }
+        },
+        "governingTopBearing": "LC-A",
+        "Pd_kN": 6080.0,
+        "sigmaTopMPa": 7.506172839506172,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 0.3753086419753086,
+        "local": "PASS",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "TB-ENV-B-disabled-pdf",
+      "case": "TB-ENV-B-disabled",
+      "track": "pdf",
+      "expected": {
+        "byCase": {
+          "LC-A": {
+            "Pd_kN": 6080.0,
+            "wd_kNm": 148.18,
+            "R_left_kN": 3484.54,
+            "R_right_kN": 3484.54,
+            "sigmaTopMPa": 7.506172839506172,
+            "M_mid_kNm": 9786.81
+          }
+        },
+        "governingTopBearing": "LC-A",
+        "Pd_kN": 6080.0,
+        "sigmaTopMPa": 7.506172839506172,
+        "topBearingLimitMPa": 20.0,
+        "topBearingUtilRatio": 0.3753086419753086,
+        "local": "PASS",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "TP08-opening-import",
+      "case": "TP08-opening",
+      "track": "import",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": true,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 1651.3333333333333,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 28072.666666666668,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP08-opening-screen",
+      "case": "TP08-opening",
+      "track": "screen",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": true,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 1651.3333333333333,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 28072.666666666668,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP08-opening-pdf",
+      "case": "TP08-opening",
+      "track": "pdf",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": true,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 1651.3333333333333,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 28072.666666666668,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP08-off-import",
+      "case": "TP08-off",
+      "track": "import",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": false,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 0,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 29724.0,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP08-off-screen",
+      "case": "TP08-off",
+      "track": "screen",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": false,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 0,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 29724.0,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP08-off-pdf",
+      "case": "TP08-off",
+      "track": "pdf",
+      "expected": {
+        "dxTopMm": 2093.0,
+        "dyTopMm": 2061.0,
+        "dTopAvgMm": 2077.0,
+        "edgeClearMm": 1200.0,
+        "openingWithin6d": false,
+        "openingIgnoredSmall": false,
+        "openingDeductMm": 0,
+        "u1GrossMm": 29724.0,
+        "u1Mm": 29724.0,
+        "overall": "NOT_ASSESSED",
+        "local": "PASS"
+      }
+    },
+    {
+      "id": "TP04-overlap-import",
+      "case": "TP04-overlap",
+      "track": "import",
+      "expected": {
+        "dTopAvgMm": 2077.0,
+        "openingDeductMm": 0,
+        "u0Mm": 2400,
+        "u1GrossMm": 8631.0,
+        "u1Mm": 8631.0,
+        "overlappingFootprints": true,
+        "upperPunching": "NOT_ASSESSED",
+        "lowerPunching": "NOT_ASSESSED",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "TP04-overlap-screen",
+      "case": "TP04-overlap",
+      "track": "screen",
+      "expected": {
+        "dTopAvgMm": 2077.0,
+        "openingDeductMm": 0,
+        "u0Mm": 2400,
+        "u1GrossMm": 8631.0,
+        "u1Mm": 8631.0,
+        "overlappingFootprints": true,
+        "upperPunching": "NOT_ASSESSED",
+        "lowerPunching": "NOT_ASSESSED",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "TP04-overlap-pdf",
+      "case": "TP04-overlap",
+      "track": "pdf",
+      "expected": {
+        "dTopAvgMm": 2077.0,
+        "openingDeductMm": 0,
+        "u0Mm": 2400,
+        "u1GrossMm": 8631.0,
+        "u1Mm": 8631.0,
+        "overlappingFootprints": true,
+        "upperPunching": "NOT_ASSESSED",
+        "lowerPunching": "NOT_ASSESSED",
+        "overall": "NOT_ASSESSED"
+      }
+    },
+    {
+      "id": "PF1-valid-import",
+      "case": "PF1-valid",
+      "track": "import",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-valid-screen",
+      "case": "PF1-valid",
+      "track": "screen",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-valid-pdf",
+      "case": "PF1-valid",
+      "track": "pdf",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-null-import",
+      "case": "PF1-null",
+      "track": "import",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": true,
+        "verdicts": {
+          "slsBearing": "BLOCKED",
+          "ulsFlexureX": "BLOCKED",
+          "ulsFlexureY": "BLOCKED",
+          "ulsOneWayShearX": "BLOCKED",
+          "ulsOneWayShearY": "BLOCKED",
+          "ulsPunching": "BLOCKED",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": null,
+        "utilization": null,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-null-screen",
+      "case": "PF1-null",
+      "track": "screen",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": true,
+        "verdicts": {
+          "slsBearing": "BLOCKED",
+          "ulsFlexureX": "BLOCKED",
+          "ulsFlexureY": "BLOCKED",
+          "ulsOneWayShearX": "BLOCKED",
+          "ulsOneWayShearY": "BLOCKED",
+          "ulsPunching": "BLOCKED",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": null,
+        "utilization": null,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-null-pdf",
+      "case": "PF1-null",
+      "track": "pdf",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": true,
+        "verdicts": {
+          "slsBearing": "BLOCKED",
+          "ulsFlexureX": "BLOCKED",
+          "ulsFlexureY": "BLOCKED",
+          "ulsOneWayShearX": "BLOCKED",
+          "ulsOneWayShearY": "BLOCKED",
+          "ulsPunching": "BLOCKED",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": null,
+        "utilization": null,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-restored-import",
+      "case": "PF1-restored",
+      "track": "import",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-restored-screen",
+      "case": "PF1-restored",
+      "track": "screen",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    },
+    {
+      "id": "PF1-restored-pdf",
+      "case": "PF1-restored",
+      "track": "pdf",
+      "expected": {
+        "numeric": {
+          "areaM2": 5.76,
+          "footingSelfWeightKPa": 13.475000000000001,
+          "backfillKPa": 7.2,
+          "nTotalBaseKN": 1019.088,
+          "qMaxKPa": 176.92499999999998,
+          "qMinKPa": 176.92499999999998,
+          "qNetSlsKPa": 159.825,
+          "slsUtil": 0.7076999999999999,
+          "pUlsKPa": 229.16666666666669,
+          "directions": {
+            "X": {
+              "dMm": 492.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.012856786546415117,
+              "zMm": 467.4,
+              "asReqTotalMm2": 1285.7719888451154,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2724416393357002,
+              "shearKN": 265.65,
+              "vMPa": 0.22497459349593496,
+              "vcMPa": 0.4352191274613299,
+              "shearUtilRatio": 0.5169225783072331
+            },
+            "Y": {
+              "dMm": 476.0,
+              "cantileverM": 0.975,
+              "momentKNm": 261.421875,
+              "kValue": 0.013735634747596518,
+              "zMm": 452.2,
+              "asReqTotalMm2": 1328.9912153609175,
+              "asMinTotalMm2": 1715.9999999999998,
+              "asProvTotalMm2": 3216.9908772759477,
+              "utilRatio": 0.5334177389564305,
+              "rhoPct": 0.2815993414982447,
+              "shearKN": 274.45,
+              "vMPa": 0.24023984593837536,
+              "vcMPa": 0.4436940057176948,
+              "shearUtilRatio": 0.5414538912910863
+            }
+          },
+          "punching": {
+            "dAvgMm": 484.0,
+            "u0Mm": 1800,
+            "u1Mm": 7608.0,
+            "areaInsideM2": 3.6176039999999996,
+            "vPunchKN": 490.96575000000007,
+            "v1MPa": 0.13333228778319475,
+            "vcMPa": 0.43942112762781976,
+            "vMaxMPa": 1.5151515151515151,
+            "vMaxLimitMPa": 4.732863826479693,
+            "utilRatio": 0.30342712127425137,
+            "perimeterInsideFooting": true
+          }
+        },
+        "blocked": false,
+        "verdicts": {
+          "slsBearing": "PASS",
+          "ulsFlexureX": "PASS",
+          "ulsFlexureY": "PASS",
+          "ulsOneWayShearX": "PASS",
+          "ulsOneWayShearY": "PASS",
+          "ulsPunching": "PASS",
+          "settlement": "NOT_ASSESSED",
+          "slidingOverturning": "NOT_ASSESSED"
+        },
+        "allowableKPa": 250,
+        "utilization": 0.7076999999999999,
+        "overallEngineeringScope": "NOT_ASSESSED; no solver global field"
+      }
+    }
+  ]
+}

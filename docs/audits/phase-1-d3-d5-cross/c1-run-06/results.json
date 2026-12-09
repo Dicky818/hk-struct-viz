@@ -1,0 +1,757 @@
+[
+  {
+    "id": "TB-ENV-AB-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "9c78fda95fb4659481ddb55e6356ec7eadafeceed948826cb42ea74ead4defb0",
+      "exportSHA256": "34daf8ae944a48df0bc24e4ad3baec8181824a2f39f216649589fafe3bc1d59d",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TB-ENV-AB-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-B",
+        "20200.00",
+        "24.94",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "FAIL\n未通過本項檢核 / Check failed\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = FAIL\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nFAIL\n,\nGlobal verdict\n=\nFAIL\nLocal checks=FAIL,Global verdict=FAIL\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: FAIL",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL])\nGoverning STM Case(s): top=LC-B, strut=LC-B, sup=LC-B, tie=LC-B | Governing Strut Side: LEFT (σ_s=24.91/16.00 MPa) | Bearing Top=24.94/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:FAILDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(FAIL(nofeasiblelinkpitch/))箍筋不足",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[FAIL](LocalChecks:[FAIL])GoverningSTMCase(s):top=LC-B,strut=LC-B,sup=LC-B,tie=LC-B|GoverningStrutSide:LEFT(σ_s=24.91/16.00MPa)|BearingTop=24.94/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:實配受拉鋼筋As,prov=15079.64mm2(12T40)低於需求max(As,req,As,min)=32094.28mm2,請增加主筋支數或直徑。ProvidedtensionsteelAs,prov=15079.64mm2(12T40)isbelowrequiredmax(As,req,As,min)=32094.28mm2.覆核·Review:所選箍筋無可行間距:75mm軟件下限下實配Asv/s=5.3617<所需7.7298mm2/mm,或超出0.75d;須增大箍筋/箍腳或修正截面。不得採用此箍筋方案。Nofeasibleselectedlinkpitch:provision5.3617versusrequired7.7298mm2/mm,orpitchexceeds0.75d.Increaselinksize/legsorrevisesection;donotusethiscage.覆核·Review:[LC-B]轉換梁底部拉桿鋼筋不足:實配As,prov=15080mm2<STM需求As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81)。[LC-B]TransferbeamSTMtiesteelinsufficient:As,prov=15080mm2<As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81).覆核·Review:[LC-B]轉換梁左側斜壓桿混凝土壓應力超限:σ_strut=24.91MPa>f_ce=0.32mf_cu=16.00MPa(Cl.6.9.3.1Eq.6.74)。[LC-B]TransferbeamleftdiagonalstrutstressexceedsCl.6.9.3.1Eq.6.74:24.91>16.00MPa.覆核·Review:[LC-B]上層轉換柱底承壓應力超限(Pd=20200.0kN):σ_b,top=24.94MPa>f_cb=0.40mf_cu=20.00MPa(C-C-C限值22.50MPa,Eq.6.75/6.79)。[LC-B]UppertransferredcolumnbearingexceedsCl.6.9.3.3Eq.6.79(Pd=20200.0kN):24.94>20.00MPa(CCClimit22.50MPa).覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:FAIL),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:FAIL);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        17282,
+        18508
+      ]
+    }
+  },
+  {
+    "id": "TB-ENV-AB-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-B",
+        "20200.00",
+        "24.94",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "FAIL\n未通過本項檢核 / Check failed\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = FAIL\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nFAIL\n,\nGlobal verdict\n=\nFAIL\nLocal checks=FAIL,Global verdict=FAIL\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: FAIL",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL])\nGoverning STM Case(s): top=LC-B, strut=LC-B, sup=LC-B, tie=LC-B | Governing Strut Side: LEFT (σ_s=24.91/16.00 MPa) | Bearing Top=24.94/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:FAILDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(FAIL(nofeasiblelinkpitch/))箍筋不足",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[FAIL](LocalChecks:[FAIL])GoverningSTMCase(s):top=LC-B,strut=LC-B,sup=LC-B,tie=LC-B|GoverningStrutSide:LEFT(σ_s=24.91/16.00MPa)|BearingTop=24.94/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:實配受拉鋼筋As,prov=15079.64mm2(12T40)低於需求max(As,req,As,min)=32094.28mm2,請增加主筋支數或直徑。ProvidedtensionsteelAs,prov=15079.64mm2(12T40)isbelowrequiredmax(As,req,As,min)=32094.28mm2.覆核·Review:所選箍筋無可行間距:75mm軟件下限下實配Asv/s=5.3617<所需7.7298mm2/mm,或超出0.75d;須增大箍筋/箍腳或修正截面。不得採用此箍筋方案。Nofeasibleselectedlinkpitch:provision5.3617versusrequired7.7298mm2/mm,orpitchexceeds0.75d.Increaselinksize/legsorrevisesection;donotusethiscage.覆核·Review:[LC-B]轉換梁底部拉桿鋼筋不足:實配As,prov=15080mm2<STM需求As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81)。[LC-B]TransferbeamSTMtiesteelinsufficient:As,prov=15080mm2<As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81).覆核·Review:[LC-B]轉換梁左側斜壓桿混凝土壓應力超限:σ_strut=24.91MPa>f_ce=0.32mf_cu=16.00MPa(Cl.6.9.3.1Eq.6.74)。[LC-B]TransferbeamleftdiagonalstrutstressexceedsCl.6.9.3.1Eq.6.74:24.91>16.00MPa.覆核·Review:[LC-B]上層轉換柱底承壓應力超限(Pd=20200.0kN):σ_b,top=24.94MPa>f_cb=0.40mf_cu=20.00MPa(C-C-C限值22.50MPa,Eq.6.75/6.79)。[LC-B]UppertransferredcolumnbearingexceedsCl.6.9.3.3Eq.6.79(Pd=20200.0kN):24.94>20.00MPa(CCClimit22.50MPa).覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:FAIL),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:FAIL);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        17282,
+        18508
+      ]
+    }
+  },
+  {
+    "id": "TB-ENV-BA-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "f990a2cf8486c7a2ad95a544234ff10677f1717cdf35f611405bece983df3ccb",
+      "exportSHA256": "49f1e8412969a85804ecfaa3d3e405c7a4734dda063e8e3a4b574bb732412ad8",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TB-ENV-BA-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-B",
+        "20200.00",
+        "24.94",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "FAIL\n未通過本項檢核 / Check failed\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = FAIL\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nFAIL\n,\nGlobal verdict\n=\nFAIL\nLocal checks=FAIL,Global verdict=FAIL\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: FAIL",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL])\nGoverning STM Case(s): top=LC-B, strut=LC-B, sup=LC-B, tie=LC-B | Governing Strut Side: LEFT (σ_s=24.91/16.00 MPa) | Bearing Top=24.94/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:FAILDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(FAIL(nofeasiblelinkpitch/))箍筋不足",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[FAIL](LocalChecks:[FAIL])GoverningSTMCase(s):top=LC-B,strut=LC-B,sup=LC-B,tie=LC-B|GoverningStrutSide:LEFT(σ_s=24.91/16.00MPa)|BearingTop=24.94/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:實配受拉鋼筋As,prov=15079.64mm2(12T40)低於需求max(As,req,As,min)=32094.28mm2,請增加主筋支數或直徑。ProvidedtensionsteelAs,prov=15079.64mm2(12T40)isbelowrequiredmax(As,req,As,min)=32094.28mm2.覆核·Review:所選箍筋無可行間距:75mm軟件下限下實配Asv/s=5.3617<所需7.7298mm2/mm,或超出0.75d;須增大箍筋/箍腳或修正截面。不得採用此箍筋方案。Nofeasibleselectedlinkpitch:provision5.3617versusrequired7.7298mm2/mm,orpitchexceeds0.75d.Increaselinksize/legsorrevisesection;donotusethiscage.覆核·Review:[LC-B]轉換梁底部拉桿鋼筋不足:實配As,prov=15080mm2<STM需求As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81)。[LC-B]TransferbeamSTMtiesteelinsufficient:As,prov=15080mm2<As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81).覆核·Review:[LC-B]轉換梁左側斜壓桿混凝土壓應力超限:σ_strut=24.91MPa>f_ce=0.32mf_cu=16.00MPa(Cl.6.9.3.1Eq.6.74)。[LC-B]TransferbeamleftdiagonalstrutstressexceedsCl.6.9.3.1Eq.6.74:24.91>16.00MPa.覆核·Review:[LC-B]上層轉換柱底承壓應力超限(Pd=20200.0kN):σ_b,top=24.94MPa>f_cb=0.40mf_cu=20.00MPa(C-C-C限值22.50MPa,Eq.6.75/6.79)。[LC-B]UppertransferredcolumnbearingexceedsCl.6.9.3.3Eq.6.79(Pd=20200.0kN):24.94>20.00MPa(CCClimit22.50MPa).覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:FAIL),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:FAIL);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        17282,
+        18508
+      ]
+    }
+  },
+  {
+    "id": "TB-ENV-BA-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-B",
+        "20200.00",
+        "24.94",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "FAIL\n未通過本項檢核 / Check failed\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = FAIL\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nFAIL\n,\nGlobal verdict\n=\nFAIL\nLocal checks=FAIL,Global verdict=FAIL\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: FAIL",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [FAIL] (Local Checks: [FAIL])\nGoverning STM Case(s): top=LC-B, strut=LC-B, sup=LC-B, tie=LC-B | Governing Strut Side: LEFT (σ_s=24.91/16.00 MPa) | Bearing Top=24.94/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:FAILDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(FAIL(nofeasiblelinkpitch/))箍筋不足",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[FAIL](LocalChecks:[FAIL])GoverningSTMCase(s):top=LC-B,strut=LC-B,sup=LC-B,tie=LC-B|GoverningStrutSide:LEFT(σ_s=24.91/16.00MPa)|BearingTop=24.94/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:實配受拉鋼筋As,prov=15079.64mm2(12T40)低於需求max(As,req,As,min)=32094.28mm2,請增加主筋支數或直徑。ProvidedtensionsteelAs,prov=15079.64mm2(12T40)isbelowrequiredmax(As,req,As,min)=32094.28mm2.覆核·Review:所選箍筋無可行間距:75mm軟件下限下實配Asv/s=5.3617<所需7.7298mm2/mm,或超出0.75d;須增大箍筋/箍腳或修正截面。不得採用此箍筋方案。Nofeasibleselectedlinkpitch:provision5.3617versusrequired7.7298mm2/mm,orpitchexceeds0.75d.Increaselinksize/legsorrevisesection;donotusethiscage.覆核·Review:[LC-B]轉換梁底部拉桿鋼筋不足:實配As,prov=15080mm2<STM需求As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81)。[LC-B]TransferbeamSTMtiesteelinsufficient:As,prov=15080mm2<As,tie=33098mm2(DCR=2.194905>1.0,Cl.6.9.3.4Eq.6.81).覆核·Review:[LC-B]轉換梁左側斜壓桿混凝土壓應力超限:σ_strut=24.91MPa>f_ce=0.32mf_cu=16.00MPa(Cl.6.9.3.1Eq.6.74)。[LC-B]TransferbeamleftdiagonalstrutstressexceedsCl.6.9.3.1Eq.6.74:24.91>16.00MPa.覆核·Review:[LC-B]上層轉換柱底承壓應力超限(Pd=20200.0kN):σ_b,top=24.94MPa>f_cb=0.40mf_cu=20.00MPa(C-C-C限值22.50MPa,Eq.6.75/6.79)。[LC-B]UppertransferredcolumnbearingexceedsCl.6.9.3.3Eq.6.79(Pd=20200.0kN):24.94>20.00MPa(CCClimit22.50MPa).覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:FAIL),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:FAIL);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        17282,
+        18508
+      ]
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "120bdc3ddd7b16becf3e36a991f1d94654489d61ef5a165653057437e907ead3",
+      "exportSHA256": "e3edabcb6028b464a823be98636a7d0e9d79c4f34fc462cb68ff2a8eed4835c3",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-A",
+        "6080.00",
+        "7.51",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nGoverning STM Case(s): top=LC-A, strut=LC-A, sup=LC-A, tie=LC-A | Governing Strut Side: LEFT (σ_s=8.34/16.00 MPa) | Bearing Top=7.51/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(T16-150(2L))",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])GoverningSTMCase(s):top=LC-A,strut=LC-A,sup=LC-A,tie=LC-A|GoverningStrutSide:LEFT(σ_s=8.34/16.00MPa)|BearingTop=7.51/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:PASS),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:PASS);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        13323,
+        14480
+      ]
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "LC-A",
+        "6080.00",
+        "7.51",
+        "20.00",
+        "kN",
+        "MPa"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換梁全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Beam Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nBLOCKED\n\t\nif support uplift / invalid geometry\n\n\nNOT_ASSESSED\n\t\notherwise (global drift, nodes & anchorage outside scope)\nGlobal Verdict=\n⎩\n⎨\n⎧\n\t​\n\nFAIL\nBLOCKED\nNOT_ASSESSED\n\t​\n\nif any required local check fails\nif support uplift / invalid geometry\notherwise (global drift, nodes & anchorage outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核。\n\nItems outside this solver requiring independent RSE verification: Cl. 5.5(g) actual transfer-level relative lateral drift (only Hs/700 limit is computed; no global lateral frame analysis); Cl. 6.9.2 / Fig. 6.21 full plastic nodal-zone geometry and face equilibrium (z_stm and w_strut are trial model assumptions); Cl. 6.9.3.4(b)-(c) / Cl. 8.4 / Fig. 6.25 tie bar distribution across node depth and full anchorage past support node; Cl. 6.9.3.5 orthogonal two-direction web detailing and supporting/upper column concrete-grade weaker-side bearing check.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Structures & STM Scope → Cl. 5.5(a)–(i), Cl. 6.9.2 & Cl. 8.4 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Beam Scope & Governing Cases · 轉換梁判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nGoverning STM Case(s): top=LC-A, strut=LC-A, sup=LC-A, tie=LC-A | Governing Strut Side: LEFT (σ_s=8.34/16.00 MPa) | Bearing Top=7.51/20.00 MPa\n未評估項目 Unassessed (RSE verification required): Cl. 5.5(g) 轉換層實際相對側移（本模組僅輸出 Hs/700 限值，未作整棟側向剛度分析）；Cl. 6.9.2 / Fig. 6.21 完整塑性節點區尺寸與節點面平衡（壓桿寬度 w_strut 與力臂 z_stm 為試定模型）；Cl. 6.9.3.4(b)–(c) / Cl. 8.4 / Fig. 6.25 底部拉桿主筋節點內均勻排布與支座外全錨固長度；Cl. 6.9.3.5 雙面雙向（水平＋垂直）腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteBeamDesignDate:2026-12-09CalculationSheetStatus:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Section:RECTANGULARbw=1000×h=2600mm|Supports:PINNED–ROLLER|Spans:[6.00m]|C50|Main:Grade500B(12T40)|Links:Grade500B(T16-150(2L))",
+      "boundedScope": "TransferBeamScope&GoverningCases·轉換梁判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])GoverningSTMCase(s):top=LC-A,strut=LC-A,sup=LC-A,tie=LC-A|GoverningStrutSide:LEFT(σ_s=8.34/16.00MPa)|BearingTop=7.51/20.00MPa未評估項目Unassessed(RSEverificationrequired):Cl.5.5(g)轉換層實際相對側移(本模組僅輸出Hs/700限值,未作整棟側向剛度分析);Cl.6.9.2/Fig.6.21完整塑性節點區尺寸與節點面平衡(壓桿寬度w_strut與力臂z_stm為試定模型);Cl.6.9.3.4(b)–(c)/Cl.8.4/Fig.6.25底部拉桿主筋節點內均勻排布與支座外全錨固長度;Cl.6.9.3.5雙面雙向(水平+垂直)腰筋實際詳圖與支承柱混凝土強度等級弱側承壓覆核狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:轉換梁範圍聲明(NOTASSESSED):本模組只核對局部試定STM壓桿/承壓/拉桿面積/腹板配筋率及短剪跨檢核(局部結果:PASS),未評估Cl.5.5(g)實際側移、Fig.6.21塑性節點幾何及Cl.8.4/Fig.6.25錨固,整體不發出全局PASS。Transferbeamscopenotice(NOTASSESSED):onlylocaltrialSTMstrut/bearing/tie-area/web-ratio/short-shearchecksareevaluated(localstatus:PASS);Cl.5.5(g)actualdrift,Fig.6.21nodalgeometry,andCl.8.4/Fig.6.25anchorageareunassessed,sonoglobalPASSisissued.CalculationSteps&NumericalSubstitutionHKBDCoPReference",
+      "rowBounds": [
+        13323,
+        14480
+      ]
+    }
+  },
+  {
+    "id": "TP08-opening-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "3dea0bf3a8eee3ff7a88316584d6a1f336613c61546382c5c5779f68f76831a9",
+      "exportSHA256": "46a8cbaaf99fd7fef5abdf370e88c888d60a0461cc6a1ded9de50dd9d8c1d310",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TP08-opening-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "29724.0",
+        "1651.33",
+        "28072.67",
+        "mm"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [PASS] | Lower (internal) v0/v1=2.12/0.264 MPa [PASS] | Opening -1651.3 mm\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[PASS]|Lower(internal)v0/v1=2.12/0.264MPa[PASS]|Opening-1651.3mm未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:下層柱6d範圍內存在開孔(Fig.6.14):已由下柱1.5d臨界周界u1=29724.0mm扣減放射無效長度1651.3mm→u1,eff=28072.7mm(未扣減開孔本身面荷載空洞)。Openingwithin6doflowercolumn(Fig.6.14):deducted1651.3mmfromu1=29724.0mm->u1,eff=28072.7mm.覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為PASS,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisPASS;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        3013,
+        4241
+      ]
+    }
+  },
+  {
+    "id": "TP08-opening-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "29724.0",
+        "1651.33",
+        "28072.67",
+        "mm"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [PASS] | Lower (internal) v0/v1=2.12/0.264 MPa [PASS] | Opening -1651.3 mm\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[PASS]|Lower(internal)v0/v1=2.12/0.264MPa[PASS]|Opening-1651.3mm未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:下層柱6d範圍內存在開孔(Fig.6.14):已由下柱1.5d臨界周界u1=29724.0mm扣減放射無效長度1651.3mm→u1,eff=28072.7mm(未扣減開孔本身面荷載空洞)。Openingwithin6doflowercolumn(Fig.6.14):deducted1651.3mmfromu1=29724.0mm->u1,eff=28072.7mm.覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為PASS,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisPASS;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        3013,
+        4241
+      ]
+    }
+  },
+  {
+    "id": "TP08-off-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "8cc5e8fc162ec2e50fe49477e71f843fbeea1fc2760189f38146713b88260e2b",
+      "exportSHA256": "ff926cf6b02bc4442b89b98133f639ceb8f7a52091ac0a75ce65d33f873796c2",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TP08-off-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "29724.0",
+        "0.00",
+        "29724.00",
+        "mm"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [PASS] | Lower (internal) v0/v1=2.12/0.249 MPa [PASS]\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[PASS]|Lower(internal)v0/v1=2.12/0.249MPa[PASS]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為PASS,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisPASS;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        2801,
+        4026
+      ]
+    }
+  },
+  {
+    "id": "TP08-off-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "29724.0",
+        "0.00",
+        "29724.00",
+        "mm"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL PASS · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nPASS\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=PASS,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [PASS])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [PASS] | Lower (internal) v0/v1=2.12/0.249 MPa [PASS]\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[PASS])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[PASS]|Lower(internal)v0/v1=2.12/0.249MPa[PASS]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為PASS,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisPASS;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        2801,
+        4026
+      ]
+    }
+  },
+  {
+    "id": "TP04-overlap-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "fd5f9db9b0bf4752d68ff28e8465303cf5a833007fb3e6ed012f9de8ad75fadb",
+      "exportSHA256": "a54b49184a66789c55ea551a147cc72ac18ddf2bdc8627283e39fe66f3f86d71",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "TP04-overlap-screen",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "8631.0",
+        "0.00",
+        "8631.00",
+        "mm",
+        "2400.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL NOT_ASSESSED · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nNOT_ASSESSED\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=NOT_ASSESSED,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [NOT ASSESSED])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [NOT_ASSESSED] | Lower (corner) v0/v1=4.60/1.163 MPa [NOT_ASSESSED]\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[NOTASSESSED])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[NOT_ASSESSED]|Lower(corner)v0/v1=4.60/1.163MPa[NOT_ASSESSED]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:邊柱/角柱上下受力區與1.5d沖切周界相交(NOTASSESSED):現輸入幾何下柱1.5d控制區截入上柱受力面,不可用單柱內柱模型發出PASS;須以合併/截斷自由體或實體有限元覆核。Edge/corneroverlappingloadedfootprints(NOTASSESSED):1.5dpunchingzoneintersectsopposingcolumnfootprint;cannotissuesingle-columnPASS.Verifywithcombinedfree-body/3DFEA.覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為NOT_ASSESSED,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisNOT_ASSESSED;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        3105,
+        4332
+      ]
+    }
+  },
+  {
+    "id": "TP04-overlap-pdf",
+    "status": "PASS",
+    "detail": {
+      "tokens": [
+        "2077.0",
+        "8631.0",
+        "0.00",
+        "8631.00",
+        "mm",
+        "2400.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "screenScope": "NOT ASSESSED\n範圍外／尚未完成全面檢核 / Not assessed / partial scope\n轉換板全局判定邊界與未評估項目（P0 誠實聲明）\nTransfer Plate Global Scope Gate & Unassessed Items (P0 Honesty Gate)\nVerdict = LOCAL NOT_ASSESSED · GLOBAL NOT ASSESSED\nCl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 · Cl. 5.5 · 印刷 / Printed p.43 · PDF p.57\n數值模型（非規範原式） · NUMERICAL MODEL, NOT A CODE EQUATION\nGlobal Verdict\n=\n{\nFAIL\n\t\nif any required local check fails\n\n\nNOT_ASSESSED\n\t\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\nGlobal Verdict={\nFAIL\nNOT_ASSESSED\n\t​\n\nif any required local check fails\notherwise (global FEA reactions, STM nodes, links & Cl. 5.5 drift outside scope)\n\t​\n\n當前數值代入 · LIVE SUBSTITUTION\nLocal checks\n=\nNOT_ASSESSED\n,\nGlobal verdict\n=\nNOT_ASSESSED\nLocal checks=NOT_ASSESSED,Global verdict=NOT_ASSESSED\n\n未由本工具驗證而須由 RSE 另行覆核項目：整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算。\n\nItems outside this solver requiring independent RSE verification: Global 3D support reaction distribution / FEA (lower reaction uses repeated interior tributary-cell V_low = N_up + w*Lx*Ly; 3D four-corner visual is schematic); Cl. 6.9.2 / Fig. 6.21 3D STM nodal geometry, actual support coordinates, and tie bar anchorage detailing; Cl. 6.1.5.7 multi-perimeter provided punching links & anchorage (only theoretical Asv demand is computed when v1 > vc); Cl. 5.5(c)(f)(g) actual building lateral drift, differential column shortening, long-term creep deflection, and Cl. 7.2.4 thermal analysis.\n\n出處 Source：Code of Practice for Structural Use of Concrete 2013 (2020 Edition)\n修訂 Amendments：2020 Ed. + Feb 2022 / Jun 2023 / Apr 2024 Amend.\n位置 Location：Section 5 & 6 — Transfer Plate Scope → Cl. 5.5(a)–(i), Cl. 6.1.5.7 & Cl. 6.9.2 → Cl. 5.5 (printed p.43 / PDF p.57)印刷 / Printed p.43 · PDF p.57\n屋宇署原文 · BD original\np.43 (PDF 57)",
+      "printStatus": "Status: NOT ASSESSED",
+      "printScope": "Transfer Plate Scope & Dual Punching Summary · 轉換板判定聲明 — Global Verdict: [NOT ASSESSED] (Local Checks: [NOT ASSESSED])\nd_bot=2077.0 mm · d_top=2077.0 mm | Upper v0/v1=1.60/0.280 MPa [NOT_ASSESSED] | Lower (corner) v0/v1=4.60/1.163 MPa [NOT_ASSESSED]\n未評估項目 Unassessed (RSE verification required): 整板三維支承反力分佈與有限元分析（本模組下柱反力按重複內柱附屬面積 V_low = N_up + w·Lx·Ly 估算，3D 視口四角柱僅為示意）；Cl. 6.9.2 / Fig. 6.21 三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖；Cl. 6.1.5.7 沖切抗剪箍筋多圈佈置與實配錨固（v1 > vc 時只列出理論 Asv 需求，未驗收實配箍筋）；Cl. 5.5(c)(f)(g) 整棟相對側移、柱軸向壓縮差、長期徐變撓度及 Cl. 7.2.4 水化熱溫控計算",
+      "boundedHeader": "Version:v0.16.0(fb20e04)HKStructViz—ReinforcedConcreteSlabDesignDate:2026-12-09CalculationSheet(TRANSFER-SLAB)Status:NOTASSESSEDDesignStandard:HKBuildingsDepartmentCoPforStructuralUseofConcrete2013(2020Ed.+2022–2024Amend.)&CoPDIL2011(2021Ed.)Panel:8.40m×8.40m|h=2200mm|Cover=50mm|C50|n_ULS=90.46kPa|RebarX:2L-T32@150|RebarY:2L-T32@150",
+      "boundedScope": "TransferPlateScope&DualPunchingSummary·轉換板判定聲明—GlobalVerdict:[NOTASSESSED](LocalChecks:[NOTASSESSED])d_bot=2077.0mm·d_top=2077.0mm|Upperv0/v1=1.60/0.280MPa[NOT_ASSESSED]|Lower(corner)v0/v1=4.60/1.163MPa[NOT_ASSESSED]未評估項目Unassessed(RSEverificationrequired):整板三維支承反力分佈與有限元分析(本模組下柱反力按重複內柱附屬面積V_low=N_up+w·Lx·Ly估算,3D視口四角柱僅為示意);Cl.6.9.2/Fig.6.21三維壓拉桿節點幾何、實際支承偏心角及底層拉桿全錨固詳圖;Cl.6.1.5.7沖切抗剪箍筋多圈佈置與實配錨固(v1>vc時只列出理論Asv需求,未驗收實配箍筋);Cl.5.5(c)(f)(g)整棟相對側移、柱軸向壓縮差、長期徐變撓度及Cl.7.2.4水化熱溫控計算狀態圖例StatuskeyPASSINFO本項符合判據·Checksatisfied資料,非合格判定·InformationonlyWARNFAIL需工程師覆核·Reviewneeded未通過本項檢核·Checkfailed覆核·Review:邊柱/角柱上下受力區與1.5d沖切周界相交(NOTASSESSED):現輸入幾何下柱1.5d控制區截入上柱受力面,不可用單柱內柱模型發出PASS;須以合併/截斷自由體或實體有限元覆核。Edge/corneroverlappingloadedfootprints(NOTASSESSED):1.5dpunchingzoneintersectsopposingcolumnfootprint;cannotissuesingle-columnPASS.Verifywithcombinedfree-body/3DFEA.覆核·Review:大體積混凝土早期水化熱控制提示(h=2200mm≥1000mm,Cl.7.2.4&Cl.5.5):須規劃分段澆築順序、控制核心與表面溫差ΔT≤20°C、峰值溫度≤70°C。Massconcreteearlythermaladvisory(h=2200mm>=1000mm,Cl.7.2.4&Cl.5.5):controldeltaT<=20C,peak<=70C.覆核·Review:轉換板範圍聲明(NOTASSESSED):本模組局部驗算結果為NOT_ASSESSED,但整板支承反力分佈、3DSTM節點/錨固、沖切箍筋詳圖及Cl.5.5長期側移均超出本工具範圍,整體不發出全局PASS。Transferplatescopenotice(NOTASSESSED):localcheckstatusisNOT_ASSESSED;globalsupportreactiondistribution,3DSTMnodes/anchorage,providedpunchinglinks,andCl.5.5drift/creepareunassessed,sonoglobalPASSisissued.As,reqAs,provDesignStripM(kNm/m)d(mm)ProvidedStatus(mm2/m)(mm2/m)X-DirLowerColumnStripHogging(Top)1774.262093.03105107232L-T32@150PASSX-DirUpperTransferBandSagging1258.112093.03105107232L-T32@150PASS(Bot)Y-DirLowerColumnStripHogging(Top)1774.262061.03105107232L-T32@150PASSY-DirUpperTransferBandSagging1258.112061.03105107232L-T32@150PASS(Bot)HKBDCoPCalculationSteps&NumericalSubstitutionReference",
+      "rowBounds": [
+        3105,
+        4332
+      ]
+    }
+  },
+  {
+    "id": "PF1-valid-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "9f98d043de2f37521e407c0511af6c200d6416a8c004cc8f51d2fe2af2d33bf8",
+      "exportSHA256": "dbc412fbfeed9038474999a8afd3661f079e2c3de15456890f1906eb4980efb0",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "PF1-valid-screen",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "250",
+      "expectedStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "",
+      "tokens": [
+        "kPa",
+        "qa=250.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 140,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+      },
+      "boundedMatrix": {
+        "start": 601,
+        "end": 811,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari...PASSULSX向抗彎Flexur...PASSULSY向抗彎Flexur...PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun...PASS沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        920,
+        1411
+      ]
+    }
+  },
+  {
+    "id": "PF1-valid-pdf",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "250",
+      "expectedStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "",
+      "tokens": [
+        "kPa",
+        "qa=250.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 140,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+      },
+      "boundedMatrix": {
+        "start": 601,
+        "end": 811,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari...PASSULSX向抗彎Flexur...PASSULSY向抗彎Flexur...PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun...PASS沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        920,
+        1411
+      ]
+    }
+  },
+  {
+    "id": "PF1-null-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "3070e5e045e9c4e2cccf9d99986cfb518f021ac36ccaebb810fd51450b00dc4f",
+      "exportSHA256": "6d9aa8d23b0735888039d1e8c36df4196e4341dc00454ed3f3d2ec3f075beff9",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "PF1-null-screen",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "",
+      "expectedStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。",
+      "tokens": [
+        "kPa",
+        "qa=MISSING"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 257,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察/規範依據,已封鎖承載力通過結論(絕不使用隱藏預設土力值)。"
+      },
+      "boundedMatrix": {
+        "start": 713,
+        "end": 928,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B...BLOCKEDULSX向抗彎Fl...BLOCKEDULSY向抗彎Fl...BLOCKEDULS1.0d單向...BLOCKEDULS1.0d單向...BLOCKEDULS1.5d沖切...BLOCKED沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        1035,
+        1531
+      ]
+    }
+  },
+  {
+    "id": "PF1-null-pdf",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "",
+      "expectedStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "獨立基礎分析已封鎖 · PAD FOOTING BLOCKED (Fail-Closed)\n[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力 qa 或地質勘察／規範依據，已封鎖承載力通過結論（絕不使用隱藏預設土力值）。",
+      "tokens": [
+        "kPa",
+        "qa=MISSING"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 257,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察/規範依據,已封鎖承載力通過結論(絕不使用隱藏預設土力值)。"
+      },
+      "boundedMatrix": {
+        "start": 713,
+        "end": 928,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B...BLOCKEDULSX向抗彎Fl...BLOCKEDULSY向抗彎Fl...BLOCKEDULS1.0d單向...BLOCKEDULS1.0d單向...BLOCKEDULS1.5d沖切...BLOCKED沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        1035,
+        1531
+      ]
+    }
+  },
+  {
+    "id": "PF1-restored-import",
+    "status": "PASS",
+    "detail": {
+      "workspaceLoaded": true,
+      "fixtureSHA256": "bbf9f5f52309bfc8d63f520ba4b402629f69973b815104543d3fcebc6ab8fdcb",
+      "exportSHA256": "fd3a2b5419613bd8fc5d210e788f4d3c2564a429488cf12559aaa6fa0d0c2d67",
+      "inputDifferences": {},
+      "dialogs": []
+    }
+  },
+  {
+    "id": "PF1-restored-screen",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "250",
+      "expectedStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "",
+      "tokens": [
+        "kPa",
+        "qa=250.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 140,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+      },
+      "boundedMatrix": {
+        "start": 601,
+        "end": 811,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari...PASSULSX向抗彎Flexur...PASSULSY向抗彎Flexur...PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun...PASS沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        920,
+        1411
+      ]
+    }
+  },
+  {
+    "id": "PF1-restored-pdf",
+    "status": "PASS",
+    "detail": {
+      "qaInput": "250",
+      "expectedStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "actualStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "pdfStatuses": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "NOT_ASSESSED",
+        "NOT_ASSESSED"
+      ],
+      "qMaxExpected": 176.92499999999998,
+      "qMaxDisplayToleranceKPa": 0.005000001,
+      "screenAlert": "",
+      "tokens": [
+        "kPa",
+        "qa=250.0"
+      ],
+      "missingScreen": [],
+      "missingPDF": [],
+      "boundedHeader": {
+        "start": 0,
+        "end": 140,
+        "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=250kPa(gross)|SLSN=900kN|ULSN=1320kN"
+      },
+      "boundedMatrix": {
+        "start": 601,
+        "end": 811,
+        "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓Beari...PASSULSX向抗彎Flexur...PASSULSY向抗彎Flexur...PASSULS1.0d單向剪XPASSULS1.0d單向剪YPASSULS1.5d沖切Pun...PASS沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+      },
+      "rowBounds": [
+        920,
+        1411
+      ]
+    }
+  }
+]

@@ -1,0 +1,29 @@
+Build immutable fb20e044d92899b7af4e8c4acc94c5d4745a411d
+PASS TB-ENV-AB-import
+PASS TB-ENV-AB-screen
+FAIL TB-ENV-AB-pdf
+PASS TB-ENV-BA-import
+PASS TB-ENV-BA-screen
+FAIL TB-ENV-BA-pdf
+PASS TB-ENV-B-disabled-import
+PASS TB-ENV-B-disabled-screen
+FAIL TB-ENV-B-disabled-pdf
+PASS TP08-opening-import
+PASS TP08-opening-screen
+FAIL TP08-opening-pdf
+PASS TP08-off-import
+PASS TP08-off-screen
+FAIL TP08-off-pdf
+PASS TP04-overlap-import
+PASS TP04-overlap-screen
+FAIL TP04-overlap-pdf
+PASS PF1-valid-import
+FAIL PF1-valid-screen
+FAIL PF1-valid-pdf
+PASS PF1-null-import
+FAIL PF1-null-screen
+FAIL PF1-null-pdf
+PASS PF1-restored-import
+FAIL PF1-restored-screen
+FAIL PF1-restored-pdf
+{"PASS": 15, "FAIL": 12}

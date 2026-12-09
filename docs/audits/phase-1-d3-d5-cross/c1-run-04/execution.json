@@ -1,0 +1,30 @@
+{
+  "candidateSHA": "fb20e044d92899b7af4e8c4acc94c5d4745a411d",
+  "candidateTree": "1012029219687b5b5353f23ff12a867aa5b96340",
+  "kind": "C1 supplemental chromium; not signed gate",
+  "matrixSHA256": "f403c4be66c441184973200a71ab67a9b865aa2d10cef6cb10a0b470f634f287",
+  "runnerSHA256": "6e2b02bac21826b4574482e079681913bc3d3fea6f58fa3f23e7e43d3f1af60a",
+  "D5HelperSHA256": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+  "startedUTC": "2026-12-09T08:20:24Z",
+  "port": 4297,
+  "humanSignatureCount": 0,
+  "preview": {
+    "ownedPID": 190310,
+    "fingerprint": {
+      "candidateSHA": "fb20e044d92899b7af4e8c4acc94c5d4745a411d",
+      "matrixSHA256": "f403c4be66c441184973200a71ab67a9b865aa2d10cef6cb10a0b470f634f287",
+      "artifactsSHA256": "a1e1c5ff6ec6824900d6abcfa155b0046b5c250d6dfafbdbe74656e7872fd371"
+    },
+    "indexSHA256": "306d54a3e557f80e1e7da029df612a96a7988d52228667d55128d35992fb142b"
+  },
+  "chromiumVersion": "156.0.8078.73",
+  "unexpectedBrowserErrors": [],
+  "dialogs": [],
+  "finishedUTC": "2026-12-09T08:21:43Z",
+  "serverStopped": true,
+  "counts": {
+    "PASS": 21,
+    "FAIL": 6
+  },
+  "denominator": 27
+}

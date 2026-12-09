@@ -1,0 +1,8 @@
+Validating skill at: /tmp/hksv-d3-final-rlEp/repo/skills/rc-element-refinement
+Skill is valid!
+Validating skill at: /tmp/hksv-d3-final-rlEp/repo/skills/structural-calculation-audit
+Skill is valid!
+Validating skill at: /tmp/hksv-d3-final-rlEp/repo/skills/hkstructviz-element-layout
+Skill is valid!
+Validating skill at: /tmp/hksv-d3-final-rlEp/repo/skills/threejs-engineering-viz
+Skill is valid!

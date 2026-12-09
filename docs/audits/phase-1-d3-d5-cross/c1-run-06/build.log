@@ -1,0 +1,125 @@
+
+> hk-struct-viz@0.16.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 2256 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         1.00 kB │ gzip:   0.50 kB
+dist/assets/KaTeX_Size3-Regular-CTq5MqoE.woff           4.42 kB
+dist/assets/KaTeX_Size4-Regular-Dl5lxZxV.woff2          4.93 kB
+dist/assets/KaTeX_Size2-Regular-Dy4dx90m.woff2          5.21 kB
+dist/assets/KaTeX_Size1-Regular-mCD8mA8B.woff2          5.47 kB
+dist/assets/KaTeX_Size4-Regular-BF-4gkZK.woff           5.98 kB
+dist/assets/KaTeX_Size2-Regular-oD1tc_U0.woff           6.19 kB
+dist/assets/KaTeX_Size1-Regular-C195tn64.woff           6.50 kB
+dist/assets/KaTeX_Caligraphic-Regular-Di6jR-x-.woff2    6.91 kB
+dist/assets/KaTeX_Caligraphic-Bold-Dq_IR9rO.woff2       6.91 kB
+dist/assets/KaTeX_Size3-Regular-DgpXs0kz.ttf            7.59 kB
+dist/assets/KaTeX_Caligraphic-Regular-CTRA-rTL.woff     7.66 kB
+dist/assets/KaTeX_Caligraphic-Bold-BEiXGLvX.woff        7.72 kB
+dist/assets/KaTeX_Script-Regular-D3wIWfF6.woff2         9.64 kB
+dist/assets/KaTeX_SansSerif-Regular-DDBCnlJ7.woff2     10.34 kB
+dist/assets/KaTeX_Size4-Regular-DWFBv043.ttf           10.36 kB
+dist/assets/KaTeX_Script-Regular-D5yQViql.woff         10.59 kB
+dist/assets/KaTeX_Fraktur-Regular-CTYiF6lA.woff2       11.32 kB
+dist/assets/KaTeX_Fraktur-Bold-CL6g_b3V.woff2          11.35 kB
+dist/assets/KaTeX_Size2-Regular-B7gKUWhC.ttf           11.51 kB
+dist/assets/KaTeX_SansSerif-Italic-C3H0VqGB.woff2      12.03 kB
+dist/assets/KaTeX_SansSerif-Bold-D1sUS0GD.woff2        12.22 kB
+dist/assets/KaTeX_Size1-Regular-Dbsnue_I.ttf           12.23 kB
+dist/assets/KaTeX_SansSerif-Regular-CS6fqUqJ.woff      12.32 kB
+dist/assets/KaTeX_Caligraphic-Regular-wX97UBjC.ttf     12.34 kB
+dist/assets/KaTeX_Caligraphic-Bold-ATXxdsX0.ttf        12.37 kB
+dist/assets/KaTeX_Fraktur-Regular-Dxdc4cR9.woff        13.21 kB
+dist/assets/KaTeX_Fraktur-Bold-BsDP51OF.woff           13.30 kB
+dist/assets/KaTeX_Typewriter-Regular-CO6r4hn1.woff2    13.57 kB
+dist/assets/KaTeX_SansSerif-Italic-DN2j7dab.woff       14.11 kB
+dist/assets/KaTeX_SansSerif-Bold-DbIhKOiC.woff         14.41 kB
+dist/assets/KaTeX_Typewriter-Regular-C0xS9mPB.woff     16.03 kB
+dist/assets/KaTeX_Math-BoldItalic-CZnvNsCZ.woff2       16.40 kB
+dist/assets/KaTeX_Math-Italic-t53AETM-.woff2           16.44 kB
+dist/assets/KaTeX_Script-Regular-C5JkGWo-.ttf          16.65 kB
+dist/assets/KaTeX_Main-BoldItalic-DxDJ3AOS.woff2       16.78 kB
+dist/assets/KaTeX_Main-Italic-NWA7e6Wa.woff2           16.99 kB
+dist/assets/KaTeX_Math-BoldItalic-iY-2wyZ7.woff        18.67 kB
+dist/assets/KaTeX_Math-Italic-DA0__PXp.woff            18.75 kB
+dist/assets/KaTeX_Main-BoldItalic-SpSLRI95.woff        19.41 kB
+dist/assets/KaTeX_SansSerif-Regular-BNo7hRIc.ttf       19.44 kB
+dist/assets/KaTeX_Fraktur-Regular-CB_wures.ttf         19.57 kB
+dist/assets/KaTeX_Fraktur-Bold-BdnERNNW.ttf            19.58 kB
+dist/assets/KaTeX_Main-Italic-BMLOBm91.woff            19.68 kB
+dist/assets/KaTeX_SansSerif-Italic-YYjJ1zSn.ttf        22.36 kB
+dist/assets/KaTeX_SansSerif-Bold-CFMepnvq.ttf          24.50 kB
+dist/assets/KaTeX_Main-Bold-Cx986IdX.woff2             25.32 kB
+dist/assets/KaTeX_Main-Regular-B22Nviop.woff2          26.27 kB
+dist/assets/KaTeX_Typewriter-Regular-D3Ib7_Hf.ttf      27.56 kB
+dist/assets/KaTeX_AMS-Regular-BQhdFMY1.woff2           28.08 kB
+dist/assets/KaTeX_Main-Bold-Jm3AIy58.woff              29.91 kB
+dist/assets/KaTeX_Main-Regular-Dr94JaBh.woff           30.77 kB
+dist/assets/KaTeX_Math-BoldItalic-B3XSjfu4.ttf         31.20 kB
+dist/assets/KaTeX_Math-Italic-flOr_0UB.ttf             31.31 kB
+dist/assets/KaTeX_Main-BoldItalic-DzxPMmG6.ttf         32.97 kB
+dist/assets/KaTeX_AMS-Regular-DMm9YOAa.woff            33.52 kB
+dist/assets/KaTeX_Main-Italic-3WenGoN9.ttf             33.58 kB
+dist/.vite/manifest.json                               37.79 kB │ gzip:   3.74 kB
+dist/assets/KaTeX_Main-Bold-waoOVXN0.ttf               51.34 kB
+dist/assets/KaTeX_Main-Regular-ypZvNtVU.ttf            53.58 kB
+dist/assets/KaTeX_AMS-Regular-DRggAlZN.ttf             63.63 kB
+dist/assets/WallWorkspace-C-Q4TUvR.css                  3.98 kB │ gzip:   1.29 kB
+dist/assets/StairWorkspace-DeBk5w7F.css                14.11 kB │ gzip:   3.36 kB
+dist/assets/vendor-katex-DtL88OG6.css                  30.11 kB │ gzip:   8.07 kB
+dist/assets/index-DnxOeCYr.css                         63.95 kB │ gzip:  10.84 kB
+dist/assets/wall-BV_AZD8H.js                            0.28 kB │ gzip:   0.22 kB
+dist/assets/MathBlock-oAbqdPVr.js                       0.41 kB │ gzip:   0.30 kB
+dist/assets/usePadFootingStore-DKkiwriS.js              0.71 kB │ gzip:   0.42 kB
+dist/assets/column-C-ExK3Xb.js                          0.86 kB │ gzip:   0.51 kB
+dist/assets/beam-BCcjxzA4.js                            0.90 kB │ gzip:   0.56 kB
+dist/assets/slabUlsExample-QrkbcWpb.js                  0.92 kB │ gzip:   0.57 kB
+dist/assets/slab-EWc_Yx8l.js                            0.92 kB │ gzip:   0.56 kB
+dist/assets/columnActionsExample-DHqO-Vfj.js            1.02 kB │ gzip:   0.63 kB
+dist/assets/viewportGeometryRuntime-BZdTdYif.js         1.13 kB │ gzip:   0.62 kB
+dist/assets/hkcpMaterials-DcvpDb5l.js                   1.22 kB │ gzip:   0.67 kB
+dist/assets/deferredLocalStorage-CRuCRTo8.js            1.38 kB │ gzip:   0.68 kB
+dist/assets/NumericParamField-C7qgrAbv.js               1.66 kB │ gzip:   0.88 kB
+dist/assets/useWorkedExampleStore-BE0EoBMn.js           3.20 kB │ gzip:   1.13 kB
+dist/assets/DeferredViewport-CzPTd4fQ.js                3.31 kB │ gzip:   1.42 kB
+dist/assets/useColumnStore-CJM_5bSv.js                  3.47 kB │ gzip:   1.41 kB
+dist/assets/bootRefinementExample-D5VkBACV.js           3.78 kB │ gzip:   1.16 kB
+dist/assets/ActiveExampleBannerHost--b-vXnl1.js         4.15 kB │ gzip:   1.73 kB
+dist/assets/WorkedExamplesModal-O8SnGjgy.js             7.25 kB │ gzip:   2.63 kB
+dist/assets/useSlabStore-Bh57NKcI.js                    8.04 kB │ gzip:   2.85 kB
+dist/assets/useBeamStore-BLStIWli.js                    9.00 kB │ gzip:   2.92 kB
+dist/assets/ColumnViewport3D-B9LOFR7y.js               11.16 kB │ gzip:   4.39 kB
+dist/assets/CombinedProjectReportModal-CCslRhsQ.js     12.26 kB │ gzip:   3.69 kB
+dist/assets/wallDetailing-rRvOk6gy.js                  13.53 kB │ gzip:   6.36 kB
+dist/assets/useStairStore-CXc2Xd8Z.js                  14.65 kB │ gzip:   6.66 kB
+dist/assets/InteractionDiagramPanel-DR8WG1Zf.js        16.20 kB │ gzip:   5.84 kB
+dist/assets/useWallStore-B4DC_eE5.js                   16.23 kB │ gzip:   7.30 kB
+dist/assets/stairSolver-C-X-FSZd.js                    17.98 kB │ gzip:   9.03 kB
+dist/assets/useProjectStore-nGo4pcxV.js                18.10 kB │ gzip:   6.43 kB
+dist/assets/SlabViewport3D-Dn7pRJ7v.js                 18.36 kB │ gzip:   5.45 kB
+dist/assets/BeamViewport3D-CBWN1XTR.js                 18.86 kB │ gzip:   6.06 kB
+dist/assets/vendor-icons-DmLTzpkn.js                   19.05 kB │ gzip:   4.10 kB
+dist/assets/padFootingSolver-CHZ0cBhH.js               21.30 kB │ gzip:   9.31 kB
+dist/assets/CopDrawer-CwXTCWaU.js                      22.83 kB │ gzip:   6.96 kB
+dist/assets/PadFootingWorkspace-BnDq7hKE.js            29.69 kB │ gzip:   8.29 kB
+dist/assets/index-CIzidGJP.js                          31.48 kB │ gzip:  11.36 kB
+dist/assets/workedExamples-Dhk3wzrp.js                 33.00 kB │ gzip:  12.75 kB
+dist/assets/ProjectWorkspace-BhbVclCu.js               38.34 kB │ gzip:  10.57 kB
+dist/assets/StairWorkspace-Bkd4UMqf.js                 49.82 kB │ gzip:  16.27 kB
+dist/assets/ColumnWorkspace-CzKxVrTO.js                51.56 kB │ gzip:  16.27 kB
+dist/assets/WallWorkspace-I0MbvPv6.js                  53.99 kB │ gzip:  17.37 kB
+dist/assets/columnSolver-0PBoTajY.js                   54.79 kB │ gzip:  21.94 kB
+dist/assets/ChangelogModal-BU0ii-QF.js                 61.40 kB │ gzip:  25.12 kB
+dist/assets/BeamWorkspace-BOJReDZa.js                  65.59 kB │ gzip:  17.07 kB
+dist/assets/SlabWorkspace-90eaDoDv.js                  80.54 kB │ gzip:  20.96 kB
+dist/assets/slabSolver-zo414kTy.js                     92.67 kB │ gzip:  33.92 kB
+dist/assets/beamSolver-BTHKJhRU.js                     97.67 kB │ gzip:  38.78 kB
+dist/assets/vendor-react-BAUgXVYr.js                  149.89 kB │ gzip:  48.76 kB
+dist/assets/vendor-r3f-AVVu7jph.js                    174.64 kB │ gzip:  55.40 kB
+dist/assets/vendor-katex-CQhXSTMp.js                  261.07 kB │ gzip:  77.50 kB
+dist/assets/vendor-three-BxIb_EAx.js                  687.69 kB │ gzip: 177.30 kB
+✓ built in 10.93s

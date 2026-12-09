@@ -1,0 +1,299 @@
+[
+  {
+    "id": "TB-ENV-AB-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-AB-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-AB-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-BA-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-BA-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-BA-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TB-ENV-B-disabled-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-opening-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-opening-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-opening-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-off-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-off-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP08-off-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP04-overlap-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP04-overlap-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "TP04-overlap-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-valid-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-valid-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-valid-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-null-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-null-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-null-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-restored-import",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-restored-screen",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  },
+  {
+    "id": "PF1-restored-pdf",
+    "status": "FAIL",
+    "detail": {
+      "notExecuted": true,
+      "executionFault": {
+        "error": "[Errno 98] Address already in use",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+      }
+    }
+  }
+]

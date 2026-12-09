@@ -1,0 +1,9 @@
+PASS same revision, case and right side of discontinuity
+PASS 3D, diagram and print get identical unrounded sample; both selectors share callback
+PASS deferred mode does not call 3D renderer
+PASS block stale without any old renderers or action values
+PASS block invalid without any old renderers or action values
+PASS block absent without any old renderers or action values
+PASS block ambiguous without any old renderers or action values
+PASS block nonfinite without any old renderers or action values
+8/8 template contract checks (synthetic SSR, not production WebGL or engineering sign-off).

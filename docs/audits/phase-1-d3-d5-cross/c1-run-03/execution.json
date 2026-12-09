@@ -1,0 +1,21 @@
+{
+  "candidateSHA": "fb20e044d92899b7af4e8c4acc94c5d4745a411d",
+  "candidateTree": "1012029219687b5b5353f23ff12a867aa5b96340",
+  "kind": "C1 supplemental chromium; not signed gate",
+  "matrixSHA256": "91fbe15a5c04c76937bc11dd0b4548c510c97282057f4154f599c0e6f26ffa03",
+  "runnerSHA256": "6e2b02bac21826b4574482e079681913bc3d3fea6f58fa3f23e7e43d3f1af60a",
+  "D5HelperSHA256": "01c576facaf613c3389b3702c0e023f57475c842fa8c1ca4cd118e5ae5aad790",
+  "startedUTC": "2026-12-09T08:20:08Z",
+  "port": 4297,
+  "humanSignatureCount": 0,
+  "executionFault": {
+    "error": "[Errno 98] Address already in use",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/ubuntu/hksv-phase1/docs/audits/phase-1-d3-d5-cross/run-cross.py\", line 96, in main\n    with socket.socket() as s: s.bind(('127.0.0.1',4297))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 98] Address already in use\n"
+  },
+  "finishedUTC": "2026-12-09T08:20:08Z",
+  "serverStopped": true,
+  "counts": {
+    "FAIL": 27
+  },
+  "denominator": 27
+}

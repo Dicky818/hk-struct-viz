@@ -1,0 +1,21 @@
+{
+  "header": "HKStructViz v0.16.0 — 獨立基礎計算書 RC Pad Footing Calculation Sheet\nfb20e04\n\nPad: 2.40m × 2.40m × 550mm | Col: 450×450mm | C35 | qa=MISSING kPa (gross) | SLS N=900kN | ULS N=1320kN",
+  "matrix": "獨立分項檢核總表 · Honest Per-Check Verdict Matrix (SLS vs ULS Strictly Separated)\nSLS 地基承壓 Bearing\nBLOCKED\nULS X向抗彎 Flexure X\nBLOCKED\nULS Y向抗彎 Flexure Y\nBLOCKED\nULS 1.0d 單向剪 X\nBLOCKED\nULS 1.0d 單向剪 Y\nBLOCKED\nULS 1.5d 沖切 Punching\nBLOCKED\n沉降 / 差異沉降 Cl.4.4.1\nNOT_ASSESSED\n滑移 / 傾覆穩定 Cl.2.5.4\nNOT_ASSESSED",
+  "row": "SLS 地基承壓與核比檢核（非分項）\nSLS Geotechnical Bearing & Kern Check (Unfactored)\nBLOCKED\n𝑞\n(\n𝑥\n,\n𝑦\n)\n=\n𝑁\nSLS,tot\n𝐿\n𝑥\n𝐿\n𝑦\n±\n6\n𝑀\n𝑥\n,\nSLS\n𝐿\n𝑦\n𝐿\n𝑥\n2\n±\n6\n𝑀\n𝑦\n,\nSLS\n𝐿\n𝑥\n𝐿\n𝑦\n2\n,\n6\n∣\n𝑒\n𝑥\n∣\n𝐿\n𝑥\n+\n6\n∣\n𝑒\n𝑦\n∣\n𝐿\n𝑦\n≤\n1.0\nq(x,y)=\nL\nx\n\t​\n\nL\ny\n\t​\n\nN\nSLS,tot\n\t​\n\n\t​\n\n±\nL\ny\n\t​\n\nL\nx\n2\n\t​\n\n6M\nx,SLS\n\t​\n\n\t​\n\n±\nL\nx\n\t​\n\nL\ny\n2\n\t​\n\n6M\ny,SLS\n\t​\n\n\t​\n\n,\nL\nx\n\t​\n\n6∣e\nx\n\t​\n\n∣\n\t​\n\n+\nL\ny\n\t​\n\n6∣e\ny\n\t​\n\n∣\n\t​\n\n≤1.0\nN_SLS=900.0 kN, SW+Soil=119.09 kN → N_tot=1019.09 kN | q_max(gross)=176.93 kPa, q_min(gross)=176.93 kPa, qa=MISSING kPa\n積分平衡校核：∫∫q dA 殘差 = 0.000000 kN；∫∫xq dA 殘差 = 0.000000 kNm。依據：Synthetic PF1 only: qa=250 kPa assumed; no GI verification or real project evidence.。輸入或岩土承載力依據不完整，已封鎖承載力檢核。\nHK BD Code of Practice for Foundations 2017 (2024 Ed.) (Incl. Sep 2025 Amendments (PNAP APP-18))\nCl. 4.2 & Cl. 4.4.1 · PDF p. 55 · 官方 PDF ↗",
+  "boundedRow": {
+    "start": 1035,
+    "end": 1531,
+    "text": "SLS地基承壓與核比檢核(非分項)BLOCKEDSLSGeotechnicalBearing&KernCheck(Unfactored)6M6Mq(x,y)=NSLS,totLxLy±Lyx,SLSL2x±Lxy,SLSL2y,6∣ex∣Lx+6∣eLyy∣≤1.0N_SLS=900.0kN,SW+Soil=119.09kN→N_tot=1019.09kN|q_max(gross)=176.93kPa,q_min(gross)=176.93kPa,qa=MISSINGkPa積分平衡校核:∫∫qdA殘差=0.000000kN;∫∫xqdA殘差=0.000000kNm。依據:SyntheticPF1only:qa=250kPaassumed;noGIverificationorrealprojectevidence.。輸入或岩土承載力依據不完整,已封鎖承載力檢核。HKBDCodeofPracticeforFoundations2017(2024Ed.)(Incl.Sep2025Amendments(PNAPAPP-18))Cl.4.2&Cl.4.4.1·PDFp.55·官方PDF↗"
+  },
+  "boundedMatrix": {
+    "start": 713,
+    "end": 928,
+    "text": "獨立分項檢核總表·HonestPer-CheckVerdictMatrix(SLSvsULSStrictlySeparated)SLS地基承壓B...BLOCKEDULSX向抗彎Fl...BLOCKEDULSY向抗彎Fl...BLOCKEDULS1.0d單向...BLOCKEDULS1.0d單向...BLOCKEDULS1.5d沖切...BLOCKED沉降/差...NOT_ASSESSED滑移/傾...NOT_ASSESSED"
+  },
+  "boundedHeader": {
+    "start": 0,
+    "end": 257,
+    "text": "HKStructVizv0.16.0—獨立基礎計算書RCPadFootingCalculationSheetfb20e04Pad:2.40m×2.40m×550mm|Col:450×450mm|C35|qa=MISSINGkPa(gross)|SLSN=900kN|ULSN=1320kN獨立基礎分析已封鎖·PADFOOTINGBLOCKED(Fail-Closed)[MISSING_SOIL_PROVENANCE]欠缺明確岩土容許承載力qa或地質勘察/規範依據,已封鎖承載力通過結論(絕不使用隱藏預設土力值)。"
+  },
+  "pdfSHA256": "423d73c9aa20e9e53c9714d17cb23007ef555503ea18ad08f1661b77b805923b"
+}

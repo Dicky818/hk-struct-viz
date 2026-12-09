@@ -42,6 +42,24 @@ def expected(case, x):
             'N': n, 'world': [x - 6 / 2, 0, 0], 'cursor': 50 + 454 * x / 6}
 
 
+def section_header_matches(lines, header, station):
+    """Only one matching native PDF paragraph may supply this station's actions.
+    The title has a legacy bilingual and a compact spelling. Both must carry
+    the EXACT expected case/index/physical side/coordinate, also on screen.
+    """
+    collapse=lambda text: re.sub(r'\s+', ' ', text).strip()
+    identity=f"{station['caseId']} · #{station['index']} / {station['side']} · x={station['x']:.2f} m"
+    permitted={f'Same section / 同一截面 · {identity}', f'Same section · {identity}'}
+    canonical=collapse(header)
+    if canonical not in permitted: return []
+    found=[]
+    for i,line in enumerate(lines):
+        if not line.lstrip().startswith('Same section'): continue
+        for end in range(i,min(i+3,len(lines))):
+            if collapse(' '.join(lines[i:end+1]))==canonical:
+                found.append((i,end));break
+    return found
+
 class Station:
     def __init__(self, qa, page):
         self.qa, self.page = qa, page
@@ -144,13 +162,7 @@ class Station:
             subprocess.check_call(['pdftotext','-bbox-layout',str(path),str(path.with_suffix('.bbox.html'))])
             # Bind to this unique paragraph header and the immediately following action line.
             lines=text.splitlines(); header=dom.splitlines()[0]
-            collapse=lambda t:re.sub(r'\s+',' ',t).strip()
-            matches=[]
-            for i,l in enumerate(lines):
-                if not l.strip().startswith('Same section /'):continue
-                for end in range(i,min(i+3,len(lines))):
-                    if collapse(' '.join(lines[i:end+1]))==collapse(header):
-                        matches.append((i,end));break
+            matches=section_header_matches(lines, header, s)
             block=''; actions={}; start=None
             if len(matches)==1:
                 start,header_end=matches[0]; j=header_end+1

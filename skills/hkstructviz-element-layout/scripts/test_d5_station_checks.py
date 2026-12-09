@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic tests for strict station parsing; browser checks remain independent."""
 import unittest
-from d5_station_checks import action, numeric, expected, Station, RAW_TOL, DISPLAY_TOL
+from d5_station_checks import action, numeric, expected, section_header_matches, Station, RAW_TOL, DISPLAY_TOL
 
 class StrictActions(unittest.TestCase):
     def test_equivalent_moment_units(self):
@@ -40,6 +40,19 @@ class StrictActions(unittest.TestCase):
         self.assertTrue(station.units_ok(s))
         s['actions']['V']['visible']=action('V=-15.00 kN','V')
         self.assertFalse(station.units_ok(s))
+
+    def test_pdf_header_both_versions_and_native_wrap(self):
+        st=expected('QA-UDL',1.5); ident='QA-UDL · #16 / sample · x=1.50 m'
+        for text in [f'Same section · {ident}', f'Same section / 同一截面 · {ident}']:
+            self.assertEqual(section_header_matches([text],text,st),[(0,0)])
+        header=f'Same section / 同一截面 · {ident}'
+        self.assertEqual(section_header_matches([' Same section /  同一截面',f' · {ident}'], header, st),[(0,1)])
+    def test_pdf_never_accepts_wrong_identity_or_global_header(self):
+        st=expected('QA-UDL',1.5); good='Same section · QA-UDL · #16 / sample · x=1.50 m'
+        for bad in [good.replace('16','48'),good.replace('QA-UDL','QA-HALF'),good.replace('sample','left'),good.replace('1.50','4.50'),good.replace('Same section','Independent envelope section')]:
+            self.assertEqual(section_header_matches([bad],bad,st),[])
+            self.assertEqual(section_header_matches([bad],good,st),[])
+        self.assertEqual(len(section_header_matches([good,'M=33.75 kN·m',good],good,st)),2) # caller requires exactly one
 
     def test_half_rounding_and_tolerance(self):
         self.assertLessEqual(abs(action('M=16.88 kN·m','M')['value']-expected('QA-HALF',1.5)['M']),DISPLAY_TOL)

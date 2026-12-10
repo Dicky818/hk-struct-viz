@@ -22,7 +22,7 @@ import {
   TABLE_6_6_AND_6_7,
 } from './slabTables';
 import type { TraceableStep } from '../types/structural';
-import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';
+import { calculateSlabTable63, classifyRibShear, classifySolidSlabShear } from './slabShear';
 import { evaluateTransferSlab } from './transferSlabDesign';
 import type {
   FlatSlabStripSummary,
@@ -1523,11 +1523,11 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   };
 
   if (inputs.slabType === 'waffle') {
-    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);
-    const bw = Math.min(sr - 20, inputs.ribWidthMm);
-    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);
+    const sr = inputs.ribSpacingMm;
+    const bw = inputs.ribWidthMm;
+    const hf = inputs.toppingMm;
     const clearRibGapMm = sr - bw;
-    const ribDepthBelowFlangeMm = Math.max(0, inputs.thicknessMm - hf);
+    const ribDepthBelowFlangeMm = inputs.thicknessMm - hf;
     const maxRibDepthMm = 4 * bw; // Cl. 6.1.4.1(c)
     const minToppingMm = Math.max(50, clearRibGapMm / 10); // Table 6.9 (removable waffle formers)
     const ribSpacingOk = sr <= 1500;
@@ -1630,23 +1630,75 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         ? Math.max(0.15, 0.5 * (shortSpan - 2 * solidHalfM)) * nUlsKPa * 0.85
         : Math.max(0.2, 0.55 * lx - solidHalfM) * nUlsKPa;
     const ribShearKN = vPerMAtRib * (sr / 1000);
-    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);
-    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);
-    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);
+    // At solid-head edge (hogging zone), TOP tension steel over dTopMm resists bending/shear (Cl. 6.1.4.4(b), Cl. 6.1.2.5(c)).
+    const ribDEffMm = dTopMm;
+    const ribTopSteelSource: 'explicit-per-rib' | 'from-top-bar-spacing' =
+      inputs.waffleTopBarsPerRib !== undefined ? 'explicit-per-rib' : 'from-top-bar-spacing';
+    const AsRibTopMm2 =
+      inputs.waffleTopBarsPerRib !== undefined
+        ? inputs.waffleTopBarsPerRib * barAreaMm2(inputs.topBarDia)
+        : (barAreaMm2(inputs.topBarDia) * sr) / inputs.topBarSpacingMm;
+    const ribShearStressMPa = (ribShearKN * 1000) / (bw * ribDEffMm);
+    const ribNoLinks = calculateSlabTable63({
+      fcu: inputs.fcu,
+      AsEffectiveMm2: AsRibTopMm2,
+      bMm: bw,
+      dMm: ribDEffMm,
+      qualifyingMinimumLinks: false,
+    });
+    const ribWithLinks = calculateSlabTable63({
+      fcu: inputs.fcu,
+      AsEffectiveMm2: AsRibTopMm2,
+      bMm: bw,
+      dMm: ribDEffMm,
+      qualifyingMinimumLinks: true,
+    });
+    const ribVcMPa = ribNoLinks.vcMPa;
+    const ribVrMPa = calcHkVr(inputs.fcu);
     const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);
-    const ribShearStatus: WaffleCheckResult['ribShearStatus'] =
-      ribShearStressMPa > vMaxLim
-        ? 'FAIL'
-        : ribShearStressMPa > ribVcMPa
-        ? 'WARN'
-        : 'PASS';
+    const ribAnchorageConfirmed = inputs.slabShearAnchorageConfirmed === true;
+    const ribClassified = classifyRibShear({
+      v: ribShearStressMPa,
+      vcNoLinks: ribNoLinks.vcMPa,
+      vcWithLinks: ribWithLinks.vcMPa,
+      vr: ribVrMPa,
+      vmax: vMaxLim,
+      anchorageConfirmed: ribAnchorageConfirmed,
+    });
+    const ribShearStatus: WaffleCheckResult['ribShearStatus'] = ribClassified.status;
+    const ribLinkDesignAsvPerS =
+      ribShearStressMPa >= ribNoLinks.vcMPa
+        ? (bw * Math.max(ribVrMPa, ribShearStressMPa - ribWithLinks.vcMPa)) / (0.87 * fyv)
+        : 0;
 
-    if (ribShearStatus === 'WARN') {
+    // Cl. 6.1.4.4(a) two-way waffle guard: check whether critical 1.5d punching perimeter extends beyond solid head into ribs
+    const dColWaffle = inputs.thicknessMm - inputs.coverMm - inputs.topBarDia;
+    const minSolidHeadForU1Mm = Math.max(inputs.colWidthXmm, inputs.colWidthYmm) + 3 * dColWaffle;
+    const punchingCutsIntoRibs =
+      inputs.waffleDirection === 'two-way' && inputs.solidHeadSizeMm < minSolidHeadForU1Mm;
+
+    if (ribClassified.boundaryReview) {
+      warnings.push('Cl. 6.1.4.4(g) 嚴格等號邊界覆核：肋抗剪 v = vc 不給予無箍筋 PASS；須配置肋箍筋或擴大實心頭。');
+      warningsEn.push('Cl. 6.1.4.4(g) strict boundary review: rib shear v = vc does not earn no-links PASS; provide rib links or enlarge solid head.');
+    }
+    if (!ribAnchorageConfirmed) {
+      warnings.push('密肋／井字板實心頭外緣頂筋 vc 為條件值：必須確認實配負彎矩頂筋延伸越過檢核截面 ≥ d 或符合錨固要求（Cl. 6.1.2.5(c) & Cl. 6.1.4.4(b)）。未確認時不作抗剪 PASS。');
+      warningsEn.push('Waffle solid-head hogging rib vc is conditional: confirm provided top tension steel continues >= d beyond the checked section or satisfies anchorage (Cl. 6.1.2.5(c) & Cl. 6.1.4.4(b)). No PASS without confirmation.');
+    }
+    if (ribShearStressMPa >= ribVcMPa && ribShearStressMPa <= vMaxLim) {
       warnings.push(
-        `實心頭外緣肋梁剪應力 v = ${ribShearStressMPa.toFixed(2)} MPa > vc = ${ribVcMPa.toFixed(2)} MPa（Eq. 6.36），須擴大實心頭（Solid Head）尺寸或於肋內配置抗剪箍筋。`
+        `實心頭外緣肋梁剪應力 v = ${ribShearStressMPa.toFixed(3)} MPa ≥ vc = ${ribVcMPa.toFixed(3)} MPa（Eq. 6.36 / Cl. 6.1.4.4(g)），須擴大實心頭（Solid Head）尺寸或於肋內設計並核實抗剪箍筋（設計參考 Asv/s = ${ribLinkDesignAsvPerS.toFixed(3)} mm²/mm）。`
       );
       warningsEn.push(
-        `Rib shear stress at solid-head edge v = ${ribShearStressMPa.toFixed(2)} MPa > vc = ${ribVcMPa.toFixed(2)} MPa (Eq. 6.36); enlarge solid head or add rib links.`
+        `Rib shear stress at solid-head edge v = ${ribShearStressMPa.toFixed(3)} MPa >= vc = ${ribVcMPa.toFixed(3)} MPa (Eq. 6.36 / Cl. 6.1.4.4(g)); enlarge solid head or design/verify rib shear links (design aid Asv/s = ${ribLinkDesignAsvPerS.toFixed(3)} mm2/mm).`
+      );
+    }
+    if (punchingCutsIntoRibs) {
+      warnings.push(
+        `雙向井字板實心頭寬度 ${inputs.solidHeadSizeMm} mm 小於首圈 1.5d 沖切周界所需最小實心範圍 ${minSolidHeadForU1Mm.toFixed(0)} mm（Cl. 6.1.4.4(a)）：沖切臨界周界已切入密肋區，不得以實心平板公式直接判定通過。`
+      );
+      warningsEn.push(
+        `Two-way waffle solid head (${inputs.solidHeadSizeMm} mm) is smaller than minimum 1.5d punching zone ${minSolidHeadForU1Mm.toFixed(0)} mm (Cl. 6.1.4.4(a)): critical punching perimeter cuts into ribs.`
       );
     }
 
@@ -1668,6 +1720,18 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       ribShearStressMPa,
       ribVcMPa,
       ribShearStatus,
+      ribTensionFace: 'top',
+      ribDEffMm,
+      ribTopSteelSource,
+      AsRibTopMm2,
+      ribVcWithLinksMPa: ribWithLinks.vcMPa,
+      vrMPa: ribVrMPa,
+      ribShearRegime: ribClassified.regime,
+      ribBoundaryReview: ribClassified.boundaryReview,
+      ribAnchorageConfirmed,
+      ribLinkDesignAsvPerS,
+      minSolidHeadForU1Mm,
+      punchingCutsIntoRibs,
       toppingMeshMinMm2PerM: 0.0012 * 1000 * hf, // Cl. 6.1.4.5(b): 0.12% of topping
       bwOverB,
     };
@@ -1881,10 +1945,18 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       warningsEn.push(`Unlinked two-way solid slab governing edge (${govEdge.edgeId}) has v >= vc: design and verify Table 6.8 links. Linked vc is hypothetical only, not credited to the existing slab.`);
     }
   }
-  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);
+  if (waffleResult.applicable) {
+    slabShearStressMPa = waffleResult.ribShearStressMPa;
+  }
+  const slabVcMPa = waffleResult.applicable
+    ? waffleResult.ribVcMPa
+    : solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);
   const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' =
-    solidSlabShear ? classifySolidSlabShear({ v: slabShearStressMPa, vcNoLinks: solidSlabShear.vcMPa, vcWithLinks: solidSlabShear.vcWithMinimumLinksMPa, vr: solidSlabShear.vrMPa, vmax: slabVmaxMPa, hMm: inputs.thicknessMm, anchorageConfirmed: solidSlabShear.anchorageConfirmed }).status :
-    slabShearStressMPa > slabVmaxMPa || (slabShearStressMPa > slabVcMPa && inputs.thicknessMm < 200)
+    waffleResult.applicable
+      ? waffleResult.ribShearStatus
+      : solidSlabShear
+      ? classifySolidSlabShear({ v: slabShearStressMPa, vcNoLinks: solidSlabShear.vcMPa, vcWithLinks: solidSlabShear.vcWithMinimumLinksMPa, vr: solidSlabShear.vrMPa, vmax: slabVmaxMPa, hMm: inputs.thicknessMm, anchorageConfirmed: solidSlabShear.anchorageConfirmed }).status
+      : slabShearStressMPa > slabVmaxMPa || (slabShearStressMPa > slabVcMPa && inputs.thicknessMm < 200)
       ? 'FAIL'
       : slabShearStressMPa > slabVcMPa
       ? 'WARN'
@@ -2351,22 +2423,43 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       title: '井字／密肋板幾何規則與 Eq. 6.36 肋梁抗剪',
       titleEn: 'Waffle / Ribbed Geometry (Cl. 6.1.4.1) & Rib Shear (Eq. 6.36)',
       symbol: 'v_{\\text{rib}} / v_c',
-      value: `${waffleResult.ribShearStressMPa.toFixed(2)} / ${waffleResult.ribVcMPa.toFixed(2)}`,
+      value: `${waffleResult.ribShearStressMPa.toFixed(3)} / ${waffleResult.ribVcMPa.toFixed(3)}`,
       unit: 'MPa',
-      formulaLatex: String.raw`s_r \le 1500,\; h_{\text{rib}} \le 4 b_w,\; h_f \ge \max(50, s_{\text{clear}}/10),\; v = \frac{V_{\text{rib}}}{b_v d}`,
-      substitutionLatex: String.raw`s_r=${inputs.ribSpacingMm},\; h_{\text{rib}}=${waffleResult.ribDepthBelowFlangeMm}\le ${waffleResult.maxRibDepthMm},\; h_f=${inputs.toppingMm}\ge ${waffleResult.minToppingMm.toFixed(0)},\; v=${waffleResult.ribShearStressMPa.toFixed(2)}\text{ MPa}`,
+      sourcePages: [48, 49, 60, 61, 62],
+      formulaLatex: String.raw`s_r \le 1500,\; h_{\text{rib}} \le 4 b_w,\; h_f \ge \max(50, s_{\text{clear}}/10),\; v = \frac{V_{\text{rib}}}{b_v d_{\text{top}}},\; v < v_c\text{ (no links, Cl. 6.1.4.4(g))}`,
+      substitutionLatex: String.raw`s_r=${inputs.ribSpacingMm},\; h_{\text{rib}}=${waffleResult.ribDepthBelowFlangeMm}\le ${waffleResult.maxRibDepthMm},\; h_f=${inputs.toppingMm}\ge ${waffleResult.minToppingMm.toFixed(0)},\; v=\frac{${(waffleResult.ribShearKN * 1000).toFixed(2)}}{${inputs.ribWidthMm}\times ${(waffleResult.ribDEffMm ?? dTopMm).toFixed(1)}}=${waffleResult.ribShearStressMPa.toFixed(6)}\,\mathrm{MPa},\; v_c=${waffleResult.ribVcMPa.toFixed(6)}\,\mathrm{MPa}`,
       status:
         !waffleResult.ribSpacingOk || !waffleResult.ribDepthOk || !waffleResult.toppingOk
           ? 'FAIL'
           : waffleResult.ribShearStatus,
-      note: `中性軸位於${waffleResult.neutralAxisInFlange ? '面層翼緣內（按矩形寬翼緣計算）' : '肋腹內（已自動切換 T 形截面翼緣＋肋腹雙分項）'}；面層焊網最低要求 ${waffleResult.toppingMeshMinMm2PerM.toFixed(0)} mm²/m（雙向 0.12%，間距 ≤ ${(inputs.ribSpacingMm / 2).toFixed(0)} mm，Cl. 6.1.4.5(b)）。`,
-      noteEn: `Neutral axis is ${waffleResult.neutralAxisInFlange ? 'within flange' : 'in rib web (T-beam split applied)'}; topping fabric min = ${waffleResult.toppingMeshMinMm2PerM.toFixed(0)} mm2/m (0.12% each way, spacing <= ${(inputs.ribSpacingMm / 2).toFixed(0)} mm).`,
+      workingGroups: [
+        {
+          id: 'waffle-hogging-steel',
+          title: '① 實心頭外緣負彎矩受拉頂筋 / Solid-Head Edge Hogging Top Steel',
+          note: `${waffleResult.ribTopSteelSource === 'explicit-per-rib' ? '採明確指定每肋頂筋枝數' : '由頂部負筋間距按肋距 sr 折算每肋頂筋'}；${waffleResult.ribAnchorageConfirmed ? '已確認延伸／錨固假設（非幾何驗證）' : '延伸／錨固未確認，vc 僅為條件值'}。不誤用跨中底筋。`,
+          lines: [
+            String.raw`d_{\text{top}}=h-c-\phi_{\text{top}}/2=${inputs.thicknessMm}-${inputs.coverMm}-${inputs.topBarDia}/2=${(waffleResult.ribDEffMm ?? dTopMm).toFixed(1)}\,\mathrm{mm}`,
+            String.raw`A_{s,\text{top,rib}}=${(waffleResult.AsRibTopMm2 ?? 0).toFixed(3)}\,\mathrm{mm^2/rib},\quad b_v=b_w=${inputs.ribWidthMm}\,\mathrm{mm}`,
+          ],
+        },
+        {
+          id: 'waffle-rib-shear-check',
+          title: '② Eq. 6.36 肋剪力與 Cl. 6.1.4.4(g) 嚴格 v < vc 判定',
+          note: `${waffleResult.ribShearRegime ?? 'NO_LINKS'}${waffleResult.ribBoundaryReview ? '（等號邊界覆核：不給無箍筋 PASS）' : ''}${waffleResult.punchingCutsIntoRibs ? `；雙向井字板實心頭 ${inputs.solidHeadSizeMm} mm < 1.5d 需求 ${waffleResult.minSolidHeadForU1Mm?.toFixed(0)} mm（Cl. 6.1.4.4(a)）` : ''}`,
+          lines: [
+            String.raw`V_{\text{rib}}=${waffleResult.ribShearKN.toFixed(4)}\,\mathrm{kN/rib},\quad v=${waffleResult.ribShearStressMPa.toFixed(6)}\,\mathrm{MPa},\quad v_c=${waffleResult.ribVcMPa.toFixed(6)}\,\mathrm{MPa}`,
+            String.raw`v_{c,\text{links}}=${(waffleResult.ribVcWithLinksMPa ?? 0).toFixed(6)}\,\mathrm{MPa},\quad v_r=${(waffleResult.vrMPa ?? 0).toFixed(6)}\,\mathrm{MPa},\quad (A_{sv}/s)_{\text{design aid}}=${(waffleResult.ribLinkDesignAsvPerS ?? 0).toFixed(6)}\,\mathrm{mm^2/mm}`,
+          ],
+        },
+      ],
+      note: `實心頭外緣負彎矩區採用頂部實配受拉筋與 d_top（Cl. 6.1.4.4(b)(g)，嚴格 v < vc）；中性軸位於${waffleResult.neutralAxisInFlange ? '面層翼緣內（按矩形寬翼緣計算）' : '肋腹內（已自動切換 T 形截面翼緣＋肋腹雙分項）'}；面層焊網最低要求 ${waffleResult.toppingMeshMinMm2PerM.toFixed(0)} mm²/m（雙向 0.12%，間距 ≤ ${(inputs.ribSpacingMm / 2).toFixed(0)} mm，Cl. 6.1.4.5(b)）。`,
+      noteEn: `Hogging solid-head edge uses provided top tension steel and d_top (Cl. 6.1.4.4(b)(g), strict v < vc); neutral axis is ${waffleResult.neutralAxisInFlange ? 'within flange' : 'in rib web (T-beam split applied)'}; topping fabric min = ${waffleResult.toppingMeshMinMm2PerM.toFixed(0)} mm2/m (0.12% each way, spacing <= ${(inputs.ribSpacingMm / 2).toFixed(0)} mm).`,
       copSource: makeCopRef(
         'Section 6 — Ribbed & Waffle Slabs',
-        'Cl. 6.1.4.1, Cl. 6.1.4.4 & Cl. 6.1.4.5',
-        60,
+        'Cl. 6.1.4.1, Cl. 6.1.4.4(a)(b)(g) & Cl. 6.1.4.5',
+        76,
         'Eq. 6.36',
-        'Table 6.9 (p. 61)'
+        'Table 6.3 (printed p.49 / PDF p.63); Table 6.9 (printed p.61 / PDF p.75); Cl. 6.1.4.4 (printed p.62 / PDF p.76)'
       ),
     });
   }
@@ -2395,7 +2488,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         'Fig. 6.11 – 6.15 & Table 6.2 / 6.3'
       ),
     });
-  } else {
+  } else if (!waffleResult.applicable) {
     // Solid slab linear shear check
     steps.push({
       stepId: 'slab.linear.shear',

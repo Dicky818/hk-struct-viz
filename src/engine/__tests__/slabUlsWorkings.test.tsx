@@ -63,14 +63,10 @@ describe('Slab ULS refinement: live area loads and analytical 1.0 m strip', () =
     expect(on.dxMm).toBe(off.dxMm);
   });
 
-  it('traces the exact existing waffle geometry clamps instead of raw impossible rib dimensions', () => {
+  it('blocks impossible waffle rib dimensions fail-closed instead of silently clamping them (Phase 2)', () => {
     const input: SlabInputs = { ...makeSlabUlsExample(), slabType: 'waffle', thicknessMm: 160,
       toppingMm: 200, ribWidthMm: 150, ribSpacingMm: 100 };
-    const load = calculateSlabLoadWorkings(input);
-    expect(load.geometry.toppingMm).toBe(140);
-    expect(load.geometry.ribDepthMm).toBe(20);
-    expect(load.geometry.ribSpacingMm).toBe(200);
-    expect(load.geometry.ribWidthMm).toBe(150);
+    expect(() => calculateSlabLoadWorkings(input)).toThrow(/BLOCKED/);
   });
 
   it('retains signed extras under fixed factors, not an invented beneficial-load envelope', () => {

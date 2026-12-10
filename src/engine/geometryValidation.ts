@@ -36,6 +36,32 @@ export function invalidSectionGeometry(element: GeometryElement, inputs: unknown
         return `已封鎖 BLOCKED：由板厚、保護層與鋼筋直徑推算之有效深度 <= 0（dx=${dx.toFixed(1)}, dy=${dy.toFixed(1)}, d_topX=${dTopX.toFixed(1)}, d_topY=${dTopY.toFixed(1)} mm）；不作隱性夾值。Computed effective depth <= 0; no silent clamping permitted.`;
       }
     }
+    if (slabType === 'waffle') {
+      const bw = raw.ribWidthMm;
+      const sr = raw.ribSpacingMm;
+      const hf = raw.toppingMm;
+      const sh = raw.solidHeadSizeMm;
+      const bars = raw.waffleBarsPerRib;
+      const topBars = raw.waffleTopBarsPerRib;
+      if (typeof bw === 'number' && (!Number.isFinite(bw) || bw <= 0)) {
+        return '已封鎖 BLOCKED：肋寬 bw 須為有限正數（mm）。Rib width bw must be a finite positive number (mm).';
+      }
+      if (typeof sr === 'number' && typeof bw === 'number' && (!Number.isFinite(sr) || sr <= bw)) {
+        return '已封鎖 BLOCKED：肋距 sr 須嚴格大於肋寬 bw（mm）；不作隱性調整。Rib spacing sr must strictly exceed rib width bw (mm).';
+      }
+      if (typeof hf === 'number' && (!Number.isFinite(hf) || hf <= 0 || hf >= h)) {
+        return '已封鎖 BLOCKED：面層厚度 hf 須大於 0 且嚴格小於總板深 h（mm）；不作隱性調整。Topping thickness hf must satisfy 0 < hf < h (mm).';
+      }
+      if (typeof sh === 'number' && (!Number.isFinite(sh) || sh < 0)) {
+        return '已封鎖 BLOCKED：實心頭尺寸須為非負有限數值（mm）。Solid head size must be a finite non-negative number (mm).';
+      }
+      if (typeof bars === 'number' && (!Number.isFinite(bars) || bars <= 0)) {
+        return '已封鎖 BLOCKED：每肋底筋枝數須為有限正數。Bottom bars per rib must be a finite positive number.';
+      }
+      if (typeof topBars !== 'undefined' && (typeof topBars !== 'number' || !Number.isFinite(topBars) || topBars <= 0)) {
+        return '已封鎖 BLOCKED：每肋頂筋枝數須為有限正數。Top bars per rib must be a finite positive number.';
+      }
+    }
   }
   return null;
 }

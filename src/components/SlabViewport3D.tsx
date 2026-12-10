@@ -749,7 +749,7 @@ export function SlabViewport3D({
   const camDist = Math.max(7.5, maxSpan * 1.15);
   const camera = useMemo(() => ({ position: [camDist * 0.72, camDist * 0.58, camDist * 0.78] as [number, number, number], fov: 40 }), [camDist]);
 
-  if (isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
+  if (result.shearRelianceHold || isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
 
   return (
     <div className="relative h-full w-full rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">

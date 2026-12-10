@@ -1,0 +1,56 @@
+{
+  "phase": "Phase 3 - Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching",
+  "detected": 4,
+  "tried": 4,
+  "results": [
+    {
+      "id": "P3-M1",
+      "description": "Replace drop-panel outer top steel AsDropEdgeAvgPerM with legacy 0.75 * AsTopAvgPerM assumption",
+      "file": "src/engine/slabSolver.ts",
+      "expectedKill": "P3-FS-07 / P3-FS-08 drop-edge vc & status",
+      "killed": true,
+      "exitCode": 1,
+      "failedAssertions": [
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-07-drop-panel-outer-top-steel-P…' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic",
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-08-drop-panel-weak-outer-steel-…' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic",
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > drop-panel outer perimeter uses ordinary slab TOP depth & explicit outer top steel (not bottom bars or 0.75 * AsTop)"
+      ]
+    },
+    {
+      "id": "P3-M2",
+      "description": "Replace drop-panel outer ordinary-slab top depth dSlabTopAvgMm with bottom depth dSlabAvgMm",
+      "file": "src/engine/slabSolver.ts",
+      "expectedKill": "P3-FS-07 / P3-FS-08 dSlabMm, uDropMm & vDropMPa",
+      "killed": true,
+      "exitCode": 1,
+      "failedAssertions": [
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-07-drop-panel-outer-top-steel-P…' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic",
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-08-drop-panel-weak-outer-steel-…' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic",
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > drop-panel outer perimeter uses ordinary slab TOP depth & explicit outer top steel (not bottom bars or 0.75 * AsTop)",
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > flat-slab workspace renders drop-edge steel controls, anchorage confirmation & A4 punching workings without hold"
+      ]
+    },
+    {
+      "id": "P3-M3",
+      "description": "Relax strict v < vc in classifyPunchingRing to v <= vc",
+      "file": "src/engine/slabShear.ts",
+      "expectedKill": "P3-FS-05 exact v1 === vc boundary must NOT return SAFE_NO_LINKS / PASS",
+      "killed": true,
+      "exitCode": 1,
+      "failedAssertions": [
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-05-exact-v-eq-vc-boundary-WARN' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic"
+      ]
+    },
+    {
+      "id": "P3-M4",
+      "description": "Re-introduce unverified small-opening exemption skipping Fig. 6.14 deduction",
+      "file": "src/engine/punchingOpening.ts",
+      "expectedKill": "P3-FS-09 exact ray opening deduction with no unverified small-hole exemption",
+      "killed": true,
+      "exitCode": 1,
+      "failedAssertions": [
+        "FAIL  src/engine/__tests__/slabPhase3FlatSlab.test.tsx > Phase 3 (D2-SLAB-01) — Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching (Pre-Sealed Python Benchmark) > 'P3-FS-09-rect-opening-exact-ray-no-sm…' matches pre-sealed independent HKCP-2020 Cl. 6.1.5.6–6.1.5.7 & Cl. 6.1.4.4(a) arithmetic"
+      ]
+    }
+  ]
+}

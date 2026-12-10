@@ -89,6 +89,14 @@ export interface SlabInputs {
   topBarDiaY?: HkBarDia;
   /** Optional Y-direction top bar spacing (mm); omitted defaults to topBarSpacingMm (reported explicitly). */
   topBarSpacingYmm?: number;
+  /** Explicit top bar diameter outside drop panel (X-direction, mm); mandatory when hasDropPanel && dropExtraDepthMm > 0. */
+  dropEdgeTopBarDia?: HkBarDia;
+  /** Explicit top bar spacing outside drop panel (X-direction, mm); mandatory when hasDropPanel && dropExtraDepthMm > 0. */
+  dropEdgeTopBarSpacingMm?: number;
+  /** Optional Y-direction top bar diameter outside drop panel (mm); omitted defaults to dropEdgeTopBarDia. */
+  dropEdgeTopBarDiaY?: HkBarDia;
+  /** Optional Y-direction top bar spacing outside drop panel (mm); omitted defaults to dropEdgeTopBarSpacingMm. */
+  dropEdgeTopBarSpacingYmm?: number;
   waffleBarsPerRib: number; // Number of bottom tension bars per rib (1..4)
   /** Optional explicit top tension bars per rib at solid-head hogging edge; omitted derives from topBarDia/topBarSpacingMm over sr. */
   waffleTopBarsPerRib?: number;
@@ -182,6 +190,7 @@ export interface PunchingPerimeterRing {
   sumAsvReqMm2: number;    // Required sum(Asv * sin(alpha)) on this perimeter (mm2)
   numLegsSuggested: number;// Suggested number of punchLinkDia legs around perimeter
   status: 'PASS' | 'WARN' | 'FAIL';
+  boundaryReview?: boolean;
 }
 
 export interface PunchingCheckResult {
@@ -208,12 +217,25 @@ export interface PunchingCheckResult {
   over2VcFailure: boolean;         // True if v1 > 2.0 * vc
   totalAsvReqMm2: number;
   outermostSafeDistMm: number;
+  dTopColXMm?: number;
+  dTopColYMm?: number;
+  AsTopAvgPerM?: number;
+  topSteelYSameAsX?: boolean;
+  anchorageConfirmed?: boolean;
+  installedLinksVerified?: boolean;
+  boundaryReview?: boolean;
+  multiOpeningUnsupported?: boolean;
+  wafflePunchingCutsIntoRibs?: boolean;
+  outerPerimetersExhausted?: boolean;
   dropEdgeCheck?: {
     uDropMm: number;
+    uDropGrossMm?: number;
+    uDropOpeningDeductMm?: number;
     dSlabMm: number;
+    AsDropEdgeAvgPerM?: number;
     vDropMPa: number;
     vcSlabMPa: number;
-    status: 'PASS' | 'FAIL';
+    status: 'PASS' | 'WARN' | 'FAIL';
   };
   status: 'PASS' | 'WARN' | 'FAIL' | 'NOT_ASSESSED' | 'BLOCKED';
 }

@@ -107,6 +107,12 @@ export const HK_SLAB_PRESETS: Record<string, SlabPreset> = {
       barSpacingYmm: 175,
       topBarDia: 20,
       topBarSpacingMm: 150,
+      topBarDiaY: 20,
+      topBarSpacingYmm: 150,
+      dropEdgeTopBarDia: 16,
+      dropEdgeTopBarSpacingMm: 150,
+      dropEdgeTopBarDiaY: 16,
+      dropEdgeTopBarSpacingYmm: 150,
       waffleBarsPerRib: 2,
       punchLinkDia: 10,
       includeSelfWeight: true,
@@ -288,6 +294,27 @@ export const HK_SLAB_PRESETS: Record<string, SlabPreset> = {
   },
 };
 
+const BASE_SLAB_MERGE_FALLBACK: SlabInputs = (() => {
+  const clone = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs };
+  delete clone.topBarDiaY;
+  delete clone.topBarSpacingYmm;
+  delete clone.dropEdgeTopBarDia;
+  delete clone.dropEdgeTopBarSpacingMm;
+  delete clone.dropEdgeTopBarDiaY;
+  delete clone.dropEdgeTopBarSpacingYmm;
+  return clone;
+})();
+
+function preserveDropEdgeFields(raw: Record<string, unknown>): Record<string, unknown> {
+  if (raw.slabType === 'flat-slab' && raw.hasDropPanel === true) {
+    return {
+      dropEdgeTopBarDia: Object.prototype.hasOwnProperty.call(raw, 'dropEdgeTopBarDia') ? raw.dropEdgeTopBarDia : undefined,
+      dropEdgeTopBarSpacingMm: Object.prototype.hasOwnProperty.call(raw, 'dropEdgeTopBarSpacingMm') ? raw.dropEdgeTopBarSpacingMm : undefined,
+    };
+  }
+  return {};
+}
+
 function loadInitialSlabInputs(): SlabInputs {
   const fallback = HK_SLAB_PRESETS.commercial_flat_slab.inputs;
   try {
@@ -296,7 +323,7 @@ function loadInitialSlabInputs(): SlabInputs {
       const parsed = JSON.parse(decodeURIComponent(atob(encoded)));
       const inputs = parsed?.inputs ?? parsed;
       if ((!parsed?.element || parsed.element === 'slab') && inputs && typeof inputs.lxM === 'number') {
-        return { ...fallback, ...inputs, thicknessMm: preserveSectionDimension(inputs, 'thicknessMm') } as SlabInputs;
+        return { ...BASE_SLAB_MERGE_FALLBACK, ...inputs, ...preserveDropEdgeFields(inputs), thicknessMm: preserveSectionDimension(inputs, 'thicknessMm') } as SlabInputs;
       }
     }
     if (typeof window !== 'undefined') {
@@ -304,7 +331,7 @@ function loadInitialSlabInputs(): SlabInputs {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed.lxM === 'number') {
-          return { ...fallback, ...parsed, thicknessMm: preserveSectionDimension(parsed, 'thicknessMm') } as SlabInputs;
+          return { ...BASE_SLAB_MERGE_FALLBACK, ...parsed, ...preserveDropEdgeFields(parsed), thicknessMm: preserveSectionDimension(parsed, 'thicknessMm') } as SlabInputs;
         }
       }
     }
@@ -351,7 +378,9 @@ export const useSlabStore = create<SlabStoreState>((set, get) => ({
     }),
 
   setInputs: (next, presetId = null) => {
-    const merged = { ...HK_SLAB_PRESETS.commercial_flat_slab.inputs, ...next,
+    const rawNext = next as unknown as Record<string, unknown>;
+    const merged = { ...BASE_SLAB_MERGE_FALLBACK, ...next,
+      ...preserveDropEdgeFields(rawNext),
       thicknessMm: preserveSectionDimension(next as unknown as Record<string, unknown>, 'thicknessMm') } as SlabInputs;
     const state = get();
     const inputs = inputValuesEqual(state.inputs, merged) ? state.inputs : merged;

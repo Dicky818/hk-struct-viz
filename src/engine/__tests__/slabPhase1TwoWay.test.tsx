@@ -127,8 +127,8 @@ describe('Phase 1 (D2-SLAB-01) — Two-Way Solid Slab Per-Edge Linear Shear (Pre
     expect(panelHtml).toContain('tw_y_cont');
     expect(panelHtml).toContain('tw_y_disc');
 
-    // Confirm flat-slab and waffle remain strictly held in Phase 1
-    expect(isSlabShearRelianceHeld({ slabType: 'flat-slab' })).toBe(true);
-    expect(isSlabShearRelianceHeld({ slabType: 'waffle' })).toBe(true);
+    // After Phase 2 (waffle rib shear) and Phase 3 (flat-slab & two-way waffle punching), product-wide hold is lifted for all slab types.
+    expect(isSlabShearRelianceHeld({ slabType: 'flat-slab' })).toBe(false);
+    expect(isSlabShearRelianceHeld({ slabType: 'waffle' })).toBe(false);
   });
 });

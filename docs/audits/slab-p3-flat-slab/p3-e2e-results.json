@@ -1,0 +1,48 @@
+{
+  "phase": "Phase 3 - Flat Slab Column/Drop-Edge Punching & Two-Way Waffle Punching",
+  "version": "0.16.8",
+  "browser": "/usr/bin/chromium",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "checks": {
+    "desktop_commercial_flat_slab": {
+      "version_0_16_8": true,
+      "hold_banner_count": 0,
+      "drop_edge_top_bar_dia": true,
+      "drop_edge_top_bar_dia_y": true,
+      "slab_top_bar_dia_y": true,
+      "anchorage_checkbox": true,
+      "anchorage_toggled": true,
+      "a4_punching_step": true,
+      "a4_working_top_steel": true,
+      "a4_working_perimeters": true,
+      "a4_working_drop_edge": true,
+      "a4_hold_count": 0
+    },
+    "desktop_waffle_two_way_sufficient": {
+      "hold_count": 0,
+      "a4_punching_step": true,
+      "a4_waffle_step": true,
+      "not_assessed_absent": true
+    },
+    "desktop_waffle_two_way_cuts_ribs": {
+      "hold_count": 0,
+      "shows_not_assessed": true,
+      "a4_punching_step": true
+    },
+    "desktop_legacy_drop_missing_fields_blocked": {
+      "shows_blocked": true,
+      "a4_punching_cleared": true
+    },
+    "desktop_zero_thickness_blocked": {
+      "shows_blocked": true,
+      "a4_punching_cleared": true
+    },
+    "mobile_390px_flat_slab": {
+      "horizontal_overflow_px": 0,
+      "mobile_summary_present": true,
+      "hold_banner_count": 0
+    }
+  },
+  "allPassed": true
+}

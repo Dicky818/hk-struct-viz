@@ -85,6 +85,10 @@ export interface SlabInputs {
   barSpacingYmm: number;   // Secondary / Y bar spacing (mm)
   topBarDia: HkBarDia;     // Hogging / Column strip top bar diameter (mm)
   topBarSpacingMm: number; // Top bar spacing (mm)
+  /** Optional Y-direction top bar diameter (mm); omitted defaults to topBarDia (reported explicitly). */
+  topBarDiaY?: HkBarDia;
+  /** Optional Y-direction top bar spacing (mm); omitted defaults to topBarSpacingMm (reported explicitly). */
+  topBarSpacingYmm?: number;
   waffleBarsPerRib: number; // Number of bottom tension bars per rib (1..4)
   punchLinkDia: HkBarDia;  // Punching shear link diameter (mm)
 
@@ -109,6 +113,36 @@ export interface SlabInputs {
 
   // Serviceability Crack Limit
   crackLimitMm: 0.3 | 0.2 | 0.1;
+}
+
+export interface SolidSlabEdgeShearCheck {
+  edgeId: 'tw_x_cont' | 'tw_x_disc' | 'tw_y_cont' | 'tw_y_disc';
+  label: string;
+  labelEn: string;
+  direction: 'X' | 'Y';
+  tensionFace: 'top' | 'bottom';
+  stripId: string;
+  betaV: number;
+  shearKNPerM: number;
+  dMm: number;
+  AsEffectiveMm2PerM: number;
+  barLabel: string;
+  vMPa: number;
+  rhoRawPct: number;
+  rhoPct: number;
+  depthRaw: number;
+  depthFloor: number;
+  depthFactor: number;
+  fcuShear: number;
+  strengthFactor: number;
+  vcMPa: number;
+  vcWithMinimumLinksMPa: number;
+  vrMPa: number;
+  linkDesignAsvPerS: number;
+  utilRatio: number;
+  regime: 'NO_LINKS' | 'MINIMUM_LINKS_REQUIRED' | 'DESIGNED_LINKS_REQUIRED' | 'CRUSHING';
+  status: 'PASS' | 'WARN' | 'FAIL';
+  boundaryReview: boolean;
 }
 
 export interface SlabStripDesign {
@@ -443,9 +477,14 @@ export interface SlabAnalysisResult extends TraceableResultLike {
   slabVcMPa: number;
   slabVmaxMPa: number;
   slabShearStatus: 'PASS' | 'WARN' | 'FAIL';
-  /** Audited one-way solid strip only; other slab types retain explicit legacy warning. */
+  /** Audited one-way and two-way solid slab linear shear; other slab types retain explicit hold. */
   solidSlabShear?: {
     stripId: string;
+    governingEdgeId?: SolidSlabEdgeShearCheck['edgeId'];
+    governingDirection?: 'X' | 'Y';
+    tensionFace?: 'top' | 'bottom';
+    topSteelYSameAsX?: boolean;
+    edges?: SolidSlabEdgeShearCheck[];
     dMm: number;
     AsEffectiveMm2PerM: number;
     anchorageConfirmed: boolean;

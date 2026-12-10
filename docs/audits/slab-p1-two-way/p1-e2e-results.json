@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "twoWayHoldCount": 0,
+    "edgeTableVisible": true,
+    "anchorageCheckboxVisible": true,
+    "anchorageCheckedAfterClick": true,
+    "topBarDiaYVisible": true,
+    "printLinearShearStepCount": 1,
+    "printTwoWayPerEdgeWorkingCount": 1,
+    "printHoldCount": 0,
+    "flatSlabHeld": true,
+    "flatSlabPrintHoldCount": 1,
+    "waffleHeld": true
+  },
+  "mobile390": {
+    "mobileSummaryVisible": true,
+    "horizontalOverflow": false
+  },
+  "runtimeErrors": []
+}

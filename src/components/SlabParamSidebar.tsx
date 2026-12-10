@@ -945,6 +945,45 @@ export function SlabParamSidebar({
           integerOnly
           onChange={(v) => onChange('topBarSpacingMm', v)}
         />
+
+        {inputs.slabType === 'two-way' && (
+          <div className="space-y-2 rounded border border-slate-800 bg-slate-950/60 p-2">
+            <div className="text-[10px] font-semibold text-sky-300">
+              長向連續邊頂筋（Y 向） / Long-Span Continuous Top Steel (Y)
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <label className="text-[10px] text-slate-400 block mb-0.5">
+                  Y 頂筋直徑 φtop,Y
+                </label>
+                <select
+                  data-testid="slab-top-bar-dia-y"
+                  value={inputs.topBarDiaY ?? inputs.topBarDia}
+                  onChange={(e) => onChange('topBarDiaY', Number(e.target.value) as HkBarDia)}
+                  className="w-full rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-sky-300"
+                >
+                  {HKCP_BAR_SIZES.map((d) => (
+                    <option key={d} value={d}>
+                      T{d} (Ø{d}mm)
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <NumericParamField
+                  label="Y 頂筋間距 s_top,Y"
+                  value={inputs.topBarSpacingYmm ?? inputs.topBarSpacingMm}
+                  min={75}
+                  max={400}
+                  step={25}
+                  unit="mm"
+                  integerOnly
+                  onChange={(v) => onChange('topBarSpacingYmm', v)}
+                />
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* 6. Surface Loads & SLS Crack Limit */}
@@ -970,10 +1009,10 @@ export function SlabParamSidebar({
           />
         </label>
 
-        {inputs.slabType === 'one-way' && (
+        {(inputs.slabType === 'one-way' || inputs.slabType === 'two-way') && (
           <label className="flex items-start justify-between gap-2 text-xs cursor-pointer rounded border border-amber-800/60 p-2">
             <span className="text-amber-200">
-              {isEn ? 'Confirm full provided support tension steel is effective: extends ≥d or satisfies curtailment/anchorage (Cl.6.1.2.5(c)). User assumption, not automatic detailing verification.' : '確認支承全數實配受拉筋有效：延伸 ≥d 或符合截斷／錨固（Cl.6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。'}
+              確認各檢核邊全數實配受拉筋有效：延伸 ≥d 或符合支承截斷／錨固（Cl. 6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。 / Confirm provided tension steel at each checked edge is effective: extends ≥d or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c)). User assumption, not automatic detailing verification.
             </span>
             <input type="checkbox" data-testid="slab-shear-anchorage-confirmed" checked={inputs.slabShearAnchorageConfirmed === true}
               onChange={(e) => onChange('slabShearAnchorageConfirmed', e.target.checked)} className="accent-sky-500 h-4 w-4 shrink-0" />

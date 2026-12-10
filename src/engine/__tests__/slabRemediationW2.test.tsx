@@ -67,7 +67,6 @@ describe('D2-SLAB-01 original IDs — corrected conditional arithmetic, not appr
 });
 describe('W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety', () => {
   const affected = [cases[0].inputs,cases[1].inputs,cases[2].inputs,frozen.drop.inputs,
-    {...cases[3].inputs,slabType:'two-way',barDiaX:25,barDiaY:12,barSpacingXmm:100,barSpacingYmm:300,lxM:8,lyM:4},
     {...cases[2].inputs,waffleDirection:'two-way'}] as SlabInputs[];
   it.each(affected.map((input,index)=>({input,index})))('mode/unequal-direction hold $index', ({input}) => {
     const r=analyzeSlab(input);
@@ -96,16 +95,18 @@ describe('W2 persistent product reliance hold — local/global/3D/A4 cannot sign
 
 // Supplemental controls are separately sealed; the original archive remains immutable.
 describe('W2 directional / missing-strip / boundary hold controls', () => {
-  it.each(directionControls.filter(c=>c.id.includes('control-unequal')))('$id actions use independent Table6.7 values; unresolved steel pairing stays held', c => {
+  it.each(directionControls.filter(c=>c.id.includes('control-unequal')))('$id actions use independent Table6.7 values; Phase 1 evaluates per-edge tension layers without hold', c => {
     const input=c.inputs as SlabInputs, r=analyzeSlab(input), e=c.expected as {n:number;Vx:number;Vy:number;dx:number;dy:number;governingDirection:string};
     near(r.nUlsKPa,e.n); near(r.dxMm,e.dx); near(r.dyMm,e.dy);
     near(r.maxShearKNPerM,e.governingDirection==='Y'?e.Vy:e.Vx);
-    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
-    const weakerY=analyzeSlab({...input,barSpacingYmm:500});
-    expect(weakerY.overallStatus).not.toBe('PASS');
-    // Document unresolved diagnostic: the generic helper still uses first X steel.
-    // No expected Y capacity is invented from missing support/anchorage evidence.
-    near(weakerY.slabVcMPa,r.slabVcMPa);
+    expect(r.shearRelianceHold).toBeUndefined();
+    expect(r.solidSlabShear?.edges?.length).toBeGreaterThanOrEqual(2);
+    expect(r.solidSlabShear?.governingDirection).toBe(e.governingDirection);
+    // Weakening the governing edge's actual tension steel (Y top for case6, X top for case5) must reduce its vc.
+    const weakerGov = e.governingDirection === 'Y'
+      ? analyzeSlab({...input, topBarDiaY: 12, topBarSpacingYmm: 400})
+      : analyzeSlab({...input, topBarDia: 12, topBarSpacingMm: 400});
+    expect(weakerGov.slabVcMPa).toBeLessThan(r.slabVcMPa);
   });
   it('missing strips and optimistic stale local/global statuses cannot bypass product or 3D hold', () => {
     const input=cases[0].inputs as SlabInputs;

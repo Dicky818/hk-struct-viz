@@ -389,6 +389,37 @@ function SlabPlanMap({
               <div className="text-sky-300">
                 {isEn ? 'Corner Torsion Steel:' : '角部抗扭配筋需求:'} {result.twoWay.cornerTorsionAsMm2PerM.toFixed(0)} mm²/m
               </div>
+              {result.solidSlabShear?.edges && result.solidSlabShear.edges.length > 0 && (
+                <div data-testid="two-way-edge-shear-summary" className="mt-1.5 pt-1.5 border-t border-slate-800 space-y-1">
+                  <div className="text-[10px] font-bold text-slate-200">
+                    逐邊線抗剪檢核 / Per-Edge Shear (Table 6.7 & 6.8)
+                  </div>
+                  {result.solidSlabShear.edges.map((e) => {
+                    const isGov = e.edgeId === result.solidSlabShear?.governingEdgeId;
+                    return (
+                      <div
+                        key={e.edgeId}
+                        data-edge-id={e.edgeId}
+                        className={`flex items-center justify-between gap-2 text-[10px] ${
+                          e.status === 'FAIL'
+                            ? 'text-red-400'
+                            : e.status === 'WARN'
+                            ? 'text-amber-300'
+                            : 'text-emerald-300'
+                        }`}
+                      >
+                        <span>
+                          {isGov ? '★ ' : ''}
+                          {e.edgeId} ({e.direction}/{e.tensionFace}, d={e.dMm.toFixed(0)}): V={e.shearKNPerM.toFixed(1)}
+                        </span>
+                        <span>
+                          v/vc={e.vMPa.toFixed(3)}/{e.vcMPa.toFixed(3)} [{e.status}]
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
           {inputs.slabType === 'flat-slab' && result.flatSlab && (
@@ -1000,6 +1031,58 @@ export function SlabAnalysisPanel({
               </tbody>
             </table>
           </div>
+
+          {result.solidSlabShear?.edges && result.solidSlabShear.edges.length > 0 && (
+            <div data-testid="two-way-edge-shear-summary" className="overflow-x-auto rounded-lg border border-slate-800 bg-slate-950">
+              <div className="bg-slate-900/90 px-2 py-1 text-[10px] font-bold text-sky-300 border-b border-slate-800">
+                雙向實心板逐邊線抗剪檢核 / Two-Way Solid Slab Per-Edge Linear Shear (Table 6.7 · Table 6.3 · Table 6.8)
+              </div>
+              <table className="w-full text-[11px] font-mono">
+                <thead className="bg-slate-900/60 text-slate-400 text-[10px]">
+                  <tr>
+                    <th className="p-1.5 text-left">檢核邊 Edge</th>
+                    <th className="p-1.5 text-right">βv</th>
+                    <th className="p-1.5 text-right">V (kN/m)</th>
+                    <th className="p-1.5 text-right">d (mm)</th>
+                    <th className="p-1.5 text-left">實配受拉筋</th>
+                    <th className="p-1.5 text-right">v / vc (MPa)</th>
+                    <th className="p-1.5 text-center">校核</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {result.solidSlabShear.edges.map((e) => {
+                    const isGov = e.edgeId === result.solidSlabShear?.governingEdgeId;
+                    return (
+                      <tr key={e.edgeId} data-edge-id={e.edgeId} className={isGov ? 'bg-sky-950/30' : ''}>
+                        <td className="p-1.5 text-slate-200 font-sans">
+                          {isGov ? '★ ' : ''}
+                          {e.label} ({e.edgeId})
+                        </td>
+                        <td className="p-1.5 text-right text-slate-300">{e.betaV.toFixed(3)}</td>
+                        <td className="p-1.5 text-right text-amber-300">{e.shearKNPerM.toFixed(2)}</td>
+                        <td className="p-1.5 text-right text-slate-300">{e.dMm.toFixed(1)}</td>
+                        <td className="p-1.5 text-sky-300">{e.barLabel} ({e.AsEffectiveMm2PerM.toFixed(0)})</td>
+                        <td className="p-1.5 text-right text-slate-200">{e.vMPa.toFixed(3)} / {e.vcMPa.toFixed(3)}</td>
+                        <td className="p-1.5 text-center">
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                              e.status === 'PASS'
+                                ? 'bg-emerald-500/20 text-emerald-300'
+                                : e.status === 'WARN'
+                                ? 'bg-amber-500/20 text-amber-300'
+                                : 'bg-red-500/20 text-red-300'
+                            }`}
+                          >
+                            {e.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
 

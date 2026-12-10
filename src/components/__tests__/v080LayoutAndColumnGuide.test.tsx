@@ -1,5 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
+import fs from 'node:fs';
+import path from 'node:path';
+import { version as APP_VERSION } from '../../../package.json';
 import { ColumnParamSidebar } from '../ColumnParamSidebar';
 import { analyzeColumn } from '../../engine/columnSolver';
 import { useColumnStore } from '../../store/useColumnStore';
@@ -60,8 +63,12 @@ describe('v0.8.0 unified tri-pane layout, Column Condition 1–4 guide & Manual 
 
   it('renders the top-right User Manual PDF download link in the App header', () => {
     const html = renderToStaticMarkup(<App />);
+    const expectedFilename = `HKStructViz-User-Manual-v${APP_VERSION}.pdf`;
     expect(html).toContain('data-testid="download-user-manual"');
-    expect(html).toContain('HKStructViz-User-Manual-v0.11.0.pdf');
-    expect(html).toContain('download="HKStructViz-User-Manual-v0.11.0.pdf"');
+    expect(html).toContain(expectedFilename);
+    expect(html).toContain(`download="${expectedFilename}"`);
+    const manualPath = path.resolve(process.cwd(), 'public', expectedFilename);
+    expect(fs.existsSync(manualPath)).toBe(true);
+    expect(fs.statSync(manualPath).size).toBeGreaterThan(10_000);
   });
 });

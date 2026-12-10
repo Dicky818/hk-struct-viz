@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.8-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.9-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -42,7 +42,9 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **階段 A：單一數據源算例庫（`v0.9.0` → `v0.11.0` 共 30 算例）**：內建全部 6 大構件共 **30 個完整獨立算例（`BM1–BM5`、`CL1–CL5`、`SL1–SL5`、`WL1–WL5`、`ST1–ST5`、`PF1–PF5`）**，支援網址深度連結（如 `?example=ST1`、`?example=PF1`）、未儲存修改三選一保護、即時欄位差異比對與一鍵還原，並經獨立 Python 第一性原理腳本（`scripts/verify_worked_examples.py`）完成 **107 項**核對（誤差 `< 0.5%`）。
 - **階段 B：「工程模型 Project」可追溯重力荷載傳遞（`v0.10.0`）**：實作單層純重力傳力鏈 `1-Way Slab S1 (4m×6m) → Simply-Supported Beams B1/B2 (6m) → Columns C1–C4`，支援 **283.2000 kN** 全域垂直平衡檢核（殘差 `≤ 0.0001 kN`）、符號轉換預覽確認、待重算（Stale）傳播與列印封鎖、7 項防錯守衛及一鍵傳送至獨立基礎。
 - **階段 C：獨立基礎（Pad Footing）模組（`v0.11.0`）**：新增第 6 個核心構件（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1 與《混凝土 2013》Cl. 6.7.1–6.7.2），強制輸入岩土容許承載力與依據（無隱藏預設）、嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計、基底脫空 Fail-Closed 封鎖（2D 反力雲圖紅斜線標示，絕不歸零），並採獨立誠實檢核表（沉降與滑移／傾覆標示 `NOT ASSESSED`）。
-- **《HKStructViz v0.11.0 結構工程師使用說明書（繁中加英文）》PDF（`v0.11.0`）**：由單一數據源快照自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.11.0.pdf`](public/HKStructViz-User-Manual-v0.11.0.pdf)，15 頁雙語版），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、階段 B 傳力基準、6 大工程合理性手算核對法則與屋宇署規範對照表。
+<!-- AUTO-MANUAL-START -->
+- **《HKStructViz v0.16.9 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.16.9.pdf`](public/HKStructViz-User-Manual-v0.16.9.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
+<!-- AUTO-MANUAL-END -->
 
 ### 梁自重面積 / Beam self-weight area
 
@@ -130,6 +132,14 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.9 (2026-12-10)
+> 使用說明書全面同步與每版自動發版守衛：將繁中加英文雙語 PDF 使用說明書由 v0.11.0 升級至 v0.16.9，納入轉換梁／轉換板、CEDD Geoguides 1–7、多層傳力與風荷載及 D2-SLAB-01 三階段樓板抗剪與沖切完整指南；右上角下載按鈕、單一數據源算例快照與 CI 發版檢查改為每版強制同步。Bilingual User Manual synchronized to v0.16.9 with dynamic version binding and mandatory per-release manual sync guard in CI.
+
+- **新增 (Added)**：將 Typst 雙語使用說明書編譯主題（scripts/manual/report-theme.typ）納入倉庫，新增 npm run build:manual 一鍵重算 30 個單一數據源算例並編譯最新 PDF 至 public/HKStructViz-User-Manual-v<version>.pdf，同時自動清理舊版殘留 PDF。Self-contained Typst manual pipeline (npm run build:manual) compiling directly to public/HKStructViz-User-Manual-v<version>.pdf and pruning stale PDFs.；說明書新增「版本演進與最新功能摘要」章節（自動讀取 changelog.json）、轉換梁／轉換板 Cl. 5.5 & Cl. 6.9 指南、D2-SLAB-01 三階段樓板抗剪與沖切檢核指引，以及 CEDD Geoguides 1–7 官方岩土規範對照表。Added auto-generated release evolution summary, Transfer Beam/Slab, D2-SLAB-01 slab shear/punching guidance, and CEDD Geoguides 1–7 reference table to the manual.
+- **優化與更新 (Changed)**：頂部右上角說明書下載按鈕（src/App.tsx）與 workedExamples.ts 算例快照版本常數改為動態讀取 package.json 版本號，不再硬編碼 v0.11.0；同步更新 README.md 與單元測試以動態比對當前版本。Bound header Manual PDF download link, workedExamples snapshot version, README manual badge, and Vitest assertions dynamically to package.json.；強化 scripts/sync_release.mjs 與 github-release-changelog-sync Skill：每次發版與 CI 推送均強制驗證對應版本之說明書 PDF 存在且非空、無舊版 PDF 殘留、且 workedExamples.snapshot.json 版本一致，違者中止建置。Enforced per-release User Manual PDF presence, stale-PDF prohibition, and snapshot version alignment inside sync_release.mjs and CI.
+- **錯誤修正 (Fixed)**：修正說明書長期停留在 v0.11.0 而未反映 v0.12.0–v0.16.8 工程修正與新功能之版本漂移問題，並以最新版本求解器重算全部 30 個算例（106/106 獨立 Python 核對全數通過）。Resolved User Manual drift from v0.11.0 and refreshed all 30 single-source worked examples (106/106 independent checks passed).
+- **移除／剷除 (Removed)**：移除過期舊檔 public/HKStructViz-User-Manual-v0.11.0.pdf 及硬編碼之 /tmp 臨時輸出路徑依賴。Removed obsolete public/HKStructViz-User-Manual-v0.11.0.pdf and hardcoded /tmp Typst build path.
+
 ### v0.16.8 (2026-12-10) `CoP 計算變動`
 > D2-SLAB-01 第三階段：完成無梁平板柱周與托板外緣沖切、Fig. 6.14 精確矩形周界射線開孔扣減、雙向頂筋及雙向井字板 Cl. 6.1.4.4(a) 實心頭沖切修復，解除全系列樓板之軟件產品封鎖；歷史已發出樓板計算書覆查仍維持獨立結案界線。Phase 3 (D2-SLAB-01): Completed flat-slab column & drop-edge punching, exact Fig. 6.14 rectangular ray opening deduction, orthogonal top steel, and two-way waffle Cl. 6.1.4.4(a) punching guard; lifted product-wide software hold while keeping historical calculation-sheet closure independent.
 
@@ -156,11 +166,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 > 基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.
 
 - **錯誤修正 (Fixed)**：保留幾何近零容差；判斷使用未取整值。Geometric tolerances do not move capacity thresholds.；分開板總厚與有效深度；多孔未覆核時明示 NOT ASSESSED。Clarified opening scope and per-formula code references.
-
-### v0.16.4 (2026-12-09)
-> 梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.
-
-- **錯誤修正 (Fixed)**：點選會吸附求解站，拖動旋轉不改選站。Click selects; orbit drag does not.；單一工況與設計包絡分開呈現，避免把不同工況的極值當成同時作用。Selected-case and envelope readouts are distinguished.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

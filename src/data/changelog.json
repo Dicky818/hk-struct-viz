@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.16.9",
+    "releaseDate": "2026-12-10",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",
+    "calculationImpact": false,
+    "summary": "使用說明書全面同步與每版自動發版守衛：將繁中加英文雙語 PDF 使用說明書由 v0.11.0 升級至 v0.16.9，納入轉換梁／轉換板、CEDD Geoguides 1–7、多層傳力與風荷載及 D2-SLAB-01 三階段樓板抗剪與沖切完整指南；右上角下載按鈕、單一數據源算例快照與 CI 發版檢查改為每版強制同步。Bilingual User Manual synchronized to v0.16.9 with dynamic version binding and mandatory per-release manual sync guard in CI.",
+    "added": [
+      "將 Typst 雙語使用說明書編譯主題（scripts/manual/report-theme.typ）納入倉庫，新增 npm run build:manual 一鍵重算 30 個單一數據源算例並編譯最新 PDF 至 public/HKStructViz-User-Manual-v<version>.pdf，同時自動清理舊版殘留 PDF。Self-contained Typst manual pipeline (npm run build:manual) compiling directly to public/HKStructViz-User-Manual-v<version>.pdf and pruning stale PDFs.",
+      "說明書新增「版本演進與最新功能摘要」章節（自動讀取 changelog.json）、轉換梁／轉換板 Cl. 5.5 & Cl. 6.9 指南、D2-SLAB-01 三階段樓板抗剪與沖切檢核指引，以及 CEDD Geoguides 1–7 官方岩土規範對照表。Added auto-generated release evolution summary, Transfer Beam/Slab, D2-SLAB-01 slab shear/punching guidance, and CEDD Geoguides 1–7 reference table to the manual."
+    ],
+    "changed": [
+      "頂部右上角說明書下載按鈕（src/App.tsx）與 workedExamples.ts 算例快照版本常數改為動態讀取 package.json 版本號，不再硬編碼 v0.11.0；同步更新 README.md 與單元測試以動態比對當前版本。Bound header Manual PDF download link, workedExamples snapshot version, README manual badge, and Vitest assertions dynamically to package.json.",
+      "強化 scripts/sync_release.mjs 與 github-release-changelog-sync Skill：每次發版與 CI 推送均強制驗證對應版本之說明書 PDF 存在且非空、無舊版 PDF 殘留、且 workedExamples.snapshot.json 版本一致，違者中止建置。Enforced per-release User Manual PDF presence, stale-PDF prohibition, and snapshot version alignment inside sync_release.mjs and CI."
+    ],
+    "fixed": [
+      "修正說明書長期停留在 v0.11.0 而未反映 v0.12.0–v0.16.8 工程修正與新功能之版本漂移問題，並以最新版本求解器重算全部 30 個算例（106/106 獨立 Python 核對全數通過）。Resolved User Manual drift from v0.11.0 and refreshed all 30 single-source worked examples (106/106 independent checks passed)."
+    ],
+    "removed": [
+      "移除過期舊檔 public/HKStructViz-User-Manual-v0.11.0.pdf 及硬編碼之 /tmp 臨時輸出路徑依賴。Removed obsolete public/HKStructViz-User-Manual-v0.11.0.pdf and hardcoded /tmp Typst build path."
+    ]
+  },
+  {
     "version": "0.16.8",
     "releaseDate": "2026-12-10",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Table 6.3 p.49/PDF 63, Cl. 6.1.4.4(a) p.62/PDF 76, Cl. 6.1.5.6–6.1.5.7 Eq. 6.40–6.45 & Fig. 6.14–6.15 p.71–76/PDF 85–90, Cl. 9.3.2 p.140/PDF 154)",

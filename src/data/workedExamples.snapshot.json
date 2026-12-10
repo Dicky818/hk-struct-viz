@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "revision": "rev-2026.12",
-  "solverVersion": "0.11.0",
+  "solverVersion": "0.16.9",
   "count": 30,
   "examples": [
     {
       "id": "BM1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "住宅標準矩形簡支梁（純均布荷載）",
@@ -148,7 +148,7 @@
     {
       "id": "BM2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "商廈不等跨 3 跨連續 T 形梁（活載棋盤工況包絡）",
@@ -304,7 +304,7 @@
     {
       "id": "BM3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "外挑露台懸臂 L 形邊梁（固端－自由端）",
@@ -444,7 +444,7 @@
     {
       "id": "BM4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "高強 C80 固端重載雙筋梁（高強分段 K′=0.094）",
@@ -585,7 +585,7 @@
     {
       "id": "BM5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "偏置重集中荷載抗剪控制簡支梁（x_P = 1.50 m）",
@@ -702,7 +702,7 @@
     {
       "id": "CL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "住宅標準短支撐矩形柱（Cond. 1/1，4 工況包絡）",
@@ -831,7 +831,7 @@
     {
       "id": "CL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "大堂雙層高長細支撐柱（P–Δ 附加彎矩 M_add）",
@@ -936,7 +936,7 @@
     {
       "id": "CL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "高層塔樓 C80 雙向偏壓四角加大筋柱",
@@ -1053,7 +1053,7 @@
     {
       "id": "CL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "圓形螺旋箍筋柱（Cl. 6.2.1.4 Eq. 6.58a/c）",
@@ -1170,7 +1170,7 @@
     {
       "id": "CL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "無側向支撐懸臂柱（頂部 Condition 4 自由端，β = 2.2）",
@@ -1263,7 +1263,7 @@
     {
       "id": "SL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "單向簡支寫字樓樓板（面荷載 → 1 m 板帶與自重切換）",
@@ -1361,7 +1361,7 @@
     {
       "id": "SL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "雙向受約束住宅樓板（Table 6.6 Case 4，l_y/l_x = 1.20）",
@@ -1439,7 +1439,7 @@
         "govUtilPct": 50.6908,
         "slabShearStressMPa": 0.1975,
         "slabVcMPa": 0.7357,
-        "slabShearStatus": "PASS",
+        "slabShearStatus": "WARN",
         "punchApplicable": false,
         "punchStatus": null,
         "deflActual": 34.7222,
@@ -1452,7 +1452,7 @@
     {
       "id": "SL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "外挑懸臂露台樓板（單向懸臂 L_x = 2.00 m）",
@@ -1543,7 +1543,7 @@
     {
       "id": "SL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "商廈無梁樓蓋連柱帽落板與開孔沖切（Cl. 6.1.5.7）",
@@ -1592,6 +1592,12 @@
           "barSpacingYmm": 175,
           "topBarDia": 20,
           "topBarSpacingMm": 150,
+          "topBarDiaY": 20,
+          "topBarSpacingYmm": 150,
+          "dropEdgeTopBarDia": 16,
+          "dropEdgeTopBarSpacingMm": 150,
+          "dropEdgeTopBarDiaY": 16,
+          "dropEdgeTopBarSpacingYmm": 150,
           "waffleBarsPerRib": 2,
           "punchLinkDia": 10,
           "includeSelfWeight": true,
@@ -1620,10 +1626,10 @@
         "govAsProvMm2PerM": 1340.4129,
         "govUtilPct": 66.2958,
         "slabShearStressMPa": 0.3589,
-        "slabVcMPa": 0.8085,
+        "slabVcMPa": 0.8409,
         "slabShearStatus": "PASS",
         "punchApplicable": true,
-        "punchStatus": "PASS",
+        "punchStatus": "WARN",
         "deflActual": 33.7553,
         "deflAllow": 36.9454,
         "deflStatus": "WARN",
@@ -1634,7 +1640,7 @@
     {
       "id": "SL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "停車場大跨度井字／密肋樓板（Cl. 6.1.4 Waffle Slab）",
@@ -1710,11 +1716,11 @@
         "govAsReqMm2PerM": 359.232,
         "govAsProvMm2PerM": 2094.3951,
         "govUtilPct": 27.9317,
-        "slabShearStressMPa": 0.0989,
-        "slabVcMPa": 0.4764,
-        "slabShearStatus": "PASS",
+        "slabShearStressMPa": 0.5056,
+        "slabVcMPa": 1.0137,
+        "slabShearStatus": "WARN",
         "punchApplicable": true,
-        "punchStatus": "PASS",
+        "punchStatus": "WARN",
         "deflActual": 23.5583,
         "deflAllow": 42,
         "deflStatus": "PASS",
@@ -1725,7 +1731,7 @@
     {
       "id": "WL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "標準 6 m 懸臂剪力牆（底部控制彎矩與同截面 N/V/M）",
@@ -1785,7 +1791,7 @@
     {
       "id": "WL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "反向頂部水平力 — 牆身內部 V = 0 控制極值截面",
@@ -1838,7 +1844,7 @@
     {
       "id": "WL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "關閉自重對照算例 — 驗證 V / M 嚴格不變",
@@ -1891,7 +1897,7 @@
     {
       "id": "WL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "牆長厚比門檻 L/t = 4.00 — 阻斷牆體分析（Cl. 1.4.4）",
@@ -1944,7 +1950,7 @@
     {
       "id": "WL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "高牆每米豎筋面積不足與超間距局部不符（Cl. 9.6.2）",
@@ -1997,7 +2003,7 @@
     {
       "id": "ST1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "標準 12 級直線梯段（基準算例 · 面層 1.0 kPa）",
@@ -2068,7 +2074,7 @@
     {
       "id": "ST2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "商廈高人流寬梯段（Q_k = 5.0 kPa · B = 1.80 m）",
@@ -2127,7 +2133,7 @@
     {
       "id": "ST3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "寬支承墊塊有效跨度控制（淨跨 + 有效深度 d 控制）",
@@ -2186,7 +2192,7 @@
     {
       "id": "ST4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "薄腰板疏配筋觸發局部彎曲不足（LOCAL FAIL）",
@@ -2245,7 +2251,7 @@
     {
       "id": "ST5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "窄梯寬 B = 0.80 m 寬度邊界與關閉自重敏感度",
@@ -2304,7 +2310,7 @@
     {
       "id": "PF1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "純軸心方形獨立基礎基準（2.4×2.4×0.55 m，全項手算校核）",
@@ -2378,7 +2384,7 @@
     {
       "id": "PF2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "單向偏心全基底受壓梯形反力（核內 e < L/6）",
@@ -2452,7 +2458,7 @@
     {
       "id": "PF3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "中三分之一核心邊界（q_min = 0.00 kPa 零拉臨界警告）",
@@ -2526,7 +2532,7 @@
     {
       "id": "PF4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "雙向偏心部分脫空 Fail-Closed 封鎖（q_min < 0，絕不歸零）",
@@ -2600,7 +2606,7 @@
     {
       "id": "PF5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.11.0",
+      "solverVersion": "0.16.9",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "薄板沖切剪力超限對比（h=350 mm FAIL → 改厚 550 mm PASS）",

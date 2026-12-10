@@ -66,7 +66,7 @@ const PRELOADERS: Record<ActiveElement, () => Promise<unknown>> = {
 };
 
 const GIT_SHA = typeof __GIT_SHA__ !== 'undefined' ? __GIT_SHA__ : 'local';
-const MANUAL_PDF_FILENAME = 'HKStructViz-User-Manual-v0.11.0.pdf';
+const MANUAL_PDF_FILENAME = `HKStructViz-User-Manual-v${LATEST_VERSION}.pdf`;
 const MANUAL_PDF_URL = `${import.meta.env.BASE_URL}${MANUAL_PDF_FILENAME}`;
 
 function WorkspaceLoadingFallback() {

@@ -7,10 +7,11 @@ import { DEFAULT_STAIR, type StairInputs } from '../engine/stairSolver';
 import { DEFAULT_PAD_FOOTING_INPUTS, type PadFootingInputs } from '../engine/padFootingSolver';
 import type { ActiveElement, BeamInputs, ColumnInputs } from '../types/structural';
 import type { SlabInputs } from '../types/slab';
+import { version as PACKAGE_VERSION } from '../../package.json';
 
 export const WORKED_EXAMPLES_SCHEMA_VERSION = '1.0.0';
 export const WORKED_EXAMPLES_REVISION = 'rev-2026.12';
-export const WORKED_EXAMPLES_SOLVER_VERSION = '0.11.0';
+export const WORKED_EXAMPLES_SOLVER_VERSION = PACKAGE_VERSION;
 
 export interface IndependentRefMeta {
   metric: string;

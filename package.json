@@ -1,14 +1,15 @@
 {
   "name": "hk-struct-viz",
   "private": true,
-  "version": "0.16.8",
+  "version": "0.16.9",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "sync:release": "node scripts/sync_release.mjs"
+    "sync:release": "node scripts/sync_release.mjs",
+    "build:manual": "npx tsx scripts/export_worked_examples.ts && python3 scripts/build_bilingual_manual_typ.py"
   },
   "dependencies": {
     "@react-three/drei": "^9.120.4",

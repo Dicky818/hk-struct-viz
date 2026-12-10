@@ -36,6 +36,7 @@ import type {
   SlabLoadState,
   SlabLoadWorkings,
   SlabStripDesign,
+  SolidSlabEdgeShearCheck,
   TwoWaySummary,
   WaffleCheckResult,
 } from '../types/slab';
@@ -174,7 +175,7 @@ function designFlexuralStrip(params: {
   const area1 = barAreaMm2(barDia);
   const AsProvPerM = flange
     ? ((flange.barsPerRib * area1) * 1000) / flange.bEffMm
-    : (area1 * 1000) / Math.max(50, barSpacingMm);
+    : (area1 * 1000) / barSpacingMm;
 
   const barLabel = flange
     ? `${flange.barsPerRib}${barPrefix}${barDia}/rib`
@@ -714,12 +715,13 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   const { selfWeightKPa, gkTotalKPa, qkKPa, nUlsKPa, nSlsKPa } = loadWorkings.current;
 
   // Effective depths (outer layer = X short span, inner layer = Y long span)
-  const dxMm = Math.max(40, inputs.thicknessMm - inputs.coverMm - inputs.barDiaX / 2);
-  const dyMm = Math.max(
-    35,
-    inputs.thicknessMm - inputs.coverMm - inputs.barDiaX - inputs.barDiaY / 2
-  );
-  const dTopMm = Math.max(40, inputs.thicknessMm - inputs.coverMm - inputs.topBarDia / 2);
+  const topBarDiaY = inputs.topBarDiaY ?? inputs.topBarDia;
+  const topBarSpacingYmm = inputs.topBarSpacingYmm ?? inputs.topBarSpacingMm;
+  const topSteelYSameAsX = inputs.topBarDiaY === undefined && inputs.topBarSpacingYmm === undefined;
+  const dxMm = inputs.thicknessMm - inputs.coverMm - inputs.barDiaX / 2;
+  const dyMm = inputs.thicknessMm - inputs.coverMm - inputs.barDiaX - inputs.barDiaY / 2;
+  const dTopMm = inputs.thicknessMm - inputs.coverMm - inputs.topBarDia / 2;
+  const dTopYMm = inputs.thicknessMm - inputs.coverMm - inputs.topBarDia - topBarDiaY / 2;
   const dSlabAvgMm = 0.5 * (dxMm + dyMm);
 
   // HKCP-2020 Cl. 9.3.1.1(a) minimum steel ratio with alpha_min
@@ -1289,9 +1291,9 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
           fcu: inputs.fcu,
           fy,
           barPrefix: mainPrefix,
-          barDia: inputs.topBarDia,
-          barSpacingMm: inputs.topBarSpacingMm,
-          dEffMm: Math.max(35, dTopMm - inputs.topBarDia),
+          barDia: topBarDiaY,
+          barSpacingMm: topBarSpacingYmm,
+          dEffMm: dTopYMm,
           hMm: inputs.thicknessMm,
           rhoMinPct,
         })
@@ -1678,12 +1680,17 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   // At the governing one-way support use tension steel AND depth from that section:
   // cantilever / continuous: top steel; simply supported: anchored bottom steel.
   // Do not use flexural utilization governor or As required to manufacture capacity.
-  const shearStrip = inputs.slabType === 'one-way'
+  const oneWayShearStrip = inputs.slabType === 'one-way'
     ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!
-    : strips[0];
-  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;
-  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;
-  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);
+    : undefined;
+  let shearStrip = oneWayShearStrip ?? strips[0];
+  if (!shearStrip) {
+    throw new Error('Missing flexural strip for slab linear shear check; silent fallback prohibited.');
+  }
+  let shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;
+  let AsShearRefPerM = shearStrip.AsProvMm2PerM;
+  let governingEdgeShearKNPerM = maxShearKNPerM;
+  let slabShearStressMPa = (maxShearKNPerM * 1000) / (1000 * shearD);
   let solidSlabShear: SlabAnalysisResult['solidSlabShear'];
   if (inputs.slabType === 'one-way') {
     const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });
@@ -1692,6 +1699,8 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     const classified = classifySolidSlabShear({ v: slabShearStressMPa, vcNoLinks: noLinks.vcMPa, vcWithLinks: withLinks.vcMPa, vr: vrMPa, vmax: slabVmaxMPa, hMm: inputs.thicknessMm, anchorageConfirmed: inputs.slabShearAnchorageConfirmed === true });
     solidSlabShear = {
       ...noLinks, stripId: shearStrip.id, dMm: shearD, AsEffectiveMm2PerM: AsShearRefPerM,
+      governingDirection: 'X',
+      tensionFace: inputs.oneWaySupport === 'simply-supported' ? 'bottom' : 'top',
       anchorageConfirmed: inputs.slabShearAnchorageConfirmed === true,
       vcWithMinimumLinksMPa: withLinks.vcMPa, vrMPa,
       // A design aid only; no links have been provided or verified by this input model.
@@ -1709,6 +1718,167 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     if (slabShearStressMPa > noLinks.vcMPa && inputs.thicknessMm >= 200 && slabShearStressMPa <= slabVmaxMPa) {
       warnings.push('無剪力筋實心板 v > vc：須設計及核實 Table 6.8 剪力筋；有最小箍筋的 vc 只作假設設計參考，不計作現有承載力。');
       warningsEn.push('Unlinked solid slab v > vc: design and verify Table 6.8 links. Linked vc is hypothetical only, not credited to the existing slab.');
+    }
+  } else if (inputs.slabType === 'two-way' && twoWaySummary) {
+    const vrMPa = calcHkVr(inputs.fcu);
+    const anchorageConfirmed = inputs.slabShearAnchorageConfirmed === true;
+    const AsBotXProvPerM = (barAreaMm2(inputs.barDiaX) * 1000) / inputs.barSpacingXmm;
+    const AsBotYProvPerM = (barAreaMm2(inputs.barDiaY) * 1000) / inputs.barSpacingYmm;
+    const AsTopXProvPerM = (barAreaMm2(inputs.topBarDia) * 1000) / inputs.topBarSpacingMm;
+    const AsTopYProvPerM = (barAreaMm2(topBarDiaY) * 1000) / topBarSpacingYmm;
+    const edgeCandidates: {
+      edgeId: SolidSlabEdgeShearCheck['edgeId'];
+      label: string;
+      labelEn: string;
+      direction: 'X' | 'Y';
+      tensionFace: 'top' | 'bottom';
+      stripId: string;
+      betaV: number;
+      dMm: number;
+      AsEffectiveMm2PerM: number;
+      barLabel: string;
+    }[] = [
+      {
+        edgeId: 'tw_x_cont',
+        label: '短向連續邊（長邊支承 · X 頂筋）',
+        labelEn: 'Short-Span Continuous Edge (Long Edge · X Top)',
+        direction: 'X',
+        tensionFace: 'top',
+        stripId: 'tw_x_neg',
+        betaV: twoWaySummary.betaVxCont,
+        dMm: dTopMm,
+        AsEffectiveMm2PerM: AsTopXProvPerM,
+        barLabel: `${mainPrefix}${inputs.topBarDia}@${inputs.topBarSpacingMm}`,
+      },
+      {
+        edgeId: 'tw_x_disc',
+        label: '短向不連續邊（長邊支承 · X 底筋）',
+        labelEn: 'Short-Span Discontinuous Edge (Long Edge · X Bottom)',
+        direction: 'X',
+        tensionFace: 'bottom',
+        stripId: 'tw_x_pos',
+        betaV: twoWaySummary.betaVxDisc,
+        dMm: dxMm,
+        AsEffectiveMm2PerM: AsBotXProvPerM,
+        barLabel: `${mainPrefix}${inputs.barDiaX}@${inputs.barSpacingXmm}`,
+      },
+      {
+        edgeId: 'tw_y_cont',
+        label: '長向連續邊（短邊支承 · Y 頂筋）',
+        labelEn: 'Long-Span Continuous Edge (Short Edge · Y Top)',
+        direction: 'Y',
+        tensionFace: 'top',
+        stripId: 'tw_y_neg',
+        betaV: twoWaySummary.betaVyCont,
+        dMm: dTopYMm,
+        AsEffectiveMm2PerM: AsTopYProvPerM,
+        barLabel: `${mainPrefix}${topBarDiaY}@${topBarSpacingYmm}`,
+      },
+      {
+        edgeId: 'tw_y_disc',
+        label: '長向不連續邊（短邊支承 · Y 底筋）',
+        labelEn: 'Long-Span Discontinuous Edge (Short Edge · Y Bottom)',
+        direction: 'Y',
+        tensionFace: 'bottom',
+        stripId: 'tw_y_pos',
+        betaV: twoWaySummary.betaVyDisc,
+        dMm: dyMm,
+        AsEffectiveMm2PerM: AsBotYProvPerM,
+        barLabel: `${mainPrefix}${inputs.barDiaY}@${inputs.barSpacingYmm}`,
+      },
+    ];
+    const edges: SolidSlabEdgeShearCheck[] = [];
+    for (const c of edgeCandidates) {
+      if (c.betaV <= 0) continue;
+      const shearKNPerM = c.betaV * nUlsKPa * shortSpan;
+      const vMPa = (shearKNPerM * 1000) / (1000 * c.dMm);
+      const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: c.AsEffectiveMm2PerM, bMm: 1000, dMm: c.dMm });
+      const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: c.AsEffectiveMm2PerM, bMm: 1000, dMm: c.dMm, qualifyingMinimumLinks: true });
+      const classified = classifySolidSlabShear({
+        v: vMPa,
+        vcNoLinks: noLinks.vcMPa,
+        vcWithLinks: withLinks.vcMPa,
+        vr: vrMPa,
+        vmax: slabVmaxMPa,
+        hMm: inputs.thicknessMm,
+        anchorageConfirmed,
+      });
+      edges.push({
+        edgeId: c.edgeId,
+        label: c.label,
+        labelEn: c.labelEn,
+        direction: c.direction,
+        tensionFace: c.tensionFace,
+        stripId: c.stripId,
+        betaV: c.betaV,
+        shearKNPerM,
+        dMm: c.dMm,
+        AsEffectiveMm2PerM: c.AsEffectiveMm2PerM,
+        barLabel: c.barLabel,
+        vMPa,
+        ...noLinks,
+        vcWithMinimumLinksMPa: withLinks.vcMPa,
+        vrMPa,
+        linkDesignAsvPerS: vMPa >= noLinks.vcMPa ? (1000 * Math.max(vrMPa, vMPa - withLinks.vcMPa)) / (0.87 * fyv) : 0,
+        utilRatio: vMPa / noLinks.vcMPa,
+        regime: classified.regime,
+        status: classified.status,
+        boundaryReview: classified.boundaryReview,
+      });
+    }
+    if (edges.length === 0) {
+      throw new Error('No active Table 6.7 shear edges found for two-way slab.');
+    }
+    const statusRank = { FAIL: 3, WARN: 2, PASS: 1 } as const;
+    const govEdge = edges.reduce((best, cur) => {
+      if (statusRank[cur.status] !== statusRank[best.status]) {
+        return statusRank[cur.status] > statusRank[best.status] ? cur : best;
+      }
+      if (cur.utilRatio !== best.utilRatio) {
+        return cur.utilRatio > best.utilRatio ? cur : best;
+      }
+      return cur.vMPa > best.vMPa ? cur : best;
+    }, edges[0]);
+    shearStrip = strips.find((s) => s.id === govEdge.stripId) ?? shearStrip;
+    shearD = govEdge.dMm;
+    AsShearRefPerM = govEdge.AsEffectiveMm2PerM;
+    governingEdgeShearKNPerM = govEdge.shearKNPerM;
+    slabShearStressMPa = govEdge.vMPa;
+    solidSlabShear = {
+      stripId: govEdge.stripId,
+      governingEdgeId: govEdge.edgeId,
+      governingDirection: govEdge.direction,
+      tensionFace: govEdge.tensionFace,
+      topSteelYSameAsX,
+      edges,
+      dMm: govEdge.dMm,
+      AsEffectiveMm2PerM: govEdge.AsEffectiveMm2PerM,
+      anchorageConfirmed,
+      rhoRawPct: govEdge.rhoRawPct,
+      rhoPct: govEdge.rhoPct,
+      depthRaw: govEdge.depthRaw,
+      depthFloor: govEdge.depthFloor,
+      depthFactor: govEdge.depthFactor,
+      fcuShear: govEdge.fcuShear,
+      strengthFactor: govEdge.strengthFactor,
+      vcMPa: govEdge.vcMPa,
+      vcWithMinimumLinksMPa: govEdge.vcWithMinimumLinksMPa,
+      vrMPa,
+      linkDesignAsvPerS: govEdge.linkDesignAsvPerS,
+      regime: govEdge.regime,
+      boundaryReview: govEdge.boundaryReview,
+    };
+    if (edges.some((e) => e.boundaryReview)) {
+      warnings.push('Table 6.8 等號邊界覆核：v=vc 不給無剪力筋 PASS；v=vc,links+vr 採較嚴設計箍筋分支。所有比較採未取整數值。');
+      warningsEn.push('Table 6.8 strict-boundary review: v=vc does not earn no-links PASS; v=vc,links+vr uses the conservative designed-links branch. Unrounded comparisons only.');
+    }
+    if (!anchorageConfirmed) {
+      warnings.push('雙向板逐邊 vc 為條件值：必須確認各邊實配受拉筋越過檢核截面至少 d，或於支承符合截斷及錨固要求（Cl. 6.1.2.5(c)、Sections 8–9）。未確認時不作抗剪 PASS。');
+      warningsEn.push('Two-way per-edge vc is conditional: confirm provided tension steel at each checked edge continues >= d beyond the section, or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c), Sections 8–9). No verified shear PASS without confirmation.');
+    }
+    if (govEdge.vMPa >= govEdge.vcMPa && inputs.thicknessMm >= 200 && govEdge.vMPa <= slabVmaxMPa) {
+      warnings.push(`無剪力筋雙向實心板主控邊（${govEdge.edgeId}）v ≥ vc：須設計及核實 Table 6.8 剪力筋；有最小箍筋的 vc 只作假設設計參考，不計作現有承載力。`);
+      warningsEn.push(`Unlinked two-way solid slab governing edge (${govEdge.edgeId}) has v >= vc: design and verify Table 6.8 links. Linked vc is hypothetical only, not credited to the existing slab.`);
     }
   }
   const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);
@@ -2140,14 +2310,25 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
 
   // Waffle geometry & Eq. 6.36 rib shear step
   if (solidSlabShear) {
+    const isTwoWaySolid = inputs.slabType === 'two-way';
     steps.splice(1, 0, {
       stepId: 'slab.geometry.depth', category: 'FLEXURE',
-      title: '單向板截面與有效深度（先幾何後抗彎）', titleEn: 'One-Way Section & Effective Depth',
+      title: isTwoWaySolid ? '雙向板截面與雙向有效深度（先幾何後抗彎）' : '單向板截面與有效深度（先幾何後抗彎）',
+      titleEn: isTwoWaySolid ? 'Two-Way Section & Orthogonal Effective Depths' : 'One-Way Section & Effective Depth',
       symbol: 'd', value: shearD, unit: 'mm', formulaKind: 'geometry-load', sourcePages: [58],
-      formulaLatex: String.raw`d=h-c-\phi/2`,
-      substitutionLatex: String.raw`d=${inputs.thicknessMm}-${inputs.coverMm}-${(inputs.oneWaySupport === 'simply-supported' ? inputs.barDiaX : inputs.topBarDia)}/2=${shearD}\,\mathrm{mm},\quad b=1000\,\mathrm{mm}`,
-      status: 'INFO', note: '幾何推導；採對應支承受拉鋼筋層。簡支底筋、連續／懸臂頂筋。',
-      noteEn: 'Geometric derivation using the support tension layer: bottom for simple support, top for continuous/cantilever.',
+      formulaLatex: isTwoWaySolid
+        ? String.raw`d_x=h-c-\phi_x/2,\; d_y=h-c-\phi_x-\phi_y/2,\; d_{\text{top},x}=h-c-\phi_{\text{top},x}/2,\; d_{\text{top},y}=h-c-\phi_{\text{top},x}-\phi_{\text{top},y}/2`
+        : String.raw`d=h-c-\phi/2`,
+      substitutionLatex: isTwoWaySolid
+        ? String.raw`d_x=${dxMm},\; d_y=${dyMm},\; d_{\text{top},x}=${dTopMm},\; d_{\text{top},y}=${dTopYMm}\,\mathrm{mm}\;(\text{gov }${solidSlabShear.governingEdgeId}: d=${shearD}\,\mathrm{mm})`
+        : String.raw`d=${inputs.thicknessMm}-${inputs.coverMm}-${(inputs.oneWaySupport === 'simply-supported' ? inputs.barDiaX : inputs.topBarDia)}/2=${shearD}\,\mathrm{mm},\quad b=1000\,\mathrm{mm}`,
+      status: 'INFO',
+      note: isTwoWaySolid
+        ? `幾何推導（無隱性夾值）；各邊按實際受拉面採用有效深度（連續邊頂筋、不連續邊底筋；外層 X、內層 Y）。${solidSlabShear.topSteelYSameAsX ? '未單獨輸入 Y 向頂筋，暫同 X 向頂筋。' : '已採獨立 Y 向頂筋參數。'}`
+        : '幾何推導；採對應支承受拉鋼筋層。簡支底筋、連續／懸臂頂筋。',
+      noteEn: isTwoWaySolid
+        ? `Geometric derivation (no silent clamping); each edge uses its actual tension layer (top at continuous edges, bottom at discontinuous edges; outer X, inner Y). ${solidSlabShear.topSteelYSameAsX ? 'Y top steel omitted and explicitly equated to X top steel.' : 'Independent Y top steel parameters applied.'}`
+        : 'Geometric derivation using the support tension layer: bottom for simple support, top for continuous/cantilever.',
       copSource: makeCopRef('Section 6 — Solid Slab Section', 'Cl. 6.1.3.4 — beam flexural methods; geometry is derived', 72),
     });
     steps.splice(3, 0, {
@@ -2219,18 +2400,30 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     steps.push({
       stepId: 'slab.linear.shear',
       category: 'SHEAR',
-      title: '實心樓板線抗剪強度檢核（Eq. 6.35）',
-      titleEn: 'Solid Slab Linear Shear Check (Eq. 6.35)',
+      title: solidSlabShear?.edges
+        ? `雙向實心樓板逐邊線抗剪檢核（Table 6.7 & Eq. 6.35 · 主控 ${solidSlabShear.governingEdgeId}）`
+        : '實心樓板線抗剪強度檢核（Eq. 6.35）',
+      titleEn: solidSlabShear?.edges
+        ? `Two-Way Solid Slab Per-Edge Linear Shear (Table 6.7 & Eq. 6.35 · Gov. ${solidSlabShear.governingEdgeId})`
+        : 'Solid Slab Linear Shear Check (Eq. 6.35)',
       symbol: 'v / v_c',
       value: `${slabShearStressMPa.toFixed(2)} / ${slabVcMPa.toFixed(2)}`,
       unit: 'MPa',
-      sourcePages: solidSlabShear ? [48, 49, 60, 140] : undefined,
+      sourcePages: solidSlabShear ? (solidSlabShear.edges ? [48, 49, 59, 60, 140] : [48, 49, 60, 140]) : undefined,
       formulaLatex: solidSlabShear
         ? String.raw`v=V/(bd),\quad v_c=\frac{0.79}{1.25}\rho^{1/3}k_d k_f,\quad \rho=\min(3,\max(0.15,100A_{s,eff}/bd)),\quad k_d=\max(0.67,(400/d)^{1/4}),\quad k_f=\begin{cases}1&f_{cu}\le25\\(\min(f_{cu},80)/25)^{1/3}&f_{cu}>25\end{cases}`
         : String.raw`v = \frac{V}{b d},\quad v_c=\text{conditional Table 6.3 (model on hold)},\quad v\le\min(0.8\sqrt{f_{cu}},7.0)`,
-      substitutionLatex: String.raw`v = \frac{${(maxShearKNPerM * 1000).toFixed(3)}}{1000 \times ${shearD.toFixed(1)}} = ${slabShearStressMPa.toFixed(6)}\text{ MPa},\quad v_c = ${slabVcMPa.toFixed(6)}\text{ MPa}`,
+      substitutionLatex: String.raw`v = \frac{${(governingEdgeShearKNPerM * 1000).toFixed(3)}}{1000 \times ${shearD.toFixed(1)}} = ${slabShearStressMPa.toFixed(6)}\text{ MPa},\quad v_c = ${slabVcMPa.toFixed(6)}\text{ MPa}`,
       status: slabShearStatus,
       workingGroups: solidSlabShear ? [
+        ...(solidSlabShear.edges ? [{
+          id: 'two-way-per-edge',
+          title: '⓪ Table 6.7 雙向板逐邊剪力與有效截面配對 / Per-Edge Shear & Tension-Layer Pairing',
+          note: `主控邊 ${solidSlabShear.governingEdgeId}（方向 ${solidSlabShear.governingDirection}，受拉面 ${solidSlabShear.tensionFace}）；按最嚴狀態 → 最高 v/vc 選定，非僅取 max(Vx, Vy)。`,
+          lines: solidSlabShear.edges.map((e) =>
+            String.raw`\text{${e.edgeId}}\;(${e.direction}/${e.tensionFace}):\;\beta_v=${e.betaV.toFixed(4)},\;V=${e.shearKNPerM.toFixed(4)}\,\mathrm{kN/m},\;d=${e.dMm.toFixed(1)}\,\mathrm{mm},\;A_{s,eff}=${e.AsEffectiveMm2PerM.toFixed(2)}\,\mathrm{mm^2/m}\Rightarrow v=${e.vMPa.toFixed(6)},\;v_c=${e.vcMPa.toFixed(6)}\,\mathrm{MPa}\;[${e.status}]`
+          ),
+        }] : []),
         { id: 'effective-steel', title: '① 同截面實配受拉筋 / Effective provided tension steel', note: `${solidSlabShear.stripId}; ${solidSlabShear.anchorageConfirmed ? '已確認延伸／錨固假設；非幾何驗證' : '延伸／錨固未確認，vc 僅為條件值'}`, lines: [String.raw`A_{s,eff}=${AsShearRefPerM.toFixed(6)}\,\mathrm{mm^2/m},\quad d=${shearD.toFixed(3)}\,\mathrm{mm}`, String.raw`\rho=\min(3,\max(0.15,${solidSlabShear.rhoRawPct.toFixed(6)}))=${solidSlabShear.rhoPct.toFixed(6)}`] },
         { id: 'table63-guards', title: '② Table 6.3 Notes 1–3（無剪力筋）', lines: [String.raw`k_d=\max(0.67,${solidSlabShear.depthRaw.toFixed(6)})=${solidSlabShear.depthFactor.toFixed(6)}`, String.raw`f_{cu,s}=\min(${inputs.fcu},80)=${solidSlabShear.fcuShear},\quad k_f=${solidSlabShear.strengthFactor.toFixed(6)},\quad \gamma_m=1.25`, String.raw`v_c=(0.79/1.25)(${solidSlabShear.rhoPct.toFixed(6)})^{1/3}(${solidSlabShear.depthFactor.toFixed(6)})(${solidSlabShear.strengthFactor.toFixed(6)})=${slabVcMPa.toFixed(6)}\,\mathrm{MPa}`] },
         { id: 'demand-regime', title: '③ 需求／上限／剪力筋設計參考', note: `${solidSlabShear.regime}; 未提供已驗證剪力筋，不自動換用有箍筋承載力。`, lines: [String.raw`v=${slabShearStressMPa.toFixed(6)},\quad v_c=${slabVcMPa.toFixed(6)},\quad v_{max}=\min(0.8\sqrt{${inputs.fcu}},7)=${slabVmaxMPa.toFixed(6)}\,\mathrm{MPa}`, String.raw`v_{c,links}=${solidSlabShear.vcWithMinimumLinksMPa.toFixed(6)},\quad v_r=${solidSlabShear.vrMPa.toFixed(6)}\,\mathrm{MPa},\quad (A_{sv}/s)_{design\ aid}=${solidSlabShear.linkDesignAsvPerS.toFixed(6)}\,\mathrm{mm^2/mm}`] },
@@ -2242,8 +2435,12 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
         'Cl. 6.1.3.5(a)–(b) & Cl. 9.3.2',
         74,
         'Eq. 6.35',
-        'Table 6.3 Notes 1–3 (printed p.49 / PDF p.63); Table 6.8 (printed p.60 / PDF p.74); Cl.9.3.2 (printed p.140 / PDF p.154)',
-        'Audited one-way solid slab only; provided tension steel effective/anchored, no links credited, full support reaction without enhancement.'
+        solidSlabShear?.edges
+          ? 'Table 6.3 Notes 1–3 (printed p.49 / PDF p.63); Table 6.7 (printed p.59 / PDF p.73); Table 6.8 (printed p.60 / PDF p.74); Cl.9.3.2 (printed p.140 / PDF p.154)'
+          : 'Table 6.3 Notes 1–3 (printed p.49 / PDF p.63); Table 6.8 (printed p.60 / PDF p.74); Cl.9.3.2 (printed p.140 / PDF p.154)',
+        solidSlabShear?.edges
+          ? 'Audited two-way solid slab per-edge shear; provided tension steel effective/anchored at each edge, no links credited, full Table 6.7 edge reaction without enhancement.'
+          : 'Audited one-way solid slab only; provided tension steel effective/anchored, no links credited, full support reaction without enhancement.'
       ),
     });
   }
@@ -2265,7 +2462,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     copSource: makeCopRef(
         'Section 7 — SLS Deflection',
         'Cl. 7.3.4.2 – Cl. 7.3.4.5',
-        inputs.slabType === 'one-way' ? 121 : 107,
+        inputs.slabType === 'one-way' || inputs.slabType === 'two-way' ? 121 : 107,
         undefined,
         'Table 7.3, Table 7.4 & Table 7.5'
       ),
@@ -2288,7 +2485,7 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     copSource: makeCopRef(
         'Section 7 & 9 — Crack Control',
         'Cl. 7.2.2 – Cl. 7.2.3 & Cl. 9.3.1.1(b)',
-        inputs.slabType === 'one-way' ? 117 : 103,
+        inputs.slabType === 'one-way' || inputs.slabType === 'two-way' ? 117 : 103,
         'Eq. 7.1 & Eq. 7.2',
         'Cl. 9.3.1.1 (printed p.139 / PDF p.153)'
       ),

@@ -1,0 +1,49 @@
+{
+  "phase": "P1",
+  "detected": 4,
+  "total": 4,
+  "mutants": [
+    {
+      "id": "P1-M1-wrong-steel-on-Y-cont",
+      "killed": true,
+      "returncode": 1,
+      "sample": [
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-01-Y-cont-weak-topY' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.6614484631800667 to be close to 0.3636939682080394, received difference is 0.2977544949720273, but expected 5e-11",
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-03-four-edges-active-1.25' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.6910861907048107 to be close to 0.6564726216296153, received difference is 0.034613569075195416, but expected 5e-11"
+      ]
+    },
+    {
+      "id": "P1-M2-wrong-depth-on-Y-cont",
+      "killed": true,
+      "returncode": 1,
+      "sample": [
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-01-Y-cont-weak-topY' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.17391428571428572 to be close to 0.17902941176470588, received difference is 0.005115126050420166, but expected 5e-11",
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-03-four-edges-active-1.25' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.17912470588235294 to be close to 0.19362034682080925, received difference is 0.014495640938456317, but expected 5e-11"
+      ]
+    },
+    {
+      "id": "P1-M3-relax-strict-equality",
+      "killed": true,
+      "returncode": 1,
+      "sample": [
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-05a-exact-equality-WARN' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 'NO_LINKS' to be 'MINIMUM_LINKS_REQUIRED' // Object.is equality"
+      ]
+    },
+    {
+      "id": "P1-M4-pick-gov-by-raw-shear-not-ratio",
+      "killed": true,
+      "returncode": 1,
+      "sample": [
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-02b-Y-disc-governs-by-ratio' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.28317847533632284 to be close to 0.19003111111111115, received difference is 0.09314736422521169, but expected 5e-11",
+        "FAIL  src/engine/__tests__/slabPhase1TwoWay.test.tsx > Phase 1 (D2-SLAB-01) \u2014 Two-Way Solid Slab Per-Edge Linear Shear (Pre-Sealed Python Benchmark) > 'P1-TW-03-four-edges-active-1.25' matches pre-sealed independent HKCP-2020 arithmetic and verdict",
+        "AssertionError: expected 0.2171887058823529 to be close to 0.19362034682080925, received difference is 0.023568359061543642, but expected 5e-11"
+      ]
+    }
+  ]
+}

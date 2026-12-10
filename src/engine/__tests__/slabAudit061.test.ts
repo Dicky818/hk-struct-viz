@@ -78,9 +78,14 @@ describe('v0.6.1 fixed ONE solid slab fixture — independent hand-calculated ch
   });
 
   it('unresolved slab modes retain engineering reliance hold after constant repair', () => {
-    const r = analyzeSlab({ ...inputs, slabType: 'two-way' });
-    expect(r.solidSlabShear).toBeUndefined();
-    expect(r.warningsEn.some(w => w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
+    for (const heldType of ['flat-slab', 'waffle'] as const) {
+      const r = analyzeSlab({ ...inputs, slabType: heldType });
+      expect(r.solidSlabShear).toBeUndefined();
+      expect(r.warningsEn.some(w => w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
+    }
+    const tw = analyzeSlab({ ...inputs, slabType: 'two-way' });
+    expect(tw.solidSlabShear?.edges?.length).toBeGreaterThanOrEqual(2);
+    expect(tw.shearRelianceHold).toBeUndefined();
   });
 });
 

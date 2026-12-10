@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.5-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--09-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.6-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,13 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.6 (2026-12-10) `CoP 計算變動`
+> D2-SLAB-01 第一階段：修正雙向實心板線剪力為逐邊 Table 6.7 / Table 6.3 / Table 6.8 檢核，移除有效深度暗夾與 500 暗補並局部解除雙向實心板封鎖；平板沖切與井字板肋剪力仍維持封鎖。Phase 1 (D2-SLAB-01): Two-way solid slab linear shear now checks every active Table 6.7 edge with its own tension face, effective depth, provided steel and anchorage confirmation; flat-slab and waffle remain held.
+
+- **新增 (Added)**：雙向實心板逐邊抗剪檢核（tw_x_cont / tw_x_disc / tw_y_cont / tw_y_disc）及長向連續邊獨立頂筋輸入（topBarDiaY / topBarSpacingYmm）。Per-edge two-way linear shear verification and optional Y-direction top steel inputs.；雙向板參數側邊欄納入 Cl. 6.1.2.5(c) 延伸／錨固確認勾選，於分析面板與原生 A4 同步顯示逐邊計算過程。Anchorage confirmation gate and synchronized UI/A4 per-edge shear tables for two-way slabs.
+- **優化與更新 (Changed)**：局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及密肋／井字板（waffle），解除已核驗之雙向實心板封鎖；歷史已發樓板計算書覆查仍須獨立結案。Scoped D2-SLAB-01 hold to flat-slab and waffle only; historical calculation-sheet closure remains separate.
+- **錯誤修正 (Fixed)**：修正雙向板共用線剪力誤用短向跨中底筋（strips[0]）、誤用 dx 及等號 v===vc 誤判 PASS 的缺陷；改以最嚴狀態與最高 v/vc 選定主控邊。Fixed two-way shear tension-layer/steel pairing, strict v < vc equality, and utilization-based governing edge selection.；移除雙向與單向板有效深度及間距隱性 Math.max 夾值與缺板帶 500 mm²/m 暗補，無效幾何直接 fail-closed 觸發 BLOCKED。Removed silent effective-depth/spacing clamps and 500 mm²/m fallback in favour of fail-closed BLOCKED validation.
+
 ### v0.16.5 (2026-12-09) `CoP 計算變動`
 > 基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.
 
@@ -149,12 +156,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 > 梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.
 
 - **錯誤修正 (Fixed)**：匯入及分享缺欄不再借用示範尺寸。Missing dimensions stay invalid.；移除舊結果、內力圖、截面選擇及 Project 受影響的報告；保留輸入供修正。No stale report or diagrams.
-
-### v0.16.1 (2026-12-09) `CoP 計算變動`
-> 基腳匯入不再擅自補上 250 kPa 或示例岩土依據。缺少有效承壓值或來源，畫面與 A4 均封鎖判定。Pad footing imports require an explicit allowable pressure and its source; bearing formulas are unchanged.
-
-- **優化與更新 (Changed)**：基腳分享連結重開時，從該連結還原基腳資料，不載入示範值。Pad footing share links restore the supplied inputs.
-- **錯誤修正 (Fixed)**：舊基腳檔省略 soilBearingKPa 時保留缺值；不從示例繼承土力資料。Missing or malformed bearing inputs no longer inherit a passing example value or GI note.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

@@ -1,0 +1,4148 @@
+{
+  "audit": "D2-SLAB-01",
+  "base": "feaca59b2ebf4692f223f446b721a80baf58b581",
+  "tagOrderCommand": "git tag --sort=v:refname",
+  "rows": [
+    {
+      "tag": "v0.1.0",
+      "commit": "7890d0a9c7152751b9347e25fd6648b2b2b44e70",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": false
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": false
+        }
+      },
+      "slabModulePaths": [],
+      "status": "unaffected",
+      "defects": []
+    },
+    {
+      "tag": "v0.1.1",
+      "commit": "6ceb8d9cdd29fa71a1ff42ee0c2c339eb173e921",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": false
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": false
+        }
+      },
+      "slabModulePaths": [],
+      "status": "unaffected",
+      "defects": []
+    },
+    {
+      "tag": "v0.2.0",
+      "commit": "7397771685135db448c8ffc254905e2978d8a086",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": false
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": false
+        }
+      },
+      "slabModulePaths": [],
+      "status": "unaffected",
+      "defects": []
+    },
+    {
+      "tag": "v0.3.0",
+      "commit": "94e52a1e3881563507ec10bbb3f9b2ca0e132855",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": false
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "slabModulePaths": [],
+      "status": "unaffected",
+      "defects": []
+    },
+    {
+      "tag": "v0.3.1",
+      "commit": "b3fe068a65165b66f822337e2c1e11c0600c4ef6",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": false
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "slabModulePaths": [],
+      "status": "unaffected",
+      "defects": []
+    },
+    {
+      "tag": "v0.4.0",
+      "commit": "8d79ee202e95293057daea30046c6ca9e603e5df",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "6fd78e70a73b12ac353fb1f565fa79661f523b39",
+          "lineCount": 1984,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 724,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 899,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 962,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 992,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1059,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1253,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1361,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1362,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1408,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1410,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1479,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1673,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.4.1",
+      "commit": "6257e7dd2d50ee38ccc3d8a772bf5a03153c3d55",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "6fd78e70a73b12ac353fb1f565fa79661f523b39",
+          "lineCount": 1984,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 724,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 899,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 962,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 992,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1059,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1253,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1361,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1362,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1408,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1410,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1479,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1673,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.0",
+      "commit": "c0d23c04715e2d3d478702fe4b4ec882011085f7",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "6fd78e70a73b12ac353fb1f565fa79661f523b39",
+          "lineCount": 1984,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 724,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 899,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 962,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 992,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1059,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1253,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1361,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1362,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1408,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1410,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1479,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1673,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.1",
+      "commit": "786d2eb6e22f3852eeee74b45d0fccb58f32662f",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "c30073c8f60f3413986134144110816cc8a842a1",
+          "lineCount": 1986,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 726,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 901,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 964,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 994,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1061,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1255,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1364,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1365,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1410,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1412,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1481,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1675,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.2",
+      "commit": "fc2b56d7ddfe5174fce661b10b8879525758a334",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "c30073c8f60f3413986134144110816cc8a842a1",
+          "lineCount": 1986,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 726,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 901,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 964,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 994,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1061,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1255,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1364,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1365,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1410,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1412,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1481,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1675,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.3",
+      "commit": "e2ce712d95a7f704ddd7a8f38d892e9f8d8d1f1e",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "c30073c8f60f3413986134144110816cc8a842a1",
+          "lineCount": 1986,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 726,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 901,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 964,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 994,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1061,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1255,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1364,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1365,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1410,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1412,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1481,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1675,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.4",
+      "commit": "ccff67f864725898d69130e510c1a96aec7585ea",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "c30073c8f60f3413986134144110816cc8a842a1",
+          "lineCount": 1986,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 726,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 901,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 964,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 994,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1061,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1255,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1364,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1365,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1410,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1412,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1481,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1675,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.5",
+      "commit": "fce9cb20fe84abc85a55644ae13f9c51f1d46648",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "c30073c8f60f3413986134144110816cc8a842a1",
+          "lineCount": 1986,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 336,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 480,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 488,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 666,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const hf = Math.min(inputs.thicknessMm - 20, inputs.toppingMm);"
+            },
+            {
+              "line": 690,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 726,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 901,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 964,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 994,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1061,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1255,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1363,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1364,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1365,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1410,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1412,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1481,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1675,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.5.6",
+      "commit": "55ca6db8c17722ae7dd233757973a9852e2fbedd",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "1a2f13515dc0a6fe8e43eebd0bc065961d1e8aaf",
+          "lineCount": 2027,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 377,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 521,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 529,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 717,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 753,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 928,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 991,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1021,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1088,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1282,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1390,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1391,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1392,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1437,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1439,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1508,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1702,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.6.0",
+      "commit": "788fcca9e95a92e484597df44ebc1f8856b2b7be",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "1a2f13515dc0a6fe8e43eebd0bc065961d1e8aaf",
+          "lineCount": 2027,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 377,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 521,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 529,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 717,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 753,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 928,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 991,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1021,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1088,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1282,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1390,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1391,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1392,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1437,
+              "text": "  const AsShearRefPerM = strips[0]?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * dxMm);"
+            },
+            {
+              "line": 1439,
+              "text": "  const slabVcMPa = calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * dxMm, dxMm, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1508,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1702,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "482e2598ef864b92a0454557e214f50c7f70f5ea",
+          "lineCount": 121,
+          "snippets": [
+            {
+              "line": 109,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 116,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 118,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": true
+    },
+    {
+      "tag": "v0.6.1",
+      "commit": "bd967144c706b9957668c473c6056fec7d5aa524",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.7.0",
+      "commit": "d96af726ae7e2797b9310d4e7bdca6310e309f18",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.8.0",
+      "commit": "d1babb5f2c48259e82d63381b189683c54642b3b",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.8.1",
+      "commit": "2d3e8ac6c469425534cc911bc2eec98f4592d72a",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.9.0",
+      "commit": "67d8d46d0a422776876c4cbf77894485738338b4",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.10.0",
+      "commit": "9e1e49d7c366ce0ac46dd0cb96c896771fc98b66",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.11.0",
+      "commit": "28debde52d67b63406e95fc428f7ffa7c875fc00",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.11.1",
+      "commit": "cc621908a0562ab70d1dd489fba81261467e44af",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "4760c70ec40d52506914bf7eb31a35527e3bd84c",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.12.0",
+      "commit": "7d6f50e3179875729291eebe80f896c505f66e66",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "5394abb9b5b0513e97b0d343dd93d8dc0af15f72",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.13.0",
+      "commit": "8602e01875bb80d2bbe4b356d088dd4eec081542",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "5394abb9b5b0513e97b0d343dd93d8dc0af15f72",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.14.0",
+      "commit": "bb10e3344a86fb90cd785c18ffb8d7a6220a955b",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "5394abb9b5b0513e97b0d343dd93d8dc0af15f72",
+          "lineCount": 2103,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import type {"
+            },
+            {
+              "line": 378,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 522,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 530,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 718,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 727,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 759,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 934,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 997,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1027,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1094,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1288,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1396,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1397,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1398,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1446,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1448,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1449,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1450,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1453,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1454,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1455,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1479,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1549,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1743,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.15.0",
+      "commit": "bb89b1f20fa5d5729b6d28792218a6e901c152e8",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "75be3531cbb364dc91e44a2e5b731275868e1e6f",
+          "lineCount": 2332,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import { evaluateTransferSlab } from './transferSlabDesign';"
+            },
+            {
+              "line": 379,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 523,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 531,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 719,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 729,
+              "text": "  if (inputs.slabType === 'transfer-slab') {",
+              "next": "    const tpEval = evaluateTransferSlab(inputs);"
+            },
+            {
+              "line": 956,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 988,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 1163,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 1226,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1256,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1323,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1517,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1625,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1626,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1627,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1675,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1677,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1678,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1679,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1682,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1683,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1684,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1708,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1778,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1972,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.15.1",
+      "commit": "7377333ac3e3ece53b9acd77e1cb4e498b469531",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "75be3531cbb364dc91e44a2e5b731275868e1e6f",
+          "lineCount": 2332,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import { evaluateTransferSlab } from './transferSlabDesign';"
+            },
+            {
+              "line": 379,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 523,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 531,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 719,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 729,
+              "text": "  if (inputs.slabType === 'transfer-slab') {",
+              "next": "    const tpEval = evaluateTransferSlab(inputs);"
+            },
+            {
+              "line": 956,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 988,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 1163,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 1226,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1256,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1323,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1517,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1625,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1626,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1627,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1675,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1677,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1678,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1679,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1682,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1683,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1684,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1708,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1778,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1972,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.16.0",
+      "commit": "5efa71b9a3e90575374740369bba9a6964091b3f",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "5557bcc7f34ef7d007bc2ab9e1787b6180de40cc",
+          "lineCount": 2334,
+          "snippets": [
+            {
+              "line": 3,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 23,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import { evaluateTransferSlab } from './transferSlabDesign';"
+            },
+            {
+              "line": 379,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 523,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 531,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 719,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 729,
+              "text": "  if (inputs.slabType === 'transfer-slab') {",
+              "next": "    const tpEval = evaluateTransferSlab(inputs);"
+            },
+            {
+              "line": 958,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push('抗剪獨立覆核：雙向板方向／支承與有效鋼筋配對、平板沖切及井字板仍未完成本輪驗核，且仍使用舊 Table 6.3 函式。不可以 PASS 作抗剪設計依據。');"
+            },
+            {
+              "line": 990,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 1165,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 1228,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1258,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1325,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1519,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1627,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1628,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1629,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1677,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1679,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1680,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1681,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1684,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1685,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1686,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1710,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1780,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1974,
+              "text": "    strips[0]",
+              "next": "  );"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "9e25accfc4270bad011769e10e6ae09b8f6e8da3",
+          "lineCount": 123,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 40);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 0.67 : 1.0;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    },
+    {
+      "tag": "v0.16.5",
+      "commit": "feaca59b2ebf4692f223f446b721a80baf58b581",
+      "files": {
+        "src/engine/slabSolver.ts": {
+          "present": true,
+          "blob": "0d351882cfb83d7e73ff21c2729876774fa83552",
+          "lineCount": 2342,
+          "snippets": [
+            {
+              "line": 2,
+              "text": "import { isSlabShearRelianceHeld, SLAB_SHEAR_HOLD_ZH, SLAB_SHEAR_HOLD_EN } from './slabShearReliance';",
+              "next": "import {"
+            },
+            {
+              "line": 5,
+              "text": "  calcTable63Vc,",
+              "next": "  concreteElasticModulus,"
+            },
+            {
+              "line": 25,
+              "text": "import { calculateSlabTable63, classifySolidSlabShear } from './slabShear';",
+              "next": "import { evaluateTransferSlab } from './transferSlabDesign';"
+            },
+            {
+              "line": 382,
+              "text": "  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);",
+              "next": ""
+            },
+            {
+              "line": 526,
+              "text": "  if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {",
+              "next": "    const aDrop = 1.5 * dSlabAvgMm;"
+            },
+            {
+              "line": 534,
+              "text": "    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);",
+              "next": "    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);"
+            },
+            {
+              "line": 723,
+              "text": "  const dSlabAvgMm = 0.5 * (dxMm + dyMm);",
+              "next": ""
+            },
+            {
+              "line": 733,
+              "text": "  if (inputs.slabType === 'transfer-slab') {",
+              "next": "    const tpEval = evaluateTransferSlab(inputs);"
+            },
+            {
+              "line": 962,
+              "text": "  if (inputs.slabType !== 'one-way') {",
+              "next": "    warnings.push(SLAB_SHEAR_HOLD_ZH);"
+            },
+            {
+              "line": 994,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    governingSpanM = lx;"
+            },
+            {
+              "line": 1169,
+              "text": "  if (inputs.slabType === 'two-way') {",
+              "next": "    governingSpanM = shortSpan;"
+            },
+            {
+              "line": 1232,
+              "text": "    maxShearKNPerM = Math.max(vsx, vsy);",
+              "next": ""
+            },
+            {
+              "line": 1262,
+              "text": "    strips.push(sXPos, sYPos);",
+              "next": ""
+            },
+            {
+              "line": 1329,
+              "text": "  if (inputs.slabType === 'flat-slab') {",
+              "next": "    governingSpanM = Math.max(lx, ly);"
+            },
+            {
+              "line": 1523,
+              "text": "  if (inputs.slabType === 'waffle') {",
+              "next": "    const sr = Math.max(inputs.ribWidthMm + 50, inputs.ribSpacingMm);"
+            },
+            {
+              "line": 1631,
+              "text": "    const ribShearStressMPa = (ribShearKN * 1000) / Math.max(1, bw * dxMm);",
+              "next": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);"
+            },
+            {
+              "line": 1632,
+              "text": "    const AsRibProv = Math.max(1, Math.round(inputs.waffleBarsPerRib)) * barAreaMm2(inputs.barDiaX);",
+              "next": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);"
+            },
+            {
+              "line": 1633,
+              "text": "    const ribVcMPa = calcTable63Vc(inputs.fcu, AsRibProv, bw * dxMm, dxMm, false);",
+              "next": "    const vMaxLim = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);"
+            },
+            {
+              "line": 1681,
+              "text": "  const shearStrip = inputs.slabType === 'one-way'",
+              "next": "    ? strips.find(s => s.id === (inputs.oneWaySupport === 'cantilever' ? 'ow_cant_top' : inputs.oneWaySupport === 'continuous' ? 'ow_cont_sup' : 'ow_ss_mid'))!"
+            },
+            {
+              "line": 1683,
+              "text": "    : strips[0];",
+              "next": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;"
+            },
+            {
+              "line": 1684,
+              "text": "  const shearD = inputs.slabType === 'one-way' ? shearStrip.dEffMm : dxMm;",
+              "next": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;"
+            },
+            {
+              "line": 1685,
+              "text": "  const AsShearRefPerM = shearStrip?.AsProvMm2PerM ?? 500;",
+              "next": "  const slabShearStressMPa = (maxShearKNPerM * 1000) / Math.max(1, 1000 * shearD);"
+            },
+            {
+              "line": 1688,
+              "text": "  if (inputs.slabType === 'one-way') {",
+              "next": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });"
+            },
+            {
+              "line": 1689,
+              "text": "    const noLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD });",
+              "next": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });"
+            },
+            {
+              "line": 1690,
+              "text": "    const withLinks = calculateSlabTable63({ fcu: inputs.fcu, AsEffectiveMm2: AsShearRefPerM, bMm: 1000, dMm: shearD, qualifyingMinimumLinks: true });",
+              "next": "    const vrMPa = calcHkVr(inputs.fcu);"
+            },
+            {
+              "line": 1714,
+              "text": "  const slabVcMPa = solidSlabShear?.vcMPa ?? calcTable63Vc(inputs.fcu, AsShearRefPerM, 1000 * shearD, shearD, false);",
+              "next": "  const slabShearStatus: 'PASS' | 'WARN' | 'FAIL' ="
+            },
+            {
+              "line": 1784,
+              "text": "  const deflStrip = governingDeflStrip ?? strips[0];",
+              "next": "  const deflD = deflStrip.dEffMm;"
+            },
+            {
+              "line": 1978,
+              "text": "    strips[0]",
+              "next": "  );"
+            },
+            {
+              "line": 2006,
+              "text": "    : isSlabShearRelianceHeld(inputs) ? 'NOT_ASSESSED' : anyWarn ? 'WARN' : 'PASS';",
+              "next": ""
+            },
+            {
+              "line": 2306,
+              "text": "    shearRelianceHold: isSlabShearRelianceHeld(inputs) ? { incidentId: 'D2-SLAB-01', status: 'NOT_ASSESSED', diagnosticOnly: true, engineeringReliancePermitted: false } : undefined,",
+              "next": "    loadWorkings,"
+            }
+          ]
+        },
+        "src/engine/hkcpMaterials.ts": {
+          "present": true,
+          "blob": "e1ef9a23976f33e94747d38b1aff011e2c8133e6",
+          "lineCount": 124,
+          "snippets": [
+            {
+              "line": 111,
+              "text": "export function calcTable63Vc(",
+              "next": "  fcu: number,"
+            },
+            {
+              "line": 118,
+              "text": "  const fcuEff = Math.min(fcu, 80);",
+              "next": "  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));"
+            },
+            {
+              "line": 120,
+              "text": "  const sizeFloor = hasShearLinks ? 1.0 : 0.67;",
+              "next": "  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));"
+            },
+            {
+              "line": 122,
+              "text": "  const strengthFactor = fcuEff > 25 ? Math.pow(fcuEff / 25, 1 / 3) : 1;",
+              "next": "  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * strengthFactor;"
+            }
+          ]
+        }
+      },
+      "status": "affected",
+      "defects": [
+        "D3",
+        "D4",
+        "D5"
+      ],
+      "ordinaryOneWaySharedHelper": false
+    }
+  ]
+}

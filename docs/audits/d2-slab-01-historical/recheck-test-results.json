@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "exitCode": 0,
+  "fixturesAreSyntheticOrTrackedAuditProbes": true,
+  "fixtureSource": "docs/audits/remediation-w2/sources/D2-SLAB-01-results.json",
+  "fixtureSourceSha256": "84b17b1b8fb94c3acae961d461920f4f61cc5d9d505fb5fa50b2808739062168",
+  "scriptSha256": "3d5b75f17094bbf5f3ec31696eef1214cbb0ce9cf657f3dffba21bbfe1cf5d14",
+  "filesDiscovered": 71,
+  "counts": {
+    "candidate": 11,
+    "unresolved": 58,
+    "excluded_by_evidence": 1,
+    "screened_no_trigger": 1
+  },
+  "missingRequiredFieldsChecked": 45,
+  "jsonCsvRowParity": true,
+  "threshold400C40NoTrigger": true,
+  "v0165StillHeldCandidate": true,
+  "emptyFolderUnresolved": true,
+  "missingInputDirectoryExitCode": 2,
+  "realHistoricalCasesReplayed": 0,
+  "historicalCaseDenominator": null,
+  "temporaryEvidenceDirectory": "/tmp/d2-slab-01-historical-test-results"
+}

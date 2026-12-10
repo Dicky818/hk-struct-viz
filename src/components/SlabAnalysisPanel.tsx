@@ -928,7 +928,7 @@ export function SlabAnalysisPanel({
     inputs.slabType === 'flat-slab' ? 'punching' : 'forces'
   );
 
-  if (isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
+  if (result.shearRelianceHold || isSlabShearRelianceHeld(inputs)) return <SlabShearHoldNotice />;
 
   const tabs: { id: SlabTab; zh: string; en: string; icon: typeof Activity }[] = [
     { id: 'forces', zh: 'X/Y 內力圖 & 配筋表', en: 'X/Y BMD & Rebar', icon: Activity },

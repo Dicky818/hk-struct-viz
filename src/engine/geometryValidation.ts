@@ -62,6 +62,59 @@ export function invalidSectionGeometry(element: GeometryElement, inputs: unknown
         return '已封鎖 BLOCKED：每肋頂筋枝數須為有限正數。Top bars per rib must be a finite positive number.';
       }
     }
+    if (slabType === 'flat-slab' || (slabType === 'waffle' && raw.waffleDirection === 'two-way')) {
+      const cx = raw.colWidthXmm;
+      const cy = raw.colWidthYmm;
+      if (typeof cx === 'number' && (!Number.isFinite(cx) || cx <= 0)) {
+        return '已封鎖 BLOCKED：柱寬 cx 須為有限正數（mm）。Column width cx must be a finite positive number (mm).';
+      }
+      if (typeof cy === 'number' && (!Number.isFinite(cy) || cy <= 0)) {
+        return '已封鎖 BLOCKED：柱深 cy 須為有限正數（mm）。Column depth cy must be a finite positive number (mm).';
+      }
+      const hasDrop = slabType === 'flat-slab' && raw.hasDropPanel === true;
+      const dropExtra = typeof raw.dropExtraDepthMm === 'number' ? raw.dropExtraDepthMm : 0;
+      if (hasDrop && (!Number.isFinite(dropExtra) || dropExtra < 0)) {
+        return '已封鎖 BLOCKED：托板加厚深度須為非負有限數值（mm）。Drop extra depth must be a finite non-negative number (mm).';
+      }
+      const hAtCol = hasDrop ? h + dropExtra : h;
+      if (typeof raw.coverMm === 'number' && typeof raw.topBarDia === 'number') {
+        const topX = raw.topBarDia;
+        const topY = typeof raw.topBarDiaY === 'number' ? raw.topBarDiaY : topX;
+        const dColX = hAtCol - raw.coverMm - topX / 2;
+        const dColY = hAtCol - raw.coverMm - topX - topY / 2;
+        if (!(Number.isFinite(dColX) && dColX > 0 && Number.isFinite(dColY) && dColY > 0)) {
+          return `已封鎖 BLOCKED：柱周頂層有效深度 <= 0（d_col,X=${dColX.toFixed(1)}, d_col,Y=${dColY.toFixed(1)} mm）；不作隱性夾值。Column top effective depth <= 0; no silent clamping permitted.`;
+        }
+      }
+      if (hasDrop && dropExtra > 0) {
+        const dropX = raw.dropSizeXmm;
+        const dropY = raw.dropSizeYmm;
+        if (typeof dropX !== 'number' || !Number.isFinite(dropX) || dropX <= 0 || typeof dropY !== 'number' || !Number.isFinite(dropY) || dropY <= 0) {
+          return '已封鎖 BLOCKED：啟用托板時，托板平面寬度 dropSizeXmm 與 dropSizeYmm 須為有限正數（mm）。Drop panel plan dimensions must be finite positive numbers (mm).';
+        }
+        const deDiaX = raw.dropEdgeTopBarDia;
+        const deSpX = raw.dropEdgeTopBarSpacingMm;
+        if (typeof deDiaX !== 'number' || !Number.isFinite(deDiaX) || deDiaX <= 0 || typeof deSpX !== 'number' || !Number.isFinite(deSpX) || deSpX <= 0) {
+          return '已封鎖 BLOCKED：啟用托板時須明確輸入托板外緣實配頂筋（dropEdgeTopBarDia / dropEdgeTopBarSpacingMm），不得再以 0.75 倍柱上頂筋估算。Explicit drop-edge top steel (dropEdgeTopBarDia / dropEdgeTopBarSpacingMm) is required; legacy 0.75 fallback is prohibited.';
+        }
+        const deDiaY = raw.dropEdgeTopBarDiaY;
+        const deSpY = raw.dropEdgeTopBarSpacingYmm;
+        if (typeof deDiaY !== 'undefined' && (typeof deDiaY !== 'number' || !Number.isFinite(deDiaY) || deDiaY <= 0)) {
+          return '已封鎖 BLOCKED：托板外緣 Y 向頂筋直徑須為有限正數（mm）。Drop-edge Y top bar diameter must be a finite positive number (mm).';
+        }
+        if (typeof deSpY !== 'undefined' && (typeof deSpY !== 'number' || !Number.isFinite(deSpY) || deSpY <= 0)) {
+          return '已封鎖 BLOCKED：托板外緣 Y 向頂筋間距須為有限正數（mm）。Drop-edge Y top bar spacing must be a finite positive number (mm).';
+        }
+        if (typeof raw.coverMm === 'number') {
+          const effDeDiaY = typeof deDiaY === 'number' ? deDiaY : deDiaX;
+          const dDropEdgeX = h - raw.coverMm - deDiaX / 2;
+          const dDropEdgeY = h - raw.coverMm - deDiaX - effDeDiaY / 2;
+          if (!(Number.isFinite(dDropEdgeX) && dDropEdgeX > 0 && Number.isFinite(dDropEdgeY) && dDropEdgeY > 0)) {
+            return `已封鎖 BLOCKED：托板外緣普通板段頂層有效深度 <= 0（d_top,X=${dDropEdgeX.toFixed(1)}, d_top,Y=${dDropEdgeY.toFixed(1)} mm）。Ordinary slab top effective depth outside drop panel <= 0.`;
+          }
+        }
+      }
+    }
   }
   return null;
 }

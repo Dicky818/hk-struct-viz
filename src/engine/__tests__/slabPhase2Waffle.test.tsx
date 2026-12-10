@@ -26,8 +26,9 @@ describe('Phase 2 (D2-SLAB-01) — Ribbed / Waffle Solid-Head Rib Shear (Pre-Sea
     const expected = tc.expected;
     const res = analyzeSlab(inputs);
 
-    expect(isSlabShearRelianceHeld(inputs)).toBe(expected.heldInPhase2);
-    expect(!!res.shearRelianceHold).toBe(expected.heldInPhase2);
+    // Phase 3 lifted the product-wide D2-SLAB-01 hold for two-way waffle punching while preserving all Phase 2 rib shear values.
+    expect(isSlabShearRelianceHeld(inputs)).toBe(false);
+    expect(res.shearRelianceHold).toBeUndefined();
 
     near(res.nUlsKPa, expected.nUlsKPa);
     expect(res.waffle.applicable).toBe(true);
@@ -80,7 +81,7 @@ describe('Phase 2 (D2-SLAB-01) — Ribbed / Waffle Solid-Head Rib Shear (Pre-Sea
     expect(() => analyzeSlab(badTopBars)).toThrow(InvalidSectionGeometryError);
   });
 
-  it('one-way ribbed workspace renders rib shear workings and anchorage checkbox without hold; two-way waffle & flat-slab remain held', () => {
+  it('one-way ribbed and two-way waffle workspaces render without D2-SLAB-01 product hold; u1 cutting into ribs is NOT_ASSESSED', () => {
     const owRib = p2Fixtures.cases[0].inputs as SlabInputs;
     useSlabStore.setState({ inputs: owRib });
     const html = renderToStaticMarkup(<SlabWorkspace lang="zh-HK" version="test" sha="p2" />);
@@ -91,11 +92,15 @@ describe('Phase 2 (D2-SLAB-01) — Ribbed / Waffle Solid-Head Rib Shear (Pre-Sea
     expect(html).toContain('data-print-working="waffle-hogging-steel"');
     expect(html).toContain('data-print-working="waffle-rib-shear-check"');
 
-    // Two-way waffle still held until Phase 3 fixes punching!
+    // Two-way waffle whose 1.5d perimeter cuts into ribs is now explicitly NOT_ASSESSED under Cl. 6.1.4.4(a) (no false PASS).
     const twWaffle = p2Fixtures.cases.find((c) => c.id === 'P2-WAF-07-two-way-u1-cuts-into-ribs-HELD')!.inputs as SlabInputs;
+    const twRes = analyzeSlab(twWaffle);
+    expect(twRes.punching.wafflePunchingCutsIntoRibs).toBe(true);
+    expect(twRes.punching.status).toBe('NOT_ASSESSED');
+    expect(twRes.overallStatus).toBe('NOT_ASSESSED');
     useSlabStore.setState({ inputs: twWaffle });
-    const heldHtml = renderToStaticMarkup(<SlabWorkspace lang="zh-HK" version="test" sha="p2" />);
-    expect(heldHtml).toContain('slab-shear-hold-print');
-    expect(heldHtml).toContain('slab-shear-reliance-hold');
+    const twHtml = renderToStaticMarkup(<SlabWorkspace lang="zh-HK" version="test" sha="p2" />);
+    expect(twHtml).not.toContain('slab-shear-hold-print');
+    expect(twHtml).toContain('NOT ASSESSED');
   });
 });

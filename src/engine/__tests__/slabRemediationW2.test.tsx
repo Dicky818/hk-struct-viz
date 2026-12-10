@@ -5,6 +5,7 @@ import directionControls from '../../../docs/audits/remediation-w2/controls.json
 import { SlabViewport3D } from '../../components/SlabViewport3D';
 import { analyzeSlab } from '../slabSolver';
 import { calcTable63Vc } from '../hkcpMaterials';
+import { InvalidSectionGeometryError } from '../geometryValidation';
 import { SlabWorkspace } from '../../components/SlabWorkspace';
 import { SlabAnalysisPanel } from '../../components/SlabAnalysisPanel';
 import { useSlabStore } from '../../store/useSlabStore';
@@ -50,10 +51,22 @@ describe('D2-SLAB-01 original IDs — corrected conditional arithmetic, not appr
     expect(r.cracking.status).toBe(c.original.otherDecisions.cracking);
   });
   it('conditional drop edge uses slab depth, NOT thickened column depth; no 0.75 assumption approval', () => {
-    const c=frozen.drop, r=analyzeSlab(c.inputs as SlabInputs), edge=r.punching.dropEdgeCheck!;
-    near(edge.dSlabMm,c.expected.d); near(edge.uDropMm,c.expected.u);
-    near(edge.vDropMPa,c.expected.v); near(edge.vcSlabMPa,c.expected.vc);
+    const c=frozen.drop;
+    // Phase 3 fail-closed guard: legacy drop-panel file omitting dropEdgeTopBarDia/SpacingMm is BLOCKED (no silent 0.75 fallback).
+    expect(() => analyzeSlab(c.inputs as SlabInputs)).toThrow(InvalidSectionGeometryError);
+    // With explicit drop-edge top steel supplied, check uses ordinary slab top depth (NOT thickened column depth and NOT bottom depth).
+    const withExplicitDropEdge: SlabInputs = {
+      ...(c.inputs as SlabInputs),
+      dropEdgeTopBarDia: 16,
+      dropEdgeTopBarSpacingMm: 150,
+      dropEdgeTopBarDiaY: 16,
+      dropEdgeTopBarSpacingYmm: 150,
+    };
+    const r = analyzeSlab(withExplicitDropEdge);
+    const edge = r.punching.dropEdgeCheck!;
+    expect(edge.dSlabMm).toBeLessThan(r.punching.dEffMm);
     expect(edge.dSlabMm).not.toBe(r.punching.dEffMm);
+    expect(edge.AsDropEdgeAvgPerM).toBeGreaterThan(0);
   });
   it('punching uses specified top steel, not bottom or load-derived required As', () => {
     const input=cases[0].inputs as SlabInputs;
@@ -68,24 +81,36 @@ describe('D2-SLAB-01 original IDs — corrected conditional arithmetic, not appr
     expect(r.punching.applicable).toBe(false); expect(r.waffle.applicable).toBe(false);
   });
 });
-describe('W2 persistent product reliance hold — local/global/3D/A4 cannot signal safety', () => {
-  const affected = [cases[0].inputs,cases[1].inputs,frozen.drop.inputs,
-    {...cases[2].inputs,waffleDirection:'two-way'}] as SlabInputs[];
-  it.each(affected.map((input,index)=>({input,index})))('mode/unequal-direction hold $index', ({input}) => {
-    const r=analyzeSlab(input);
-    expect(['NOT_ASSESSED','FAIL']).toContain(r.overallStatus);
-    expect(r.shearRelianceHold).toEqual({incidentId:'D2-SLAB-01',status:'NOT_ASSESSED',diagnosticOnly:true,engineeringReliancePermitted:false});
-    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
-    useSlabStore.setState({inputs:input});
-    const html=renderToStaticMarkup(<SlabWorkspace lang="en" version="test" sha="candidate"/>);
-    expect(html).toContain('D2-SLAB-01'); expect(html).toContain('禁止工程依賴');
-    expect(html).toContain('slab-shear-hold-print');
-    expect(html).not.toContain('data-print-step=');
-    expect(html).not.toContain('slab-mobile-summary');
-    expect(html).not.toContain('<canvas'); expect(html).not.toContain('Gov. Flexure');
-    expect(html).not.toContain('No links needed');
-    const panel=renderToStaticMarkup(<SlabAnalysisPanel lang="en" inputs={input} result={r}/>);
-    expect(panel).toContain('禁止工程依賴'); expect(panel).not.toContain('ΣAsv');
+describe('Post-Phase-3 remediated D2-SLAB-01 paths — no false PASS, fail-closed legacy drop migration', () => {
+  it('deep flat slab (cases[0]) without anchorage confirmation / needing design links never falsely emits PASS', () => {
+    const input = cases[0].inputs as SlabInputs;
+    const r = analyzeSlab(input);
+    expect(r.shearRelianceHold).toBeUndefined();
+    expect(r.overallStatus).not.toBe('PASS');
+    expect(r.punching.status).toBe('WARN');
+    expect(r.punching.installedLinksVerified).toBe(false);
+    useSlabStore.setState({ inputs: input });
+    const html = renderToStaticMarkup(<SlabWorkspace lang="en" version="test" sha="candidate" />);
+    expect(html).not.toContain('slab-shear-hold-print');
+    expect(html).toContain('data-print-step="slab.punching"');
+  });
+  it('two-way solid (cases[1]) and two-way waffle (cases[2]) are lifted from product hold while enforcing anchorage / solid-head guards', () => {
+    const rTwoWay = analyzeSlab(cases[1].inputs as SlabInputs);
+    expect(rTwoWay.shearRelianceHold).toBeUndefined();
+    expect(rTwoWay.overallStatus).not.toBe('PASS');
+
+    const twWaffle = { ...(cases[2].inputs as SlabInputs), waffleDirection: 'two-way' as const };
+    const rWaffle = analyzeSlab(twWaffle);
+    expect(rWaffle.shearRelianceHold).toBeUndefined();
+    expect(rWaffle.overallStatus).not.toBe('PASS');
+  });
+  it('legacy drop-panel file omitting dropEdgeTopBarDia/SpacingMm is fail-closed BLOCKED in workspace and solver', () => {
+    const input = frozen.drop.inputs as SlabInputs;
+    expect(() => analyzeSlab(input)).toThrow(InvalidSectionGeometryError);
+    useSlabStore.setState({ inputs: input });
+    const html = renderToStaticMarkup(<SlabWorkspace lang="en" version="test" sha="candidate" />);
+    expect(html).toContain('BLOCKED');
+    expect(html).not.toContain('data-print-step="slab.punching"');
   });
   it('ordinary one-way is not inadvertently blocked by the W2 hold', () => {
     const input=cases[3].inputs as SlabInputs;
@@ -111,19 +136,19 @@ describe('W2 directional / missing-strip / boundary hold controls', () => {
       : analyzeSlab({...input, topBarDia: 12, topBarSpacingMm: 400});
     expect(weakerGov.slabVcMPa).toBeLessThan(r.slabVcMPa);
   });
-  it('missing strips and optimistic stale local/global statuses cannot bypass product or 3D hold', () => {
+  it('explicit shearRelianceHold on a result still suppresses unsafe panel and 3D badges (defense-in-depth)', () => {
     const input=cases[0].inputs as SlabInputs;
     const r=analyzeSlab(input);
-    const stale={...r,strips:[],overallStatus:'PASS' as const,slabShearStatus:'PASS' as const,punching:{...r.punching,status:'PASS' as const,perimeters:[],linksRequired:false,totalAsvReqMm2:0}};
-    const html=renderToStaticMarkup(<SlabAnalysisPanel lang="en" inputs={input} result={stale}/>);
+    const held={...r,shearRelianceHold:{incidentId:'D2-SLAB-01' as const,status:'NOT_ASSESSED' as const,diagnosticOnly:true as const,engineeringReliancePermitted:false as const},strips:[],overallStatus:'PASS' as const,slabShearStatus:'PASS' as const,punching:{...r.punching,status:'PASS' as const,perimeters:[],linksRequired:false,totalAsvReqMm2:0}};
+    const html=renderToStaticMarkup(<SlabAnalysisPanel lang="en" inputs={input} result={held}/>);
     expect(html).toContain('禁止工程依賴'); expect(html).not.toContain('ΣAsv');
-    const view=renderToStaticMarkup(<SlabViewport3D lang="en" inputs={input} result={stale} viewMode="rebar" showPunchingCones showLoadArrows hoverPosX={null}/>);
+    const view=renderToStaticMarkup(<SlabViewport3D lang="en" inputs={input} result={held} viewMode="rebar" showPunchingCones showLoadArrows hoverPosX={null}/>);
     expect(view).toContain('禁止工程依賴'); expect(view).not.toContain('<canvas'); expect(view).not.toContain('Punching v₁/vc');
   });
-  it('punching exact-equality interpretation remains under hold regardless of diagnostic regime', () => {
+  it('punching near-equality control without anchorage confirmation refuses PASS even after Phase 3 hold lift', () => {
     const c=directionControls.find(c=>c.id==='punching-equality-review-held')!, r=analyzeSlab(c.inputs as SlabInputs);
     near(r.punching.perimeters[1].vMPa,c.expected.v!); near(r.punching.vcMPa,c.expected.vc!);
+    expect(r.punching.perimeters[1].status).not.toBe('PASS');
     expect(r.overallStatus).not.toBe('PASS');
-    expect(r.warningsEn.some(w=>w.includes('ENGINEERING RELIANCE PROHIBITED'))).toBe(true);
   });
 });

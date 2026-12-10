@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.7-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.8-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,14 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.8 (2026-12-10) `CoP 計算變動`
+> D2-SLAB-01 第三階段：完成無梁平板柱周與托板外緣沖切、Fig. 6.14 精確矩形周界射線開孔扣減、雙向頂筋及雙向井字板 Cl. 6.1.4.4(a) 實心頭沖切修復，解除全系列樓板之軟件產品封鎖；歷史已發出樓板計算書覆查仍維持獨立結案界線。Phase 3 (D2-SLAB-01): Completed flat-slab column & drop-edge punching, exact Fig. 6.14 rectangular ray opening deduction, orthogonal top steel, and two-way waffle Cl. 6.1.4.4(a) punching guard; lifted product-wide software hold while keeping historical calculation-sheet closure independent.
+
+- **新增 (Added)**：新增精確矩形周界射線開孔扣減模組（punchingOpening.ts，依 Cl. 6.1.5.7(g) Fig. 6.14），取代圓弧近似並支援多孔開孔（openingCount !== 1）明確標記為 NOT_ASSESSED，且不套用無證據小孔豁免。Added exact Fig. 6.14 radial-ray projection onto rectangular perimeters with multi-opening NOT_ASSESSED guard and no unverified small-hole exemption.；無梁平板與雙向井字板側邊欄新增 Y 向頂筋（topBarDiaY / topBarSpacingYmm）、托板外緣實配頂筋（dropEdgeTopBarDia / SpacingMm / Y）、開孔數量及 Cl. 6.1.5.7(c) 錨固確認勾選；A4 列印表於 slab.punching 同步輸出柱周、托板外緣與多圈箍筋指引三組分步計算。Added orthogonal top steel, drop-edge provided top steel, opening count and anchorage confirmation controls with 3-group A4 punching workings.
+- **優化與更新 (Changed)**：完成第一至第三階段樓板抗剪與沖切修復（單向板、雙向實心板、單向密肋板、雙向井字板及無梁平板）後，解除 D2-SLAB-01 軟件產品封鎖；需沖切箍筋之周界仍一律標示 WARN（設計指引，非實配驗證），歷史已發出計算書覆查與事故結案維持獨立簽核。Lifted D2-SLAB-01 software hold across all remediated slab types; rings requiring punching links remain WARN (design guidance, not installed verification) and historical incident closure stays independent.；雙向井字板首圈 1.5d 沖切周界超出實心頭切入密肋區時，依 Cl. 6.1.4.4(a) 直接標示 NOT_ASSESSED 並禁止給出通過判定。Two-way waffle slabs whose 1.5d punching perimeter cuts into ribs are explicitly marked NOT_ASSESSED per Cl. 6.1.4.4(a).
+- **錯誤修正 (Fixed)**：修正無梁平板柱周與托板外緣沖切缺陷：托板外緣改用普通板頂層有效深度 d_slab,top,avg 及實配外緣頂筋並套用開孔扣減，徹底移除 0.75 × As_top 假設與底筋深度誤用；舊托板檔漏填外緣頂筋時直接 fail-closed BLOCKED。Fixed drop-panel outer perimeter punching to use ordinary-slab top depth, explicit outer top steel and opening deduction; legacy files omitting drop-edge steel fail-closed BLOCKED.；實作嚴格 v < vc 沖切判定（v === vc 觸發邊界覆核不給無箍筋 PASS）、h <= 200 mm 需箍筋直接判 FAIL（Cl. 6.1.5.7(e)）及無效板厚／開孔參數之 fail-closed BLOCKED 檢核。Enforced strict v < vc punching boundary, h <= 200 mm link prohibition FAIL, and fail-closed geometry validation.
+- **移除／剷除 (Removed)**：移除托板外緣 0.75 × As_top 隱性估算、沖切開孔圓弧近似公式及未驗證小開孔靜默豁免。Removed legacy 0.75 × As_top drop-edge assumption, circular-arc opening approximation and silent small-hole exemption.
+
 ### v0.16.7 (2026-12-10) `CoP 計算變動`
 > D2-SLAB-01 第二階段：修正密肋／井字板實心頭外緣負彎矩肋抗剪改用實配頂筋與頂層有效深度 d_top、實作 Cl. 6.1.4.4(g) 嚴格 v < vc 與 Cl. 6.1.4.4(a) 雙向 1.5d 沖切切入肋區守衛，並局部解除單向密肋板封鎖；雙向井字板與無梁平板維持封鎖待第三階段沖切修復。Phase 2 (D2-SLAB-01): Ribbed/waffle solid-head rib shear now uses hogging top steel and d_top with strict v < vc (Cl. 6.1.4.4(g)) and Cl. 6.1.4.4(a) two-way solid-head guard; one-way ribbed slabs unheld while two-way waffle and flat-slab remain held pending Phase 3 punching remediation.
 
@@ -153,11 +161,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 > 梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.
 
 - **錯誤修正 (Fixed)**：點選會吸附求解站，拖動旋轉不改選站。Click selects; orbit drag does not.；單一工況與設計包絡分開呈現，避免把不同工況的極值當成同時作用。Selected-case and envelope readouts are distinguished.
-
-### v0.16.3 (2026-12-09) `CoP 計算變動`
-> 修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.
-
-- **錯誤修正 (Fixed)**：材料強度修正上限 80 MPa；無剪力筋深度因子下限 0.67，只有具資格的最低箍筋才用 1.0。No assumed minimum links.；受影響板型不展示可供採用的局部配筋、抗剪判定或 3D；單向實心板和轉換板另按原適用範圍。Affected diagnostic results are not design verdicts.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

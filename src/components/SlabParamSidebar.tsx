@@ -655,7 +655,14 @@ export function SlabParamSidebar({
                 <input
                   type="checkbox"
                   checked={inputs.hasDropPanel}
-                  onChange={(e) => onChange('hasDropPanel', e.target.checked)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    onChange('hasDropPanel', checked);
+                    if (checked) {
+                      if (inputs.dropEdgeTopBarDia === undefined) onChange('dropEdgeTopBarDia', inputs.topBarDia);
+                      if (inputs.dropEdgeTopBarSpacingMm === undefined) onChange('dropEdgeTopBarSpacingMm', inputs.topBarSpacingMm);
+                    }
+                  }}
                   className="accent-emerald-500"
                 />
               </label>
@@ -684,6 +691,69 @@ export function SlabParamSidebar({
                     integerOnly
                     onChange={(v) => onChange('dropExtraDepthMm', v)}
                   />
+                  <div className="space-y-1.5 rounded border border-emerald-500/30 bg-emerald-950/15 p-2">
+                    <div className="text-[10px] font-semibold text-emerald-300">
+                      托板外緣普通板段實配頂筋（取代舊 0.75 估算） / Drop-Edge Outer Top Steel
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <label className="text-[10px] text-slate-400 block mb-0.5">
+                          外緣 X 頂筋 φ
+                        </label>
+                        <select
+                          data-testid="drop-edge-top-bar-dia"
+                          value={inputs.dropEdgeTopBarDia ?? inputs.topBarDia}
+                          onChange={(e) => onChange('dropEdgeTopBarDia', Number(e.target.value) as HkBarDia)}
+                          className="w-full rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-emerald-300"
+                        >
+                          {HKCP_BAR_SIZES.map((d) => (
+                            <option key={d} value={d}>
+                              T{d} (Ø{d}mm)
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <NumericParamField
+                        label="外緣 X 間距"
+                        value={inputs.dropEdgeTopBarSpacingMm ?? inputs.topBarSpacingMm}
+                        min={75}
+                        max={400}
+                        step={25}
+                        unit="mm"
+                        integerOnly
+                        onChange={(v) => onChange('dropEdgeTopBarSpacingMm', v)}
+                      />
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <label className="text-[10px] text-slate-400 block mb-0.5">
+                          外緣 Y 頂筋 φ
+                        </label>
+                        <select
+                          data-testid="drop-edge-top-bar-dia-y"
+                          value={inputs.dropEdgeTopBarDiaY ?? inputs.dropEdgeTopBarDia ?? inputs.topBarDia}
+                          onChange={(e) => onChange('dropEdgeTopBarDiaY', Number(e.target.value) as HkBarDia)}
+                          className="w-full rounded bg-slate-950 border border-slate-700 px-2 py-1 font-mono text-emerald-300"
+                        >
+                          {HKCP_BAR_SIZES.map((d) => (
+                            <option key={d} value={d}>
+                              T{d} (Ø{d}mm)
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <NumericParamField
+                        label="外緣 Y 間距"
+                        value={inputs.dropEdgeTopBarSpacingYmm ?? inputs.dropEdgeTopBarSpacingMm ?? inputs.topBarSpacingMm}
+                        min={75}
+                        max={400}
+                        step={25}
+                        unit="mm"
+                        integerOnly
+                        onChange={(v) => onChange('dropEdgeTopBarSpacingYmm', v)}
+                      />
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -768,6 +838,16 @@ export function SlabParamSidebar({
             </label>
             {inputs.hasOpening && (
               <div className="space-y-2 pt-1">
+                <NumericParamField
+                  label="6d 內開孔數量（僅支援 1 孔，多孔 NOT_ASSESSED） / Opening Count"
+                  value={inputs.openingCount ?? 1}
+                  min={1}
+                  max={4}
+                  step={1}
+                  unit="個"
+                  integerOnly
+                  onChange={(v) => onChange('openingCount', v)}
+                />
                 <NumericParamField
                   label={isEn ? 'Offset X (from col)' : '開孔中心 X 偏移'}
                   value={inputs.openingOffsetXmm}
@@ -980,10 +1060,12 @@ export function SlabParamSidebar({
           onChange={(v) => onChange('topBarSpacingMm', v)}
         />
 
-        {inputs.slabType === 'two-way' && (
+        {(inputs.slabType === 'two-way' || inputs.slabType === 'flat-slab' || (inputs.slabType === 'waffle' && inputs.waffleDirection === 'two-way')) && (
           <div className="space-y-2 rounded border border-slate-800 bg-slate-950/60 p-2">
             <div className="text-[10px] font-semibold text-sky-300">
-              長向連續邊頂筋（Y 向） / Long-Span Continuous Top Steel (Y)
+              {inputs.slabType === 'two-way'
+                ? '長向連續邊頂筋（Y 向） / Long-Span Continuous Top Steel (Y)'
+                : '柱周雙向頂筋（Y 向內層） / Orthogonal Column Top Steel (Y)'}
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
@@ -1043,10 +1125,12 @@ export function SlabParamSidebar({
           />
         </label>
 
-        {(inputs.slabType === 'one-way' || inputs.slabType === 'two-way' || inputs.slabType === 'waffle') && (
+        {(inputs.slabType === 'one-way' || inputs.slabType === 'two-way' || inputs.slabType === 'waffle' || inputs.slabType === 'flat-slab') && (
           <label className="flex items-start justify-between gap-2 text-xs cursor-pointer rounded border border-amber-800/60 p-2">
             <span className="text-amber-200">
-              確認各檢核邊全數實配受拉筋有效：延伸 ≥d 或符合支承截斷／錨固（Cl. 6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。 / Confirm provided tension steel at each checked edge is effective: extends ≥d or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c)). User assumption, not automatic detailing verification.
+              {inputs.slabType === 'flat-slab' || (inputs.slabType === 'waffle' && inputs.waffleDirection === 'two-way')
+                ? '確認柱周雙向頂筋位於柱帶寬度並延伸越過檢核周界 ≥d（Cl. 6.1.5.7(c) & Cl. 6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。 / Confirm orthogonal top tension steel lies in column strip and extends >= d beyond checked perimeter (Cl. 6.1.5.7(c)). User assumption, not automatic detailing verification.'
+                : '確認各檢核邊全數實配受拉筋有效：延伸 ≥d 或符合支承截斷／錨固（Cl. 6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。 / Confirm provided tension steel at each checked edge is effective: extends ≥d or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c)). User assumption, not automatic detailing verification.'}
             </span>
             <input type="checkbox" data-testid="slab-shear-anchorage-confirmed" checked={inputs.slabShearAnchorageConfirmed === true}
               onChange={(e) => onChange('slabShearAnchorageConfirmed', e.target.checked)} className="accent-sky-500 h-4 w-4 shrink-0" />

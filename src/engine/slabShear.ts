@@ -64,3 +64,61 @@ export function classifyRibShear(p: {
     : 'PASS' as const;
   return { regime, status, boundaryReview };
 }
+
+/**
+ * Flat slab / two-way waffle punching perimeter ring classifier:
+ * HK BD CoP Concrete 2013 (2020 Ed.), Cl. 6.1.5.7(d)-(e) (printed p.73-74 / PDF p.87-88):
+ * - Strict v < vc for no punching links (exact equality v === vc triggers boundary review & does NOT earn PASS).
+ * - Strict h <= 200 mm prohibition on punching shear links ("thickness exceeding 200 mm").
+ * - Because installed link layout (first ring 0.5d, >= 40% area, <= 0.75d spacing, >= 2 perimeters)
+ *   is not modeled in SlabInputs, rings requiring links with h > 200 and v <= 2*vc return WARN (design aid only),
+ *   never verified PASS.
+ */
+export function classifyPunchingRing(p: {
+  v: number; vc: number; vr: number; uEffMm: number; dEffMm: number; fyv: number;
+  hAtColMm: number; anchorageConfirmed: boolean;
+}) {
+  const boundaryReview = p.v === p.vc;
+  if (p.v < p.vc) {
+    return {
+      regime: 'SAFE_NO_LINKS' as const,
+      sumAsvReqMm2: 0,
+      status: p.anchorageConfirmed ? ('PASS' as const) : ('WARN' as const),
+      linksRequired: false,
+      over2VcFailure: false,
+      boundaryReview,
+    };
+  }
+  if (p.v <= 1.6 * p.vc) {
+    const rawAsv = ((p.v - p.vc) * p.uEffMm * p.dEffMm) / (0.87 * p.fyv);
+    const minAsv = (p.vr * p.uEffMm * p.dEffMm) / (0.87 * p.fyv);
+    return {
+      regime: 'EQ_6_44' as const,
+      sumAsvReqMm2: Math.max(rawAsv, minAsv),
+      status: p.hAtColMm <= 200 ? ('FAIL' as const) : ('WARN' as const),
+      linksRequired: true,
+      over2VcFailure: false,
+      boundaryReview,
+    };
+  }
+  if (p.v <= 2.0 * p.vc) {
+    const rawAsv = (5 * (0.7 * p.v - p.vc) * p.uEffMm * p.dEffMm) / (0.87 * p.fyv);
+    const minAsv = (p.vr * p.uEffMm * p.dEffMm) / (0.87 * p.fyv);
+    return {
+      regime: 'EQ_6_45' as const,
+      sumAsvReqMm2: Math.max(rawAsv, minAsv),
+      status: p.hAtColMm <= 200 ? ('FAIL' as const) : ('WARN' as const),
+      linksRequired: true,
+      over2VcFailure: false,
+      boundaryReview,
+    };
+  }
+  return {
+    regime: 'OVER_2VC' as const,
+    sumAsvReqMm2: (5 * (0.7 * p.v - p.vc) * p.uEffMm * p.dEffMm) / (0.87 * p.fyv),
+    status: 'FAIL' as const,
+    linksRequired: true,
+    over2VcFailure: true,
+    boundaryReview,
+  };
+}

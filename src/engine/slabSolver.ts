@@ -22,7 +22,8 @@ import {
   TABLE_6_6_AND_6_7,
 } from './slabTables';
 import type { TraceableStep } from '../types/structural';
-import { calculateSlabTable63, classifyRibShear, classifySolidSlabShear } from './slabShear';
+import { calculateSlabTable63, classifyPunchingRing, classifyRibShear, classifySolidSlabShear } from './slabShear';
+import { calcExactRectOpeningDeduction } from './punchingOpening';
 import { evaluateTransferSlab } from './transferSlabDesign';
 import type {
   FlatSlabStripSummary,
@@ -207,114 +208,39 @@ function designFlexuralStrip(params: {
 }
 
 /**
- * Compute HKCP-2020 Cl. 6.1.5.7(g) Fig. 6.14 opening radial projection deduction on a rectangular perimeter.
- */
-function calcOpeningPerimeterDeduction(params: {
-  cxEffMm: number;
-  cyEffMm: number;
-  distFromFaceMm: number;
-  dEffMm: number;
-  hasOpening: boolean;
-  offsetXmm: number;
-  offsetYmm: number;
-  widthXmm: number;
-  widthYmm: number;
-  hAtColMm: number;
-  uGrossMm: number;
-}): {
-  within6d: boolean;
-  ignoredSmall: boolean;
-  angleDeg: number;
-  deductMm: number;
-} {
-  const {
-    cxEffMm,
-    cyEffMm,
-    distFromFaceMm,
-    dEffMm,
-    hasOpening,
-    offsetXmm,
-    offsetYmm,
-    widthXmm,
-    widthYmm,
-    hAtColMm,
-    uGrossMm,
-  } = params;
-
-  if (!hasOpening || widthXmm <= 1 || widthYmm <= 1) {
-    return { within6d: false, ignoredSmall: false, angleDeg: 0, deductMm: 0 };
-  }
-
-  // Distance from column face to nearest edge of opening
-  const openMinX = offsetXmm - widthXmm / 2;
-  const openMaxX = offsetXmm + widthXmm / 2;
-  const openMinY = offsetYmm - widthYmm / 2;
-  const openMaxY = offsetYmm + widthYmm / 2;
-
-  const dxGap = Math.max(0, openMinX - cxEffMm / 2, -cxEffMm / 2 - openMaxX);
-  const dyGap = Math.max(0, openMinY - cyEffMm / 2, -cyEffMm / 2 - openMaxY);
-  const clearDistToColFace = Math.hypot(dxGap, dyGap);
-  const within6d = clearDistToColFace < 6 * dEffMm;
-  if (!within6d) {
-    return { within6d: false, ignoredSmall: false, angleDeg: 0, deductMm: 0 };
-  }
-
-  // Cl. 6.1.5.7(g): single hole adjacent to column with max width < min(c/4, h/2) may be ignored
-  const maxOpenWidth = Math.max(widthXmm, widthYmm);
-  const smallThresh = Math.min(Math.min(cxEffMm, cyEffMm) / 4, hAtColMm / 2);
-  if (maxOpenWidth < smallThresh) {
-    return { within6d: true, ignoredSmall: true, angleDeg: 0, deductMm: 0 };
-  }
-
-  // Radial projection from column centroid (0,0) to the 4 corners of the rectangular opening
-  const corners: [number, number][] = [
-    [openMinX, openMinY],
-    [openMaxX, openMinY],
-    [openMaxX, openMaxY],
-    [openMinX, openMaxY],
-  ];
-  const centerAngle = Math.atan2(offsetYmm, offsetXmm);
-  let minDelta = Infinity;
-  let maxDelta = -Infinity;
-  for (const [x, y] of corners) {
-    let diff = Math.atan2(y, x) - centerAngle;
-    while (diff > Math.PI) diff -= 2 * Math.PI;
-    while (diff < -Math.PI) diff += 2 * Math.PI;
-    if (diff < minDelta) minDelta = diff;
-    if (diff > maxDelta) maxDelta = diff;
-  }
-  const subtendedRad = Math.min(Math.PI, Math.max(0, maxDelta - minDelta));
-  const angleDeg = (subtendedRad * 180) / Math.PI;
-
-  // Approximate chord/arc enclosed on perimeter at radius r_p
-  const rPerim = 0.25 * (cxEffMm + cyEffMm) + distFromFaceMm;
-  const rawDeduct = Math.min(uGrossMm * 0.48, subtendedRad * rPerim);
-  return {
-    within6d: true,
-    ignoredSmall: false,
-    angleDeg,
-    deductMm: distFromFaceMm <= 1e-3 ? 0 : rawDeduct,
-  };
-}
-
-/**
  * Full HKCP-2020 Cl. 6.1.5.6–6.1.5.7 Multi-Perimeter Punching Shear Solver
  * (supports Flat Slabs with/without Drop Panels & Column Heads, and Waffle Solid Heads).
  */
 function solvePunchingShear(params: {
   inputs: SlabInputs;
   nUlsKPa: number;
-  dSlabAvgMm: number;
+  dTopColXMm: number;
+  dTopColYMm: number;
   dAtColMm: number;
   hAtColMm: number;
-  AsTopPerM: number; // Average top tension steel over column (mm2/m)
+  AsTopAvgPerM: number; // Average orthogonal top tension steel over column (mm2/m)
+  topSteelYSameAsX: boolean;
   fyv: number;
   applicable: boolean;
 }): PunchingCheckResult {
-  const { inputs, nUlsKPa, dSlabAvgMm, dAtColMm, hAtColMm, AsTopPerM, fyv, applicable } = params;
+  const {
+    inputs,
+    nUlsKPa,
+    dTopColXMm,
+    dTopColYMm,
+    dAtColMm,
+    hAtColMm,
+    AsTopAvgPerM,
+    topSteelYSameAsX,
+    fyv,
+    applicable,
+  } = params;
 
   const vMaxLimitMPa = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0); // Cl. 6.1.5.7(b)
   const vrMPa = calcHkVr(inputs.fcu);
+  const anchorageConfirmed = inputs.slabShearAnchorageConfirmed === true;
+  const multiOpeningUnsupported =
+    inputs.hasOpening && inputs.openingCount !== undefined && inputs.openingCount !== 1;
 
   if (!applicable) {
     return {
@@ -379,8 +305,14 @@ function solvePunchingShear(params: {
   }
   const Veff_kN = Vt_kN * betaMomentFactor;
 
-  // Conditional Table 6.3: cap80, no-links depth floor0.67; effective-steel model remains on hold.
-  const vcMPa = calcTable63Vc(inputs.fcu, AsTopPerM, 1000 * dAtColMm, dAtColMm, false);
+  // Exact HKCP-2020 Table 6.3 (fcu <= 80, no-links depth floor 0.67) using orthogonal top tension steel avg
+  const vcMPa = calculateSlabTable63({
+    fcu: inputs.fcu,
+    AsEffectiveMm2: AsTopAvgPerM,
+    bMm: 1000,
+    dMm: dAtColMm,
+    qualifyingMinimumLinks: false,
+  }).vcMPa;
 
   // Perimeter length helper respecting Cl. 6.1.5.7(h) Fig. 6.15 free edge / corner truncation
   const calcRectPerimeter = (kDist: number): { wx: number; wy: number; uGross: number } => {
@@ -407,7 +339,7 @@ function solvePunchingShear(params: {
 
   // Ring 0: Column Face u0 (Eq. 6.42)
   const p0 = calcRectPerimeter(0);
-  const vMaxFaceMPa = (Veff_kN * 1000) / Math.max(1, p0.uGross * dAtColMm);
+  const vMaxFaceMPa = (Veff_kN * 1000) / (p0.uGross * dAtColMm);
   perimeters.push({
     ringIndex: 0,
     distanceOverD: 0,
@@ -434,23 +366,26 @@ function solvePunchingShear(params: {
   let outermostSafeDistMm = 1.5 * dAtColMm;
   let linksRequired = false;
   let over2VcFailure = false;
+  let boundaryReview = false;
+  let wafflePunchingCutsIntoRibs = false;
+  let outerPerimetersExhausted = false;
 
   for (let idx = 1; idx <= 7; idx++) {
     const kDist = 1.5 + (idx - 1) * 0.75;
     const distMm = kDist * dAtColMm;
     const geom = calcRectPerimeter(kDist);
-    const openDed = calcOpeningPerimeterDeduction({
-      cxEffMm,
-      cyEffMm,
+    const openDed = calcExactRectOpeningDeduction({
+      location: inputs.columnLocation,
+      cxMm: cxEffMm,
+      cyMm: cyEffMm,
       distFromFaceMm: distMm,
       dEffMm: dAtColMm,
+      hAtColMm,
       hasOpening: inputs.hasOpening,
       offsetXmm: inputs.openingOffsetXmm,
       offsetYmm: inputs.openingOffsetYmm,
       widthXmm: inputs.openingWidthXmm,
       widthYmm: inputs.openingWidthYmm,
-      hAtColMm,
-      uGrossMm: geom.uGross,
     });
     if (idx === 1) {
       openingWithin6d = openDed.within6d;
@@ -458,42 +393,40 @@ function solvePunchingShear(params: {
       openingAngleDeg = openDed.angleDeg;
     }
 
-    const uEffMm = Math.max(100, geom.uGross - openDed.deductMm);
-    const vMPa = (Veff_kN * 1000) / Math.max(1, uEffMm * dAtColMm);
-    const vOverVc = vMPa / Math.max(0.01, vcMPa);
-
-    let regime: PunchingPerimeterRing['regime'] = 'SAFE_NO_LINKS';
-    let sumAsvReqMm2 = 0;
-    let ringStatus: 'PASS' | 'WARN' | 'FAIL' = 'PASS';
-
-    if (vMPa <= vcMPa) {
-      regime = 'SAFE_NO_LINKS';
-      outermostSafeDistMm = distMm;
-      ringStatus = 'PASS';
-    } else if (vMPa <= 1.6 * vcMPa) {
-      regime = 'EQ_6_44';
-      linksRequired = true;
-      const rawAsv = ((vMPa - vcMPa) * uEffMm * dAtColMm) / (0.87 * fyv);
-      const minAsv = (vrMPa * uEffMm * dAtColMm) / (0.87 * fyv); // Cl. 6.1.5.7(e) vr lower bound
-      sumAsvReqMm2 = Math.max(rawAsv, minAsv);
-      ringStatus = hAtColMm <= 200 ? 'FAIL' : 'WARN';
-    } else if (vMPa <= 2.0 * vcMPa) {
-      regime = 'EQ_6_45';
-      linksRequired = true;
-      const rawAsv = (5 * (0.7 * vMPa - vcMPa) * uEffMm * dAtColMm) / (0.87 * fyv);
-      const minAsv = (vrMPa * uEffMm * dAtColMm) / (0.87 * fyv);
-      sumAsvReqMm2 = Math.max(rawAsv, minAsv);
-      ringStatus = hAtColMm <= 200 ? 'FAIL' : 'WARN';
-    } else {
-      regime = 'OVER_2VC';
-      linksRequired = true;
-      over2VcFailure = true;
-      sumAsvReqMm2 = (5 * (0.7 * vMPa - vcMPa) * uEffMm * dAtColMm) / (0.87 * fyv);
-      ringStatus = 'FAIL';
+    if (
+      inputs.slabType === 'waffle' &&
+      inputs.waffleDirection === 'two-way' &&
+      (geom.wx > inputs.solidHeadSizeMm || geom.wy > inputs.solidHeadSizeMm)
+    ) {
+      wafflePunchingCutsIntoRibs = true;
     }
 
+    const uEffMm = geom.uGross - openDed.deductMm;
+    const vMPa = uEffMm > 0 ? (Veff_kN * 1000) / (uEffMm * dAtColMm) : Infinity;
+    const vOverVc = vMPa / vcMPa;
+
+    const ringClass = classifyPunchingRing({
+      v: vMPa,
+      vc: vcMPa,
+      vr: vrMPa,
+      uEffMm: Math.max(0, uEffMm),
+      dEffMm: dAtColMm,
+      fyv,
+      hAtColMm,
+      anchorageConfirmed,
+    });
+    if (ringClass.boundaryReview) boundaryReview = true;
+    if (ringClass.linksRequired) linksRequired = true;
+    if (ringClass.over2VcFailure) over2VcFailure = true;
+    if (ringClass.regime === 'SAFE_NO_LINKS') {
+      outermostSafeDistMm = distMm;
+    }
+    const regime = ringClass.regime;
+    const sumAsvReqMm2 = ringClass.sumAsvReqMm2;
+    const ringStatus = ringClass.status;
+
     // Minimum legs to satisfy both area & circumferential spacing <= 1.5d (Cl. 6.1.5.7(f))
-    const minLegsSpacing = Math.ceil(uEffMm / Math.max(80, 1.5 * dAtColMm));
+    const minLegsSpacing = Math.ceil(Math.max(0, uEffMm) / Math.max(80, 1.5 * dAtColMm));
     const numLegsSuggested =
       sumAsvReqMm2 > 0 ? Math.max(minLegsSpacing, Math.ceil(sumAsvReqMm2 / linkArea1)) : 0;
 
@@ -515,42 +448,84 @@ function solvePunchingShear(params: {
       sumAsvReqMm2,
       numLegsSuggested,
       status: ringStatus,
+      boundaryReview: ringClass.boundaryReview,
     });
 
-    if (vMPa <= vcMPa && idx >= 1) {
+    if (vMPa < vcMPa && idx >= 1) {
       break;
+    }
+    if (idx === 7 && vMPa >= vcMPa) {
+      outerPerimetersExhausted = true;
     }
   }
 
-  // Optional punching check at 1.5 * d_slab outside Drop Panel edge (if Flat Slab has Drop Panel)
+  // Punching check at 1.5 * d_slab_top,avg outside Drop Panel edge (explicit outer top steel, no 0.75 fallback)
   let dropEdgeCheck: PunchingCheckResult['dropEdgeCheck'];
   if (inputs.slabType === 'flat-slab' && inputs.hasDropPanel && inputs.dropExtraDepthMm > 0) {
-    const aDrop = 1.5 * dSlabAvgMm;
-    const uDropMm =
+    const deDiaX = inputs.dropEdgeTopBarDia!;
+    const deDiaY = inputs.dropEdgeTopBarDiaY ?? deDiaX;
+    const deSpX = inputs.dropEdgeTopBarSpacingMm!;
+    const deSpY = inputs.dropEdgeTopBarSpacingYmm ?? deSpX;
+    const dSlabTopX = inputs.thicknessMm - inputs.coverMm - deDiaX / 2;
+    const dSlabTopY = inputs.thicknessMm - inputs.coverMm - deDiaX - deDiaY / 2;
+    const dSlabTopAvgMm = 0.5 * (dSlabTopX + dSlabTopY);
+    const AsDropEdgeX = (barAreaMm2(deDiaX) * 1000) / deSpX;
+    const AsDropEdgeY = (barAreaMm2(deDiaY) * 1000) / deSpY;
+    const AsDropEdgeAvgPerM = 0.5 * (AsDropEdgeX + AsDropEdgeY);
+
+    const aDrop = 1.5 * dSlabTopAvgMm;
+    const uDropGrossMm =
       inputs.columnLocation === 'internal'
         ? 2 * (inputs.dropSizeXmm + 2 * aDrop + (inputs.dropSizeYmm + 2 * aDrop))
         : inputs.columnLocation === 'edge'
         ? 2 * (inputs.dropSizeXmm + aDrop) + (inputs.dropSizeYmm + 2 * aDrop)
         : inputs.dropSizeXmm + aDrop + (inputs.dropSizeYmm + aDrop);
-    const vcSlabMPa = calcTable63Vc(inputs.fcu, AsTopPerM * 0.75, 1000 * dSlabAvgMm, dSlabAvgMm, false);
-    const vDropMPa = (Veff_kN * 1000) / Math.max(1, uDropMm * dSlabAvgMm);
+    const openDrop = calcExactRectOpeningDeduction({
+      location: inputs.columnLocation,
+      cxMm: inputs.dropSizeXmm,
+      cyMm: inputs.dropSizeYmm,
+      distFromFaceMm: aDrop,
+      dEffMm: dSlabTopAvgMm,
+      hAtColMm: inputs.thicknessMm,
+      hasOpening: inputs.hasOpening,
+      offsetXmm: inputs.openingOffsetXmm,
+      offsetYmm: inputs.openingOffsetYmm,
+      widthXmm: inputs.openingWidthXmm,
+      widthYmm: inputs.openingWidthYmm,
+    });
+    const uDropMm = uDropGrossMm - openDrop.deductMm;
+    const vcSlabMPa = calculateSlabTable63({
+      fcu: inputs.fcu,
+      AsEffectiveMm2: AsDropEdgeAvgPerM,
+      bMm: 1000,
+      dMm: dSlabTopAvgMm,
+      qualifyingMinimumLinks: false,
+    }).vcMPa;
+    const vDropMPa = uDropMm > 0 ? (Veff_kN * 1000) / (uDropMm * dSlabTopAvgMm) : Infinity;
+    const dropStatus: 'PASS' | 'WARN' | 'FAIL' =
+      uDropMm <= 0 || vDropMPa >= vcSlabMPa ? 'FAIL' : anchorageConfirmed ? 'PASS' : 'WARN';
     dropEdgeCheck = {
       uDropMm,
-      dSlabMm: dSlabAvgMm,
+      uDropGrossMm,
+      uDropOpeningDeductMm: openDrop.deductMm,
+      dSlabMm: dSlabTopAvgMm,
+      AsDropEdgeAvgPerM,
       vDropMPa,
       vcSlabMPa,
-      status: vDropMPa <= vcSlabMPa ? 'PASS' : 'FAIL',
+      status: dropStatus,
     };
   }
 
   const thicknessUnder200Block = linksRequired && hAtColMm <= 200;
   const status: PunchingCheckResult['status'] =
-    vMaxFaceMPa > vMaxLimitMPa ||
-    over2VcFailure ||
-    thicknessUnder200Block ||
-    dropEdgeCheck?.status === 'FAIL'
+    multiOpeningUnsupported || wafflePunchingCutsIntoRibs
+      ? 'NOT_ASSESSED'
+      : vMaxFaceMPa > vMaxLimitMPa ||
+        over2VcFailure ||
+        thicknessUnder200Block ||
+        dropEdgeCheck?.status === 'FAIL'
       ? 'FAIL'
-      : linksRequired
+      : linksRequired || !anchorageConfirmed || outerPerimetersExhausted || dropEdgeCheck?.status === 'WARN'
       ? 'WARN'
       : 'PASS';
 
@@ -578,6 +553,16 @@ function solvePunchingShear(params: {
     over2VcFailure,
     totalAsvReqMm2,
     outermostSafeDistMm,
+    dTopColXMm,
+    dTopColYMm,
+    AsTopAvgPerM,
+    topSteelYSameAsX,
+    anchorageConfirmed,
+    installedLinksVerified: false,
+    boundaryReview,
+    multiOpeningUnsupported,
+    wafflePunchingCutsIntoRibs,
+    outerPerimetersExhausted,
     dropEdgeCheck,
     status,
   };
@@ -1981,20 +1966,54 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
     inputs.slabType === 'flat-slab' && inputs.hasDropPanel
       ? inputs.thicknessMm + inputs.dropExtraDepthMm
       : inputs.thicknessMm;
-  const dAtColMm = Math.max(45, hAtColMm - inputs.coverMm - inputs.topBarDia);
-  const AsTopProvPerM = (barAreaMm2(inputs.topBarDia) * 1000) / Math.max(50, inputs.topBarSpacingMm);
+  const dTopColXMm = hAtColMm - inputs.coverMm - inputs.topBarDia / 2;
+  const dTopColYMm = hAtColMm - inputs.coverMm - inputs.topBarDia - topBarDiaY / 2;
+  const dAtColMm = 0.5 * (dTopColXMm + dTopColYMm);
+  const AsTopColXPerM = (barAreaMm2(inputs.topBarDia) * 1000) / inputs.topBarSpacingMm;
+  const AsTopColYPerM = (barAreaMm2(topBarDiaY) * 1000) / topBarSpacingYmm;
+  const AsTopAvgPerM = 0.5 * (AsTopColXPerM + AsTopColYPerM);
 
   const punching = solvePunchingShear({
     inputs,
     nUlsKPa,
-    dSlabAvgMm,
+    dTopColXMm,
+    dTopColYMm,
     dAtColMm,
     hAtColMm,
-    AsTopPerM: AsTopProvPerM,
+    AsTopAvgPerM,
+    topSteelYSameAsX,
     fyv,
     applicable: punchingApplicable,
   });
 
+  if (punching.applicable && punching.multiOpeningUnsupported) {
+    warnings.push(
+      `開孔數量 openingCount = ${inputs.openingCount}：本檢核僅支援單一矩形開孔精確射線扣減（Cl. 6.1.5.7(g) Fig. 6.14）；多孔情況列為 NOT_ASSESSED，須另行專項計算。`
+    );
+    warningsEn.push(
+      `openingCount = ${inputs.openingCount}: exact Fig. 6.14 ray deduction supports a single rectangular opening only; multi-opening punching is NOT_ASSESSED.`
+    );
+  }
+  if (punching.applicable && punching.wafflePunchingCutsIntoRibs) {
+    warnings.push(
+      `雙向井字板沖切周界超出實心頭（${inputs.solidHeadSizeMm} mm）並切入密肋區（Cl. 6.1.4.4(a)）：沖切列為 NOT_ASSESSED，須擴大實心頭或進行專項肋剪力分配設計。`
+    );
+    warningsEn.push(
+      `Two-way waffle punching perimeter extends beyond solid head (${inputs.solidHeadSizeMm} mm) into ribs (Cl. 6.1.4.4(a)): punching is NOT_ASSESSED.`
+    );
+  }
+  if (punching.applicable && punching.boundaryReview) {
+    warnings.push('Cl. 6.1.5.7(d) 嚴格等號邊界覆核：v = vc 不給予無沖切箍筋 PASS，進入 Eq. 6.44 設計參考分支。');
+    warningsEn.push('Cl. 6.1.5.7(d) strict boundary review: v = vc does not earn no-links PASS; routed to Eq. 6.44 design-aid branch.');
+  }
+  if (punching.applicable && !punching.anchorageConfirmed) {
+    warnings.push('沖切 vc 為條件值：必須確認柱周雙向頂筋位於柱帶寬度並延伸越過檢核周界至少 d（Cl. 6.1.5.7(c)）。未確認時不作沖切 PASS。');
+    warningsEn.push('Punching vc is conditional: confirm orthogonal top tension steel is within column strip and extends >= d beyond checked perimeter (Cl. 6.1.5.7(c)). No PASS without confirmation.');
+  }
+  if (punching.applicable && punching.linksRequired && !punching.thicknessUnder200Block && !punching.over2VcFailure) {
+    warnings.push('沖切箍筋輸出僅為設計參考（WARN）：未輸入實配箍筋佈置（首圈 0.5d 承擔 ≥40%、圈距 ≤0.75d、周向支距 ≤1.5d、至少兩圈，Cl. 6.1.5.7(f)），不可作已核驗 PASS。');
+    warningsEn.push('Punching link output is a design aid only (WARN): installed link layout (first ring 0.5d >=40%, spacing <=0.75d, circumferential <=1.5d, >=2 rings, Cl. 6.1.5.7(f)) is not modelled; never a verified PASS.');
+  }
   if (punching.applicable && punching.thicknessUnder200Block) {
     warnings.push(
       `沖切剪應力 v₁ > vc 但柱周板厚 ${hAtColMm} mm ≤ 200 mm：依 Cl. 6.1.5.7(e) & Cl. 9.3.2 嚴禁於 ≤ 200 mm 薄板配置沖切抗剪箍筋！`
@@ -2245,7 +2264,11 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
   // Local calculations below are diagnostics only for held models. Never
   // let a local PASS (or zero link demand) communicate a global safe design.
   const overallStatus: SlabAnalysisResult['overallStatus'] = anyFail ? 'FAIL'
-    : isSlabShearRelianceHeld(inputs) ? 'NOT_ASSESSED' : anyWarn ? 'WARN' : 'PASS';
+    : isSlabShearRelianceHeld(inputs) || (punching.applicable && punching.status === 'NOT_ASSESSED')
+    ? 'NOT_ASSESSED'
+    : anyWarn
+    ? 'WARN'
+    : 'PASS';
 
   // ------------------------------------------------------------
   // HK BD CoP TRACEABLE STEPS (EXACT CLAUSE, EQUATION & PDF PAGE)
@@ -2473,19 +2496,54 @@ export function analyzeSlab(inputs: SlabInputs): SlabAnalysisResult {
       title: '多圈沖切抗剪與開孔折減檢核（Eq. 6.40–6.45）',
       titleEn: 'Multi-Perimeter Punching Shear & Opening Check (Eq. 6.40–6.45)',
       symbol: 'v_1 / v_c',
-      value: `${(p1?.vMPa ?? 0).toFixed(2)} / ${punching.vcMPa.toFixed(2)}`,
+      value: `${(p1?.vMPa ?? 0).toFixed(3)} / ${punching.vcMPa.toFixed(3)}`,
       unit: 'MPa',
-      formulaLatex: String.raw`V_{\text{eff}} = \beta V_t,\; v_{\max} = \frac{V_{\text{eff}}}{u_0 d} \le \min(0.8\sqrt{f_{cu}}, 7.0),\; v_1 = \frac{V_{\text{eff}}}{u_1 d},\; \sum A_{sv}\sin\alpha \ge \frac{(v-v_c)ud}{0.87 f_{yv}}`,
-      substitutionLatex: String.raw`V_{\text{eff}} = ${punching.betaMomentFactor.toFixed(2)} \times ${punching.Vt_kN.toFixed(0)} = ${punching.Veff_kN.toFixed(0)}\text{ kN},\; v_{\max}=${punching.vMaxFaceMPa.toFixed(2)},\; u_1=${(p1?.uEffMm ?? 0).toFixed(0)}\text{ mm} \Rightarrow v_1=${(p1?.vMPa ?? 0).toFixed(2)}\text{ MPa}`,
+      sourcePages: [49, 62, 71, 72, 73, 74, 75, 76, 140],
+      formulaLatex: String.raw`d_{\text{top,avg}}=\tfrac{1}{2}(d_{\text{top},x}+d_{\text{top},y}),\; V_{\text{eff}} = \beta V_t,\; v_{\max} = \frac{V_{\text{eff}}}{u_0 d} \le \min(0.8\sqrt{f_{cu}}, 7.0),\; v_1 = \frac{V_{\text{eff}}}{u_1 d} < v_c`,
+      substitutionLatex: String.raw`d_{\text{top,avg}}=${punching.dEffMm.toFixed(1)}\,\mathrm{mm},\; V_{\text{eff}} = ${punching.betaMomentFactor.toFixed(3)} \times ${punching.Vt_kN.toFixed(2)} = ${punching.Veff_kN.toFixed(2)}\,\mathrm{kN},\; u_1=${(p1?.uEffMm ?? 0).toFixed(1)}\,\mathrm{mm}\Rightarrow v_1=${(p1?.vMPa ?? 0).toFixed(6)},\; v_c=${punching.vcMPa.toFixed(6)}\,\mathrm{MPa}`,
       status: punching.status,
-      note: `${punching.openingWithin6d && !punching.openingIgnoredSmall ? `已依 Fig. 6.14 扣除 6d 內開孔徑向投影扇區（${punching.openingAngleDeg.toFixed(1)}°，扣減 ${(p1?.uOpeningDeductMm ?? 0).toFixed(0)} mm）；` : ''}${punching.linksRequired ? `須配置 ${punching.perimeters.filter((r) => r.sumAsvReqMm2 > 0).length} 圈沖切抗剪箍筋（總需求 ΣAsv = ${punching.totalAsvReqMm2.toFixed(0)} mm²，含 HKCP-2020 vr = ${punching.vrMPa.toFixed(2)} MPa 下限），至距柱邊 ${punching.outermostSafeDistMm.toFixed(0)} mm 安全。` : `首圈 1.5d 即滿足 v₁ ≤ vc（無須配置沖切抗剪箍筋）。`}`,
-      noteEn: `${punching.openingWithin6d && !punching.openingIgnoredSmall ? `Fig. 6.14 opening deduction applied (${punching.openingAngleDeg.toFixed(1)} deg, -${(p1?.uOpeningDeductMm ?? 0).toFixed(0)} mm); ` : ''}${punching.linksRequired ? `Punching links required across ${punching.perimeters.filter((r) => r.sumAsvReqMm2 > 0).length} perimeters (total ΣAsv = ${punching.totalAsvReqMm2.toFixed(0)} mm2, vr = ${punching.vrMPa.toFixed(2)} MPa floor), safe at ${punching.outermostSafeDistMm.toFixed(0)} mm.` : 'v1 <= vc at 1.5d perimeter; no punching shear links needed.'}`,
+      workingGroups: [
+        {
+          id: 'punching-top-steel',
+          title: '① 柱周雙向頂筋與有效深度 / Orthogonal Column Top Steel & Effective Depth (Cl. 6.1.5.7(c))',
+          note: `${punching.topSteelYSameAsX ? 'Y 向頂筋未單獨指定，明確按同 X 向頂筋計' : '採獨立 X / Y 雙向頂筋'}；${punching.anchorageConfirmed ? '已確認柱帶集中與延伸 ≥ d 假設（非詳圖驗證）' : '未確認延伸／柱帶集中，vc 僅為條件值，不判 PASS'}。`,
+          lines: [
+            String.raw`h_{\text{col}}=${punching.hAtColMm}\,\mathrm{mm},\; d_{\text{top},x}=${(punching.dTopColXMm ?? 0).toFixed(1)},\; d_{\text{top},y}=${(punching.dTopColYMm ?? 0).toFixed(1)}\Rightarrow d_{\text{top,avg}}=${punching.dEffMm.toFixed(2)}\,\mathrm{mm}`,
+            String.raw`A_{s,\text{top,avg}}=${(punching.AsTopAvgPerM ?? 0).toFixed(2)}\,\mathrm{mm^2/m}\Rightarrow v_c=${punching.vcMPa.toFixed(6)}\,\mathrm{MPa},\; v_r=${punching.vrMPa.toFixed(6)}\,\mathrm{MPa}`,
+          ],
+        },
+        {
+          id: 'punching-perimeters',
+          title: '② 精確矩形周界射線開孔扣減與嚴格判定 / Exact Fig. 6.14 Opening Deduction & Strict v < vc',
+          note: `嚴格判定：v < vc 免箍筋（Cl. 6.1.5.7(d)），h ≤ 200 mm 禁箍筋（Cl. 6.1.5.7(e)）；未建實配箍筋佈置模型，需箍筋區段僅作設計指引（WARN）。${punching.multiOpeningUnsupported ? '多孔：NOT_ASSESSED。' : ''}${punching.wafflePunchingCutsIntoRibs ? '雙向井字板周界切入密肋區（Cl. 6.1.4.4(a)）：NOT_ASSESSED。' : ''}`,
+          lines: [
+            String.raw`u_{1,\text{gross}}=${(p1?.uGrossMm ?? 0).toFixed(2)},\; \Delta u_{\text{open}}=${(p1?.uOpeningDeductMm ?? 0).toFixed(2)}\Rightarrow u_{1,\text{eff}}=${(p1?.uEffMm ?? 0).toFixed(2)}\,\mathrm{mm}`,
+            String.raw`v_{\max}=${punching.vMaxFaceMPa.toFixed(6)}\le ${punching.vMaxLimitMPa.toFixed(6)},\; v_1=${(p1?.vMPa ?? 0).toFixed(6)}\,\mathrm{MPa}\;[${p1?.regime ?? 'SAFE_NO_LINKS'}]`,
+          ],
+        },
+        ...(punching.dropEdgeCheck
+          ? [
+              {
+                id: 'punching-drop-edge',
+                title: '③ 托板外緣 1.5 d_slab,top 沖切 / Drop-Panel Outer Perimeter (Explicit Outer Top Steel)',
+                note: '採普通板段頂層平均深度 d_slab,top,avg 與用戶實配外緣頂筋（已移除 0.75 估算與底筋誤用），並依 Fig. 6.14 精確扣減外緣開孔。',
+                lines: [
+                  String.raw`d_{\text{slab,top,avg}}=${punching.dropEdgeCheck.dSlabMm.toFixed(2)}\,\mathrm{mm},\; A_{s,\text{drop-edge,avg}}=${(punching.dropEdgeCheck.AsDropEdgeAvgPerM ?? 0).toFixed(2)}\,\mathrm{mm^2/m}`,
+                  String.raw`u_{\text{drop,gross}}=${(punching.dropEdgeCheck.uDropGrossMm ?? punching.dropEdgeCheck.uDropMm).toFixed(2)},\; \Delta u_{\text{open}}=${(punching.dropEdgeCheck.uDropOpeningDeductMm ?? 0).toFixed(2)}\Rightarrow u_{\text{drop,eff}}=${punching.dropEdgeCheck.uDropMm.toFixed(2)}\,\mathrm{mm}`,
+                  String.raw`v_{\text{drop}}=${punching.dropEdgeCheck.vDropMPa.toFixed(6)}\,\mathrm{MPa},\; v_{c,\text{slab}}=${punching.dropEdgeCheck.vcSlabMPa.toFixed(6)}\,\mathrm{MPa}\;[${punching.dropEdgeCheck.status}]`,
+                ],
+              },
+            ]
+          : []),
+      ],
+      note: `${punching.openingWithin6d ? `已依 Fig. 6.14 精確矩形周界射線交段扣除 6d 內開孔（${punching.openingAngleDeg.toFixed(1)}°，扣減 ${(p1?.uOpeningDeductMm ?? 0).toFixed(1)} mm；未啟用無證據小孔豁免）；` : ''}${punching.linksRequired ? `須設計並核實 ${punching.perimeters.filter((r) => r.sumAsvReqMm2 > 0).length} 圈沖切箍筋（設計參考總需求 ΣAsv = ${punching.totalAsvReqMm2.toFixed(0)} mm²，含 vr = ${punching.vrMPa.toFixed(2)} MPa 下限；非實配核驗 PASS）。` : `首圈 1.5d 滿足嚴格 v₁ < vc（${punching.anchorageConfirmed ? '已確認頂筋延伸' : '須確認頂筋延伸方能 PASS'}）。`}`,
+      noteEn: `${punching.openingWithin6d ? `Exact Fig. 6.14 rectangular ray opening deduction applied (${punching.openingAngleDeg.toFixed(1)} deg, -${(p1?.uOpeningDeductMm ?? 0).toFixed(1)} mm; unverified small-hole exemption withheld); ` : ''}${punching.linksRequired ? `Design aid only (WARN): punching links required across ${punching.perimeters.filter((r) => r.sumAsvReqMm2 > 0).length} perimeters (ΣAsv = ${punching.totalAsvReqMm2.toFixed(0)} mm2, vr = ${punching.vrMPa.toFixed(2)} MPa floor; installed layout unverified).` : `Strict v1 < vc at 1.5d perimeter (${punching.anchorageConfirmed ? 'anchorage confirmed' : 'confirm anchorage for PASS'}).`}`,
       copSource: makeCopRef(
         'Section 6 — Flat Slab Punching Shear',
-        'Cl. 6.1.5.6 – Cl. 6.1.5.7(a)–(h)',
-        73,
+        'Cl. 6.1.5.6 – Cl. 6.1.5.7(a)–(h) & Cl. 9.3.2',
+        87,
         'Eq. 6.40 – 6.45',
-        'Fig. 6.11 – 6.15 & Table 6.2 / 6.3'
+        'Table 6.3 (printed p.49/PDF p.63); Cl. 6.1.5.6–6.1.5.7 & Fig. 6.14–6.15 (printed p.71–76/PDF p.85–90); Cl. 9.3.2 (printed p.140/PDF p.154)'
       ),
     });
   } else if (!waffleResult.applicable) {

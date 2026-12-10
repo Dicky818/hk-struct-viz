@@ -1,0 +1,31 @@
+{
+  "version": "0.16.7",
+  "checks": [
+    {
+      "viewport": "desktop",
+      "twoWayWaffleStillHeld": true,
+      "oneWayRibbedHoldCount": 0,
+      "hasWaffleTopBarsToggle": true,
+      "hasAnchorageCheckbox": true,
+      "hasA4WaffleWorkingsNoHold": true,
+      "toggledExplicitAndAnchorage": true,
+      "flatSlabStillHeld": true,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile390",
+      "twoWayWaffleStillHeld": true,
+      "oneWayRibbedHoldCount": 0,
+      "hasWaffleTopBarsToggle": true,
+      "hasAnchorageCheckbox": true,
+      "hasA4WaffleWorkingsNoHold": true,
+      "toggledExplicitAndAnchorage": true,
+      "flatSlabStillHeld": true,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

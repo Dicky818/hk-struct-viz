@@ -90,6 +90,8 @@ export interface SlabInputs {
   /** Optional Y-direction top bar spacing (mm); omitted defaults to topBarSpacingMm (reported explicitly). */
   topBarSpacingYmm?: number;
   waffleBarsPerRib: number; // Number of bottom tension bars per rib (1..4)
+  /** Optional explicit top tension bars per rib at solid-head hogging edge; omitted derives from topBarDia/topBarSpacingMm over sr. */
+  waffleTopBarsPerRib?: number;
   punchLinkDia: HkBarDia;  // Punching shear link diameter (mm)
 
   // Loading (HK CoP DIL 2011)
@@ -231,6 +233,18 @@ export interface WaffleCheckResult {
   ribShearStressMPa: number;// Eq. 6.36: v = V / (bv * d)
   ribVcMPa: number;
   ribShearStatus: 'PASS' | 'WARN' | 'FAIL';
+  ribTensionFace?: 'top';
+  ribDEffMm?: number;
+  ribTopSteelSource?: 'explicit-per-rib' | 'from-top-bar-spacing';
+  AsRibTopMm2?: number;
+  ribVcWithLinksMPa?: number;
+  vrMPa?: number;
+  ribShearRegime?: 'NO_LINKS' | 'MINIMUM_LINKS_REQUIRED' | 'DESIGNED_LINKS_REQUIRED' | 'CRUSHING';
+  ribBoundaryReview?: boolean;
+  ribAnchorageConfirmed?: boolean;
+  ribLinkDesignAsvPerS?: number;
+  minSolidHeadForU1Mm?: number;
+  punchingCutsIntoRibs?: boolean;
   toppingMeshMinMm2PerM: number; // Cl. 6.1.4.5(b): 0.12% of topping each way
   bwOverB: number;
 }

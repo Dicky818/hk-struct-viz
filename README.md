@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.6-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.16.7-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -130,6 +130,13 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.16.7 (2026-12-10) `CoP 計算變動`
+> D2-SLAB-01 第二階段：修正密肋／井字板實心頭外緣負彎矩肋抗剪改用實配頂筋與頂層有效深度 d_top、實作 Cl. 6.1.4.4(g) 嚴格 v < vc 與 Cl. 6.1.4.4(a) 雙向 1.5d 沖切切入肋區守衛，並局部解除單向密肋板封鎖；雙向井字板與無梁平板維持封鎖待第三階段沖切修復。Phase 2 (D2-SLAB-01): Ribbed/waffle solid-head rib shear now uses hogging top steel and d_top with strict v < vc (Cl. 6.1.4.4(g)) and Cl. 6.1.4.4(a) two-way solid-head guard; one-way ribbed slabs unheld while two-way waffle and flat-slab remain held pending Phase 3 punching remediation.
+
+- **新增 (Added)**：密肋／井字板實心頭外緣支援選填每肋實配頂筋枝數（waffleTopBarsPerRib）或由頂部負筋間距按肋距 sr 折算，並納入 Cl. 6.1.2.5(c) & Cl. 6.1.4.4(b) 錨固確認勾選。Optional explicit top bars per rib (waffleTopBarsPerRib) and hogging anchorage confirmation gate for ribbed/waffle slabs.；新增雙向井字板 Cl. 6.1.4.4(a) 1.5d 沖切周界切入密肋區守衛（minSolidHeadForU1Mm = max(cx, cy) + 3 d_col），並於 slab.waffle.geom 與原生 A4 同步輸出完整分步計算。Added Cl. 6.1.4.4(a) two-way waffle 1.5d solid-head coverage guard and structured UI/A4 rib-shear workings.
+- **優化與更新 (Changed)**：局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及雙向井字板（waffleDirection = two-way），解除已核驗之單向密肋板（waffleDirection = one-way）封鎖；雙向井字板待第三階段沖切修復後才另行評核，歷史計算書覆查仍獨立結案。Narrowed D2-SLAB-01 hold to flat-slab and two-way waffle; one-way ribbed slabs released while historical audit closure remains separate.；密肋／井字板 KPI 與求解器主控剪力欄位（slabShearStressMPa / slabVcMPa / slabShearStatus）直接對齊實心頭肋抗剪結果，移除與舊實心板線剪力並存之矛盾數值。Aligned waffle KPI and summary shear fields directly with waffle rib shear results.
+- **錯誤修正 (Fixed)**：修正密肋／井字板實心頭外緣負彎矩區誤用跨中底筋（waffleBarsPerRib × barDiaX）與底筋深度 dxMm 計算肋抗剪的缺陷，改採頂筋與 dTopMm 及 Table 6.3 精確公式（Cl. 6.1.4.4(b)）。Fixed ribbed/waffle solid-head hogging shear using bottom steel and dxMm instead of top tension steel and dTopMm.；實作 Cl. 6.1.4.4(g) 嚴格 v < vc 肋抗剪判定（v === vc 觸發邊界覆核不給無箍筋 PASS），並移除 sr/bw/hf 隱性幾何夾值改以 fail-closed BLOCKED 攔截無效肋幾何。Enforced strict v < vc rib shear boundary and fail-closed BLOCKED validation for impossible rib dimensions.
+
 ### v0.16.6 (2026-12-10) `CoP 計算變動`
 > D2-SLAB-01 第一階段：修正雙向實心板線剪力為逐邊 Table 6.7 / Table 6.3 / Table 6.8 檢核，移除有效深度暗夾與 500 暗補並局部解除雙向實心板封鎖；平板沖切與井字板肋剪力仍維持封鎖。Phase 1 (D2-SLAB-01): Two-way solid slab linear shear now checks every active Table 6.7 edge with its own tension face, effective depth, provided steel and anchorage confirmation; flat-slab and waffle remain held.
 
@@ -151,11 +158,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 > 修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.
 
 - **錯誤修正 (Fixed)**：材料強度修正上限 80 MPa；無剪力筋深度因子下限 0.67，只有具資格的最低箍筋才用 1.0。No assumed minimum links.；受影響板型不展示可供採用的局部配筋、抗剪判定或 3D；單向實心板和轉換板另按原適用範圍。Affected diagnostic results are not design verdicts.
-
-### v0.16.2 (2026-12-09) `CoP 計算變動`
-> 梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.
-
-- **錯誤修正 (Fixed)**：匯入及分享缺欄不再借用示範尺寸。Missing dimensions stay invalid.；移除舊結果、內力圖、截面選擇及 Project 受影響的報告；保留輸入供修正。No stale report or diagrams.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

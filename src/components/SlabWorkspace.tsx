@@ -397,6 +397,8 @@ function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
               <div className="text-[10px] text-slate-400">
                 {slabResult.punching.applicable
                   ? '沖切剪應力 Punching v₁ / vc (1.5d)'
+                  : slabResult.waffle.applicable
+                  ? '肋梁抗剪 Rib Shear v / vc (Eq. 6.36)'
                   : '樓板線抗剪 Linear Shear v / vc (Eq. 6.35)'}
               </div>
               <div

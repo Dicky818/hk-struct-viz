@@ -1,0 +1,39 @@
+{
+  "phase": "Phase 2 - Waffle/Ribbed Slab Solid-Head Rib Shear",
+  "detectedCount": 4,
+  "totalMutants": 4,
+  "results": [
+    {
+      "id": "P2-M1-bottom-steel-regression",
+      "file": "src/engine/slabSolver.ts",
+      "detected": true,
+      "exitCode": 1,
+      "expected": "Reverting solid-head hogging rib steel back to mid-span bottom steel must fail slabPhase2Waffle.test.tsx.",
+      "excerpt": "tests__/slabPhase2Waffle.test.tsx:21:67\n     19| });\n     20| \n     21| const near = (actual: number, expected: number) => expect(actual).toBe…\n       |                                                                   ^\n     22| \n     23| describe('Phase 2 (D2-SLAB-01) — Ribbed / Waffle Solid-Head Rib Shear …\n ❯ src/engine/__tests__/slabPhase2Waffle.test.tsx:64:5\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯\n\n"
+    },
+    {
+      "id": "P2-M2-wrong-effective-depth-dxMm",
+      "file": "src/engine/slabSolver.ts",
+      "detected": true,
+      "exitCode": 1,
+      "expected": "Using bottom effective depth dxMm instead of dTopMm at hogging solid-head edge must fail slabPhase2Waffle.test.tsx.",
+      "excerpt": "tests__/slabPhase2Waffle.test.tsx:21:67\n     19| });\n     20| \n     21| const near = (actual: number, expected: number) => expect(actual).toBe…\n       |                                                                   ^\n     22| \n     23| describe('Phase 2 (D2-SLAB-01) — Ribbed / Waffle Solid-Head Rib Shear …\n ❯ src/engine/__tests__/slabPhase2Waffle.test.tsx:63:5\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯\n\n"
+    },
+    {
+      "id": "P2-M3-relax-strict-v-lt-vc",
+      "file": "src/engine/slabShear.ts",
+      "detected": true,
+      "exitCode": 1,
+      "expected": "Relaxing Cl. 6.1.4.4(g) strict v < vc to v <= vc (p.v > p.vcNoLinks) must fail the exact-equality boundary case.",
+      "excerpt": "   44| \n     45|     expect(res.waffle.ribShearRegime).toBe(expected.regime);\n     46|     expect(res.waffle.ribShearStatus).toBe(expected.ribShearStatus);\n       |                                       ^\n     47|     expect(res.waffle.ribBoundaryReview).toBe(expected.boundaryReview);\n     48|     near(res.waffle.minSolidHeadForU1Mm!, expected.minSolidHeadForU1Mm…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+    },
+    {
+      "id": "P2-M4-disable-u1-cuts-into-ribs-guard",
+      "file": "src/engine/slabSolver.ts",
+      "detected": true,
+      "exitCode": 1,
+      "expected": "Disabling Cl. 6.1.4.4(a) solid-head 1.5d perimeter guard must fail slabPhase2Waffle.test.tsx.",
+      "excerpt": "s.waffle.ribBoundaryReview).toBe(expected.boundaryReview);\n     48|     near(res.waffle.minSolidHeadForU1Mm!, expected.minSolidHeadForU1Mm…\n     49|     expect(res.waffle.punchingCutsIntoRibs).toBe(expected.punchingCuts…\n       |                                             ^\n     50| \n     51|     // KPI shear fields must align directly with waffle rib shear (no …\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n"
+    }
+  ]
+}

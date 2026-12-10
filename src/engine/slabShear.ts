@@ -43,3 +43,24 @@ export function classifySolidSlabShear(p: {
     : p.v >= p.vcNoLinks || !p.anchorageConfirmed ? 'WARN' as const : 'PASS' as const;
   return { regime, status, boundaryReview };
 }
+
+/**
+ * Ribbed / waffle slab rib shear: BD Concrete 2013 (2020 Ed.), Cl. 6.1.4.4(g)
+ * (printed p.62 / PDF p.76): "No shear reinforcement is required when v is less than vc."
+ * Exact equality v === vc does NOT earn a no-links PASS; unlinked ribs with v >= vc require
+ * rib shear links or solid-head enlargement (WARN), while v > vmax is CRUSHING FAIL.
+ */
+export function classifyRibShear(p: {
+  v: number; vcNoLinks: number; vcWithLinks: number; vr: number; vmax: number;
+  anchorageConfirmed: boolean;
+}) {
+  const boundaryReview = p.v === p.vcNoLinks || p.v === p.vcWithLinks + p.vr;
+  const regime = p.v > p.vmax ? 'CRUSHING' as const
+    : p.v < p.vcNoLinks ? 'NO_LINKS' as const
+    : p.v < p.vcWithLinks + p.vr ? 'MINIMUM_LINKS_REQUIRED' as const
+    : 'DESIGNED_LINKS_REQUIRED' as const;
+  const status = p.v > p.vmax ? 'FAIL' as const
+    : p.v >= p.vcNoLinks || !p.anchorageConfirmed ? 'WARN' as const
+    : 'PASS' as const;
+  return { regime, status, boundaryReview };
+}

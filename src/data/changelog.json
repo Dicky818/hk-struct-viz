@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.16.7",
+    "releaseDate": "2026-12-10",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Cl. 6.1.2.5(c) & Table 6.3 p.49/PDF 63, Cl. 6.1.4.1–6.1.4.5 Eq. 6.36 & Table 6.9 p.60–62/PDF 74–76)",
+    "calculationImpact": true,
+    "summary": "D2-SLAB-01 第二階段：修正密肋／井字板實心頭外緣負彎矩肋抗剪改用實配頂筋與頂層有效深度 d_top、實作 Cl. 6.1.4.4(g) 嚴格 v < vc 與 Cl. 6.1.4.4(a) 雙向 1.5d 沖切切入肋區守衛，並局部解除單向密肋板封鎖；雙向井字板與無梁平板維持封鎖待第三階段沖切修復。Phase 2 (D2-SLAB-01): Ribbed/waffle solid-head rib shear now uses hogging top steel and d_top with strict v < vc (Cl. 6.1.4.4(g)) and Cl. 6.1.4.4(a) two-way solid-head guard; one-way ribbed slabs unheld while two-way waffle and flat-slab remain held pending Phase 3 punching remediation.",
+    "added": [
+      "密肋／井字板實心頭外緣支援選填每肋實配頂筋枝數（waffleTopBarsPerRib）或由頂部負筋間距按肋距 sr 折算，並納入 Cl. 6.1.2.5(c) & Cl. 6.1.4.4(b) 錨固確認勾選。Optional explicit top bars per rib (waffleTopBarsPerRib) and hogging anchorage confirmation gate for ribbed/waffle slabs.",
+      "新增雙向井字板 Cl. 6.1.4.4(a) 1.5d 沖切周界切入密肋區守衛（minSolidHeadForU1Mm = max(cx, cy) + 3 d_col），並於 slab.waffle.geom 與原生 A4 同步輸出完整分步計算。Added Cl. 6.1.4.4(a) two-way waffle 1.5d solid-head coverage guard and structured UI/A4 rib-shear workings."
+    ],
+    "changed": [
+      "局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及雙向井字板（waffleDirection = two-way），解除已核驗之單向密肋板（waffleDirection = one-way）封鎖；雙向井字板待第三階段沖切修復後才另行評核，歷史計算書覆查仍獨立結案。Narrowed D2-SLAB-01 hold to flat-slab and two-way waffle; one-way ribbed slabs released while historical audit closure remains separate.",
+      "密肋／井字板 KPI 與求解器主控剪力欄位（slabShearStressMPa / slabVcMPa / slabShearStatus）直接對齊實心頭肋抗剪結果，移除與舊實心板線剪力並存之矛盾數值。Aligned waffle KPI and summary shear fields directly with waffle rib shear results."
+    ],
+    "fixed": [
+      "修正密肋／井字板實心頭外緣負彎矩區誤用跨中底筋（waffleBarsPerRib × barDiaX）與底筋深度 dxMm 計算肋抗剪的缺陷，改採頂筋與 dTopMm 及 Table 6.3 精確公式（Cl. 6.1.4.4(b)）。Fixed ribbed/waffle solid-head hogging shear using bottom steel and dxMm instead of top tension steel and dTopMm.",
+      "實作 Cl. 6.1.4.4(g) 嚴格 v < vc 肋抗剪判定（v === vc 觸發邊界覆核不給無箍筋 PASS），並移除 sr/bw/hf 隱性幾何夾值改以 fail-closed BLOCKED 攔截無效肋幾何。Enforced strict v < vc rib shear boundary and fail-closed BLOCKED validation for impossible rib dimensions."
+    ],
+    "removed": []
+  },
+  {
     "version": "0.16.6",
     "releaseDate": "2026-12-10",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed., printed + 14 = PDF: Cl. 6.1.2.5(c) & Table 6.3 p.49/PDF 63, Table 6.7 p.59/PDF 73, Cl. 6.1.3.5 & Table 6.8 p.60/PDF 74, Cl. 9.3.2 p.140/PDF 154)",

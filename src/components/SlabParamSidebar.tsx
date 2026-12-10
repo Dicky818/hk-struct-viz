@@ -554,6 +554,40 @@ export function SlabParamSidebar({
             integerOnly
             onChange={(v) => onChange('waffleBarsPerRib', v)}
           />
+          <div className="space-y-1 rounded border border-slate-800 bg-slate-950/60 p-2">
+            <div className="flex items-center justify-between text-[10px] text-sky-300">
+              <span>實心頭每肋頂筋 / Top Bars per Rib (Cl. 6.1.4.4)</span>
+              <button
+                type="button"
+                data-testid="waffle-top-bars-mode-toggle"
+                onClick={() =>
+                  onChange(
+                    'waffleTopBarsPerRib',
+                    inputs.waffleTopBarsPerRib === undefined ? 2 : undefined
+                  )
+                }
+                className="underline text-amber-300"
+              >
+                {inputs.waffleTopBarsPerRib === undefined ? '改為手動支數' : '改回按頂筋間距折算'}
+              </button>
+            </div>
+            {inputs.waffleTopBarsPerRib !== undefined ? (
+              <NumericParamField
+                label="每肋頂部負筋支數 / Top Bars / Rib"
+                value={inputs.waffleTopBarsPerRib}
+                min={1}
+                max={6}
+                step={1}
+                unit="支"
+                integerOnly
+                onChange={(v) => onChange('waffleTopBarsPerRib', v)}
+              />
+            ) : (
+              <div className="text-[10px] text-slate-400">
+                依頂部負筋 T{inputs.topBarDia}@{inputs.topBarSpacingMm} 按肋距 sr={inputs.ribSpacingMm} mm 折算每肋有效頂筋。
+              </div>
+            )}
+          </div>
         </section>
       )}
 
@@ -1009,7 +1043,7 @@ export function SlabParamSidebar({
           />
         </label>
 
-        {(inputs.slabType === 'one-way' || inputs.slabType === 'two-way') && (
+        {(inputs.slabType === 'one-way' || inputs.slabType === 'two-way' || inputs.slabType === 'waffle') && (
           <label className="flex items-start justify-between gap-2 text-xs cursor-pointer rounded border border-amber-800/60 p-2">
             <span className="text-amber-200">
               確認各檢核邊全數實配受拉筋有效：延伸 ≥d 或符合支承截斷／錨固（Cl. 6.1.2.5(c)）。此為用戶假設，非自動詳圖驗證。 / Confirm provided tension steel at each checked edge is effective: extends ≥d or satisfies support curtailment/anchorage (Cl. 6.1.2.5(c)). User assumption, not automatic detailing verification.

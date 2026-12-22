@@ -62,7 +62,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
     if (!example && new URLSearchParams(window.location.search).get('example') !== 'beam-workings') return;
     const frame = requestAnimationFrame(() => {
       const id = refinementStep(example, useBeamStore.getState().selectedStepId);
-      if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
+      if (id) scrollElementBelowHeader(document.getElementById(`trace-${id}`)?.querySelector('button') ?? null);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -337,7 +337,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           </div>
         </section>
 
-        <div id="beam-inputs-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="beam-inputs-pane" data-mobile-section className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <ParamSidebar
             lang={lang}
             inputs={beamStore.inputs}
@@ -353,7 +353,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           />
         </div>
 
-        <section id="beam-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+        <section id="beam-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
               <div className="text-[10px] text-slate-400">{t.kpiMoment}</div>
@@ -545,7 +545,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           />
         </section>
 
-        <div id="beam-workings-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="beam-workings-pane" data-mobile-section className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <CopDrawer
             lang={lang}
             result={beamResult}

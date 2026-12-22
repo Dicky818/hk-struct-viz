@@ -358,7 +358,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
     >
       {/* Left Pane: Stair Parametric Sidebar (identical shell to Beam/Column/Slab) */}
       {canShowInputs && (
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden stair-no-print">
+        <div className="lg:h-full lg:min-h-0 lg:overflow-hidden stair-no-print">
           <aside
             id="stair-inputs"
             className="stair-inputs flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4"
@@ -553,7 +553,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
 
       {/* Center Pane: KPI Strip + Same-Station Controls + 3D/SVG Visuals + Full-Span Summary */}
       <section
-        className={`stair-center flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0 ${
+        className={`stair-center flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0 ${
           !canShowInputs ? 'lg:col-span-2' : ''
         }`}
       >
@@ -853,7 +853,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
       </section>
 
       {/* Right Pane: HK BD CoP Provenance, Limitations, Traceable Steps & Primary Sources */}
-      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:block print:h-auto print:overflow-visible">
+      <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible">
         <div className="stair-drawer flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
           {/* Drawer Header (matches CopDrawer.tsx) */}
           <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2 stair-no-print">

@@ -272,7 +272,7 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
       data-testid="wall-workspace"
     >
       {/* Left Pane: Wall Parametric Sidebar (identical shell to Beam/Column/Slab) */}
-      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:hidden">
+      <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:hidden">
         <aside
           id="wall-parameters"
           className="wall-inputs flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4"
@@ -455,7 +455,7 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
       {/* Center Pane: KPI Strip + 3D/SVG Wall Model + Synchronized BMD/SFD/AFD + Candidates Table */}
       <section
         id="wall-body"
-        className="wall-center flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0"
+        className="wall-center flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0"
       >
         {/* Print-only A4 Header */}
         <header className="wall-head hidden print:flex">
@@ -651,7 +651,7 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
       {/* Right Pane: HK BD CoP Provenance, Workings, Unit-Strip Vertical Bars & Sources */}
       <div
         id="wall-provenance"
-        className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:block print:h-auto print:overflow-visible"
+        className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible"
       >
         <div className="wall-drawer flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
           {/* Drawer Header (matches CopDrawer.tsx) */}

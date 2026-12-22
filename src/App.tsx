@@ -166,7 +166,7 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden print:h-auto print:overflow-visible flex flex-col bg-slate-950 text-slate-100">
       {/* Top Header Bar (hidden on print) */}
       <header
         data-testid="app-sticky-header"

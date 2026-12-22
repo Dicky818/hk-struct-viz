@@ -252,9 +252,21 @@ export function ForceDiagrams({
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-2">
         {/* 1. BMD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-          <div className="mb-1 flex items-center justify-between text-[11px]">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
             <span className="font-semibold text-rose-400">{t.bmdTitle}</span>
-            <span className="font-mono text-slate-400">Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(1)}</span>
+            <span className="font-mono text-slate-300">
+              M = {result.governingMoment_kNm.toFixed(1)} kN·m
+              {result.spanLengthsM.length === 1 &&
+                result.leftSupport === 'pinned' &&
+                result.rightSupport === 'roller' &&
+                inputs.tdlGkPeak === 0 &&
+                inputs.tdlQkPeak === 0 &&
+                inputs.pointLoadGk === 0 &&
+                inputs.pointLoadQk === 0 && (
+                  <span className="text-slate-400"> (0.125wL²)</span>
+                )}
+              <span className="text-slate-400"> · Cap Mu ≈ {result.flexure.Mu_cap_kNm.toFixed(1)}</span>
+            </span>
           </div>
           <svg
             data-diagram="BMD"

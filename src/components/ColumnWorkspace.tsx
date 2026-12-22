@@ -11,6 +11,7 @@ import { CalculationWorkings } from './CalculationWorkings';
 import { copPageLabel } from '../data/copPageLabel';
 import { readRefinementExample, refinementStep } from '../data/refinementRoute';
 import { UI_STRINGS } from '../i18n/translations';
+import { scrollElementBelowHeader } from '../utils/scrollBelowHeader';
 import type { Language, ViewMode3D } from '../types/structural';
 
 const ColumnViewport3D = lazy(() =>
@@ -37,7 +38,7 @@ export function ColumnWorkspace({ lang, version, sha }: ColumnWorkspaceProps) {
     if (!example) return;
     const frame = requestAnimationFrame(() => {
       const id = refinementStep(example, colStore.selectedStepId);
-      if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
+      if (id) scrollElementBelowHeader(document.getElementById(`trace-${id}`)?.querySelector('button') ?? null);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -62,7 +63,7 @@ export function ColumnWorkspace({ lang, version, sha }: ColumnWorkspaceProps) {
         data-testid="column-workspace"
         className="print:hidden flex-1 grid grid-cols-1 lg:grid-cols-[325px_1fr_360px] xl:grid-cols-[345px_1fr_400px] min-h-0"
       >
-        <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <ColumnParamSidebar
             lang={lang}
             inputs={colStore.inputs}
@@ -93,7 +94,7 @@ export function ColumnWorkspace({ lang, version, sha }: ColumnWorkspaceProps) {
           </section>
         ) : (
           <>
-            <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+            <section className="flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <a className="text-xs text-sky-300 underline underline-offset-2" href="?example=column-actions">
                   核對同截面作用力 · Worked N–Mx–My example
@@ -253,7 +254,7 @@ export function ColumnWorkspace({ lang, version, sha }: ColumnWorkspaceProps) {
               </Suspense>
             </section>
 
-            <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+            <div className="lg:h-full lg:min-h-0 lg:overflow-hidden">
               <CopDrawer
                 lang={lang}
                 result={colResult}

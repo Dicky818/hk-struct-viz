@@ -56,7 +56,7 @@ function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
     if (!example) return;
     const frame = requestAnimationFrame(() => {
       const id = refinementStep(example, slabStore.selectedStepId);
-      if (id) document.getElementById(`trace-${id}`)?.querySelector('button')?.scrollIntoView({ block: 'start' });
+      if (id) scrollElementBelowHeader(document.getElementById(`trace-${id}`)?.querySelector('button') ?? null);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
@@ -362,7 +362,7 @@ function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
           </div>
         </section>
 
-        <div id="slab-inputs-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="slab-inputs-pane" data-mobile-section className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <SlabParamSidebar
             lang={lang}
             inputs={slabStore.inputs}
@@ -373,7 +373,7 @@ function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
           />
         </div>
 
-        <section id="slab-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto">
+        <section id="slab-results-pane" data-mobile-section className="flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto">
           <a className="self-start text-xs text-sky-300 underline underline-offset-2" href="?example=slab-uls">
             核對自重開／關 · Worked 4 m slab example
           </a>
@@ -600,7 +600,7 @@ function SolvedSlabWorkspace({ lang, version, sha }: SlabWorkspaceProps) {
           />
         </section>
 
-        <div id="slab-workings-pane" data-mobile-section className="lg:h-[calc(100vh-53px)] lg:overflow-hidden">
+        <div id="slab-workings-pane" data-mobile-section className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <CopDrawer
             lang={lang}
             result={slabResult}

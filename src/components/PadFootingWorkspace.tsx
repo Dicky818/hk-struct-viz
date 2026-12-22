@@ -100,7 +100,7 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
       data-testid="pad-footing-workspace"
     >
       {/* 1. LEFT PANE: Parametric Sidebar */}
-      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:hidden">
+      <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:hidden">
         <aside className="flex flex-col h-full bg-slate-900/60 border-r border-slate-800 overflow-y-auto p-3 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -337,7 +337,7 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
       </div>
 
       {/* 2. CENTER PANE: KPI Strip + Fail-Closed Gate + 3D/2D Visuals + Separate SLS & ULS Check Cards */}
-      <section className="flex flex-col gap-2.5 p-3 lg:h-[calc(100vh-53px)] lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0">
+      <section className="flex flex-col gap-2.5 p-3 lg:h-full lg:min-h-0 lg:overflow-y-auto min-w-0 print:block print:h-auto print:overflow-visible print:p-0">
         {/* Print-only A4 Header */}
         <div className="hidden print:block border-b-2 border-slate-900 pb-2 mb-3 text-slate-900">
           <div className="flex items-baseline justify-between">
@@ -488,7 +488,7 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
       </section>
 
       {/* 3. RIGHT PANE: HK BD CoP Formula Provenance Drawer */}
-      <div className="lg:h-[calc(100vh-53px)] lg:overflow-hidden print:block print:h-auto print:overflow-visible">
+      <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible">
         <div className="flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
           <div className="border-b border-slate-800 p-3 flex items-center justify-between gap-2">
             <div>

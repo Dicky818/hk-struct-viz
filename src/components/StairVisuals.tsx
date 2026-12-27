@@ -248,7 +248,13 @@ function StairForceDiagram({ force, title, unit, color, result, stations, statio
   const select = (e: PointerEvent<SVGSVGElement>) => onStation(clamp((pointerX(e, 430) - left) / (right - left) * result.spanM, result.spanM));
   const sign = force === 'mKNm' ? '+ sagging ↓' : force === 'vKN' ? '+ V_local ↑' : '+ compression ↑ / − tension';
   return <figure className="stair-force-card">
-    <figcaption style={{ color }}><strong>{title}</strong><span>{signed(station[force])} {unit}/m</span></figcaption>
+    <figcaption style={{ color }}>
+      <strong>{title}</strong>
+      <span data-testid={`stair-header-${force}`}>
+        {signed(station[force])} {unit}/m{' '}
+        <small className="text-slate-400 font-normal">· |max| {fmt(max, 2)}</small>
+      </span>
+    </figcaption>
     <svg viewBox="0 0 430 212" className="stair-force-svg" data-testid={`stair-diagram-${force}`} data-x-m={station.xM} data-positive-direction={force === 'mKNm' ? 'down' : 'up'}
       role="slider" tabIndex={0} aria-label={`${title}, ${unit} per metre strip; ${sign}; select analytical station with arrow keys`}
       aria-valuemin={0} aria-valuemax={result.spanM} aria-valuenow={station.xM} aria-valuetext={`x ${fmt(station.xM)} metres, ${signed(station[force])} ${unit} per metre strip`}

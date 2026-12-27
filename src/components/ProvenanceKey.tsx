@@ -15,7 +15,7 @@ const meanings = {
 export function StatusMark({ status, compact = false }: { status: Status; compact?: boolean }) {
   const { icon: Icon, color, zh, en } = meanings[status];
   const label = status === 'NOT_ASSESSED' ? 'NOT ASSESSED' : status;
-  return <span className={`inline-flex items-center gap-1 font-semibold leading-tight ${color} print:text-black`} title={`${status} · ${zh} / ${en}`}>
+  return <span className={`relative inline-flex items-center gap-1 font-semibold leading-tight ${color} print:text-black`} title={`${status} · ${zh} / ${en}`}>
     <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
     <span className="text-[10px]">{label}</span>
     {compact && <span className="sr-only">{zh} / {en}</span>}

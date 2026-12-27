@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "revision": "rev-2026.12",
-  "solverVersion": "0.17.0",
+  "solverVersion": "0.18.0",
   "count": 30,
   "examples": [
     {
       "id": "BM1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "住宅標準矩形簡支梁（純均布荷載）",
@@ -162,7 +162,7 @@
     {
       "id": "BM2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "商廈不等跨 3 跨連續 T 形梁（活載棋盤工況包絡）",
@@ -332,7 +332,7 @@
     {
       "id": "BM3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "外挑露台懸臂 L 形邊梁（固端－自由端）",
@@ -486,7 +486,7 @@
     {
       "id": "BM4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "高強 C80 固端重載雙筋梁（高強分段 K′=0.094）",
@@ -641,7 +641,7 @@
     {
       "id": "BM5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "beam",
       "titleZh": "偏置重集中荷載抗剪控制簡支梁（x_P = 1.50 m）",
@@ -772,7 +772,7 @@
     {
       "id": "CL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "住宅標準短支撐矩形柱（Cond. 1/1，4 工況包絡）",
@@ -901,7 +901,7 @@
     {
       "id": "CL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "大堂雙層高長細支撐柱（P–Δ 附加彎矩 M_add）",
@@ -1006,7 +1006,7 @@
     {
       "id": "CL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "高層塔樓 C80 雙向偏壓四角加大筋柱",
@@ -1123,7 +1123,7 @@
     {
       "id": "CL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "圓形螺旋箍筋柱（Cl. 6.2.1.4 Eq. 6.58a/c）",
@@ -1240,7 +1240,7 @@
     {
       "id": "CL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "column",
       "titleZh": "無側向支撐懸臂柱（頂部 Condition 4 自由端，β = 2.2）",
@@ -1333,7 +1333,7 @@
     {
       "id": "SL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "單向簡支寫字樓樓板（面荷載 → 1 m 板帶與自重切換）",
@@ -1437,7 +1437,7 @@
     {
       "id": "SL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "雙向受約束住宅樓板（Table 6.6 Case 4，l_y/l_x = 1.20）",
@@ -1534,7 +1534,7 @@
     {
       "id": "SL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "外挑懸臂露台樓板（單向懸臂 L_x = 2.00 m）",
@@ -1631,7 +1631,7 @@
     {
       "id": "SL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "商廈無梁樓蓋連柱帽落板與開孔沖切（Cl. 6.1.5.7）",
@@ -1734,7 +1734,7 @@
     {
       "id": "SL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "slab",
       "titleZh": "停車場大跨度井字／密肋樓板（Cl. 6.1.4 Waffle Slab）",
@@ -1831,7 +1831,7 @@
     {
       "id": "WL1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "標準 6 m 懸臂剪力牆（底部控制彎矩與同截面 N/V/M）",
@@ -1891,7 +1891,7 @@
     {
       "id": "WL2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "反向頂部水平力 — 牆身內部 V = 0 控制極值截面",
@@ -1944,7 +1944,7 @@
     {
       "id": "WL3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "關閉自重對照算例 — 驗證 V / M 嚴格不變",
@@ -1997,7 +1997,7 @@
     {
       "id": "WL4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "牆長厚比門檻 L/t = 4.00 — 阻斷牆體分析（Cl. 1.4.4）",
@@ -2050,7 +2050,7 @@
     {
       "id": "WL5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "wall",
       "titleZh": "高牆每米豎筋面積不足與超間距局部不符（Cl. 9.6.2）",
@@ -2103,7 +2103,7 @@
     {
       "id": "ST1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "標準 12 級直線梯段（基準算例 · 面層 1.0 kPa）",
@@ -2164,6 +2164,25 @@
         "asMinMm2PerM": 260,
         "asProvMm2PerM": 753.9822,
         "flexureStatus": "CONDITIONAL_PASS",
+        "extendedDesign": {
+          "maxLocalShearKNPerM": 29.0474,
+          "vShearMPa": 0.1719,
+          "vcMPa": 0.6701,
+          "shearStatus": "PASS",
+          "basicLD": 20,
+          "fsMPa": 185.0218,
+          "mfTension": 1.815,
+          "flightBonusFactor": 1.15,
+          "actualLD": 21.3018,
+          "allowableLD": 41.7461,
+          "deflectionStatus": "PASS",
+          "transverseLabel": "T10@200",
+          "asTransProvMm2PerM": 392.6991,
+          "asTransReqMm2PerM": 260,
+          "transverseStatus": "PASS",
+          "anchorageLengthMm": 450,
+          "overallStatus": "PASS"
+        },
         "exercise15Finishes": {
           "wULS_kNm": 18.7422,
           "maxMoment_kNmPerM": 30.3624,
@@ -2174,7 +2193,7 @@
     {
       "id": "ST2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "商廈高人流寬梯段（Q_k = 5.0 kPa · B = 1.80 m）",
@@ -2227,13 +2246,32 @@
         "asReqMm2PerM": 509.1689,
         "asMinMm2PerM": 292.5,
         "asProvMm2PerM": 1340.4129,
-        "flexureStatus": "CONDITIONAL_PASS"
+        "flexureStatus": "CONDITIONAL_PASS",
+        "extendedDesign": {
+          "maxLocalShearKNPerM": 35.7924,
+          "vShearMPa": 0.1864,
+          "vcMPa": 0.7878,
+          "shearStatus": "PASS",
+          "basicLD": 20,
+          "fsMPa": 126.6199,
+          "mfTension": 2,
+          "flightBonusFactor": 1.15,
+          "actualLD": 20.4167,
+          "allowableLD": 46,
+          "deflectionStatus": "PASS",
+          "transverseLabel": "T10@200",
+          "asTransProvMm2PerM": 392.6991,
+          "asTransReqMm2PerM": 292.5,
+          "transverseStatus": "PASS",
+          "anchorageLengthMm": 560,
+          "overallStatus": "PASS"
+        }
       }
     },
     {
       "id": "ST3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "寬支承墊塊有效跨度控制（淨跨 + 有效深度 d 控制）",
@@ -2286,13 +2324,32 @@
         "asReqMm2PerM": 388.6054,
         "asMinMm2PerM": 260,
         "asProvMm2PerM": 753.9822,
-        "flexureStatus": "CONDITIONAL_PASS"
+        "flexureStatus": "CONDITIONAL_PASS",
+        "extendedDesign": {
+          "maxLocalShearKNPerM": 27.9904,
+          "vShearMPa": 0.1656,
+          "vcMPa": 0.6701,
+          "shearStatus": "PASS",
+          "basicLD": 20,
+          "fsMPa": 171.8013,
+          "mfTension": 1.9246,
+          "flightBonusFactor": 1.15,
+          "actualLD": 20.5266,
+          "allowableLD": 44.2655,
+          "deflectionStatus": "PASS",
+          "transverseLabel": "T10@200",
+          "asTransProvMm2PerM": 392.6991,
+          "asTransReqMm2PerM": 260,
+          "transverseStatus": "PASS",
+          "anchorageLengthMm": 450,
+          "overallStatus": "PASS"
+        }
       }
     },
     {
       "id": "ST4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "薄腰板疏配筋觸發局部彎曲不足（LOCAL FAIL）",
@@ -2345,13 +2402,32 @@
         "asReqMm2PerM": 728.9271,
         "asMinMm2PerM": 195,
         "asProvMm2PerM": 314.1593,
-        "flexureStatus": "FAIL"
+        "flexureStatus": "FAIL",
+        "extendedDesign": {
+          "maxLocalShearKNPerM": 29.1972,
+          "vShearMPa": 0.2433,
+          "vcMPa": 0.6111,
+          "shearStatus": "PASS",
+          "basicLD": 20,
+          "fsMPa": 333.3333,
+          "mfTension": 0.9105,
+          "flightBonusFactor": 1.15,
+          "actualLD": 34.125,
+          "allowableLD": 20.9422,
+          "deflectionStatus": "FAIL",
+          "transverseLabel": "T10@200",
+          "asTransProvMm2PerM": 392.6991,
+          "asTransReqMm2PerM": 195,
+          "transverseStatus": "PASS",
+          "anchorageLengthMm": 370,
+          "overallStatus": "FAIL"
+        }
       }
     },
     {
       "id": "ST5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "staircase",
       "titleZh": "窄梯寬 B = 0.80 m 寬度邊界與關閉自重敏感度",
@@ -2404,13 +2480,32 @@
         "asReqMm2PerM": null,
         "asMinMm2PerM": 260,
         "asProvMm2PerM": 753.9822,
-        "flexureStatus": "NOT_ASSESSED"
+        "flexureStatus": "NOT_ASSESSED",
+        "extendedDesign": {
+          "maxLocalShearKNPerM": 12.5578,
+          "vShearMPa": 0.0743,
+          "vcMPa": 0.6701,
+          "shearStatus": "PASS",
+          "basicLD": 20,
+          "fsMPa": 79.9885,
+          "mfTension": 2,
+          "flightBonusFactor": 1.15,
+          "actualLD": 21.3018,
+          "allowableLD": 46,
+          "deflectionStatus": "PASS",
+          "transverseLabel": "T10@200",
+          "asTransProvMm2PerM": 392.6991,
+          "asTransReqMm2PerM": 260,
+          "transverseStatus": "PASS",
+          "anchorageLengthMm": 450,
+          "overallStatus": "PASS"
+        }
       }
     },
     {
       "id": "PF1",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "純軸心方形獨立基礎基準（2.4×2.4×0.55 m，全項手算校核）",
@@ -2497,7 +2592,7 @@
     {
       "id": "PF2",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "單向偏心全基底受壓梯形反力（核內 e < L/6）",
@@ -2584,7 +2679,7 @@
     {
       "id": "PF3",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "中三分之一核心邊界（q_min = 0.00 kPa 零拉臨界警告）",
@@ -2671,7 +2766,7 @@
     {
       "id": "PF4",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "雙向偏心部分脫空 Fail-Closed 封鎖（q_min < 0，絕不歸零）",
@@ -2758,7 +2853,7 @@
     {
       "id": "PF5",
       "revision": "rev-2026.12",
-      "solverVersion": "0.17.0",
+      "solverVersion": "0.18.0",
       "schemaVersion": "1.0.0",
       "element": "pad-footing",
       "titleZh": "薄板沖切剪力超限對比（h=350 mm FAIL → 改厚 550 mm PASS）",

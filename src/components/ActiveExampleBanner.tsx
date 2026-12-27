@@ -91,7 +91,7 @@ export function ActiveExampleBanner({
       {/* Print-only A4 Example Metadata Header */}
       <div
         data-testid="print-example-header"
-        className="hidden print:block border-b border-slate-400 pb-2 mb-3 text-xs text-black"
+        className="hidden print:block print:bg-white border-b border-slate-400 pb-2 mb-3 text-xs text-black"
       >
         <div className="font-bold">
           算例識別 Example ID: {example.id} ({example.revision}) · HKStructViz v{appVersion} ({gitSha}) · 作用位置 Station: {example.stationHint}

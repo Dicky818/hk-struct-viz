@@ -12,6 +12,7 @@ import { analyzeSlab } from '../src/engine/slabSolver';
 import { analyzeWall, wallStation } from '../src/engine/wallSolver';
 import { analyzeWallBars } from '../src/engine/wallDetailing';
 import { analyzeStair, stairStation } from '../src/engine/stairSolver';
+import { analyzeStairDesign, DEFAULT_STAIR_DESIGN_OPTIONS } from '../src/engine/stairDesign';
 import { analyzePadFooting } from '../src/engine/padFootingSolver';
 import { DEFAULT_PROJECT_BENCHMARK, evaluateProjectModel } from '../src/engine/projectTransferSolver';
 
@@ -177,44 +178,66 @@ const computed = ALL_WORKED_EXAMPLES.map((ex) => {
   // staircase
   if (ex.element === 'staircase') {
     const r = analyzeStair(ex.payload.inputs);
-  const st = stairStation(r, r.spanM * ex.payload.stationRatio);
-  const ex15 =
-    ex.id === 'ST1'
-      ? analyzeStair({ ...ex.payload.inputs, finishesKPa: 1.5 })
-      : null;
-  return {
-    ...ex,
-    solverOutputs: {
-      valid: r.valid,
-      runM: r4(r.runM),
-      riseM: r4(r.riseM),
-      slopeDeg: r4((Math.atan2(r.riseM, r.runM) * 180) / Math.PI),
-      spanM: r4(r.spanM),
-      selfWeightPlanKPa: r4(r.selfWeightKPa),
-      wULS_kNm: r4(r.wULS),
-      reactionStrip_kNm: r4(r.reactionKN),
-      reactionFullWidth_kN: r4(r.reactionKN * ex.payload.inputs.widthM),
-      maxMoment_kNmPerM: r4(r.maxMoment),
-      cutXM: r4(st.xM),
-      cutM_kNmPerM: r4(st.mKNm),
-      cutV_kNPerM: r4(st.vKN),
-      cutN_kNPerM: r4(st.nKN),
-      dMm: r4(r.dMm),
-      asReqMm2PerM: r4(r.asReqMm2),
-      asMinMm2PerM: r4(r.asMinMm2),
-      asProvMm2PerM: r4(r.asProvMm2),
-      flexureStatus: r.flexureStatus,
-      ...(ex15
-        ? {
-            exercise15Finishes: {
-              wULS_kNm: r4(ex15.wULS),
-              maxMoment_kNmPerM: r4(ex15.maxMoment),
-              spanM: r4(ex15.spanM),
-            },
-          }
-        : {}),
-    },
-  };
+    const ext = analyzeStairDesign(ex.payload.inputs, DEFAULT_STAIR_DESIGN_OPTIONS);
+    const st = stairStation(r, r.spanM * ex.payload.stationRatio);
+    const ex15 =
+      ex.id === 'ST1'
+        ? analyzeStair({ ...ex.payload.inputs, finishesKPa: 1.5 })
+        : null;
+    return {
+      ...ex,
+      solverOutputs: {
+        valid: r.valid,
+        runM: r4(r.runM),
+        riseM: r4(r.riseM),
+        slopeDeg: r4((Math.atan2(r.riseM, r.runM) * 180) / Math.PI),
+        spanM: r4(r.spanM),
+        selfWeightPlanKPa: r4(r.selfWeightKPa),
+        wULS_kNm: r4(r.wULS),
+        reactionStrip_kNm: r4(r.reactionKN),
+        reactionFullWidth_kN: r4(r.reactionKN * ex.payload.inputs.widthM),
+        maxMoment_kNmPerM: r4(r.maxMoment),
+        cutXM: r4(st.xM),
+        cutM_kNmPerM: r4(st.mKNm),
+        cutV_kNPerM: r4(st.vKN),
+        cutN_kNPerM: r4(st.nKN),
+        dMm: r4(r.dMm),
+        asReqMm2PerM: r4(r.asReqMm2),
+        asMinMm2PerM: r4(r.asMinMm2),
+        asProvMm2PerM: r4(r.asProvMm2),
+        flexureStatus: r.flexureStatus,
+        extendedDesign: ext.valid
+          ? {
+              maxLocalShearKNPerM: r4(ext.maxLocalShearKNPerM),
+              vShearMPa: r4(ext.vShearMPa),
+              vcMPa: r4(ext.vcMPa),
+              shearStatus: ext.shearStatus,
+              basicLD: ext.basicLD,
+              fsMPa: r4(ext.fsMPa),
+              mfTension: r4(ext.mfTension),
+              flightBonusFactor: r4(ext.flightBonusFactor),
+              actualLD: r4(ext.actualLD),
+              allowableLD: r4(ext.allowableLD),
+              deflectionStatus: ext.deflectionStatus,
+              transverseLabel: `T${DEFAULT_STAIR_DESIGN_OPTIONS.transverseDiaMm}@${DEFAULT_STAIR_DESIGN_OPTIONS.transverseSpacingMm}`,
+              asTransProvMm2PerM: r4(ext.asTransProvMm2PerM),
+              asTransReqMm2PerM: r4(ext.asTransReqMm2PerM),
+              transverseStatus: ext.transverseStatus,
+              anchorageLengthMm: ext.anchorageLengthMm,
+              overallStatus: ext.overallStatus,
+            }
+          : null,
+        ...(ex15
+          ? {
+              exercise15Finishes: {
+                wULS_kNm: r4(ex15.wULS),
+                maxMoment_kNmPerM: r4(ex15.maxMoment),
+                spanM: r4(ex15.spanM),
+              },
+            }
+          : {}),
+      },
+    };
   }
   // pad-footing
   const pfRes = analyzePadFooting(ex.payload.inputs);

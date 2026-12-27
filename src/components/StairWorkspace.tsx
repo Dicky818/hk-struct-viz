@@ -248,7 +248,17 @@ function StairWorkings({ result }: { result: StairResult }) {
   );
 }
 
-function PrintInputs({ inputs, result }: { inputs: StairInputs; result: StairResult }) {
+function PrintInputs({
+  inputs,
+  result,
+  designOptions,
+  extResult,
+}: {
+  inputs: StairInputs;
+  result: StairResult;
+  designOptions: typeof DEFAULT_STAIR_DESIGN_OPTIONS;
+  extResult: ReturnType<typeof analyzeStairDesign> | null;
+}) {
   return (
     <section className="stair-print-only stair-card" data-testid="stair-print-inputs" aria-label="列印輸入快照 / Printed input snapshot">
       <h3>輸入與幾何 / Inputs &amp; geometry</h3>
@@ -265,10 +275,27 @@ function PrintInputs({ inputs, result }: { inputs: StairInputs; result: StairRes
           <dt>自重 / Self-weight</dt>
           <dd>{inputs.includeSelfWeight ? 'ON' : 'OFF'}</dd>
         </div>
+        <div>
+          <dt>支承型式 / Support (Cl. 6.6.1)</dt>
+          <dd>{designOptions.supportCondition === 'monolithic' ? 'Monolithic Eq. 6.70' : 'Simply supported Cl. 6.6.1.3'}</dd>
+        </div>
+        <div>
+          <dt>上下平台 / Landings l_b1, l_b2</dt>
+          <dd>
+            {format(designOptions.lowerLandingM, 2)} / {format(designOptions.upperLandingM, 2)} m
+          </dd>
+        </div>
+        <div>
+          <dt>橫向分布筋 / Transverse steel</dt>
+          <dd>
+            T{designOptions.transverseDiaMm}@{designOptions.transverseSpacingMm}
+          </dd>
+        </div>
       </dl>
       <p>
-        水平有效跨度 / Horizontal effective span = {format(result.spanM)} m · 水平梯段長 / Run = {format(result.runM)} m · 高差 / Rise ={' '}
-        {format(result.riseM)} m · 支承偏移 / Support offset = {format(result.offsetM)} m
+        水平有效跨度 / Horizontal effective span = {format(result.spanM)} m
+        {extResult?.valid && extResult.hasLandings ? ` (incl. landings l_eff = ${format(extResult.effectiveSpanM)} m)` : ''} · 水平梯段長 / Run ={' '}
+        {format(result.runM)} m · 高差 / Rise = {format(result.riseM)} m · 支承偏移 / Support offset = {format(result.offsetM)} m
       </p>
     </section>
   );
@@ -343,8 +370,10 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
 
   const badgeStatus = !resultReady
     ? { label: 'BLOCKED', cls: 'bg-red-500/20 text-red-300 border-red-500/40' }
-    : result?.flexureStatus === 'FAIL'
+    : result?.flexureStatus === 'FAIL' || extResult?.overallStatus === 'FAIL'
     ? { label: 'LOCAL FAIL', cls: 'bg-red-500/20 text-red-300 border-red-500/40' }
+    : result?.flexureStatus === 'NOT_ASSESSED'
+    ? { label: 'NOT ASSESSED', cls: 'bg-slate-700/60 text-slate-200 border-slate-600' }
     : result?.flexureStatus === 'CONDITIONAL_PASS'
     ? { label: 'LOCAL PASS', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
     : { label: 'NOT ASSESSED', cls: 'bg-slate-700/60 text-slate-200 border-slate-600' };
@@ -620,21 +649,33 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
           result &&
           station && (
             <>
-              <PrintInputs inputs={inputs} result={result} />
+              <PrintInputs inputs={inputs} result={result} designOptions={designOptions} extResult={extResult} />
 
               {/* 4-Card KPI Strip (matching Beam / Column / Slab) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 stair-no-print">
-                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                  <div className="text-[10px] text-slate-400">水平有效跨度 Eff. Span L</div>
-                  <div className="font-mono text-sm font-bold text-sky-300">{format(result.spanM, 3)} m</div>
+                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2" data-testid="stair-kpi-span">
+                  <div className="text-[10px] text-slate-400">
+                    {extResult?.valid && extResult.hasLandings ? '含平台有效跨 Eff. Span l_eff' : '水平有效跨度 Eff. Span L'}
+                  </div>
+                  <div className="font-mono text-sm font-bold text-sky-300">
+                    {format(extResult?.valid && extResult.hasLandings ? extResult.effectiveSpanM : result.spanM, 3)} m
+                  </div>
                   <div className="text-[10px] font-mono text-slate-500">
-                    θ = {((Math.atan2(result.riseM, result.runM) * 180) / Math.PI).toFixed(1)}° · {inputs.steps} steps
+                    {extResult?.valid && extResult.hasLandings
+                      ? `Flight ${format(result.spanM, 2)} m · ${designOptions.supportCondition === 'monolithic' ? 'Eq. 6.70' : 'Cl. 6.6.1.3'}`
+                      : `θ = ${((Math.atan2(result.riseM, result.runM) * 180) / Math.PI).toFixed(1)}° · ${inputs.steps} steps`}
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2" data-testid="stair-kpi-moment">
                   <div className="text-[10px] text-slate-400">跨中最大彎矩 Max MEd (1 m)</div>
-                  <div className="font-mono text-sm font-bold text-rose-300">{format(result.maxMoment, 2)} kN·m/m</div>
-                  <div className="text-[10px] font-mono text-slate-500">wᵤ = {format(result.wULS, 2)} kN/m</div>
+                  <div className="font-mono text-sm font-bold text-rose-300">
+                    {format(extResult?.valid && extResult.hasLandings ? extResult.maxMomentKNmPerM : result.maxMoment, 2)} kN·m/m
+                  </div>
+                  <div className="text-[10px] font-mono text-slate-500">
+                    {extResult?.valid && extResult.hasLandings
+                      ? `Flight ${format(result.maxMoment, 2)} · wᵤ = ${format(result.wULS, 2)} kN/m`
+                      : `wᵤ = ${format(result.wULS, 2)} kN/m`}
+                  </div>
                 </div>
                 <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
                   <div className="text-[10px] text-slate-400">切面內力 Cut x={format(station.xM, 2)}m</div>
@@ -643,25 +684,29 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                   </div>
                   <div className="text-[10px] font-mono text-slate-500">N {signed(station.nKN)} kN/m (+壓)</div>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
-                  <div className="text-[10px] text-slate-400">局部縱筋檢核 Local Flexure</div>
+                <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2" data-testid="stair-kpi-checks">
+                  <div className="text-[10px] text-slate-400">局部檢核 Local Checks</div>
                   <div
                     className={`font-mono text-xs sm:text-sm font-bold ${
-                      result.flexureStatus === 'FAIL'
+                      result.flexureStatus === 'FAIL' || extResult?.overallStatus === 'FAIL'
                         ? 'text-red-400'
                         : result.flexureStatus === 'CONDITIONAL_PASS'
                         ? 'text-amber-300'
                         : 'text-slate-300'
                     }`}
                   >
-                    {({
-                      CONDITIONAL_PASS: 'CONDITIONAL PASS',
-                      FAIL: 'LOCAL FAIL',
-                      NOT_ASSESSED: 'NOT ASSESSED',
-                    })[result.flexureStatus]}
+                    {result.flexureStatus === 'FAIL' || (result.flexureStatus === 'CONDITIONAL_PASS' && extResult?.overallStatus === 'FAIL')
+                      ? 'LOCAL FAIL'
+                      : ({
+                          CONDITIONAL_PASS: 'CONDITIONAL PASS',
+                          FAIL: 'LOCAL FAIL',
+                          NOT_ASSESSED: 'NOT ASSESSED',
+                        })[result.flexureStatus]}
                   </div>
                   <div className="text-[10px] font-mono text-slate-500">
-                    T{inputs.barDiaMm}@{inputs.barSpacingMm} · C{inputs.fcu}
+                    {extResult?.valid
+                      ? `V:${extResult.shearStatus} · l/d:${extResult.deflectionStatus} · T${inputs.barDiaMm}@${inputs.barSpacingMm}`
+                      : `T${inputs.barDiaMm}@${inputs.barSpacingMm} · C${inputs.fcu}`}
                   </div>
                 </div>
               </div>
@@ -673,12 +718,13 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
 
               {/* Phase 2: Extended HKCP-2020 Shear, Deflection & Re-entrant Corner Panel */}
               {extResult?.valid && (
-                <section className="stair-card space-y-2" data-testid="stair-extended-design">
+                <section className="stair-card stair-extended-design space-y-2" data-testid="stair-extended-design">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-xs font-bold text-slate-100">
                       進階樓梯設計檢核 · HKCP-2020 Shear (Table 6.3), Deflection (Table 7.3–7.4) &amp; Landings
                     </h3>
                     <span
+                      data-testid="stair-extended-status"
                       className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
                         extResult.overallStatus === 'FAIL'
                           ? 'bg-red-500/20 text-red-300 border-red-500/40'
@@ -687,14 +733,15 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                           : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                       }`}
                     >
-                      DESIGN: {extResult.overallStatus}
+                      LOCAL CHECKS: {extResult.overallStatus}
+                      {result.flexureStatus === 'NOT_ASSESSED' ? ' (1 m strip · B < 1 m)' : ''}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
                       <div className="text-[10px] text-slate-400">有效跨 l_eff (Cl. 6.6.1)</div>
                       <div className="font-mono font-bold text-sky-300">{extResult.effectiveSpanM.toFixed(3)} m</div>
-                      <div className="text-[10px] text-slate-400">Mmax={extResult.maxMomentKNmPerM.toFixed(1)} kNm/m</div>
+                      <div className="text-[10px] text-slate-400">Mmax={extResult.maxMomentKNmPerM.toFixed(1)} kN·m/m</div>
                     </div>
                     <div className="rounded border border-slate-800 bg-slate-950/70 p-2">
                       <div className="text-[10px] text-slate-400">無箍筋抗剪 v / vc</div>
@@ -725,7 +772,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                   )}
                   <div className="space-y-1.5 pt-1">
                     {extResult.steps.map((st) => (
-                      <div key={st.stepId} className="rounded border border-slate-800 bg-slate-950/70 p-2 space-y-1">
+                      <div key={st.stepId} className="stair-ext-step rounded border border-slate-800 bg-slate-950/70 p-2 space-y-1">
                         <div className="flex items-center justify-between gap-2 text-[11px]">
                           <span className="font-semibold text-slate-100">{st.title}</span>
                           <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.status === 'FAIL' ? 'bg-red-500/20 text-red-300' : st.status === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
@@ -734,8 +781,8 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                         </div>
                         <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
                         <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
-                      <p className="text-[10px] text-slate-400">{st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}</p>
-                    </div>
+                        <p className="text-[10px] text-slate-400">{st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}</p>
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -864,7 +911,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                   屋宇署 CoP 公式溯源 · Stair Provenance
                 </h2>
                 <p className="text-[11px] text-slate-400 truncate">
-                  HKCP-2020 Cl. 6.6.1 · Table 3.9 · 6.1.2.4
+                  HKCP-2020 Cl. 6.6.1 · Table 6.3 · Table 7.3–7.4 · Cl. 8.4.4
                 </p>
               </div>
             </div>
@@ -879,7 +926,7 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
               <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5 stair-no-print" />
               <div className="min-w-0 break-words">
                 <b>模型界線 / Model boundary：</b>
-                僅直線等級踏步梯段；不包含平台、整體連續／剛接樓梯、集中荷載或 SLS 撓度及裂縫。Straight identical-step flight only. No landings, monolithic/continuous stair, point loads, or SLS deflection/crack verification. 無整體合格結論 / No global PASS.
+                3D／切面圖僅繪製直線等級踏步梯段（Cl. 6.6.1.3）；進階檢核面板涵蓋可選平台（Eq. 6.70）、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比、橫向分布筋及 Cl. 8.4.4 陰角錨固。4.5 kN 集中活荷載、直接裂縫寬度 wk、平台梁扭轉及完整截斷詳圖屬 NOT ASSESSED — 無整體合格結論 / No global PASS.
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.17.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--27-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.18.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--27-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -43,7 +43,7 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **階段 B：「工程模型 Project」可追溯重力荷載傳遞（`v0.10.0`）**：實作單層純重力傳力鏈 `1-Way Slab S1 (4m×6m) → Simply-Supported Beams B1/B2 (6m) → Columns C1–C4`，支援 **283.2000 kN** 全域垂直平衡檢核（殘差 `≤ 0.0001 kN`）、符號轉換預覽確認、待重算（Stale）傳播與列印封鎖、7 項防錯守衛及一鍵傳送至獨立基礎。
 - **階段 C：獨立基礎（Pad Footing）模組（`v0.11.0`）**：新增第 6 個核心構件（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1 與《混凝土 2013》Cl. 6.7.1–6.7.2），強制輸入岩土容許承載力與依據（無隱藏預設）、嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計、基底脫空 Fail-Closed 封鎖（2D 反力雲圖紅斜線標示，絕不歸零），並採獨立誠實檢核表（沉降與滑移／傾覆標示 `NOT ASSESSED`）。
 <!-- AUTO-MANUAL-START -->
-- **《HKStructViz v0.17.0 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.17.0.pdf`](public/HKStructViz-User-Manual-v0.17.0.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
+- **《HKStructViz v0.18.0 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.18.0.pdf`](public/HKStructViz-User-Manual-v0.18.0.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
 <!-- AUTO-MANUAL-END -->
 
 ### 梁自重面積 / Beam self-weight area
@@ -132,6 +132,14 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.18.0 (2026-12-27)
+> Phase 2 全構件內力圖讀數統一、樓梯進階檢核深度整合與實機瀏覽器全面驗證：統一梁 SFD/AFD、樓板、柱、結構牆及樓梯內力圖標題之作用極值、承載／限值與單位格式；將樓梯 stairDesign.ts（Eq. 6.70 整體現澆上下平台、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比及 Cl. 8.4.4 陰角錨固）深度接通至 KPI 儀表板、右側 CoP 溯源邊界橫幅、A4 原生白紙黑字列印與 ST1–ST5 雙語說明書（112 項獨立 Python 核對全數通過）；並完成桌面 1440×900、行動端 390×844 / 360×800 及原生 A4 PDF 實機瀏覽器自動化驗證。Phase 2 consolidation: unified force-diagram demand/capacity/unit headers across Beam/Slab/Column/Wall/Staircase, deep stairDesign.ts integration into Staircase KPIs, provenance drawer, A4 print & ST1–ST5 manual (112/112 Python checks), plus real-browser desktop, mobile, and native A4 PDF QA.
+
+- **新增 (Added)**：新增樓梯進階檢核單元測試（src/engine/__tests__/stairDesign.test.ts）與 Phase 2 跨構件內力圖標題及樓梯介面整合測試（src/components/__tests__/phase2DiagramsAndStair.test.tsx），涵蓋 Eq. 6.70 1.8 m 平台折減上限、Table 6.3 無箍筋剪力、Cl. 6.6.2.1 +15% 跨厚比增益條件、分布筋與陰角錨固 L_anc 及頂部徽章失敗升級。Added unit tests for stairDesign.ts and component tests for Phase 2 force-diagram headers and StairWorkspace integration.；單一數據源算例快照（scripts/export_worked_examples.ts）與獨立 Python 核對腳本（scripts/verify_worked_examples.py）新增 ST1–ST5 進階抗剪、撓度跨厚比、分布筋與陰角錨固數據及 6 項第一性原理核對（總計 112/112 項通過），同步輸出至 v0.18.0 雙語說明書。Exported additive stairDesign.ts shear/deflection/detailing metrics for ST1–ST5 into workedExamples.snapshot.json, the bilingual manual, and 6 new first-principles checks in verify_worked_examples.py (112/112 total).
+- **優化與更新 (Changed)**：統一全平台 5 大構件內力圖標題讀數與單位（ForceDiagrams.tsx、SlabAnalysisPanel.tsx、InteractionDiagramPanel.tsx、WallVisuals.tsx、StairVisuals.tsx）：梁 SFD 同步顯示 Vmax / Vd / Vc (kN)，AFD 顯示 Nd 與 0.1fcuAc (kN)；樓板 BMD/SFD 顯示真實 Mmax / Vmax（修正 1.0 繪圖比例下限誤報）及實配筋／v/vc；柱沿高曲線標題補齊峰值與 kN·m / kN 單位；牆與樓梯內力圖並排顯示切面值與全高／全跨 |max|。Unified force-diagram headers across Beam SFD/AFD, Slab BMD/SFD, Column height strips, Wall, and Staircase with clear peak demands, capacities/limits, and explicit units.；深度整合 stairDesign.ts 至樓梯工作區（StairWorkspace.tsx）：啟用上下平台時，頂部 KPI 卡片即時反映 Eq. 6.70 有效跨度與最大彎矩，局部檢核卡與右上角溯源徽章同步納管抗剪／撓度／分布筋狀態（任一項 FAIL 即升級為 LOCAL FAIL）；更新右側 CoP 溯源副標題與模型界線橫幅以如實反映已涵蓋檢核與未評項目（4.5 kN 集中活載與直接裂縫寬度仍明示 NOT ASSESSED、無全局 PASS）。Synchronized Staircase KPIs, top-right provenance badge, PrintInputs snapshot, and honest model-boundary banner with active stairDesign.ts checks while preserving NOT ASSESSED / No global PASS guards.
+- **錯誤修正 (Fixed)**：修復實機瀏覽器 QA 檢出之桌面外層殘留空白捲動根因：右側抽屜內之 position:absolute 無障礙元素（ProvenanceKey.tsx 的 .sr-only 與 KaTeX 的 .katex-mathml）因欠缺 positioned containing block 而穿透 App 根容器之 lg:overflow-hidden，將 html scrollHeight 撐高至 ~2426 px；現於 App.tsx 根容器、StatusMark 及 .katex 補齊 position:relative，實測所有 7 大工作區及深度連結桌面視窗均嚴格鎖定 scrollHeight === innerHeight（900/900 px）。Fixed root cause of residual desktop outer blank scroll caught by real-browser QA: position:absolute .sr-only and .katex-mathml spans inside scrollable drawers escaped lg:overflow-hidden and inflated html scrollHeight to ~2426px; anchored containing blocks on App root, StatusMark, and .katex so all 7 workspaces lock cleanly to viewport height.；修復實機 A4 PDF 視覺抽檢發現之兩項列印缺陷：(1) App.tsx 根容器與 ActiveExampleBanner.tsx 欠缺 print:bg-white 導致原生列印頂部算例標題列印成黑底黑字；(2) 樓梯進階檢核面板（stair-extended-design）於列印時因深色 Tailwind 背景未覆寫（並確保 KaTeX 分數式保持透明底色與 break-inside: avoid）而影響閱讀，現全平台 A4 列印均為清晰白紙黑字。Fixed two native A4 PDF print defects caught via visual inspection: missing print:bg-white on App root & ActiveExampleBanner (which printed a black-on-dark header bar) and dark-background bleed / KaTeX span occlusion on stair-extended-design.；修正樓板 StripForceChart 於極小荷載下因繪圖比例下限 Math.max(1, ...) 誤將 Mmax/Vmax 標題顯示為 1.00 的問題（SlabAnalysisPanel.tsx）。Fixed Slab StripForceChart header readout clamping small demands below 1.00 to 1.00.
+- **移除／剷除 (Removed)**：移除舊版 public/HKStructViz-User-Manual-v0.17.0.pdf，由 v0.18.0 說明書取代。Replaced obsolete public/HKStructViz-User-Manual-v0.17.0.pdf with v0.18.0 manual.
+
 ### v0.17.0 (2026-12-27) `CoP 計算變動`
 > Phase 1 地基收口與工程嚴謹度大升級：梁實配抗彎承載力 Mu 全面改為嚴格 0.45 fcu 矩形應力塊平衡法（單筋不含頂部架立筋、雙筋採應變相容 fsc，BM1 由 321.7 修正為 307.3 kN·m）；合入梁剪力跳點左右截面選取與工況／A4 物理側別保持（原 PR #8/#7）；整合桌面單頁三欄無外捲修復、BMD 同步顯示作用彎矩 M 與 Cap Mu、CEDD Geoguides 1–7 規範溯源，並升級使用說明書 PDF 為正宗香港繁體字體（Noto CJK HK）及完整 CON4339 CH1–CH7 逐行代入格式。Phase 1 foundation release: exact 0.45 fcu rectangular stress-block Mu equilibrium, beam jump-point L/R side selection, single-screen desktop tri-pane fix, BMD M + Cap Mu readout, CEDD Geoguides 1–7 skill provenance, and HK Traditional CJK CH1–CH7 expanded manual.
 
@@ -162,13 +170,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **新增 (Added)**：密肋／井字板實心頭外緣支援選填每肋實配頂筋枝數（waffleTopBarsPerRib）或由頂部負筋間距按肋距 sr 折算，並納入 Cl. 6.1.2.5(c) & Cl. 6.1.4.4(b) 錨固確認勾選。Optional explicit top bars per rib (waffleTopBarsPerRib) and hogging anchorage confirmation gate for ribbed/waffle slabs.；新增雙向井字板 Cl. 6.1.4.4(a) 1.5d 沖切周界切入密肋區守衛（minSolidHeadForU1Mm = max(cx, cy) + 3 d_col），並於 slab.waffle.geom 與原生 A4 同步輸出完整分步計算。Added Cl. 6.1.4.4(a) two-way waffle 1.5d solid-head coverage guard and structured UI/A4 rib-shear workings.
 - **優化與更新 (Changed)**：局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及雙向井字板（waffleDirection = two-way），解除已核驗之單向密肋板（waffleDirection = one-way）封鎖；雙向井字板待第三階段沖切修復後才另行評核，歷史計算書覆查仍獨立結案。Narrowed D2-SLAB-01 hold to flat-slab and two-way waffle; one-way ribbed slabs released while historical audit closure remains separate.；密肋／井字板 KPI 與求解器主控剪力欄位（slabShearStressMPa / slabVcMPa / slabShearStatus）直接對齊實心頭肋抗剪結果，移除與舊實心板線剪力並存之矛盾數值。Aligned waffle KPI and summary shear fields directly with waffle rib shear results.
 - **錯誤修正 (Fixed)**：修正密肋／井字板實心頭外緣負彎矩區誤用跨中底筋（waffleBarsPerRib × barDiaX）與底筋深度 dxMm 計算肋抗剪的缺陷，改採頂筋與 dTopMm 及 Table 6.3 精確公式（Cl. 6.1.4.4(b)）。Fixed ribbed/waffle solid-head hogging shear using bottom steel and dxMm instead of top tension steel and dTopMm.；實作 Cl. 6.1.4.4(g) 嚴格 v < vc 肋抗剪判定（v === vc 觸發邊界覆核不給無箍筋 PASS），並移除 sr/bw/hf 隱性幾何夾值改以 fail-closed BLOCKED 攔截無效肋幾何。Enforced strict v < vc rib shear boundary and fail-closed BLOCKED validation for impossible rib dimensions.
-
-### v0.16.6 (2026-12-10) `CoP 計算變動`
-> D2-SLAB-01 第一階段：修正雙向實心板線剪力為逐邊 Table 6.7 / Table 6.3 / Table 6.8 檢核，移除有效深度暗夾與 500 暗補並局部解除雙向實心板封鎖；平板沖切與井字板肋剪力仍維持封鎖。Phase 1 (D2-SLAB-01): Two-way solid slab linear shear now checks every active Table 6.7 edge with its own tension face, effective depth, provided steel and anchorage confirmation; flat-slab and waffle remain held.
-
-- **新增 (Added)**：雙向實心板逐邊抗剪檢核（tw_x_cont / tw_x_disc / tw_y_cont / tw_y_disc）及長向連續邊獨立頂筋輸入（topBarDiaY / topBarSpacingYmm）。Per-edge two-way linear shear verification and optional Y-direction top steel inputs.；雙向板參數側邊欄納入 Cl. 6.1.2.5(c) 延伸／錨固確認勾選，於分析面板與原生 A4 同步顯示逐邊計算過程。Anchorage confirmation gate and synchronized UI/A4 per-edge shear tables for two-way slabs.
-- **優化與更新 (Changed)**：局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及密肋／井字板（waffle），解除已核驗之雙向實心板封鎖；歷史已發樓板計算書覆查仍須獨立結案。Scoped D2-SLAB-01 hold to flat-slab and waffle only; historical calculation-sheet closure remains separate.
-- **錯誤修正 (Fixed)**：修正雙向板共用線剪力誤用短向跨中底筋（strips[0]）、誤用 dx 及等號 v===vc 誤判 PASS 的缺陷；改以最嚴狀態與最高 v/vc 選定主控邊。Fixed two-way shear tension-layer/steel pairing, strict v < vc equality, and utilization-based governing edge selection.；移除雙向與單向板有效深度及間距隱性 Math.max 夾值與缺板帶 500 mm²/m 暗補，無效幾何直接 fail-closed 觸發 BLOCKED。Removed silent effective-depth/spacing clamps and 500 mm²/m fallback in favour of fail-closed BLOCKED validation.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

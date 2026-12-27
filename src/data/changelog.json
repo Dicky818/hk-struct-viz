@@ -1,5 +1,28 @@
 [
   {
+    "version": "0.18.0",
+    "releaseDate": "2026-12-27",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.6.1 Eq. 6.70, Cl. 6.6.2.1, Table 6.3, Table 7.3–7.5, Cl. 8.4.4, Cl. 9.3.1.1) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",
+    "calculationImpact": false,
+    "summary": "Phase 2 全構件內力圖讀數統一、樓梯進階檢核深度整合與實機瀏覽器全面驗證：統一梁 SFD/AFD、樓板、柱、結構牆及樓梯內力圖標題之作用極值、承載／限值與單位格式；將樓梯 stairDesign.ts（Eq. 6.70 整體現澆上下平台、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比及 Cl. 8.4.4 陰角錨固）深度接通至 KPI 儀表板、右側 CoP 溯源邊界橫幅、A4 原生白紙黑字列印與 ST1–ST5 雙語說明書（112 項獨立 Python 核對全數通過）；並完成桌面 1440×900、行動端 390×844 / 360×800 及原生 A4 PDF 實機瀏覽器自動化驗證。Phase 2 consolidation: unified force-diagram demand/capacity/unit headers across Beam/Slab/Column/Wall/Staircase, deep stairDesign.ts integration into Staircase KPIs, provenance drawer, A4 print & ST1–ST5 manual (112/112 Python checks), plus real-browser desktop, mobile, and native A4 PDF QA.",
+    "added": [
+      "新增樓梯進階檢核單元測試（src/engine/__tests__/stairDesign.test.ts）與 Phase 2 跨構件內力圖標題及樓梯介面整合測試（src/components/__tests__/phase2DiagramsAndStair.test.tsx），涵蓋 Eq. 6.70 1.8 m 平台折減上限、Table 6.3 無箍筋剪力、Cl. 6.6.2.1 +15% 跨厚比增益條件、分布筋與陰角錨固 L_anc 及頂部徽章失敗升級。Added unit tests for stairDesign.ts and component tests for Phase 2 force-diagram headers and StairWorkspace integration.",
+      "單一數據源算例快照（scripts/export_worked_examples.ts）與獨立 Python 核對腳本（scripts/verify_worked_examples.py）新增 ST1–ST5 進階抗剪、撓度跨厚比、分布筋與陰角錨固數據及 6 項第一性原理核對（總計 112/112 項通過），同步輸出至 v0.18.0 雙語說明書。Exported additive stairDesign.ts shear/deflection/detailing metrics for ST1–ST5 into workedExamples.snapshot.json, the bilingual manual, and 6 new first-principles checks in verify_worked_examples.py (112/112 total)."
+    ],
+    "changed": [
+      "統一全平台 5 大構件內力圖標題讀數與單位（ForceDiagrams.tsx、SlabAnalysisPanel.tsx、InteractionDiagramPanel.tsx、WallVisuals.tsx、StairVisuals.tsx）：梁 SFD 同步顯示 Vmax / Vd / Vc (kN)，AFD 顯示 Nd 與 0.1fcuAc (kN)；樓板 BMD/SFD 顯示真實 Mmax / Vmax（修正 1.0 繪圖比例下限誤報）及實配筋／v/vc；柱沿高曲線標題補齊峰值與 kN·m / kN 單位；牆與樓梯內力圖並排顯示切面值與全高／全跨 |max|。Unified force-diagram headers across Beam SFD/AFD, Slab BMD/SFD, Column height strips, Wall, and Staircase with clear peak demands, capacities/limits, and explicit units.",
+      "深度整合 stairDesign.ts 至樓梯工作區（StairWorkspace.tsx）：啟用上下平台時，頂部 KPI 卡片即時反映 Eq. 6.70 有效跨度與最大彎矩，局部檢核卡與右上角溯源徽章同步納管抗剪／撓度／分布筋狀態（任一項 FAIL 即升級為 LOCAL FAIL）；更新右側 CoP 溯源副標題與模型界線橫幅以如實反映已涵蓋檢核與未評項目（4.5 kN 集中活載與直接裂縫寬度仍明示 NOT ASSESSED、無全局 PASS）。Synchronized Staircase KPIs, top-right provenance badge, PrintInputs snapshot, and honest model-boundary banner with active stairDesign.ts checks while preserving NOT ASSESSED / No global PASS guards."
+    ],
+    "fixed": [
+      "修復實機瀏覽器 QA 檢出之桌面外層殘留空白捲動根因：右側抽屜內之 position:absolute 無障礙元素（ProvenanceKey.tsx 的 .sr-only 與 KaTeX 的 .katex-mathml）因欠缺 positioned containing block 而穿透 App 根容器之 lg:overflow-hidden，將 html scrollHeight 撐高至 ~2426 px；現於 App.tsx 根容器、StatusMark 及 .katex 補齊 position:relative，實測所有 7 大工作區及深度連結桌面視窗均嚴格鎖定 scrollHeight === innerHeight（900/900 px）。Fixed root cause of residual desktop outer blank scroll caught by real-browser QA: position:absolute .sr-only and .katex-mathml spans inside scrollable drawers escaped lg:overflow-hidden and inflated html scrollHeight to ~2426px; anchored containing blocks on App root, StatusMark, and .katex so all 7 workspaces lock cleanly to viewport height.",
+      "修復實機 A4 PDF 視覺抽檢發現之兩項列印缺陷：(1) App.tsx 根容器與 ActiveExampleBanner.tsx 欠缺 print:bg-white 導致原生列印頂部算例標題列印成黑底黑字；(2) 樓梯進階檢核面板（stair-extended-design）於列印時因深色 Tailwind 背景未覆寫（並確保 KaTeX 分數式保持透明底色與 break-inside: avoid）而影響閱讀，現全平台 A4 列印均為清晰白紙黑字。Fixed two native A4 PDF print defects caught via visual inspection: missing print:bg-white on App root & ActiveExampleBanner (which printed a black-on-dark header bar) and dark-background bleed / KaTeX span occlusion on stair-extended-design.",
+      "修正樓板 StripForceChart 於極小荷載下因繪圖比例下限 Math.max(1, ...) 誤將 Mmax/Vmax 標題顯示為 1.00 的問題（SlabAnalysisPanel.tsx）。Fixed Slab StripForceChart header readout clamping small demands below 1.00 to 1.00."
+    ],
+    "removed": [
+      "移除舊版 public/HKStructViz-User-Manual-v0.17.0.pdf，由 v0.18.0 說明書取代。Replaced obsolete public/HKStructViz-User-Manual-v0.17.0.pdf with v0.18.0 manual."
+    ]
+  },
+  {
     "version": "0.17.0",
     "releaseDate": "2026-12-27",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.1.2.4(c) Fig. 6.1, Table 6.3, Table 7.3–7.5) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",

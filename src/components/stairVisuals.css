@@ -54,10 +54,10 @@
   .stair-visuals .stair-screen-only { display: none !important; }
   .stair-visuals .stair-vector-hidden { display: block !important; }
   .stair-visuals .stair-viewport { height: 85mm; background: white !important; border-color: #94a3b8; break-inside: avoid; }
-  .stair-visuals .stair-force-card, .stair-visuals .stair-readings { background: white !important; border-color: #94a3b8 !important; }
+  .stair-visuals .stair-force-card, .stair-visuals .stair-readings { background: white !important; border-color: #94a3b8 !important; break-inside: avoid; }
   .stair-visuals .stair-readings { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .stair-visuals .stair-diagram-grid { grid-template-columns: minmax(0, 1fr); }
   .stair-visuals .stair-force-svg { max-height: 65mm; }
-  .stair-visuals svg text, .stair-visuals .stair-model-note, .stair-visuals .stair-legend, .stair-visuals .stair-readings dt, .stair-visuals .stair-visual-header span { fill: #334155 !important; color: #334155 !important; }
+  .stair-visuals svg text, .stair-visuals .stair-model-note, .stair-visuals .stair-legend, .stair-visuals .stair-readings dt, .stair-visuals .stair-visual-header span, .stair-visuals .stair-force-card figcaption small { fill: #334155 !important; color: #334155 !important; }
   .stair-visuals .stair-readings dd { color: #0f172a !important; }
 }

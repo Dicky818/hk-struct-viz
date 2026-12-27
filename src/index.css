@@ -25,3 +25,9 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Keep KaTeX position:absolute .katex-mathml anchored inside each formula
+   so accessibility spans in scrollable panes cannot stretch <html>. */
+.katex {
+  position: relative;
+}

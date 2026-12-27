@@ -217,7 +217,11 @@ function WallForceDiagram({ force, title, unit, color, inputs, stations, station
   const selectedY = zToY(station.zM);
   return <figure className="wall-force-card min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 p-2 m-0">
     <figcaption className="flex flex-wrap justify-between gap-1 text-xs font-semibold" style={{ color }}>
-      <span>{title}</span><span className="font-mono">{signed(station[force])} {unit}</span>
+      <span>{title}</span>
+      <span className="font-mono" data-testid={`wall-header-${force}`}>
+        {signed(station[force])} {unit}
+        <span className="text-slate-400 font-normal"> · |max| {format(max, 1)}</span>
+      </span>
     </figcaption>
     <svg viewBox={`0 0 ${width} ${height}`} data-testid={`wall-diagram-${force}`} data-z-m={station.zM}
       data-positive-direction="right" role="img" aria-label={`${title}, ${unit}; 正值向右 Positive right; z upward`}

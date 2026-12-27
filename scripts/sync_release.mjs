@@ -112,7 +112,7 @@ const changelogMd = recentEntries
   .join('\n\n');
 
 const versionBadge = `![Version](https://img.shields.io/badge/version-v${latest.version}-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-${latest.releaseDate.replace(/-/g, '--')}-0F766E?style=flat-square)`;
-const manualLine = `- **《HKStructViz v${latest.version} 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[\`public/${expectedManualFilename}\`](public/${expectedManualFilename})），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。`;
+const manualLine = `- **《HKStructViz v${latest.version} 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[\`public/${expectedManualFilename}\`](public/${expectedManualFilename})），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋七大鋼筋混凝土構件（含樁承台 Pile Cap）全部 35 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。`;
 
 let readme = fs.readFileSync(readmePath, 'utf8');
 readme = replaceBlock(readme, '<!-- AUTO-VERSION-START -->', '<!-- AUTO-VERSION-END -->', versionBadge);

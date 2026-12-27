@@ -21,6 +21,7 @@ const ELEMENT_TABS: { id: ActiveElement; label: string }[] = [
   { id: 'wall', label: '牆 Wall (5)' },
   { id: 'staircase', label: '樓梯 Staircase (5)' },
   { id: 'pad-footing', label: '獨立基礎 Pad Footing (5)' },
+  { id: 'pile-cap', label: '樁承台 Pile Cap (5)' },
 ];
 
 export function WorkedExamplesModal({

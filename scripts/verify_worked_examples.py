@@ -354,6 +354,102 @@ def main() -> int:
     check_eq("PF5", "punching_Verdict (350mm FAIL)", o["punching_Verdict"], "FAIL")
     check_eq("PF5", "thick550 punching PASS", o["thick550Comparison"]["punching_Verdict"], "PASS")
 
+    # ===================== PILE CAP (PC1–PC5) =====================
+    # PC1: IVE CON4339 CH7 §7.2.4 4-pile square cap benchmark + Self-Assessment Q.3
+    pc1 = by_id["PC1"]
+    i, o = pc1["payload"]["inputs"], pc1["solverOutputs"]
+    fu1 = 1.4 * i["gkKN"] + 1.6 * i["qkKN"]  # 2500 kN
+    d1 = i["thicknessMm"] - i["coverMm"] - i["barDiaXMm"] - i["barDiaYMm"] / 2.0  # 595 mm
+    t1_chord = (fu1 * i["pileSpacingXMm"]) / (8.0 * d1)
+    as1_req = (2.0 * t1_chord * 1000.0) / (0.87 * 500.0)
+    as1_prov = i["barCountX"] * math.pi * (i["barDiaXMm"] ** 2) / 4.0
+    vmax1 = (fu1 * 1000.0) / (2.0 * (i["colCxMm"] + i["colCyMm"]) * d1)
+    av1 = (i["pileSpacingXMm"] - i["colCxMm"] - i["pileDiaMm"]) / 2.0 + 0.2 * i["pileDiaMm"]
+    rho1 = min(3.0, max(0.15, (100.0 * as1_prov) / (2100.0 * d1)))
+    vc1 = (0.79 / 1.25) * (rho1 ** (1.0 / 3.0)) * max(0.67, (400.0 / d1) ** 0.25) * ((35.0 / 25.0) ** (1.0 / 3.0))
+    vc1_enh = vc1 * (1.5 * d1 / av1)
+    v1_app = ((fu1 / 2.0) * 1000.0) / (2100.0 * d1)
+    check_eq("PC1", "blocked", o["blocked"], False)
+    check_rel("PC1", "nUlsColKN (Fu=2500)", o["nUlsColKN"], fu1, 1e-4)
+    check_rel("PC1", "dDesignMm (595)", o["dDesignMm"], d1, 1e-4)
+    check_rel("PC1", "tensionPerChordXKN (709.03)", o["tensionPerChordXKN"], t1_chord, 1e-4)
+    check_rel("PC1", "asReqXMm2 (3259.9)", o["asReqXMm2"], as1_req, 1e-4)
+    check_rel("PC1", "vMaxAppliedMPa (2.472)", o["vMaxAppliedMPa"], vmax1, 1e-4)
+    check_rel("PC1", "avXMm (327.5)", o["avXMm"], av1, 1e-4)
+    check_rel("PC1", "vcBaseXMPa (0.417)", o["vcBaseXMPa"], vc1, 1e-3)
+    check_rel("PC1", "vcEnhXMPa (1.136)", o["vcEnhXMPa"], vc1_enh, 1e-3)
+    check_rel("PC1", "vAppliedXMPa (1.000)", o["vAppliedXMPa"], v1_app, 1e-4)
+    check_eq("PC1", "punchingRequired (L/phi=3 exempt)", o["punchingRequired"], False)
+    check_eq("PC1", "verdicts.overall", o["verdicts"]["overall"], "PASS")
+    check_eq("PC1", "pileGeotechCapacity NOT_ASSESSED", o["verdicts"]["pileGeotechCapacity"], "NOT_ASSESSED")
+    # PC1-Q3 single-parameter exercise (CH7 Self-Assessment Q.3)
+    q3 = o["q3Exercise"]
+    fu_q3 = 1.4 * 1200.0 + 1.6 * 750.0  # 2880 kN
+    av_q3 = (1350.0 - 425.0 - 460.0) / 2.0 + 0.2 * 460.0  # 324.5 mm
+    check_rel("PC1-Q3", "nUlsColKN (2880)", q3["nUlsColKN"], fu_q3, 1e-4)
+    check_rel("PC1-Q3", "avXMm (324.5)", q3["avXMm"], av_q3, 1e-4)
+    check_rel("PC1-Q3", "vMaxAppliedMPa (2.847)", q3["vMaxAppliedMPa"], (fu_q3 * 1000.0) / (1700.0 * 595.0), 1e-4)
+
+    # PC2: 2-pile beam-type cap with cap SW + eccentric Mx + 2d/av enhancement
+    pc2 = by_id["PC2"]
+    i, o = pc2["payload"]["inputs"], pc2["solverOutputs"]
+    r_off2 = i["pileDiaMm"] / 2.0 + i["edgeClearanceMm"]  # 450
+    lx2 = i["pileSpacingXMm"] + 2.0 * r_off2  # 2700
+    ly2 = max(2.0 * r_off2, i["colCyMm"] + 200.0)  # 900
+    sw2 = GAMMA_C * (lx2 / 1000.0) * (ly2 / 1000.0) * (i["thicknessMm"] / 1000.0)
+    nsls2 = i["gkKN"] + i["qkKN"] + sw2
+    nuls2 = 1.4 * i["gkKN"] + 1.6 * i["qkKN"] + 1.4 * sw2
+    psls2_max = nsls2 / 2.0 + i["mxSlsKNm"] / (i["pileSpacingXMm"] / 1000.0)
+    puls2_max = nuls2 / 2.0 + i["mxUlsKNm"] / (i["pileSpacingXMm"] / 1000.0)
+    d2 = i["thicknessMm"] - i["coverMm"] - i["barDiaXMm"] / 2.0  # 762.5
+    t2 = puls2_max * (i["pileSpacingXMm"] / 2.0) / d2
+    av2 = (i["pileSpacingXMm"] - i["colCxMm"] - i["pileDiaMm"]) / 2.0 + 0.2 * i["pileDiaMm"]
+    check_rel("PC2", "capSelfWeightKN", o["capSelfWeightKN"], sw2, 1e-4)
+    check_rel("PC2", "pSlsMaxKN", o["pSlsMaxKN"], psls2_max, 1e-4)
+    check_rel("PC2", "tensionPerChordXKN", o["tensionPerChordXKN"], t2, 1e-4)
+    check_rel("PC2", "enhFactorX (2d/av)", o["enhFactorX"], 2.0 * d2 / av2, 1e-4)
+
+    # PC3: Equilateral 3-pile triangular cap (T = P_max*L/(3d) = Fu*L/(9d))
+    pc3 = by_id["PC3"]
+    i, o = pc3["payload"]["inputs"], pc3["solverOutputs"]
+    r_off3 = i["pileDiaMm"] / 2.0 + i["edgeClearanceMm"]  # 450
+    s_full3 = i["pileSpacingXMm"] + 2.0 * math.sqrt(3.0) * r_off3
+    area3 = ((math.sqrt(3.0) / 4.0) * (s_full3 ** 2) - math.sqrt(3.0) * (r_off3 ** 2)) / 1e6
+    sw3 = GAMMA_C * area3 * (i["thicknessMm"] / 1000.0)
+    nuls3 = 1.4 * i["gkKN"] + 1.6 * i["qkKN"] + 1.4 * sw3
+    d3 = i["thicknessMm"] - i["coverMm"] - i["barDiaXMm"] - i["barDiaYMm"] / 2.0  # 737.5
+    t3 = (nuls3 * i["pileSpacingXMm"]) / (9.0 * d3)
+    bv3 = (2.0 * (2.0 * r_off3 + 0.3 * i["pileDiaMm"])) / math.sqrt(3.0)
+    check_rel("PC3", "planAreaM2 (truncated tri)", o["planAreaM2"], area3, 1e-4)
+    check_rel("PC3", "tensionPerChordXKN (Fu*L/9d)", o["tensionPerChordXKN"], t3, 1e-4)
+    check_rel("PC3", "bvXMm (cut width)", o["bvXMm"], bv3, 1e-4)
+
+    # PC4: Wide-spacing 4-pile cap (L/phi = 4.50 > 3 -> 1.5phi tie band, 3phi shear strip, active 1.5d punching)
+    pc4 = by_id["PC4"]
+    i, o = pc4["payload"]["inputs"], pc4["solverOutputs"]
+    d4 = i["thicknessMm"] - i["coverMm"] - i["barDiaXMm"] - i["barDiaYMm"] / 2.0  # 445
+    r_off4 = i["pileDiaMm"] / 2.0 + i["edgeClearanceMm"]  # 350
+    cap4 = i["pileSpacingXMm"] + 2.0 * r_off4  # 2500
+    band4 = 2.0 * (min(r_off4, 1.5 * i["pileDiaMm"]) + min(i["pileSpacingYMm"] / 2.0, 1.5 * i["pileDiaMm"]))  # 1900
+    u1_4 = 2.0 * (i["colCxMm"] + i["colCyMm"]) + 12.0 * d4  # 6940
+    half_p4 = i["colCxMm"] / 2.0 + 1.5 * d4  # 867.5
+    frac4 = min(1.0, max(0.0, (i["pileSpacingXMm"] / 2.0 - half_p4 + 0.3 * i["pileDiaMm"]) / (0.6 * i["pileDiaMm"])))
+    vp4 = frac4 * (1.4 * i["gkKN"] + 1.6 * i["qkKN"])
+    check_rel("PC4", "maxSpacingRatio (4.50)", o["maxSpacingRatio"], 4.5, 1e-4)
+    check_eq("PC4", "punchingRequired (True)", o["punchingRequired"], True)
+    check_rel("PC4", "asEffXMm2 (1.5phi band 76%)", o["asEffXMm2"], o["asProvXMm2"] * (band4 / cap4), 1e-4)
+    check_eq("PC4", "vcEff < vcEnh (3phi weighted)", o["vcEffXMPa"] < o["vcEnhXMPa"], True)
+    check_rel("PC4", "u1Mm (6940)", o["u1Mm"], u1_4, 1e-4)
+    check_rel("PC4", "vPunchKN (1220)", o["vPunchKN"], vp4, 1e-3)
+
+    # PC5: Eccentric overturning tension-pile uplift Fail-Closed BLOCKED
+    pc5 = by_id["PC5"]
+    o = pc5["solverOutputs"]
+    check_eq("PC5", "blocked (uplift)", o["blocked"], True)
+    check_eq("PC5", "tensionPileDetected", o["tensionPileDetected"], True)
+    check_eq("PC5", "pSlsMinKN < 0", o["pSlsMinKN"] < 0, True)
+    check_eq("PC5", "verdicts.overall BLOCKED", o["verdicts"]["overall"], "BLOCKED")
+
     # ===================== STAGE B PROJECT BENCHMARK =====================
     proj = data.get("projectBenchmark", {}).get("evaluation", {})
     uls_eq = next((e for e in proj.get("equilibriumByCase", []) if e["caseId"] == "ULS1"), None)

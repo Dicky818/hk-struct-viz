@@ -366,7 +366,7 @@ def render_example_card(ex: dict) -> str:
                 ),
             ]))
 
-    else:  # pad-footing (CH7)
+    elif el == "pad-footing":  # pad-footing (CH7)
         param_rows = [
             _calc_row("Pad L_x × L_y × h", f"{inp['lxM']} m × {inp['lyM']} m × {inp['thicknessMm']} mm", f"Col: {inp['colCxMm']}×{inp['colCyMm']} mm"),
             _calc_row("Materials / Bearing", f"C{inp['fcu']}, q_a = {inp['soilBearingKPa']} kPa", f"Basis: {inp['soilBearingBasis']}"),
@@ -400,6 +400,55 @@ def render_example_card(ex: dict) -> str:
                 tc = o["thick550Comparison"]
                 shear_rows.append(_calc_row("h 350 → 550 mm exercise", f"v_1 = {fmt_num(tc['punching_v1MPa'], 3)} / {fmt_num(tc['punching_vcMPa'], 3)} MPa ({tc['punching_Verdict']})", "Single-param exercise", op="→"))
             solution_blocks.append(_calc_section("Shear & Stability Checks (Cl. 6.7 / CoP 2017)", shear_rows))
+
+    else:  # pile-cap (CH7 §7.2.4 / HKCP-2013 Cl. 6.7.3)
+        v = o["verdicts"]
+        n_p = inp["pileCount"]
+        steel_desc = (
+            f"{inp['barCountX']}T{inp['barDiaXMm']} (X) & {inp['barCountY']}T{inp['barDiaYMm']} (Y)"
+            if n_p == 4
+            else f"{inp['barCountX']}T{inp['barDiaXMm']} ({'per band' if n_p == 3 else 'main tie'})"
+        )
+        param_rows = [
+            _calc_row("Pile Group / Spacing", f"{n_p} × Ø{inp['pileDiaMm']} mm, L = {inp['pileSpacingXMm']} mm", f"L/φ = {fmt_num(o['maxSpacingRatio'], 2)} (Edge {inp['edgeClearanceMm']} mm)"),
+            _calc_row("Cap Size & Depth", f"{fmt_num(o['capLxMm'], 0)} × {fmt_num(o['capLyMm'], 0)} × {inp['thicknessMm']} mm (A = {fmt_num(o['planAreaM2'], 2)} m²)", f"Col: {inp['colCxMm']}×{inp['colCyMm']} mm, c = {inp['coverMm']} mm"),
+            _calc_row("Materials / Steel", f"C{inp['fcu']}, Grade {inp['steelGrade']} · {steel_desc}", f"1.5φ conc.: {'YES' if inp['concentrateBarsInPileBands'] else 'NO'}"),
+            _calc_row("Column Loads & Moments", f"G_k = {inp['gkKN']} kN, Q_k = {inp['qkKN']} kN · M_x,SLS/ULS = {inp['mxSlsKNm']}/{inp['mxUlsKNm']} kN·m", f"Cap SW: {'ON' if inp['includeCapSelfWeight'] else 'OFF'} ({fmt_num(o['capSelfWeightKN'], 1)} kN)"),
+            _calc_row("Allowable Pile Load", f"P_allow = {inp['pileAllowableLoadKN']} kN (SLS)", "CoP Foundations 2017 Ch. 5"),
+        ]
+        if o["blocked"]:
+            solution_blocks.append(_calc_section("SLS Pile Reactions & Fail-Closed Uplift Gate (Cl. 6.7.3)", [
+                _calc_row("P_SLS,max / P_SLS,min", f"{fmt_num(o['pSlsMaxKN'], 1)} / {fmt_num(o['pSlsMinKN'], 1)} kN", "Tension/uplift pile < 0 → BLOCKED" if o["tensionPileDetected"] else "Precondition BLOCKED", underline=True),
+                _calc_row("Verdicts", f"Overall: {v['overall']} · Truss: {v['trussFlexureX']} · Shear: {v['criticalSectionShear']}", f"Geotech/Sett: {v['pileGeotechCapacity']}", op=":"),
+            ]))
+        else:
+            solution_blocks.append(_calc_section("SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)", [
+                _calc_row("Design column load, F_u", f"1.4({inp['gkKN']}) + 1.6({inp['qkKN']}) = {fmt_num(o['nUlsColKN'], 1)} kN", f"SLS Col = {fmt_num(o['nSlsColKN'], 1)} kN"),
+                _calc_row("Pile SLS max / min", f"{fmt_num(o['pSlsMaxKN'], 1)} / {fmt_num(o['pSlsMinKN'], 1)} kN (Util {fmt_num(o['slsUtilMaxPct'], 1)}%)", f"vs P_allow = {inp['pileAllowableLoadKN']} kN ({v['slsPileLoad']})", underline=True),
+                _calc_row("Effective depth, d", f"{fmt_num(o['dDesignMm'], 1)} mm", "Upper bottom bar layer (3/4-pile)" if n_p >= 3 else "Bottom bar centroid (2-pile)", underline=True),
+            ]))
+            truss_rows = [
+                _calc_row("Tie force, T_chord / T_tot", f"{fmt_num(o['tensionPerChordXKN'], 1)} kN/chord (Total {fmt_num(o['tensionTotalXKN'], 1)} kN)", f"Strut θ = {fmt_num(o['strutAngleDeg'], 1)}°"),
+                _calc_row("A_s,req vs A_s,eff (prov)", f"{fmt_num(o['asReqXMm2'], 1)} vs {fmt_num(o['asEffXMm2'], 1)} mm² (Prov {fmt_num(o['asProvXMm2'], 1)})", f"min {fmt_num(o['asMinXMm2'], 0)} ({v['trussFlexureX']})", underline=True, op=":"),
+                _calc_row("Anchorage L_anc (Cl. 8.4.4)", f"{fmt_num(o['anchorageLengthMm'], 0)} mm beyond pile c/l (Straight {fmt_num(o['availableStraightOverhangMm'], 0)} mm)", "Bend up end faces" if o["bendUpHookRequired"] else "Straight OK", op=":"),
+            ]
+            solution_blocks.append(_calc_section("(1) Bottom Tension Steel — Truss Analogy (Cl. 6.7.3.1–6.7.3.2)", truss_rows))
+            enh_label = "2.0d/a_v" if n_p == 2 else "1.5d/a_v"
+            shear_rows = [
+                _calc_row("(2) Col face u_0 / v_max", f"u_0 = {fmt_num(o['u0Mm'], 0)} mm → v_max = {fmt_num(o['vMaxAppliedMPa'], 3)} vs {fmt_num(o['vMaxAllowMPa'], 2)} MPa", f"{v['colFaceShear']} (min 0.8√f_cu, 7.0)", underline=True, op=":"),
+                _calc_row("(3) Critical section 0.2φ", f"a_v = {fmt_num(o['avXMm'], 1)} mm, b_v = {fmt_num(o['bvXMm'], 0)} mm, V = {fmt_num(o['vDesignXKN'], 1)} kN", "Fig. 6.19 (0.2φ inside pile)"),
+                _calc_row("v_c → v_c,enh / v_c,eff", f"{fmt_num(o['vcBaseXMPa'], 3)} × {fmt_num(o['enhFactorX'], 2)} ({enh_label}) = {fmt_num(o['vcEnhXMPa'], 3)} → eff {fmt_num(o['vcEffXMPa'], 3)} MPa", "3φ strip weighted" if o["wideSpacingTriggered"] else "Full width enhanced"),
+                _calc_row("Applied v vs v_c,eff", f"v = {fmt_num(o['vAppliedXMPa'], 3)} vs v_c,eff = {fmt_num(o['vcEffXMPa'], 3)} MPa", f"{v['criticalSectionShear']} (Table 6.3)", underline=True, op=":"),
+            ]
+            if o["punchingRequired"]:
+                shear_rows.append(_calc_row("(4) 1.5d Punching (L > 3φ)", f"u_1 = {fmt_num(o['u1Mm'], 0)} mm, V_p = {fmt_num(o['vPunchKN'], 1)} kN → v_1 = {fmt_num(o['v1MPa'], 3)} vs v_c = {fmt_num(o['vcPunchMPa'], 3)} MPa", f"{v['punchingShear']} (Cl. 6.7.3.3)", underline=True, op=":"))
+            else:
+                shear_rows.append(_calc_row("(4) 1.5d Punching Check", f"EXEMPT — L/φ = {fmt_num(o['maxSpacingRatio'], 2)} ≤ 3.0", "Cl. 6.7.3.3", op=":"))
+            shear_rows.append(_calc_row("Pile Geotech / Settlement", f"{v['pileGeotechCapacity']} / {v['groupSettlementLateral']}", "Separate GI / pile design required", op=":"))
+            if "q3Exercise" in o:
+                q3 = o["q3Exercise"]
+                shear_rows.append(_calc_row("CH7 Q.3 Exercise (Ø460)", f"F_u={fmt_num(q3['nUlsColKN'], 0)} kN, A_s,req={fmt_num(q3['asReqXMm2'], 0)} mm², v_max={fmt_num(q3['vMaxAppliedMPa'], 2)}, a_v={fmt_num(q3['avXMm'], 1)} mm, v_c,enh={fmt_num(q3['vcEnhXMPa'], 2)} MPa", f"({q3['overall']})", op="→"))
+            solution_blocks.append(_calc_section("(2)–(4) Shear, Punching & Scope Checks (Cl. 6.7.3.3 / Fig. 6.19)", shear_rows))
 
     diff_block = ""
     if diff_note:
@@ -552,6 +601,12 @@ def main() -> int:
             "第 6 個核心構件：單柱剛性矩形鋼筋混凝土獨立基礎，依據屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1、《混凝土作業守則 2013（2020 版）》Cl. 6.7.1–6.7.2 及土木工程拓展署（CEDD）Geoguides 1–7 岩土工程指南。自 v0.16.1 起，匯入舊檔或輸入介面欠缺明確容許承壓值 qa 或地勘依據時直接 Fail-Closed 封鎖（絕不擅自補上 250 kPa 預設值）；自 v0.16.5 起移除所有容量門檻之 1e-6 偏移，嚴格落實不放水邊界判定。嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）；基底出現負壓脫空（q_min < 0，如 PF4）時以紅斜線顯示脫空區並直接封鎖；沉降與滑移／傾覆明示 NOT ASSESSED。",
             "6th RC element: single-column rigid rectangular RC pad footing compliant with HK BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.), CoP Concrete 2013 Cl. 6.7.1–6.7.2, and CEDD Geoguides 1–7. Since v0.16.1, missing soilBearingKPa or GI provenance fails closed BLOCKED on both UI and A4 print (zero silent 250 kPa fallback); since v0.16.5, all capacity checks use unpadded limits (1e-6 padding removed). Separates SLS bearing from ULS net RC flexure/1.0d shear/1.5d punching, blocks partial uplift fail-closed (PF4), and reports settlement/sliding as NOT ASSESSED.",
         ),
+        (
+            "pile-cap",
+            "樁承台模組指南（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）與 5 個實算例子 · Pile Cap Workspace (PC1–PC5)",
+            "第 7 個核心構件（v0.19.0 新增）：剛性 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形鋼筋混凝土樁承台，依據屋宇署《混凝土作業守則 2013（2020 版）》Cl. 6.7.3、Fig. 6.19、Table 6.3、Cl. 8.4.4 與《基礎作業守則 2017（2024 版）》第 5 章編寫，並精確對標 IVE CON4339 CH7 §7.2.4 基準例與自測題 Q.3。嚴格執行 Fail-Closed 守衛：欠缺明確單樁容許工作荷載 P_allow 或地勘／試樁依據（含舊檔 JSON／網址匯入）、兩樁面外彎矩 My ≠ 0、基樁重疊（L ≤ φ）或任一基樁受拉拔（P_min < 0，如 PC5）均直接封鎖輸出 BLOCKED；當樁心距 L/φ > 3.0（如 PC4）自動觸發 Cl. 6.7.3.1 1.5φ 拉力帶折減、Cl. 6.7.3.3 3φ 剪力增強帶加權與柱周 1.5d 沖切檢核；單樁岩土承載力及群樁沉降／水平抗力均誠實標示 NOT ASSESSED。",
+            "7th RC element (added in v0.19.0): rigid 2-pile beam-type, 3-pile truncated equilateral triangular, and 4-pile rectangular RC pile caps compliant with HK BD CoP Concrete 2013 Cl. 6.7.3, Fig. 6.19, Table 6.3, Cl. 8.4.4, and CoP Foundations 2017 Ch. 5, benchmarked directly against IVE CON4339 CH7 §7.2.4 and Self-Assessment Q.3. Enforces Fail-Closed BLOCKED on missing P_allow/GI provenance, 2-pile out-of-plane My != 0, overlapping piles, or tension/uplift piles (PC5); activates 1.5φ tie band reduction, 3φ shear strip weighting, and 1.5d punching check whenever L/φ > 3.0 (PC4); explicitly reports pile geotechnical capacity and group settlement/lateral resistance as NOT ASSESSED.",
+        ),
     ]
 
     typ_parts: list[str] = []
@@ -579,9 +634,9 @@ def main() -> int:
     #text(size: 15.5pt, weight: "bold", fill: luma(50))[Structural Engineer Bilingual User Manual (繁中加英文)]
     #v(0.8em)
     #text(size: 10.2pt, fill: luma(80))[
-      六大鋼筋混凝土構件（梁／轉換梁 · 柱 · 樓板／轉換板 · 剪力牆 · 樓梯 · 獨立基礎）#linebreak()
+      七大鋼筋混凝土構件（梁／轉換梁 · 柱 · 樓板／轉換板 · 剪力牆 · 樓梯 · 獨立基礎 · 樁承台）#linebreak()
       共 {len(examples)} 個單一數據源算例暨「工程模型 Project」多層重力傳力與風荷載指南 #linebreak()
-      6 RC Elements ({len(examples)} Single-Source Worked Examples), Transfer Structures & Project Load Transfer Guide
+      7 RC Elements ({len(examples)} Single-Source Worked Examples), Transfer Structures & Project Load Transfer Guide
     ]
     #v(1.3em)
     #line(length: 55%, stroke: 0.7pt + report-accent)
@@ -593,8 +648,8 @@ def main() -> int:
       fill: (_, y) => if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
       [*版本 · Release*], [v{esc(version)} (Schema v{esc(data['schemaVersion'])} · Per-Release Auto-Synced PDF)],
       [*規範基準 · Standards*], [BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7 · CS2:2012],
-      [*算例覆蓋 · Coverage*], [{len(examples)} 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
-      [*核對基準 · Verification*], [單一數據源算例快照（112 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
+      [*算例覆蓋 · Coverage*], [{len(examples)} 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5、PC1–PC5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
+      [*核對基準 · Verification*], [單一數據源算例快照（145 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
       [*發布日期 · Date*], [{esc(release_date)} · GitHub Pages Static App (No Supabase)],
     )
     #v(1.3em)
@@ -622,9 +677,9 @@ def main() -> int:
 
 = 平台總覽、統一三欄介面與單一數據源算例庫 · Platform Overview & Worked Examples Library
 
-HKStructViz 採用純前端靜態架構部署於 GitHub Pages（無需 Supabase 或外部資料庫），為六大鋼筋混凝土構件（梁／轉換梁 Beam、柱 Column、樓板／轉換板 Slab、結構牆 Wall、樓梯 Staircase、獨立基礎 Pad Footing）及「工程模型 Project」多層重力傳力與風荷載工作區提供一致的深色三欄排版。自 `v0.15.1` 起，梁與樓板優先呈現工程計算結果，3D 視口進入可視範圍時才延遲載入以加快首屏反應；自 `v0.16.9` 起，本雙語使用說明書已納入每一次版本更新之強制發版管線（`npm run build:manual` 及 `scripts/sync_release.mjs`）。
+HKStructViz 採用純前端靜態架構部署於 GitHub Pages（無需 Supabase 或外部資料庫），為七大鋼筋混凝土構件（梁／轉換梁 Beam、柱 Column、樓板／轉換板 Slab、結構牆 Wall、樓梯 Staircase、獨立基礎 Pad Footing、樁承台 Pile Cap）及「工程模型 Project」多層重力傳力與風荷載工作區提供一致的深色三欄排版。自 `v0.15.1` 起，梁與樓板優先呈現工程計算結果，3D 視口進入可視範圍時才延遲載入以加快首屏反應；自 `v0.16.9` 起，本雙語使用說明書已納入每一次版本更新之強制發版管線（`npm run build:manual` 及 `scripts/sync_release.mjs`）。
 
-HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/backend dependency) providing one unified dark-slate tri-pane layout across all six RC elements plus the traceable Project workspace. Since `v0.15.1`, engineering results render immediately while 3D viewports defer loading until visible; since `v0.16.9`, this bilingual PDF manual is rebuilt and enforced automatically on every version update.
+HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/backend dependency) providing one unified dark-slate tri-pane layout across all seven RC elements plus the traceable Project workspace. Since `v0.15.1`, engineering results render immediately while 3D viewports defer loading until visible; since `v0.16.9`, this bilingual PDF manual is rebuilt and enforced automatically on every version update.
 
 #table(
   columns: (22%, 39%, 39%),
@@ -633,15 +688,15 @@ HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/ba
   fill: (_, y) => if y == 0 {{ rgb("#e2e8f0") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
   [*介面區域 · Pane*], [*功能與操作方式（繁體中文）*], [*Functionality & Controls (English)*],
   [*左側參數欄* #linebreak() Left Sidebar], [提供所有幾何、支承、材料（C30–C100、CS2 鋼筋）、荷載、錨固確認與自重開關（24.5 kN/m³）。每個連續數值均支援「拖動滑桿」與「直接輸入兩位小數」雙向同步；清空未完成輸入絕不靜默當作 0。], [All geometry, supports, materials (C30–C100, CS2 bars), loads, anchorage confirmations, and self-weight toggles (24.5 kN/m³). Every continuous field provides both a slider and 2-decimal numeric box; blank edits never silently revert to 0.],
-  [*中央視口區* #linebreak() Center Pane], [由上至下依序為：4 格核心 KPI 儀表板 → 3D 鋼筋與變形模型（具自動 2D 向量後備）→ 同步互動式內力圖（BMD 受拉側向下、SFD、AFD、N–M 互動面、基底反力雲圖）。梁模組支援於 3D 直接點選求解站與內力圖同步。], [Strict top-to-bottom scan order: 4-card KPI strip, interactive Three.js 3D model (with 2D SVG fallback for print), and synchronized interactive force diagrams (BMD, SFD, AFD, N–M curves, or bearing heatmap). Beam supports direct 3D station picking synced with diagrams and A4 print.],
+  [*中央視口區* #linebreak() Center Pane], [由上至下依序為：4 格核心 KPI 儀表板 → 3D 鋼筋與變形模型（具自動 2D 向量後備）→ 同步互動式內力圖（BMD 受拉側向下、SFD、AFD、N–M 互動面、基底反力雲圖或樁承台平面／桁架立面圖）。梁模組支援於 3D 直接點選求解站與內力圖同步。], [Strict top-to-bottom scan order: 4-card KPI strip, interactive Three.js 3D model (with 2D SVG fallback for print), and synchronized interactive force diagrams (BMD, SFD, AFD, N–M curves, bearing heatmap, or pile-cap plan/truss elevation). Beam supports direct 3D station picking synced with diagrams and A4 print.],
   [*右側溯源抽屜* #linebreak() Right CoP Drawer], [每一檢核步驟嚴格按三層次展示：(1) 規範公式 → (2) 當前數值代入 → (3) 逐步推導與香港屋宇署 CoP / CEDD Geoguides 確切書名、條文、公式／表號、印刷頁碼及官方 PDF 連結。], [Every verification card follows a strict 3-tier order: (1) Code/mechanics formula, (2) Live unrounded value substitution, and (3) Step-by-step derivation citing exact HK BD CoP / CEDD Geoguides book, clause, table/equation, printed page, and official PDF link.],
 )
 
-== 算例庫（Worked Examples Library）與資料保護操作 · Using the 30-Example Library
+== 算例庫（Worked Examples Library）與資料保護操作 · Using the {len(examples)}-Example Library
 
-點擊頂部導覽列「算例庫 Examples」或透過網址參數（例如 `?example=ST1`、`?example=PF1`、`?example=BM1`）即可一鍵載入全部 {len(examples)} 個經獨立 Python 腳本核對的完整算例。系統提供四大防錯保障：
+點擊頂部導覽列「算例庫 Examples」或透過網址參數（例如 `?example=ST1`、`?example=PF1`、`?example=PC1`、`?example=BM1`）即可一鍵載入全部 {len(examples)} 個經獨立 Python 腳本核對的完整算例。系統提供四大防錯保障：
 
-Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, or `?example=BM1`) loads any of the {len(examples)} independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
+Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, `?example=PC1`, or `?example=BM1`) loads any of the {len(examples)} independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
 
 1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v{esc(version)}` 之求解器。
 2. *未儲存修改三選一保護 · Dirty-State 3-Choice Guard:* 若當前構件已有未儲存修改，切換算例前會彈出確認窗，提供「另存副本 JSON 並載入」、「直接覆蓋」或「取消」三個選項。
@@ -662,12 +717,12 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
 
 Always cross-verify interactive outputs against these six first-principles sanity checks before relying on results:
 
-1. *荷載平衡與分項係數 · Equilibrium & Load Factors:* 核對重混凝土單位重為 `24.5 kN/m³`（CoP DIL 2011 Appendix A）、重力極限組合為 `1.4 G_k + 1.6 Q_k`（CoP Concrete 2013 Table 2.1），且支座反力總和必等於總向下外荷載（如基準模型殘差 `≤ 0.0001 kN`）。
-2. *靜定內力量級校核 · Determinate Benchmarks:* 簡支均布荷載必滿足 `M_max = w L² / 8` 與 `V_max = w L / 2`；懸臂均布荷載必滿足 `M_root = w L² / 2` 與 `V_root = w L`。
+1. *荷載平衡與分項係數 · Equilibrium & Load Factors:* 核對重混凝土單位重為 `24.5 kN/m³`（CoP DIL 2011 Appendix A）、重力極限組合為 `1.4 G_k + 1.6 Q_k`（CoP Concrete 2013 Table 2.1），且支座／基樁反力總和必等於總向下外荷載（如基準模型殘差 `≤ 0.0001 kN`）。
+2. *靜定內力量級校核 · Determinate Benchmarks:* 簡支均布荷載必滿足 `M_max = w L² / 8` 與 `V_max = w L / 2`；懸臂均布荷載必滿足 `M_root = w L² / 2` 與 `V_root = w L`；對稱四樁承台每弦拉力必滿足 `T = F_u L / (8 d)`。
 3. *高強混凝土延性界限 · High-Strength Ductility (`K'`):* 香港 CoP Concrete 2013 Cl. 6.1.2.4 隨強度下調 `K'`（C30–C45 為 `0.156`、C50–C70 為 `0.120`、C80–C100 為 `0.094`）；當 `K > K'` 必須轉入雙筋設計並提供受壓筋。
-4. *無放水邊界與嚴格抗剪／沖切判據 · Unpadded Limits & Strict Shear/Punching:* 獨立基礎容量檢核不套用 `1e-6` 偏移（`v0.16.5`）；樓板密肋與沖切採嚴格 `v < v_c`（等於臨界值須覆核不直接給無箍筋 `PASS`），且所有受拉縱筋計入 `v_c` 前須由工程師勾選確認 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 錨固長度。
-5. *邊界條件與 Fail-Closed 封鎖 · Fail-Closed Boundaries:* 當輸入違反規範適用範圍（如零梁高／零板厚、柱無效端部條件組合、剪力牆 `L/t ≤ 4.0`、獨立基礎欠缺岩土 `q_a` 依據或基底脫空 `q_min < 0`、無梁平板托板舊檔漏填外緣頂筋、雙向井字板 `1.5d` 切入密肋區、多孔沖切開孔或轉換結構未驗證範圍）時，系統必須明確顯示 `BLOCKED` 或 `NOT ASSESSED`，絕不可輸出虛假 `PASS`。
-6. *自重開關隔離檢查 · Self-Weight Isolation:* 關閉自重時，樓板／樓梯彎矩與牆底軸力必須按精確自重分量下降，而牆身純側向剪力與彎矩須維持不變。
+4. *無放水邊界與嚴格抗剪／沖切判據 · Unpadded Limits & Strict Shear/Punching:* 獨立基礎與樁承台容量檢核不套用 `1e-6` 偏移；樓板密肋與沖切採嚴格 `v < v_c`（等於臨界值須覆核不直接給無箍筋 `PASS`），且所有受拉縱筋計入 `v_c` 前須由工程師勾選確認 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 錨固長度。
+5. *邊界條件與 Fail-Closed 封鎖 · Fail-Closed Boundaries:* 當輸入違反規範適用範圍（如零梁高／零板厚、柱無效端部條件組合、剪力牆 `L/t ≤ 4.0`、獨立基礎欠缺岩土 `q_a` 依據或基底脫空 `q_min < 0`、樁承台欠缺 `P_allow`／地勘依據或出現拉力樁 `P_min < 0`／兩樁面外 `M_y ≠ 0`、無梁平板托板舊檔漏填外緣頂筋、雙向井字板 `1.5d` 切入密肋區、多孔沖切開孔或轉換結構未驗證範圍）時，系統必須明確顯示 `BLOCKED` 或 `NOT ASSESSED`，絕不可輸出虛假 `PASS`。
+6. *自重開關隔離檢查 · Self-Weight Isolation:* 關閉自重時，樓板／樓梯彎矩、樁承台反力與牆底軸力必須按精確自重分量下降，而牆身純側向剪力與彎矩須維持不變。
 
 = 工程模型：多層重力傳力與風荷載 · Project Workspace: Gravity Transfer & Wind (`HK-PROJ-01`)
 
@@ -699,7 +754,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 """
     )
 
-    # Render Chapters 5–10 (6 elements × 5 examples = 30 examples)
+    # Render Chapters 5–11 (7 elements × 5 examples = 35 examples)
     for el_key, heading_title, intro_zh, intro_en in sections_meta:
         typ_parts.append(f"\n= {esc(heading_title)}\n\n")
         typ_parts.append(f"{esc(intro_zh)}\n\n")
@@ -743,11 +798,31 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 """
             )
 
+        if el_key == "pile-cap":
+            typ_parts.append(
+                """#block(breakable: false)[
+== 2 樁／3 樁／4 樁承台桁架公式與短剪跨增強對照（IVE CH7 Table 7.1 & HKCP Cl. 6.7.3）
+
+#table(
+  columns: (16%, 24%, 22%, 38%),
+  inset: 5.5pt,
+  stroke: 0.5pt + luma(185),
+  fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+  table.header([*承台型式 · Cap*], [*桁架底筋拉力 · Truss Tie*], [*短剪跨增強 · Shear Enh.*], [*適用條件與安全閘 · Guards & Cl. 6.7.3 Rules*]),
+  [*2 樁承台* #linebreak() 2-Pile Beam], [`T = F_u L / (4 d)` #linebreak() `= P_max L / (2 d)`], [梁式增強 `v_c · (2.0 d / a_v)`], [面外彎矩 `M_y ≠ 0` 強制 `BLOCKED`（須另設地梁 Ground Tie Beam）；承台寬 ≥ `max(φ+2e, c_y+200)`。],
+  [*3 樁承台* #linebreak() 3-Pile Triangle], [`T_band = F_u L / (9 d)` #linebreak() `= P_max L / (3 d)`（每條邊帶）], [板式增強 `v_c · (1.5 d / a_v)`], [六頂點等邊切角三角形精確面積與 `0.2φ` 截面寬度 `b_v = 2(2r_off+0.3φ)/√3`。],
+  [*4 樁承台* #linebreak() 4-Pile Square/Rect], [`T_chord = F_u L / (8 d)` #linebreak() 全寬 `2 T_chord = V_side L / (2 d)`], [板式增強 `v_c · (1.5 d / a_v)`], [`L/φ ≤ 3` 全寬增強且豁免 1.5d 沖切；`L/φ > 3` 觸發 `1.5φ` 拉力帶折減、`3φ` 剪力帶加權與柱周 `1.5d` 沖切。],
+)
+]
+#v(0.4em)
+"""
+            )
+
         typ_parts.append("== 五個單一數據源實算例題 · Five Single-Source Worked Examples\n\n")
         for ex in by_el.get(el_key, []):
             typ_parts.append(render_example_card(ex))
 
-    # Chapter 11: Official HK BD Code & CEDD Geoguides Baseline Table
+    # Chapter 12: Official HK BD Code & CEDD Geoguides Baseline Table
     typ_parts.append(
         f"""
 #pagebreak(weak: true)
@@ -762,9 +837,9 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   stroke: 0.5pt + luma(185),
   fill: (_, y) => if y == 0 {{ rgb("#e2e8f0") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
   table.header([*官方守則／指南 · Authority & Code*], [*版本與修訂 · Edition*], [*涵蓋條文與構件範圍 · Covered Clauses & Scope*]),
-  [BD CoP for Structural Use of Concrete 2013], [2020 Edition + Feb 2022, Jun 2023 & Apr 2024 Amendments], [Table 2.1 荷載組合、Cl. 5.5 轉換結構、Cl. 6.1.2 抗彎、Cl. 6.1.3 & Table 6.3 抗剪（`f_cu` 上限 80）、Cl. 6.1.4 密肋／井字板、Cl. 6.1.5 沖切與 Fig. 6.14 開孔扣減、Cl. 6.2 柱與牆、Cl. 6.6 樓梯、Cl. 6.7 獨立基礎、Cl. 6.9 壓拉桿模型（STM）、Cl. 7.2–7.3 裂縫與撓度、Cl. 9 最小配筋與細部。],
-  [BD CoP for Foundations 2017], [2024 Edition + Sep 2025 Amendments (PNAP APP-18)], [Cl. 2.2 & Table 2.1 容許承載力、Cl. 2.3.1–2.3.2 沉降（標示 NOT ASSESSED）、Cl. 2.5.4 穩定性、Cl. 4.1–4.2 淺基礎容許承壓、Cl. 4.3 結構要求、Cl. 4.4.1 獨立基礎（PDF p. 55–57）。],
-  [CEDD Geoguides 1–7 (GEO)], [Current Hong Kong Geotechnical Engineering Office Editions], [岩土工程依據：Geoguide 1（擋土牆設計）、Geoguide 2（地質勘探與取樣）、Geoguide 3（香港岩土分類與描述）、Geoguide 4（洞室工程）、Geoguide 5（斜坡維修）、Geoguide 6（大理岩／喀斯特地區基礎）、Geoguide 7（斜坡穩定性與加固）。供獨立基礎容許承載力 `q_a` 與地勘依據溯源參考。],
+  [BD CoP for Structural Use of Concrete 2013], [2020 Edition + Feb 2022, Jun 2023 & Apr 2024 Amendments], [Table 2.1 荷載組合、Cl. 5.5 轉換結構、Cl. 6.1.2 抗彎、Cl. 6.1.3 & Table 6.3 抗剪（`f_cu` 上限 80）、Cl. 6.1.4 密肋／井字板、Cl. 6.1.5 沖切與 Fig. 6.14 開孔扣減、Cl. 6.2 柱與牆、Cl. 6.6 樓梯、Cl. 6.7.1–6.7.2 獨立基礎、Cl. 6.7.3 & Fig. 6.19 樁承台、Cl. 6.9 壓拉桿模型（STM）、Cl. 7.2–7.3 裂縫與撓度、Cl. 8.4.4 錨固、Cl. 9 最小配筋與細部。],
+  [BD CoP for Foundations 2017], [2024 Edition + Sep 2025 Amendments (PNAP APP-18)], [Cl. 2.2 & Table 2.1 容許承載力、Cl. 2.3.1–2.3.2 沉降（標示 NOT ASSESSED）、Cl. 2.5.4 穩定性、Cl. 4.1–4.4 淺基礎與獨立基礎（PDF p. 55–57）、Ch. 5（Cl. 5.1–5.5）深基礎樁基、樁距與剛性樁承台。],
+  [CEDD Geoguides 1–7 (GEO)], [Current Hong Kong Geotechnical Engineering Office Editions], [岩土工程依據：Geoguide 1（擋土牆設計）、Geoguide 2（地質勘探與取樣）、Geoguide 3（香港岩土分類與描述）、Geoguide 4（洞室工程）、Geoguide 5（斜坡維修）、Geoguide 6（大理岩／喀斯特地區基礎）、Geoguide 7（斜坡穩定性與加固）。供獨立基礎 `q_a` 與樁基 `P_allow` 地勘依據溯源參考。],
   [BD CoP for Dead and Imposed Loads 2011], [2021 Edition], [Appendix A 鋼筋混凝土單位重 `24.5 kN/m³`、Table 3.1–3.9 各類用途及樓梯活荷載、Table 3.12 多層樓面活荷載折減。],
   [BD CoP on Wind Effects in Hong Kong 2019], [2019 Edition + Dec 2023 Amendments], [Table 3.1 參考風壓插值、Eq. 2-1 設計風壓及工程模型側向風力計算。],
   [Construction Standard CS2:2012], [2012 Edition], [香港標準鋼筋直徑（6–50 mm）及 Grade 500B / 500C / 250 鋼材參數。],
@@ -780,7 +855,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   #text(size: 8.4pt, fill: rgb("#0f172a"))[
     *線上平台與開源倉庫 · Live Static Webapp & Repository:* #linebreak()
     Webapp: `https://dicky818.github.io/hk-struct-viz/` · GitHub: `https://github.com/Dicky818/hk-struct-viz` #linebreak()
-    本手冊對應版本：`v{esc(version)}`（`HKStructViz-User-Manual-v{esc(version)}.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PF5` 一鍵重現全部 {len(examples)} 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
+    本手冊對應版本：`v{esc(version)}`（`HKStructViz-User-Manual-v{esc(version)}.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 {len(examples)} 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
   ]
 ]
 ]

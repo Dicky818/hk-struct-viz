@@ -11,6 +11,7 @@ import { useSlabStore } from './useSlabStore';
 import { useWallStore } from './useWallStore';
 import { useStairStore } from './useStairStore';
 import { usePadFootingStore } from './usePadFootingStore';
+import { usePileCapStore } from './usePileCapStore';
 import type { ActiveElement } from '../types/structural';
 
 function clone<T>(v: T): T {
@@ -34,6 +35,9 @@ export function captureElementSnapshot(element: ActiveElement): Record<string, u
   }
   if (element === 'pad-footing') {
     return { inputs: clone(usePadFootingStore.getState().inputs) };
+  }
+  if (element === 'pile-cap') {
+    return { inputs: clone(usePileCapStore.getState().inputs) };
   }
   if (element === 'project') {
     return {};
@@ -72,6 +76,9 @@ export function applyWorkedExampleToStores(example: AnyWorkedExample): void {
   } else if (example.element === 'pad-footing') {
     usePadFootingStore.getState().setInputs(clone(example.payload.inputs));
     beamStore.setActiveElement('pad-footing');
+  } else if (example.element === 'pile-cap') {
+    usePileCapStore.getState().setInputs(clone(example.payload.inputs));
+    beamStore.setActiveElement('pile-cap');
   }
 }
 

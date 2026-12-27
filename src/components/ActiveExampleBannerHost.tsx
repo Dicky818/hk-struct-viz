@@ -5,6 +5,7 @@ import { useSlabStore } from '../store/useSlabStore';
 import { useWallStore } from '../store/useWallStore';
 import { useStairStore } from '../store/useStairStore';
 import { usePadFootingStore } from '../store/usePadFootingStore';
+import { usePileCapStore } from '../store/usePileCapStore';
 import type { ActiveElement } from '../types/structural';
 
 interface ActiveExampleBannerHostProps {
@@ -30,6 +31,7 @@ export function ActiveExampleBannerHost({
   const stairInputs = useStairStore((s) => s.inputs);
   const stairRatio = useStairStore((s) => s.stationRatio);
   const padInputs = usePadFootingStore((s) => s.inputs);
+  const pileCapInputs = usePileCapStore((s) => s.inputs);
 
   const stateFingerprint = JSON.stringify(
     activeElement === 'beam'
@@ -42,6 +44,8 @@ export function ActiveExampleBannerHost({
       ? [wallInputs, wallBars, wallStationM]
       : activeElement === 'pad-footing'
       ? padInputs
+      : activeElement === 'pile-cap'
+      ? pileCapInputs
       : [stairInputs, stairRatio]
   );
 

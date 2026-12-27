@@ -268,6 +268,18 @@ def main() -> int:
     check_rel("ST1", "reactionFullWidth_kN", o["reactionFullWidth_kN"], 1.2 * wu_st1 * 3.6 / 2.0, 1e-4)
     check_rel("ST1-ex1.5", "wULS_kNm (1.5 kPa)", o["exercise15Finishes"]["wULS_kNm"], wu_st1_15, 1e-4)
     check_rel("ST1-ex1.5", "maxMoment (1.5 kPa)", o["exercise15Finishes"]["maxMoment_kNmPerM"], m_st1_15, 1e-4)
+    if o.get("extendedDesign"):
+        ext1 = o["extendedDesign"]
+        v_loc_st1 = (wu_st1 * 3.6 / 2.0) * cos_t
+        v_mpa_st1 = (v_loc_st1 * 1000.0) / (1000.0 * 169.0)
+        rho_st1 = min(3.0, max(0.15, (100.0 * (math.pi * 12**2 / 4.0) * (1000.0 / 150.0)) / (1000.0 * 169.0)))
+        vc_st1 = (0.79 / 1.25) * (rho_st1 ** (1 / 3)) * max(0.67, (400.0 / 169.0) ** 0.25) * ((35.0 / 25.0) ** (1 / 3))
+        check_rel("ST1-ext", "vShearMPa", ext1["vShearMPa"], v_mpa_st1, 1e-3)
+        check_rel("ST1-ext", "vcMPa", ext1["vcMPa"], vc_st1, 1e-3)
+        check_rel("ST1-ext", "actualLD", ext1["actualLD"], 3600.0 / 169.0, 1e-3)
+        check_eq("ST1-ext", "flightBonusFactor", ext1["flightBonusFactor"], 1.15)
+        check_eq("ST1-ext", "shearStatus", ext1["shearStatus"], "PASS")
+        check_eq("ST1-ext", "deflectionStatus", ext1["deflectionStatus"], "PASS")
 
     # ST2: Commercial wide flight (strip vs full width 1.8m)
     st2 = by_id["ST2"]

@@ -552,6 +552,24 @@
   .stair-step-status {
     font-size: 8pt;
   }
+  .stair-workspace .stair-extended-design,
+  .stair-workspace .stair-extended-design > div,
+  .stair-workspace .stair-extended-design > div > div,
+  .stair-workspace .stair-extended-design .stair-ext-step,
+  .stair-workspace .stair-extended-design [data-testid="stair-extended-status"],
+  .stair-workspace .stair-extended-design .stair-ext-step > div:first-child > span {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #999 !important;
+  }
+  .stair-workspace .stair-extended-design .stair-ext-step {
+    break-inside: avoid;
+  }
+  .stair-workspace .stair-extended-design .katex,
+  .stair-workspace .stair-extended-design .katex * {
+    background: transparent !important;
+    color: #111 !important;
+  }
   .stair-footer {
     color: #333 !important;
     font-size: 8pt;

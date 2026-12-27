@@ -384,10 +384,13 @@ export function ForceDiagrams({
 
         {/* 2. SFD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-          <div className="mb-1 flex items-center justify-between text-[11px]">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
             <span className="font-semibold text-emerald-400">{t.sfdTitle}</span>
-            <span className="font-mono text-slate-400">
-              Vd = {result.shear.V_crit_kN.toFixed(1)} kN
+            <span className="font-mono text-slate-300" data-testid="beam-sfd-header-readout">
+              Vmax = {result.maxShear_kN.toFixed(1)} kN
+              <span className="text-slate-400">
+                {' '}· Vd = {result.shear.V_crit_kN.toFixed(1)} · Vc = {V_vc_kN.toFixed(1)} kN
+              </span>
             </span>
           </div>
           <svg
@@ -499,10 +502,11 @@ export function ForceDiagrams({
 
         {/* 3. AFD */}
         <div className="rounded-lg border border-slate-800 bg-slate-900/70 p-2">
-          <div className="mb-1 flex items-center justify-between text-[11px]">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
             <span className="font-semibold text-amber-400">{t.afdTitle}</span>
-            <span className="font-mono text-slate-400">
-              0.1fcuAc = {result.axialIgnoreLimit_kN.toFixed(0)}
+            <span className="font-mono text-slate-300" data-testid="beam-afd-header-readout">
+              Nd = {result.Nd_kN.toFixed(1)} kN
+              <span className="text-slate-400"> · Limit 0.1fcuAc = {result.axialIgnoreLimit_kN.toFixed(0)} kN</span>
             </span>
           </div>
           <svg

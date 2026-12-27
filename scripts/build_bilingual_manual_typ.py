@@ -341,6 +341,30 @@ def render_example_card(ex: dict) -> str:
             ex15 = o["exercise15Finishes"]
             flex_rows.append(_calc_row("Finishes 1.0 → 1.5 kPa", f"w_ULS = {fmt_num(ex15['wULS_kNm'], 3)} kN/m, M_max = {fmt_num(ex15['maxMoment_kNmPerM'], 3)} kN·m/m", "Single-param exercise", op="→"))
         solution_blocks.append(_calc_section("Design Moment & Flexure Check (1 m strip)", flex_rows))
+        ext = o.get("extendedDesign")
+        if ext:
+            solution_blocks.append(_calc_section("Waist Shear, Deflection & Detailing (Table 6.3 / 7.3–7.4 / Cl. 8.4.4)", [
+                _calc_row(
+                    "Waist shear, v vs v_c",
+                    f"V_local = {fmt_num(ext['maxLocalShearKNPerM'], 2)} kN/m → v = {fmt_num(ext['vShearMPa'], 3)} vs v_c = {fmt_num(ext['vcMPa'], 3)} MPa",
+                    f"{ext['shearStatus']} (Table 6.3)",
+                    underline=True,
+                    op=":",
+                ),
+                _calc_row(
+                    "Deflection l/d (+15% bonus)",
+                    f"Actual = {fmt_num(ext['actualLD'], 1)} vs Allow = {fmt_num(ext['allowableLD'], 1)} (Basic {ext['basicLD']} × m_t {fmt_num(ext['mfTension'], 2)} × {fmt_num(ext['flightBonusFactor'], 2)})",
+                    f"{ext['deflectionStatus']} (Cl. 6.6.2.1)",
+                    underline=True,
+                    op=":",
+                ),
+                _calc_row(
+                    "Dist. steel & anchorage",
+                    f"{ext['transverseLabel']} ({fmt_num(ext['asTransProvMm2PerM'], 0)} vs {fmt_num(ext['asTransReqMm2PerM'], 0)} mm²/m, {ext['transverseStatus']}) · L_anc = {ext['anchorageLengthMm']} mm",
+                    "Cl. 9.3.1.1 / 8.4.4",
+                    op=":",
+                ),
+            ]))
 
     else:  # pad-footing (CH7)
         param_rows = [
@@ -519,8 +543,8 @@ def main() -> int:
         (
             "staircase",
             "樓梯模組指南、ST1 基準與 5 個實算例子 · Staircase Workspace & Examples (ST1–ST5)",
-            "分析簡支直跑鋼筋混凝土樓梯（CoP Concrete 2013 Cl. 6.6.1.3），將斜腰板與三角踏步自重精確換算至水平投影面，計算有效跨度 L_eff = min(中心距, 淨跨 + d)，同步繪製局部斜向 BMD／SFD／AFD 並區分 1 m 單位板帶反力與全梯寬 B 總反力。ST1 基準固定為面層 1.0 kPa（w_ULS = 18.042 kN/m、M_max = 29.228 kN·m/m），並附「只改一項至 1.5 kPa」練習對照（18.742 kN/m、30.362 kN·m/m）。",
-            "Designs simply-supported longitudinal RC stair flights (Cl. 6.6.1.3), projecting inclined waist and triangular steps onto horizontal plan, computing L_eff = min(c/c, clear + d), plotting inclined local BMD/SFD/AFD, and distinguishing 1 m strip vs full-width B reactions. Maintains ST1 1.0 kPa baseline + 1.5 kPa single-parameter exercise.",
+            "分析簡支直跑及整體現澆含上下平台之鋼筋混凝土樓梯（CoP Concrete 2013 Cl. 6.6.1.2 Eq. 6.70 & Cl. 6.6.1.3），將斜腰板與三角踏步自重精確換算至水平投影面，計算有效跨度 L_eff 並同步繪製局部斜向 BMD／SFD／AFD（顯示切面值與 |max|），區分 1 m 單位板帶反力與全梯寬 B 總反力。自 v0.18.0 起深度整合 stairDesign.ts 進階檢核至 KPI、右側溯源、A4 列印與本說明書，完整涵蓋 Table 6.3 無箍筋腰板抗剪（含 0.67 深度係數下限及 80 MPa 上限）、Table 7.3–7.4 暨 Cl. 6.6.2.1（梯段佔比 ≥ 60% 之 +15% 跨厚比增益）撓度檢核、Cl. 9.3.1.1(a) 橫向分布筋與 Cl. 8.4.4 陰角防拉脫交叉錨固 L_anc；4.5 kN 集中活載與直接裂縫寬度仍誠實標示為 NOT ASSESSED。ST1 基準固定為面層 1.0 kPa（w_ULS = 18.042 kN/m、M_max = 29.228 kN·m/m），並附「只改一項至 1.5 kPa」練習對照。",
+            "Designs simply-supported and monolithic RC stair flights with optional landings (Cl. 6.6.1.2 Eq. 6.70 & Cl. 6.6.1.3), projecting inclined waist and triangular steps onto horizontal plan, plotting inclined local BMD/SFD/AFD with |max| readouts, and distinguishing 1 m strip vs full-width B reactions. Since v0.18.0, stairDesign.ts is deeply integrated into KPIs, provenance, A4 print, and this manual: Table 6.3 waist shear without links (0.67 floor, 80 MPa cap), Table 7.3–7.4 + Cl. 6.6.2.1 (+15% flight bonus) deflection, Cl. 9.3.1.1(a) transverse steel, and Cl. 8.4.4 re-entrant corner anchorage L_anc, while keeping 4.5 kN point load and direct crack width honestly NOT ASSESSED. Maintains ST1 1.0 kPa baseline + 1.5 kPa single-parameter exercise.",
         ),
         (
             "pad-footing",
@@ -570,7 +594,7 @@ def main() -> int:
       [*版本 · Release*], [v{esc(version)} (Schema v{esc(data['schemaVersion'])} · Per-Release Auto-Synced PDF)],
       [*規範基準 · Standards*], [BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7 · CS2:2012],
       [*算例覆蓋 · Coverage*], [{len(examples)} 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
-      [*核對基準 · Verification*], [單一數據源算例快照（106 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest 及發版守衛驗證],
+      [*核對基準 · Verification*], [單一數據源算例快照（112 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
       [*發布日期 · Date*], [{esc(release_date)} · GitHub Pages Static App (No Supabase)],
     )
     #v(1.3em)

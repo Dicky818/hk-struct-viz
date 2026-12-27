@@ -23,6 +23,7 @@ function StripForceChart({
   mode,
   hoverPos,
   onHover,
+  summaryMeta,
 }: {
   title: string;
   stations: SlabSectionStation[];
@@ -30,6 +31,7 @@ function StripForceChart({
   mode: 'M' | 'V';
   hoverPos: number | null;
   onHover?: (x: number | null) => void;
+  summaryMeta?: string;
 }) {
   const W = 440;
   const H = 128;
@@ -42,7 +44,8 @@ function StripForceChart({
   const zeroY = padT + plotH * 0.5;
 
   const vals = stations.map((s) => (mode === 'M' ? s.M_kNmPerM : s.V_kNPerM));
-  const maxAbs = Math.max(1, ...vals.map((v) => Math.abs(v)));
+  const rawMaxAbs = vals.length > 0 ? Math.max(...vals.map((v) => Math.abs(v))) : 0;
+  const maxAbs = Math.max(1, rawMaxAbs);
 
   const xScale = (pos: number) => padL + (pos / Math.max(0.1, spanM)) * plotW;
   // Engineering convention: BMD positive sagging DOWNWARD (+M -> +Y), SFD positive UPWARD
@@ -70,18 +73,23 @@ function StripForceChart({
 
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-2">
-      <div className="flex items-center justify-between text-[11px] mb-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] mb-1">
         <span className="font-semibold text-slate-200">{title}</span>
         {hoveredStation ? (
           <span className="font-mono text-sky-300">
             x={hoveredStation.posM.toFixed(2)}m ·{' '}
             {mode === 'M'
-              ? `M=${hoveredStation.M_kNmPerM.toFixed(2)} kNm/m`
+              ? `M=${hoveredStation.M_kNmPerM.toFixed(2)} kN·m/m`
               : `V=${hoveredStation.V_kNPerM.toFixed(2)} kN/m`}
           </span>
         ) : (
-          <span className="font-mono text-slate-400">
-            Max = {maxAbs.toFixed(2)} {mode === 'M' ? 'kNm/m' : 'kN/m'}
+          <span
+            className="font-mono text-slate-300"
+            data-testid={mode === 'M' ? 'slab-bmd-header-readout' : 'slab-sfd-header-readout'}
+          >
+            {mode === 'M' ? 'Mmax' : 'Vmax'} = {rawMaxAbs.toFixed(2)}{' '}
+            {mode === 'M' ? 'kN·m/m' : 'kN/m'}
+            {summaryMeta && <span className="text-slate-400"> · {summaryMeta}</span>}
           </span>
         )}
       </div>
@@ -973,6 +981,7 @@ export function SlabAnalysisPanel({
               mode="M"
               hoverPos={hoverPosX}
               onHover={onHoverPosX}
+              summaryMeta={`Gov ${result.maxMomentKNmPerM.toFixed(2)} · As,prov ${result.governingStrip.AsProvMm2PerM.toFixed(0)} mm²/m`}
             />
             <SyncedStripForceChart
               title={isEn ? 'X-Strip Shear Force SFD (kN/m)' : 'X 向板帶剪力圖 SFD（kN/m）'}
@@ -981,6 +990,7 @@ export function SlabAnalysisPanel({
               mode="V"
               hoverPos={hoverPosX}
               onHover={onHoverPosX}
+              summaryMeta={`v/vc = ${result.slabShearStressMPa.toFixed(2)}/${result.slabVcMPa.toFixed(2)} MPa (${result.slabShearStatus})`}
             />
           </div>
 

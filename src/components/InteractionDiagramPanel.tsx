@@ -665,6 +665,8 @@ function ColumnForceDiagrams({
     const padT = 16;
     const padB = 18;
     const vals = stations.flatMap((s) => (getVal2 ? [getVal1(s), getVal2(s)] : [getVal1(s)]));
+    const peak1 = stations.length > 0 ? Math.max(...stations.map((s) => Math.abs(getVal1(s)))) : 0;
+    const peak2 = getVal2 && stations.length > 0 ? Math.max(...stations.map((s) => Math.abs(getVal2(s)))) : null;
     const maxAbs = Math.max(1, ...vals.map((v) => Math.abs(v))) * 1.15;
     const xS = (z: number) => padL + (z / Math.max(L0, 0.1)) * (W - padL - padR);
     const yMid = padT + (H - padT - padB) / 2;
@@ -677,12 +679,12 @@ function ColumnForceDiagrams({
 
     return (
       <div className="rounded-lg border border-slate-800 bg-slate-950/75 p-1.5">
-        <div className="flex items-center justify-between text-[10px] px-1 mb-0.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] px-1 mb-0.5">
           <span className="font-semibold text-slate-200">{title}</span>
-          <div className="flex items-center gap-2 font-mono text-[9.5px]">
-            <span style={{ color: color1 }}>━ {legend1}</span>
-            {legend2 && <span style={{ color: color2 }}>╌ {legend2}</span>}
-            <span className="text-slate-500">({unit})</span>
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[9.5px]">
+            <span style={{ color: color1 }}>━ {legend1}={peak1.toFixed(1)}</span>
+            {legend2 && peak2 !== null && <span style={{ color: color2 }}>╌ {legend2}={peak2.toFixed(1)}</span>}
+            <span className="text-slate-400">({unit})</span>
           </div>
         </div>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block">
@@ -711,10 +713,10 @@ function ColumnForceDiagrams({
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5" data-testid="column-force-diagrams">
       {renderStrip(
         lang === 'en' ? 'BMD-X along height (incl. P–Δ Madd)' : 'X 軸彎矩圖 BMD-Mx（含二階附加彎矩 Madd）',
-        'kNm',
+        'kN·m',
         (s) => s.MxTotal,
         (s) => s.MxFirst,
         '#f43f5e',
@@ -724,7 +726,7 @@ function ColumnForceDiagrams({
       )}
       {renderStrip(
         lang === 'en' ? 'BMD-Y along height (incl. P–Δ Madd)' : 'Y 軸彎矩圖 BMD-My（含二階附加彎矩 Madd）',
-        'kNm',
+        'kN·m',
         (s) => s.MyTotal,
         (s) => s.MyFirst,
         '#c084fc',
@@ -739,8 +741,8 @@ function ColumnForceDiagrams({
         (s) => s.Vy,
         '#10b981',
         '#38bdf8',
-        'N (AFD)',
-        'Vy (SFD)'
+        'N',
+        'Vy'
       )}
     </div>
   );

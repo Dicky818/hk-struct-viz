@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.16.9-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--10-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.17.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--27-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -43,7 +43,7 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **階段 B：「工程模型 Project」可追溯重力荷載傳遞（`v0.10.0`）**：實作單層純重力傳力鏈 `1-Way Slab S1 (4m×6m) → Simply-Supported Beams B1/B2 (6m) → Columns C1–C4`，支援 **283.2000 kN** 全域垂直平衡檢核（殘差 `≤ 0.0001 kN`）、符號轉換預覽確認、待重算（Stale）傳播與列印封鎖、7 項防錯守衛及一鍵傳送至獨立基礎。
 - **階段 C：獨立基礎（Pad Footing）模組（`v0.11.0`）**：新增第 6 個核心構件（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1 與《混凝土 2013》Cl. 6.7.1–6.7.2），強制輸入岩土容許承載力與依據（無隱藏預設）、嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計、基底脫空 Fail-Closed 封鎖（2D 反力雲圖紅斜線標示，絕不歸零），並採獨立誠實檢核表（沉降與滑移／傾覆標示 `NOT ASSESSED`）。
 <!-- AUTO-MANUAL-START -->
-- **《HKStructViz v0.16.9 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.16.9.pdf`](public/HKStructViz-User-Manual-v0.16.9.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
+- **《HKStructViz v0.17.0 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.17.0.pdf`](public/HKStructViz-User-Manual-v0.17.0.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋全部 30 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
 <!-- AUTO-MANUAL-END -->
 
 ### 梁自重面積 / Beam self-weight area
@@ -132,6 +132,14 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.17.0 (2026-12-27) `CoP 計算變動`
+> Phase 1 地基收口與工程嚴謹度大升級：梁實配抗彎承載力 Mu 全面改為嚴格 0.45 fcu 矩形應力塊平衡法（單筋不含頂部架立筋、雙筋採應變相容 fsc，BM1 由 321.7 修正為 307.3 kN·m）；合入梁剪力跳點左右截面選取與工況／A4 物理側別保持（原 PR #8/#7）；整合桌面單頁三欄無外捲修復、BMD 同步顯示作用彎矩 M 與 Cap Mu、CEDD Geoguides 1–7 規範溯源，並升級使用說明書 PDF 為正宗香港繁體字體（Noto CJK HK）及完整 CON4339 CH1–CH7 逐行代入格式。Phase 1 foundation release: exact 0.45 fcu rectangular stress-block Mu equilibrium, beam jump-point L/R side selection, single-screen desktop tri-pane fix, BMD M + Cap Mu readout, CEDD Geoguides 1–7 skill provenance, and HK Traditional CJK CH1–CH7 expanded manual.
+
+- **新增 (Added)**：新增嚴格矩形應力塊抗彎承載力求解函式 calcProvidedFlexuralCapacityHK2013（src/engine/beamSolver.ts）：依 HKCP-2013 Cl. 6.1.2.4(c) 0.45 fcu 壓應力塊與 x ≤ x_max 上限精確計算矩形單筋、翼緣梁（中性軸落入翼緣或腹板）與雙筋梁實配承載力 Mu，單筋梁依 IVE CH4 §4.2.3(a) 排除頂部架立筋，雙筋梁依應變相容計算受壓筋應力 f_sc = min(0.87 fy, Es ε_cu(1 − d'/x))，並新增完整單元測試覆蓋。Added exact 0.45 fcu rectangular stress-block Mu solver (calcProvidedFlexuralCapacityHK2013) excluding top carrier bars for singly-reinforced beams and using strain-compatible f_sc for doubly-reinforced beams, with unit tests.；合入梁跳點（支座／集中力）左右截面獨立選取與物理側別保持（beamSectionSelection.ts、useBeamStore.ts、BeamSectionPrint.tsx、BeamStationScene.tsx、ForceDiagrams.tsx 及 3 套測試與 D5 Python 檢核腳本）：按上一站／下一站可明確切換點載左右剪力（如 +30 vs −30 kN），切換工況與 A4 列印均嚴格保持物理側別且絕不插值補造缺失側。Ported beam jump-point left/right side selection and physical side preservation across load cases, 3D scene, diagrams, and native A4 print with full test coverage.；合入 CEDD GEO Geoguides 1–7 與 Foundations 2017 官方條文溯源參考（skills/hk-bd-cop-structural/references/cedd-geoguides.md，PR #2）。Added official CEDD Geoguides 1–7 provenance reference to hk-bd-cop-structural skill (PR #2).；擴充單一數據源算例快照（export_worked_examples.ts）與雙語說明書生成器（build_bilingual_manual_typ.py）：全部 30 個算例改採 CON4339 CH1–CH7 四欄「=」對齊手算排版，並直接輸出求解器中間代入步驟（d、K、z、x、精確 Mu、Table 6.3 vc 因子、Table 7.3–7.5 撓度 fs/mt/mc 及基礎 u0/u1/Vp）。Expanded single-source worked example snapshots and rewrote all 30 manual examples in CON4339 CH1–CH7 aligned step-by-step substitution format.
+- **優化與更新 (Changed)**：將說明書 Typst 排版主題（scripts/manual/report-theme.typ）切換為環境內建之正宗香港繁體字體 Noto Serif CJK HK / Noto Sans CJK HK（region: hk），徹底消除編譯缺字警告並修正港式繁體字形。Switched Typst User Manual typography to authentic Hong Kong Traditional Chinese fonts (Noto Serif/Sans CJK HK), eliminating missing-font warnings.；桌面版根容器改為單頁視窗高度鎖定（App.tsx: lg:h-screen lg:overflow-hidden）並將 7 大工作區三欄改為 lg:h-full lg:min-h-0；深度連結（?example=audit-*）改用內部捲動 scrollElementBelowHeader，消除外層捲動與下方深色空白。Locked desktop root layout to single viewport height across all 7 workspaces and confined audit deep-link scrolling to the inner workings pane.；梁彎矩圖（ForceDiagrams.tsx）標題改為同時顯示作用設計彎矩 M（單跨簡支純均布荷載自動附註 0.125wL²）與精確截面承載力 Cap Mu =（由近似符號 ≈ 改為精確等號 =）。Updated Beam BMD header to display applied design moment M (noting 0.125wL² for simply-supported pure UDL) alongside exact Cap Mu =.
+- **錯誤修正 (Fixed)**：修正梁實配抗彎承載力 Mu 沿用設計彎矩內力臂 z 線性放大所導致之偏不保守高估（BM1 由 321.70 修正為嚴格平衡 307.30 kN·m；BM4 C80 雙筋梁準確檢出受壓筋未屈服 f_sc = 428.7 MPa，由 1223.03 修正為 1218.22 kN·m）。Fixed unconservative linear lever-arm overestimate of beam Mu_cap_kNm (BM1 321.70 → 307.30 kN·m; BM4 C80 unyielded compression steel 1223.03 → 1218.22 kN·m).；修正梁剪力跳點無法選取左側截面及切換工況遺失物理側別的缺陷。Fixed beam shear jump-point left-side selection and cross-case physical side rebinding.
+- **移除／剷除 (Removed)**：移除梁 Mu 計算中之設計內力臂線性近似與單筋梁架立筋計入抗壓承載力之舊邏輯，並清理舊版 public/HKStructViz-User-Manual-v0.16.9.pdf。Removed legacy linear lever-arm Mu approximation, singly-reinforced carrier-bar compression credit, and obsolete v0.16.9 manual PDF.
+
 ### v0.16.9 (2026-12-10)
 > 使用說明書全面同步與每版自動發版守衛：將繁中加英文雙語 PDF 使用說明書由 v0.11.0 升級至 v0.16.9，納入轉換梁／轉換板、CEDD Geoguides 1–7、多層傳力與風荷載及 D2-SLAB-01 三階段樓板抗剪與沖切完整指南；右上角下載按鈕、單一數據源算例快照與 CI 發版檢查改為每版強制同步。Bilingual User Manual synchronized to v0.16.9 with dynamic version binding and mandatory per-release manual sync guard in CI.
 
@@ -161,11 +169,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **新增 (Added)**：雙向實心板逐邊抗剪檢核（tw_x_cont / tw_x_disc / tw_y_cont / tw_y_disc）及長向連續邊獨立頂筋輸入（topBarDiaY / topBarSpacingYmm）。Per-edge two-way linear shear verification and optional Y-direction top steel inputs.；雙向板參數側邊欄納入 Cl. 6.1.2.5(c) 延伸／錨固確認勾選，於分析面板與原生 A4 同步顯示逐邊計算過程。Anchorage confirmation gate and synchronized UI/A4 per-edge shear tables for two-way slabs.
 - **優化與更新 (Changed)**：局部收窄 D2-SLAB-01 工程依賴封鎖至無梁平板（flat-slab）及密肋／井字板（waffle），解除已核驗之雙向實心板封鎖；歷史已發樓板計算書覆查仍須獨立結案。Scoped D2-SLAB-01 hold to flat-slab and waffle only; historical calculation-sheet closure remains separate.
 - **錯誤修正 (Fixed)**：修正雙向板共用線剪力誤用短向跨中底筋（strips[0]）、誤用 dx 及等號 v===vc 誤判 PASS 的缺陷；改以最嚴狀態與最高 v/vc 選定主控邊。Fixed two-way shear tension-layer/steel pairing, strict v < vc equality, and utilization-based governing edge selection.；移除雙向與單向板有效深度及間距隱性 Math.max 夾值與缺板帶 500 mm²/m 暗補，無效幾何直接 fail-closed 觸發 BLOCKED。Removed silent effective-depth/spacing clamps and 500 mm²/m fallback in favour of fail-closed BLOCKED validation.
-
-### v0.16.5 (2026-12-09) `CoP 計算變動`
-> 基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.
-
-- **錯誤修正 (Fixed)**：保留幾何近零容差；判斷使用未取整值。Geometric tolerances do not move capacity thresholds.；分開板總厚與有效深度；多孔未覆核時明示 NOT ASSESSED。Clarified opening scope and per-formula code references.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

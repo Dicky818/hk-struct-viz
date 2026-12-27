@@ -151,7 +151,11 @@ export interface BeamInputs {
   transferStoreyHeightBelowM?: number;  // Storey height Hs below transfer beam for Cl. 5.5(g) Hs/700
 }
 
+export type BeamStationSide = 'left' | 'right' | 'sample' | 'unavailable';
+
 export interface StationResult {
+  /** Physical side from the analytical evaluator; omitted legacy metadata is unavailable. */
+  side?: BeamStationSide;
   x: number;                   // Position along total beam length (m)
   M: number;                   // Design ULS bending moment (kNm), + sagging, - hogging
   V: number;                   // Design ULS shear force (kN)
@@ -178,7 +182,7 @@ export interface BeamLoadCaseSummary {
   reactions_kN: number[];
   /** Actual applied loads and analytical signed extrema; independent of the UI selector. */
   ulsTrace?: BeamUlsCaseTrace;
-  stations: { x: number; M: number; V: number; N: number; deltaMm: number }[];
+  stations: { x: number; M: number; V: number; N: number; deltaMm: number; side?: BeamStationSide }[];
 }
 
 export interface BeamUlsSpanTrace {

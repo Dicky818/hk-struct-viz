@@ -2,17 +2,17 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { BeamAnalysisResult } from '../types/structural';
-import { emitBeamSelection, isStationClick, selectBeamSection } from '../engine/beamSectionSelection';
+import { emitBeamSelection, isStationClick, resolveBeamSection, selectBeamSection, type BeamSectionIdentity } from '../engine/beamSectionSelection';
 
 /** Undeformed analytical beam envelope: raycast only, not a DOM selection overlay. */
-export function BeamStationScene({ result, x, width, height, onSelect, telemetry }: {
-  result: BeamAnalysisResult; x: number | null; width: number; height: number;
+export function BeamStationScene({ result, x, selectedSection, width, height, onSelect, telemetry }: {
+  result: BeamAnalysisResult; x: number | null; selectedSection?: BeamSectionIdentity | null; width: number; height: number;
   onSelect: (x: number) => void; telemetry: React.RefObject<HTMLDivElement>;
 }) {
   const { gl, camera, invalidate } = useThree();
   const mesh = useRef<THREE.Mesh>(null);
   const cut = useRef<THREE.Group>(null);
-  const section = selectBeamSection(result, x);
+  const section = resolveBeamSection(result, x, selectedSection);
   useEffect(() => {
     const canvas = gl.domElement;
     let down: { x: number; y: number; travel: number; id: number } | null = null;
@@ -38,7 +38,7 @@ export function BeamStationScene({ result, x, width, height, onSelect, telemetry
       if (!hit) return;
       const selected = selectBeamSection(result, hit.point.x + result.totalLengthM / 2);
       if (!selected) return;
-      emitBeamSelection('canvas', result, x, selected.sample.x, { point: hit.point.toArray(), distance: hit.distance, object: mesh.current.name, travel, client: [e.clientX, e.clientY] });
+      emitBeamSelection('canvas', result, x, selected.sample.x, { point: hit.point.toArray(), distance: hit.distance, object: mesh.current.name, travel, client: [e.clientX, e.clientY] }, selectedSection);
       onSelect(selected.sample.x); invalidate();
     };
     const cancel = () => { down = null; };
@@ -52,7 +52,7 @@ export function BeamStationScene({ result, x, width, height, onSelect, telemetry
       window.removeEventListener('pointerup', end);
       window.removeEventListener('pointercancel', cancel);
     };
-  }, [gl, camera, result, x, onSelect, invalidate]);
+  }, [gl, camera, result, x, selectedSection, onSelect, invalidate]);
   useFrame(() => {
     if (!telemetry.current) return;
     const r = gl.domElement.getBoundingClientRect();
@@ -63,7 +63,7 @@ export function BeamStationScene({ result, x, width, height, onSelect, telemetry
     });
     cut.current?.updateWorldMatrix(true, false);
     const actual = cut.current?.getWorldPosition(new THREE.Vector3()).toArray() ?? null;
-    telemetry.current.dataset.scene = JSON.stringify({ stationId: section?.stationId ?? null, actualCutWorld: actual, targets, camera: camera.position.toArray() });
+    telemetry.current.dataset.scene = JSON.stringify({ stationId: section?.stationId ?? null, revision: section?.revision, caseId: section?.caseId, index: section?.index, side: section?.side, actualCutWorld: actual, targets, camera: camera.position.toArray() });
   });
   return <>
     <mesh ref={mesh} name="beam-analytical-picking-envelope">

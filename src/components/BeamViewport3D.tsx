@@ -13,7 +13,7 @@ import type {
 import { tdlIntensityAt, type BeamShearDesignOutput } from '../engine/beamSolver';
 import { sampleBeamStations } from '../engine/beamStationSampling';
 import { BeamStationScene } from './BeamStationScene';
-import { selectBeamSection } from '../engine/beamSectionSelection';
+import { beamSideLabel, resolveBeamSection, type BeamSectionIdentity } from '../engine/beamSectionSelection';
 import { UI_STRINGS } from '../i18n/translations';
 
 interface BeamViewport3DProps {
@@ -25,6 +25,7 @@ interface BeamViewport3DProps {
   showNeutralAxis: boolean;
   showLoadArrows: boolean;
   hoverX: number | null;
+  selectedSection?: BeamSectionIdentity | null;
   onSelectStation?: (x: number) => void;
 }
 
@@ -597,11 +598,12 @@ export function BeamViewport3D({
   showNeutralAxis,
   showLoadArrows,
   hoverX,
+  selectedSection,
   onSelectStation = () => {},
 }: BeamViewport3DProps) {
   const t = UI_STRINGS[lang];
   const telemetry = useRef<HTMLDivElement>(null);
-  const section = selectBeamSection(result, hoverX);
+  const section = resolveBeamSection(result, hoverX, selectedSection);
   const L = result.totalLengthM;
   const h = inputs.depthMm / 1000;
   const bw = inputs.widthMm / 1000;
@@ -647,10 +649,10 @@ export function BeamViewport3D({
           </mesh>
         )}
 
-        <BeamStationScene result={result} x={hoverX} width={Math.max(bw, beff)} height={h} onSelect={onSelectStation} telemetry={telemetry} />
+        <BeamStationScene result={result} x={hoverX} selectedSection={selectedSection} width={Math.max(bw, beff)} height={h} onSelect={onSelectStation} telemetry={telemetry} />
         {section && <Html position={[section.worldX, h * 0.95, 0]} center distanceFactor={10}>
           <div className="pointer-events-none whitespace-nowrap rounded bg-sky-500/95 px-2 py-0.5 text-[10px] font-mono text-slate-950">
-            x = {section.sample.x.toFixed(2)} m
+            x = {section.sample.x.toFixed(2)} m · <span data-testid="beam-3d-station-side" data-side={section.side}>{beamSideLabel(section.side)}</span>
           </div>
         </Html>}
 

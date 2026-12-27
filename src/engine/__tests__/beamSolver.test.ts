@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   analyzeBeam,
   calcEffectiveFlangeWidthHK2013,
+  calcProvidedFlexuralCapacityHK2013,
   CONCRETE_UNIT_WEIGHT_KN_M3,
   createDefaultBeamLoadCases,
   designBeamFlexureHK2013,
@@ -571,3 +572,129 @@ describe('v0.5.0 Beam Major Upgrade: Flanged T/L Beams, End Supports, Unequal Sp
     expect(kStep.substitutionLatex).toContain('Doubly');
   });
 });
+
+describe('v0.17.0 Exact 0.45 fcu Rectangular Stress-Block Flexural Capacity (Mu_cap_kNm)', () => {
+  it('BM1 singly-reinforced rectangular (3T25): exact equilibrium gives 307.30 kN·m (not linear 321.70 kN·m) and excludes top carrier bars', () => {
+    const bm1 = analyzeBeam({
+      ...HK_BEAM_PRESETS.residential.inputs,
+      tdlGkPeak: 0,
+      tdlQkPeak: 0,
+      pointLoadGk: 0,
+      pointLoadQk: 0,
+    });
+    // Exact check: As_prov = 3 * pi * 25^2 / 4 = 1472.6216 mm^2
+    // T = 0.87 * 500 * 1472.6216 = 640590.38 N
+    // s = T / (0.45 * 35 * 300) = 135.5747 mm; z = 547.5 - s/2 = 479.7127 mm
+    // Mu = T * z / 1e6 = 307.2993 kN·m
+    expect(bm1.flexure.mode).toBe('singly_reinforced');
+    expectWithinRel(bm1.flexure.Mu_cap_kNm, 307.2993, 1e-4);
+
+    // Changing nominal top carrier bars in singly-reinforced mode must NOT inflate Mu
+    const bigCarriers = designBeamFlexureHK2013({
+      M_kNm: 214.983,
+      b: 300,
+      d: 547.5,
+      d_prime: 48,
+      h: 600,
+      fcu: 35,
+      fy: 500,
+      mainBarDia: 25,
+      compBarDia: 32,
+      asProvMode: 'manual',
+      manualBarCount: 3,
+      manualCompBarCount: 6,
+    });
+    expect(bigCarriers.mode).toBe('singly_reinforced');
+    expect(bigCarriers.Mu_cap_kNm).toBeCloseTo(307.2993, 2);
+  });
+
+  it('caps over-reinforced singly-reinforced rectangular section at balanced concrete capacity K\' fcu b d²', () => {
+    const over = designBeamFlexureHK2013({
+      M_kNm: 214.983,
+      b: 300,
+      d: 547.5,
+      d_prime: 48,
+      h: 600,
+      fcu: 35,
+      fy: 500,
+      mainBarDia: 40,
+      compBarDia: 16,
+      asProvMode: 'manual',
+      manualBarCount: 6, // 7539.8 mm² >> balanced steel
+      manualCompBarCount: 2,
+    });
+    const Mu_bal = (0.156 * 35 * 300 * 547.5 * 547.5) / 1e6; // 491.0007 kNm
+    expectWithinRel(over.Mu_cap_kNm, Mu_bal, 1e-4);
+  });
+
+  it('handles flanged T-beam sagging both when stress block stays in flange and when large As_prov pushes stress block into web', () => {
+    // 1. Light steel -> s <= hf (flange block)
+    const inFlange = calcProvidedFlexuralCapacityHK2013({
+      bw: 300,
+      beff: 1500,
+      hf: 150,
+      d: 550,
+      d_prime: 50,
+      fcu: 35,
+      fy: 500,
+      As_prov_mm2: 2000,
+      As_prime_eff_mm2: 0,
+      K_prime: 0.156,
+      stressBlockFactor: 0.9,
+      alpha_z: 0.45,
+      eps_cu: 0.0035,
+    });
+    // T = 870 kN, s = 870e3 / (0.45*35*1500) = 36.825 mm < 150 mm; d-s/2 = 531.59 > 0.95*550=522.5 -> 0.95d cap!
+    expect(inFlange.s_cap_mm).toBeLessThan(150);
+    expectWithinRel(inFlange.Mu_cap_kNm, (870_000 * 0.95 * 550) / 1e6, 1e-4);
+
+    // 2. Heavy steel -> s > hf (extends into web)
+    // C_flange_full = 0.45 * 35 * 1500 * 150 = 3,543,750 N (needs As > 8146 mm²)
+    const inWeb = calcProvidedFlexuralCapacityHK2013({
+      bw: 300,
+      beff: 1000,
+      hf: 100,
+      d: 530,
+      d_prime: 50,
+      fcu: 40,
+      fy: 500,
+      As_prov_mm2: 4800, // T = 2,088,000 N > C_flange_full (0.45*40*1000*100 = 1,800,000 N)
+      As_prime_eff_mm2: 0,
+      K_prime: 0.156,
+      stressBlockFactor: 0.9,
+      alpha_z: 0.45,
+      eps_cu: 0.0035,
+    });
+    // Cc_ovh = 0.45*40*700*100 = 1,260,000 N; remaining web = 828,000 N -> s = 828,000 / (0.45*40*300) = 153.333 mm
+    // M = 1,260,000*(530-50) + 828,000*(530-76.6667) = 604.8e6 + 375.36e6 = 980.16 kNm
+    expect(inWeb.s_cap_mm).toBeGreaterThan(100);
+    expectWithinRel(inWeb.Mu_cap_kNm, 980.16, 1e-4);
+  });
+
+  it('doubly-reinforced section uses strain-compatible f_sc (catching unyielded compression steel in C80 / high redistribution)', () => {
+    // High redistribution beta_b = 0.70 (IVE CH4 p.35 scenario: fcu=40, b=550, d=570, d'=70)
+    // K' = 0.402*(0.7-0.4) - 0.18*(0.3)^2 = 0.1044 -> x_max ~ 172.1 mm -> d'/x_max = 0.407 > 0.379 -> f_sc < 435 MPa!
+    const K_prime_30 = 0.402 * 0.3 - 0.18 * 0.09;
+    const res = calcProvidedFlexuralCapacityHK2013({
+      bw: 550,
+      beff: 550,
+      hf: 0,
+      d: 570,
+      d_prime: 70,
+      fcu: 40,
+      fy: 500,
+      As_prov_mm2: 6000,
+      As_prime_eff_mm2: 3496,
+      K_prime: K_prime_30,
+      stressBlockFactor: 0.9,
+      alpha_z: 0.45,
+      eps_cu: 0.0035,
+    });
+    expect(res.fsc_cap_MPa).toBeGreaterThan(350);
+    expect(res.fsc_cap_MPa).toBeLessThan(0.87 * 500);
+    // Must be strictly less than naive 0.87*fy assumption
+    const naiveCap = (K_prime_30 * 40 * 550 * 570 * 570 + 0.87 * 500 * 3496 * 500) / 1e6;
+    expect(res.Mu_cap_kNm).toBeLessThan(naiveCap);
+  });
+});
+

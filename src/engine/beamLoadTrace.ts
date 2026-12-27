@@ -125,7 +125,13 @@ export function unifyBeamUlsStations(cases: BeamLoadCaseSummary[]) {
       if (j < 0) j = old.length - 1;
       const hi = old[j], lo = old[Math.max(0, j - 1)];
       const t = hi.x === lo.x ? 0 : (p.x - lo.x) / (hi.x - lo.x);
-      return { x: p.x, M: r.M, V: r.V, N: c.Nd_kN, deltaMm: lo.deltaMm + t * (hi.deltaMm - lo.deltaMm) };
+      // Metadata comes from the same span/side used to evaluate the actions.
+      // A plotting interior row at a jump uses the evaluator's right-hand convention.
+      const internalSupport = spans.some(span => span.startXM > 0 && Math.abs(span.startXM - p.x) <= 1e-9);
+      const pointJump = cases.some(lc => lc.ulsTrace!.spans.some(span => span.point_kN !== 0 && span.pointLocalXM !== null && Math.abs(span.startXM + span.pointLocalXM - p.x) <= 1e-9));
+      const physicalSide = p.x <= 1e-9 || p.x >= totalL - 1e-9 ? side
+        : internalSupport || pointJump ? (side === 'left' ? 'left' : 'right') : 'sample';
+      return { x: p.x, side: physicalSide as 'left' | 'right' | 'sample', M: r.M, V: r.V, N: c.Nd_kN, deltaMm: lo.deltaMm + t * (hi.deltaMm - lo.deltaMm) };
     });
     c.maxSagging_kNm = c.ulsTrace!.extrema.sagging?.value ?? 0;
     c.maxHogging_kNm = c.ulsTrace!.extrema.hogging?.value ?? 0;

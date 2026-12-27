@@ -109,7 +109,8 @@ describe('workspace performance contracts', () => {
     it(`${kind}: hover subscriptions stay below workspace and print remains synchronous`, () => {
       const source = readFileSync(new URL(`../${kind}Workspace.tsx`, import.meta.url), 'utf8');
       const hover = kind === 'Beam' ? 'hoverX' : 'hoverPosX';
-      expect(source).toContain(`const { ${hover}: _hover, ...workspace } = state;`);
+      const identity = kind === 'Beam' ? ' selectedSection: _section,' : '';
+      expect(source).toContain(`const { ${hover}: _hover,${identity} ...workspace } = state;`);
       expect(source).not.toContain(`const ${kind.toLowerCase()}Store = use${kind}Store();`);
       expect(source).toContain(`testId="${kind.toLowerCase()}-viewport-slot"`);
       expect(source).toContain('visible={visible}');

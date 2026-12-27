@@ -27,6 +27,10 @@ def esc(text) -> str:
     return s
 
 
+def esc_raw(text) -> str:
+    return str(text).replace("`", "'")
+
+
 def fmt_num(v, digits=2):
     if v is None:
         return "—"
@@ -39,11 +43,11 @@ def fmt_num(v, digits=2):
 
 def _calc_row(label: str, expr: str, note: str = "", underline: bool = False, op: str = "=") -> str:
     val_markup = f"#underline[{esc(expr)}]" if underline else esc(expr)
-    note_markup = f"#text(size: 7.4pt, fill: luma(85))[{esc(note)}]" if note else ""
+    note_markup = f"#text(size: 7.3pt, fill: luma(85))[{esc(note)}]" if note else ""
     return (
-        f"    [#align(right)[#text(size: 7.9pt, fill: rgb(\"#1e293b\"))[{esc(label)}]]], "
-        f"[#align(center)[#text(size: 7.9pt, fill: rgb(\"#0f4c81\"))[{esc(op)}]]], "
-        f"[#text(size: 7.9pt, fill: rgb(\"#0f4c81\"))[{val_markup}]], "
+        f"    [#align(right)[#text(size: 7.8pt, fill: rgb(\"#1e293b\"))[{esc(label)}]]], "
+        f"[#align(center)[#text(size: 7.8pt, fill: rgb(\"#0f4c81\"))[{esc(op)}]]], "
+        f"[#text(size: 7.8pt, fill: rgb(\"#0f4c81\"))[{val_markup}]], "
         f"[{note_markup}],"
     )
 
@@ -52,8 +56,8 @@ def _calc_table(rows: list[str]) -> str:
     inner = "\n".join(rows)
     return (
         "#table(\n"
-        "  columns: (30%, 4%, 42%, 24%),\n"
-        "  inset: (x: 2.5pt, y: 1.8pt),\n"
+        "  columns: (27%, 3.5%, 44.5%, 25%),\n"
+        "  inset: (x: 2.2pt, y: 1.7pt),\n"
         "  stroke: none,\n"
         f"{inner}\n"
         ")"
@@ -62,9 +66,10 @@ def _calc_table(rows: list[str]) -> str:
 
 def _calc_section(title: str, rows: list[str]) -> str:
     return (
-        f"  #v(0.22em)\n"
-        f"  #text(size: 8.3pt, weight: \"bold\", fill: rgb(\"#0f4c81\"))[{esc(title)}]\n"
-        f"  {_calc_table(rows)}"
+        "  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[\n"
+        f"    #text(size: 8.2pt, weight: \"bold\", fill: rgb(\"#0f4c81\"))[{esc(title)}]\n"
+        f"    {_calc_table(rows)}\n"
+        "  ]"
     )
 
 
@@ -77,19 +82,36 @@ def _status_badge_color(status: str) -> tuple[str, str]:
     return ("#fef2f2", "#991b1b")
 
 
-def render_example_card(ex: dict) -> str:
-    import math
+def _pad_footing_governing_status(o: dict) -> str:
+    if o.get("blocked"):
+        return "BLOCKED"
+    verdicts = [
+        o.get("slsBearingVerdict"),
+        o.get("flexureX_Verdict"),
+        o.get("flexureY_Verdict"),
+        o.get("oneWayX_Verdict"),
+        o.get("punching_Verdict"),
+    ]
+    for sev in ("BLOCKED", "FAIL", "WARN"):
+        if sev in verdicts:
+            return sev
+    return "PASS"
 
+
+def render_example_card(ex: dict) -> str:
     eid = ex["id"]
     el = ex["element"]
     o = ex["solverOutputs"]
     inp = ex["payload"]["inputs"]
     ref = ex["independentRef"]
 
-    status_label = str(
-        o.get("overallStatus")
-        or ("BLOCKED" if o.get("blocked") or o.get("valid") is False else o.get("flexureStatus") or o.get("barLocalStatus") or "OK")
-    )
+    if el == "pad-footing":
+        status_label = _pad_footing_governing_status(o)
+    else:
+        status_label = str(
+            o.get("overallStatus")
+            or ("BLOCKED" if o.get("blocked") or o.get("valid") is False else o.get("flexureStatus") or o.get("barLocalStatus") or "OK")
+        )
     badge_bg, badge_fg = _status_badge_color(status_label)
 
     param_rows: list[str] = []
@@ -102,10 +124,10 @@ def render_example_card(ex: dict) -> str:
         c = inp["coverMm"]
         fcu = inp["fcu"]
         fy = 250 if str(inp["mainSteelGrade"]) == "250" else 500
+        fyv = 250 if str(inp["linkSteelGrade"]) == "250" else 500
         bar_dia = inp["mainBarDia"]
         link_dia = inp["linkDia"]
         spans = inp.get("spanLengthsM", [inp["spanM"]])
-        L_gov = max(spans)
         d = o["d_mm"]
         sw = o["selfWeight_kNm"]
         wd = o["wd_kNm"]
@@ -115,21 +137,28 @@ def render_example_card(ex: dict) -> str:
         M_hog = o["maxHogging_kNm"]
         M_gov = o["governingMoment_kNm"]
         b_eff = o["effectiveFlangeWidthMm"]
+        b_comp = o.get("bComp_mm") or (b_eff if M_sag >= abs(M_hog) else bw)
         K = o["K"]
         Kp = o["K_prime"]
+        z_mm = o.get("z_mm")
+        x_mm = o.get("x_mm")
         As_req = o["As_req_mm2"]
+        As_min = o.get("As_min_mm2")
         As_prov = o["As_prov_mm2"]
+        As_p_req = o["As_prime_req_mm2"]
+        As_p_prov = o.get("As_prime_prov_mm2")
         Mu_cap = o["Mu_cap_kNm"]
         V_max = o["maxShear_kN"]
         V_crit = o["V_crit_kN"]
         v = o["v_MPa"]
         vc = o["vc_MPa"]
         v_max = o["v_max_MPa"]
+        asv_sv = o.get("Asv_over_sv")
 
         param_rows = [
             _calc_row("Support / Section", f"{inp['supportType']} · {inp['sectionType']}", f"Spans: {spans} m"),
             _calc_row("Beam b_w × h", f"{bw} mm × {h} mm", f"Cover c = {c} mm"),
-            _calc_row("Materials f_cu / f_y", f"C{fcu} ({fcu} MPa) / Grade {inp['mainSteelGrade']}", f"Link Grade {inp['linkSteelGrade']}"),
+            _calc_row("Materials f_cu / f_y", f"C{fcu} ({fcu} MPa) / Grade {inp['mainSteelGrade']}", f"Link Grade {inp['linkSteelGrade']} (f_yv={fyv})"),
             _calc_row("Bars φ / Link φ_v", f"T{bar_dia} / φ_v = {link_dia} mm", f"Self-weight: {'ON' if inp['includeSelfWeight'] else 'OFF'}"),
             _calc_row("Unfactored Loads", f"g_k,extra = {gk_extra} kN/m, q_k = {qk} kN/m", "DIL 2011 App. A: 24.5 kN/m³"),
         ]
@@ -143,7 +172,7 @@ def render_example_card(ex: dict) -> str:
 
         # Loading & Design Forces
         load_rows = [
-            _calc_row("Self-weight, w_sw", f"{fmt_num(sw, 3)} kN/m", "24.5 × A_sw"),
+            _calc_row("Self-weight, w_sw", f"24.5 × A_sw = {fmt_num(sw, 3)} kN/m", "DIL 2011 App. A"),
             _calc_row("ULS UDL (LC1), w_d", f"1.4({fmt_num(sw + gk_extra, 3)}) + 1.6({fmt_num(qk, 2)}) = {fmt_num(wd, 3)} kN/m", "Table 2.1"),
             _calc_row("Max Sagging, M+", f"{fmt_num(M_sag, 2)} kN·m", f"Gov: {o['govSagCaseId']}"),
             _calc_row("Max Hogging, M−", f"{fmt_num(M_hog, 2)} kN·m", f"Gov: {o['govHogCaseId']}"),
@@ -152,49 +181,67 @@ def render_example_card(ex: dict) -> str:
         ]
         solution_blocks.append(_calc_section("Loading & Design Forces", load_rows))
 
-        # Bending Moment
-        mode_note = "(Singly reinforced)" if o["flexureMode"] == "singly_reinforced" else "(Doubly reinforced — A's req'd)"
-        z_est = d * (0.5 + math.sqrt(max(0.25 - min(K, Kp) / 0.9, 0.0)))
-        z_eff = min(z_est, 0.95 * d)
+        # Bending Moment (CH4 aligned substitutions)
+        M_flex = o.get("flexureM_kNm") if o.get("flexureM_kNm") is not None else M_gov
+        mode_note = "(Singly reinforced)" if o["flexureMode"] == "singly_reinforced" else "(Doubly reinforced — A'_s req'd)"
+        steel_pct = (100.0 * As_prov) / (bw * h) if bw * h > 0 else 0.0
         bend_rows = [
-            _calc_row("K = M / (b d² f_cu)", f"{fmt_num(M_gov, 2)}×10⁶ / ({fmt_num(b_eff if M_sag >= abs(M_hog) else bw, 0)} × {fmt_num(d, 1)}² × {fcu})"),
+            _calc_row("K = M / (b d² f_cu)", f"{fmt_num(M_flex, 2)}×10⁶ / ({fmt_num(b_comp, 0)} × {fmt_num(d, 1)}² × {fcu})"),
             _calc_row("", f"{fmt_num(K, 4)}", f"K' = {fmt_num(Kp, 3)} {mode_note}"),
-            _calc_row("Lever arm, z", f"min(d[0.5+√(0.25−K/0.9)], 0.95d) = {fmt_num(z_eff, 1)} mm", "Cl. 6.1.2.4"),
-            _calc_row("Tension steel, A_s,req", f"{fmt_num(As_req, 1)} mm²", f"Provide {o['mainBarLabel']}"),
-            _calc_row("Provided A_s,prov", f"{fmt_num(As_prov, 1)} mm²", f"Comp/Carrier: {o['compBarLabel']}", underline=True),
-            _calc_row("Moment capacity, M_u", f"{fmt_num(Mu_cap, 1)} kN·m", "Solver estimate (using design z)", underline=True),
+            _calc_row("Lever arm, z", f"min(d[0.5+√(0.25−K/0.9)], 0.95d) = {fmt_num(z_mm, 1)} mm", f"x = {fmt_num(x_mm, 1)} mm (α_z={fmt_num(o['alpha_z'], 2)})"),
+            _calc_row("Tension steel, A_s,req", f"{fmt_num(M_flex, 2)}×10⁶ / (0.87 × {fy} × {fmt_num(z_mm, 1)}) = {fmt_num(As_req, 1)} mm²", f"A_s,min = {fmt_num(As_min, 1)} mm²" if As_min is not None else "Table 9.1"),
+            _calc_row("Provided A_s,prov", f"{o['mainBarLabel']} = {fmt_num(As_prov, 1)} mm²", f"100A_s/bh = {fmt_num(steel_pct, 2)}%", underline=True),
         ]
-        if o["As_prime_req_mm2"] > 0:
-            bend_rows.append(_calc_row("Comp. steel, A'_s,req", f"{fmt_num(o['As_prime_req_mm2'], 1)} mm²", "Eq. 6.13–6.16"))
-        solution_blocks.append(_calc_section("Design for Bending Moment", bend_rows))
+        if As_p_req > 0:
+            bend_rows.append(_calc_row("Comp. steel, A'_s,req", f"{fmt_num(As_p_req, 1)} mm² (Prov: {o['compBarLabel']} = {fmt_num(As_p_prov, 1)} mm²)", "Eq. 6.13–6.16"))
+        bend_rows.append(
+            _calc_row(
+                "Exact capacity, M_u",
+                f"{fmt_num(Mu_cap, 2)} kN·m",
+                "0.45 f_cu block (no carriers)" if o["flexureMode"] == "singly_reinforced" else "0.45 f_cu + strain-compat. f_sc",
+                underline=True,
+            )
+        )
+        solution_blocks.append(_calc_section("Design for Bending Moment (CH4)", bend_rows))
 
-        # Shear
+        # Shear (CH4 Table 6.3 explicit factors)
+        rho_v = min(3.0, (100.0 * As_prov) / (bw * d)) if bw * d > 0 else 0.0
+        d_fac = max(1.0, (400.0 / d) ** 0.25) if d > 0 else 1.0
+        fcu_eff = min(80.0, max(25.0, float(fcu)))
         shear_rows = [
             _calc_row("Critical shear, V_crit", f"{fmt_num(V_crit, 2)} kN", "at d from support face"),
-            _calc_row("Shear stress, v", f"{fmt_num(v, 3)} MPa", f"v_max = min(0.8√f_cu, 7.0) = {fmt_num(v_max, 2)} MPa"),
-            _calc_row("Concrete shear, v_c", f"{fmt_num(vc, 3)} MPa", "Table 6.3"),
+            _calc_row("Shear stress, v", f"{fmt_num(V_crit, 2)}×10³ / ({bw} × {fmt_num(d, 1)}) = {fmt_num(v, 3)} MPa", f"v_max = min(0.8√f_cu, 7.0) = {fmt_num(v_max, 2)} MPa"),
+            _calc_row("100A_s/(b_v d) & (400/d)^¼", f"{fmt_num(rho_v, 2)}% (≤ 3.0) ; (400/{fmt_num(d, 1)})^¼ → {fmt_num(d_fac, 3)}", f"(f_cu/25)^⅓ = ({fmt_num(fcu_eff, 0)}/25)^⅓"),
+            _calc_row("Concrete shear, v_c", f"0.79×({fmt_num(rho_v, 2)})^⅓×{fmt_num(d_fac, 2)}/1.25×({fmt_num(fcu_eff, 0)}/25)^⅓ = {fmt_num(vc, 3)} MPa", f"v_c + 0.4 = {fmt_num(vc + 0.4, 3)} MPa (Table 6.3)"),
+            *([_calc_row("Req. A_sv / s_v", f"{fmt_num(asv_sv, 3)} mm²/mm", f"max s_v ≤ 0.75d = {fmt_num(0.75 * d, 0)} mm")] if asv_sv is not None else []),
             _calc_row("Links provided", f"{o['linkLabel']} ({inp['linkSteelGrade']})", f"Status: {o['shearStatus']}", underline=True),
         ]
-        solution_blocks.append(_calc_section("Design for Shear at Support", shear_rows))
+        solution_blocks.append(_calc_section("Design for Shear at Support (Table 6.3)", shear_rows))
 
-        # Deflection
+        # Deflection (CH4 Table 7.3–7.5 explicit steps)
         defl_ok = "Deflection ok" if o["deflPass"] else "FAIL — increase depth / steel"
-        solution_blocks.append(_calc_section("Check Deflection by Span-to-depth Ratio", [
-            _calc_row("Actual L/d vs Allow.", f"{fmt_num(o['deflActual'], 2)} vs {fmt_num(o['deflAllow'], 2)}", f"Table 7.3–7.5 ({defl_ok})", underline=True, op=":"),
-        ]))
+        basic_r = o.get("deflBasicRatio")
+        fs_val = o.get("deflFs_MPa")
+        mt_val = o.get("deflTensionMF")
+        mc_val = o.get("deflCompMF")
+        ml_val = o.get("deflLongSpanFactor")
+        defl_rows = [
+            _calc_row("Basic L/d (Table 7.3)", f"{fmt_num(basic_r, 1)}", f"m_l = {fmt_num(ml_val, 3)} (Cl. 7.3.4.3)"),
+            _calc_row("Service stress, f_s", f"⅔ f_y (A_s,req / A_s,prov) = {fmt_num(fs_val, 1)} MPa", f"m_t = {fmt_num(mt_val, 3)} (Table 7.4), m_c = {fmt_num(mc_val, 3)}"),
+            _calc_row("Allowable L/d", f"{fmt_num(basic_r, 1)} × {fmt_num(ml_val, 3)} × {fmt_num(mt_val, 3)} × {fmt_num(mc_val, 3)} = {fmt_num(o['deflAllow'], 2)}", "Table 7.3–7.5"),
+            _calc_row("Actual L/d vs Allow.", f"{fmt_num(o['deflActual'], 2)} vs {fmt_num(o['deflAllow'], 2)}", f"({defl_ok})", underline=True, op=":"),
+        ]
+        solution_blocks.append(_calc_section("Check Deflection by Span-to-depth Ratio", defl_rows))
 
-        # Exact equilibrium comparison note (dynamic for rectangular singly-reinforced beams like BM1)
-        if inp["sectionType"] == "rectangular" and o["flexureMode"] == "singly_reinforced" and M_hog == 0:
-            T_N = 0.87 * fy * As_prov
-            s_exact = T_N / (0.45 * fcu * bw)
-            z_exact = d - 0.5 * s_exact
-            Mu_exact = (T_N * z_exact) / 1e6
-            pct_diff = ((Mu_cap - Mu_exact) / Mu_exact) * 100.0 if Mu_exact > 0 else 0.0
+        if o["flexureMode"] == "singly_reinforced":
             diff_note = (
-                f"求解器 M_u = {fmt_num(Mu_cap, 1)} kN·m 沿用設計彎矩 M 所求之內力臂 z = {fmt_num(z_eff, 1)} mm（線性比例估算）；"
-                f"若按 CH4 / 嚴格單筋應力塊平衡（0.45 f_cu b s = 0.87 f_y A_s,prov）反算，得 s = {fmt_num(s_exact, 2)} mm、"
-                f"z_exact = {fmt_num(z_exact, 2)} mm、M_u,exact = {fmt_num(Mu_exact, 1)} kN·m（差異約 {fmt_num(pct_diff, 1)}%）。 "
-                f"Solver M_u uses design-moment lever arm z; exact rectangular-block equilibrium gives {fmt_num(Mu_exact, 1)} kN·m."
+                f"v0.17.0 求解器已改用嚴格 0.45 f_cu 矩形應力塊平衡計算 M_u = {fmt_num(Mu_cap, 2)} kN·m，"
+                f"並依 IVE CH4 §4.2.3(a) 排除單筋梁頂部架立筋（{o['compBarLabel']}），與手算平衡法完全一致。"
+            )
+        else:
+            diff_note = (
+                f"v0.17.0 雙筋梁承載力 M_u = {fmt_num(Mu_cap, 2)} kN·m 已依 CH4 p.35 及 Cl. 6.1.2.4(c) 採應變相容受壓筋應力 "
+                f"f_sc = min(0.87 f_y, E_s ε_cu(1 − d'/x))，高強混凝土或調幅未屈服時自動折減。"
             )
 
     elif el == "column":
@@ -206,7 +253,7 @@ def render_example_card(ex: dict) -> str:
         ]
         solution_blocks.append(_calc_section("Effective Height & Slenderness (CH6)", [
             _calc_row("Eff. height factor, β", f"β_x = {fmt_num(o['betaEffX'], 2)}, β_y = {fmt_num(o['betaEffY'], 2)}", "Table 6.11–6.12"),
-            _calc_row("Eff. height, l_e", f"l_e,x = {fmt_num(o['lexM'], 3)} m, l_e,y = {fmt_num(o['leyM'], 3)} m"),
+            _calc_row("Eff. height, l_e = β l_0", f"l_e,x = {fmt_num(o['betaEffX'], 2)}×{inp['clearHeightM']} = {fmt_num(o['lexM'], 3)} m ; l_e,y = {fmt_num(o['leyM'], 3)} m"),
             _calc_row("Slenderness l_e / h", f"x: {fmt_num(o['slenderRatioX'], 2)}, y: {fmt_num(o['slenderRatioY'], 2)}", f"Limit {o['slenderLimit']} ({'SLENDER' if o['isSlender'] else 'SHORT'})", underline=True),
             _calc_row("Add. moment M_add", f"M_add,x = {fmt_num(o['MaddX_kNm'], 1)}, M_add,y = {fmt_num(o['MaddY_kNm'], 1)} kN·m", f"K_x = {fmt_num(o['Kx'], 3)}"),
         ]))
@@ -226,22 +273,25 @@ def render_example_card(ex: dict) -> str:
             _calc_row("Thickness / Cover", f"h = {inp['thicknessMm']} mm, c = {inp['coverMm']} mm", f"C{inp['fcu']}, Grade {inp['mainSteelGrade']}"),
             _calc_row("Loads (unfactored)", f"Finishes = {inp['gkFinishesKPa']} kPa, Q_k = {inp['qkImposedKPa']} kPa", f"Self-weight: {'ON' if inp['includeSelfWeight'] else 'OFF'}"),
         ]
+        sw_kpa = o["selfWeightKPa"]
+        gk_slab = (sw_kpa if inp["includeSelfWeight"] else 0.0) + inp["gkFinishesKPa"]
         solution_blocks.append(_calc_section("Loading (per m width — CH5)", [
-            _calc_row("Slab self-weight, g_sw", f"{fmt_num(o['selfWeightKPa'], 3)} kN/m²", "24.5 × h"),
-            _calc_row("ULS load, n_ULS", f"{fmt_num(o['nUlsKPa'], 3)} kN/m²", f"(SW OFF: {fmt_num(o['nUlsSwOffKPa'], 3)} kN/m²)", underline=True),
+            _calc_row("Slab self-weight, g_sw", f"24.5 × {fmt_num(inp['thicknessMm']/1000.0, 3)} = {fmt_num(sw_kpa, 3)} kN/m²", "DIL 2011 App. A"),
+            _calc_row("ULS load, n_ULS", f"1.4({fmt_num(gk_slab, 3)}) + 1.6({fmt_num(inp['qkImposedKPa'], 2)}) = {fmt_num(o['nUlsKPa'], 3)} kN/m²", f"(SW OFF: {fmt_num(o['nUlsSwOffKPa'], 3)} kN/m²)", underline=True),
         ]))
         solution_blocks.append(_calc_section("Effective Depth & Flexure", [
-            _calc_row("Effective depth, d_x", f"{fmt_num(o['dxMm'], 1)} mm"),
+            _calc_row("Effective depth, d_x / d_y", f"d_x = {fmt_num(o['dxMm'], 1)} mm, d_y = {fmt_num(o.get('dyMm'), 1)} mm", "Outer / inner layer"),
             _calc_row("Design moment, M_max", f"{fmt_num(o['maxMomentKNmPerM'], 2)} kN·m/m", f"Gov: {o['govStripLabel']}", underline=True),
             _calc_row("A_s,req / A_s,prov", f"{fmt_num(o['govAsReqMm2PerM'], 0)} / {fmt_num(o['govAsProvMm2PerM'], 0)} mm²/m", f"Util = {fmt_num(o['govUtilPct'], 1)}%", underline=True, op=":"),
         ]))
         shear_rows = [
-            _calc_row("Line shear, v vs v_c", f"{fmt_num(o['slabShearStressMPa'], 3)} vs {fmt_num(o['slabVcMPa'], 3)} MPa", f"Status: {o['slabShearStatus']}", underline=True, op=":"),
+            _calc_row("Line shear, v vs v_c", f"{fmt_num(o['slabShearStressMPa'], 3)} vs {fmt_num(o['slabVcMPa'], 3)} MPa", f"Status: {o['slabShearStatus']} (Table 6.3)", underline=True, op=":"),
         ]
         if o.get("punchApplicable"):
             shear_rows.append(_calc_row("Punching shear", f"{o['punchStatus']}", "Cl. 6.1.5.7 / Fig. 6.14", underline=True, op=":"))
         solution_blocks.append(_calc_section("Shear & Punching Check", shear_rows))
         solution_blocks.append(_calc_section("Deflection & Crack Width (SLS)", [
+            _calc_row("Basic L/d & f_s / m_t", f"Basic = {fmt_num(o.get('deflBasicRatio'), 1)}, f_s = {fmt_num(o.get('deflFs_MPa'), 1)} MPa, m_t = {fmt_num(o.get('deflTensionMF'), 3)}", f"m_c = {fmt_num(o.get('deflCompMF'), 3)}"),
             _calc_row("L/d Actual vs Allow.", f"{fmt_num(o['deflActual'], 1)} vs {fmt_num(o['deflAllow'], 1)}", f"{o['deflStatus']} (Table 7.3–7.5)", underline=True, op=":"),
             _calc_row("Crack width, w_k", f"{fmt_num(o['wkMm'], 3)} mm", f"Limit {inp['crackLimitMm']} mm ({o['crackStatus']})"),
         ]))
@@ -259,8 +309,10 @@ def render_example_card(ex: dict) -> str:
                 _calc_row("Action", "N / V / M suppressed — design as Column", "Cl. 6.2.1.1 / 1.4.4", op="→"),
             ]))
         else:
+            a_arm = inp["heightM"] - o["cutZM"]
             solution_blocks.append(_calc_section("Self-Weight & Section Forces (at cut z)", [
-                _calc_row("Area / Self-weight", f"A = {fmt_num(o['areaM2'], 3)} m², w_sw = {fmt_num(o['weightKNm'], 3)} kN/m", f"w_d = {fmt_num(o['wdKNm'], 3)} kN/m"),
+                _calc_row("Area / Self-weight", f"A = {fmt_num(o['areaM2'], 3)} m², w_sw = 24.5×A = {fmt_num(o['weightKNm'], 3)} kN/m", f"γ_G w_sw = {fmt_num(o['wdKNm'], 3)} kN/m"),
+                _calc_row("Lever arm, a = H − z", f"{inp['heightM']} − {o['cutZM']} = {fmt_num(a_arm, 2)} m", "Cantilever equilibrium"),
                 _calc_row(f"Forces at z = {o['cutZM']} m", f"N = {fmt_num(o['cutN_kN'], 2)} kN, V = {fmt_num(o['cutV_kN'], 2)} kN, M = {fmt_num(o['cutM_kNm'], 2)} kN·m", f"|M|_max = {fmt_num(o['maxAbsMomentKNm'], 2)} kN·m", underline=True, op=":"),
             ]))
             solution_blocks.append(_calc_section("Vertical Reinforcement Check (per m)", [
@@ -276,13 +328,13 @@ def render_example_card(ex: dict) -> str:
         ]
         solution_blocks.append(_calc_section("Effective Span & Loading (Plan Projection)", [
             _calc_row("Eff. span, L_eff", f"{fmt_num(o['spanM'], 3)} m", f"Slope = {fmt_num(o['slopeDeg'], 1)}° (Cl. 6.6.1.3)", underline=True),
-            _calc_row("Plan self-weight", f"{fmt_num(o['selfWeightPlanKPa'], 3)} kN/m²"),
-            _calc_row("ULS strip load, w_ULS", f"{fmt_num(o['wULS_kNm'], 3)} kN/m", underline=True),
-            _calc_row("End reaction", f"{fmt_num(o['reactionStrip_kNm'], 2)} kN/m (1 m strip)", f"Full B: {fmt_num(o['reactionFullWidth_kN'], 2)} kN"),
+            _calc_row("Plan self-weight, g_sw", f"{fmt_num(o['selfWeightPlanKPa'], 3)} kN/m²", "Waist/cosθ + steps/2"),
+            _calc_row("ULS strip load, w_ULS", f"1.4({fmt_num(o['selfWeightPlanKPa'] + inp['finishesKPa'], 3)}) + 1.6({fmt_num(inp['imposedKPa'], 2)}) = {fmt_num(o['wULS_kNm'], 3)} kN/m", underline=True),
+            _calc_row("End reaction", f"0.5 w L = {fmt_num(o['reactionStrip_kNm'], 2)} kN/m (1 m strip)", f"Full B: {fmt_num(o['reactionFullWidth_kN'], 2)} kN"),
         ]))
         flex_rows = [
-            _calc_row("Max moment, M_max", f"{fmt_num(o['maxMoment_kNmPerM'], 3)} kN·m/m", underline=True),
-            _calc_row("Effective depth, d", f"{fmt_num(o['dMm'], 1)} mm"),
+            _calc_row("Max moment, M_max", f"0.125 × {fmt_num(o['wULS_kNm'], 3)} × {fmt_num(o['spanM'], 3)}² = {fmt_num(o['maxMoment_kNmPerM'], 3)} kN·m/m", underline=True),
+            _calc_row("Effective depth, d", f"{inp['waistMm']} − {inp['coverMm']} − {inp['barDiaMm']}/2 = {fmt_num(o['dMm'], 1)} mm"),
             _calc_row("A_s,req vs A_s,prov", f"{fmt_num(o['asReqMm2PerM'], 1)} vs {fmt_num(o['asProvMm2PerM'], 1)} mm²/m", f"{o['flexureStatus']} (min {fmt_num(o['asMinMm2PerM'], 0)})", underline=True, op=":"),
         ]
         if "exercise15Finishes" in o:
@@ -308,13 +360,16 @@ def render_example_card(ex: dict) -> str:
                 _calc_row("q_max / q_min (gross)", f"{fmt_num(o['slsQMaxGrossKPa'], 2)} / {fmt_num(o['slsQMinGrossKPa'], 2)} kPa", f"vs q_a = {inp['soilBearingKPa']} kPa ({o['slsBearingVerdict']})", underline=True),
             ]))
             solution_blocks.append(_calc_section("ULS Bending Moment (Net Pressure)", [
-                _calc_row("Net bearing, p_avg", f"{fmt_num(o['ulsPAvgKPa'], 2)} kPa", f"p_max/min: {fmt_num(o['ulsPMaxKPa'], 1)}/{fmt_num(o['ulsPMinKPa'], 1)} kPa"),
-                _calc_row("M_ux / M_uy", f"{fmt_num(o['flexureX_M_kNm'], 2)} / {fmt_num(o['flexureY_M_kNm'], 2)} kN·m", f"Verdict: {o['flexureX_Verdict']}/{o['flexureY_Verdict']}", underline=True),
+                _calc_row("Effective depths", f"d_x = {fmt_num(o.get('dXMm'), 1)} mm, d_y = {fmt_num(o.get('dYMm'), 1)} mm, d_avg = {fmt_num(o.get('dAvgMm'), 1)} mm", f"Net p_avg = {fmt_num(o['ulsPAvgKPa'], 2)} kPa"),
+                _calc_row("M_ux / M_uy (col face)", f"{fmt_num(o['flexureX_M_kNm'], 2)} / {fmt_num(o['flexureY_M_kNm'], 2)} kN·m", f"Verdict: {o['flexureX_Verdict']}/{o['flexureY_Verdict']}", underline=True),
+                _calc_row("K / z (X-dir)", f"K = {fmt_num(o.get('flexureX_K'), 4)}, z = {fmt_num(o.get('flexureX_zMm'), 1)} mm", f"A_s,req={fmt_num(o.get('flexureX_AsReq'), 0)} / min={fmt_num(o.get('flexureX_AsMin'), 0)} mm²"),
                 _calc_row("A_s,gov / A_s,prov (X)", f"{fmt_num(o['flexureX_AsGov'], 0)} / {fmt_num(o['flexureX_AsProv'], 0)} mm²", op=":"),
             ]))
             shear_rows = [
-                _calc_row("1.0d One-way shear (X)", f"v = {fmt_num(o['oneWayX_vMPa'], 3)} vs v_c = {fmt_num(o['oneWayX_vcMPa'], 3)} MPa", f"{o['oneWayX_Verdict']}", underline=True, op=":"),
-                _calc_row("1.5d Punching shear", f"v_1 = {fmt_num(o['punching_v1MPa'], 3)} vs v_c = {fmt_num(o['punching_vcMPa'], 3)} MPa", f"{o['punching_Verdict']}", underline=True, op=":"),
+                _calc_row("1.0d One-way shear (X)", f"V_1d = {fmt_num(o.get('oneWayX_V_kN'), 1)} kN → v = {fmt_num(o['oneWayX_vMPa'], 3)} vs v_c = {fmt_num(o['oneWayX_vcMPa'], 3)} MPa", f"{o['oneWayX_Verdict']}", underline=True, op=":"),
+                _calc_row("Col face u_0 / v_max", f"u_0 = {fmt_num(o.get('punching_u0Mm'), 0)} mm, v_max = {fmt_num(o.get('punching_vMaxMPa'), 3)} MPa", "Cl. 6.7.2"),
+                _calc_row("1.5d Perimeter u_1 / V_p", f"u_1 = {fmt_num(o.get('punching_u1Mm'), 0)} mm, V_p = {fmt_num(o.get('punching_Vp_kN'), 1)} kN", f"ρ_avg = {fmt_num(o.get('punching_rhoAvgPct'), 2)}%"),
+                _calc_row("1.5d Punching v_1 vs v_c", f"v_1 = {fmt_num(o['punching_v1MPa'], 3)} vs v_c = {fmt_num(o['punching_vcMPa'], 3)} MPa", f"{o['punching_Verdict']}", underline=True, op=":"),
                 _calc_row("Settlement / Sliding", f"{o['settlementVerdict']} / {o['slidingOverturningVerdict']}", "Not assessed in this module", op=":"),
             ]
             if "thick550Comparison" in o:
@@ -326,8 +381,8 @@ def render_example_card(ex: dict) -> str:
     if diff_note:
         diff_block = (
             f"\n  #v(0.18em)\n"
-            f"  #block(width: 100%, inset: 4.5pt, radius: 2.5pt, fill: rgb(\"#fffbeb\"), stroke: 0.4pt + rgb(\"#f59e0b\"))["
-            f"#text(size: 7.5pt, fill: rgb(\"#92400e\"))[*參考手算差異註解 · PDF Hand-Calc Note:* {esc(diff_note)}]]"
+            f"  #block(breakable: false, width: 100%, inset: 4.5pt, radius: 2.5pt, fill: rgb(\"#fffbeb\"), stroke: 0.4pt + rgb(\"#f59e0b\"))["
+            f"#text(size: 7.5pt, fill: rgb(\"#92400e\"))[*參考手算註解 · Engineering Note:* {esc(diff_note)}]]"
         )
 
     exercise_block = ""
@@ -349,24 +404,27 @@ def render_example_card(ex: dict) -> str:
   stroke: 0.6pt + luma(190),
   fill: rgb("#fcfdff"),
 )[
-  #grid(
-    columns: (1fr, auto),
-    align: (left + horizon, right + horizon),
-    [#text(size: 9.5pt, weight: "bold", fill: report-accent)[{esc(eid)} — {esc(ex['titleZh'])}] #h(0.35em) #text(size: 8.1pt, fill: luma(90))[| {esc(ex['titleEn'])} (`?example={esc(eid)}`)]],
-    [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("{badge_bg}"), stroke: 0.4pt + rgb("{badge_fg}"))[#text(size: 7.4pt, weight: "bold", fill: rgb("{badge_fg}"))[{esc(status_label)}]]],
-  )
-  #v(0.15em)
-  #line(length: 100%, stroke: 0.4pt + luma(210))
-  #v(0.15em)
-  #text(size: 8.0pt)[*Question / 題目：* {esc(ex['summaryZh'])} #text(fill: luma(95))[— {esc(ex['summaryEn'])}]]
-  #v(0.18em)
-  #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
-  {_calc_table(param_rows)}
-  #v(0.18em)
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[{esc(eid)} — {esc(ex['titleZh'])}] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| {esc(ex['titleEn'])} (`?example={esc_raw(eid)}`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("{badge_bg}"), stroke: 0.4pt + rgb("{badge_fg}"))[#text(size: 7.3pt, weight: "bold", fill: rgb("{badge_fg}"))[{esc(status_label)}]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* {esc(ex['summaryZh'])} #text(fill: luma(95))[— {esc(ex['summaryEn'])}]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    {_calc_table(param_rows)}
+  ]
+  #v(0.16em)
   #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v{esc(ex['solverVersion'])} — CON4339 CH1–CH7 Aligned Format)]
 {sol_joined}{diff_block}
   #v(0.16em)
-  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* {esc(ref['metric'])} (`{esc(ref['formula'])}` · {esc(ref['applicability'])})]{exercise_block}
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* {esc(ref['metric'])} (`{esc_raw(ref['formula'])}` · {esc(ref['applicability'])})]{exercise_block}
 ]
 #v(0.35em)
 """

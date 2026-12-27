@@ -601,6 +601,159 @@ function integrateCantileverDeflectionMm(
   return y.map((val) => val * 1000);
 }
 
+export interface ProvidedFlexuralCapacityResult {
+  Mu_cap_kNm: number;
+  x_cap_mm: number;
+  s_cap_mm: number;
+  z_cap_mm: number;
+  fsc_cap_MPa: number;
+  governingMode: 'tension' | 'compression_balanced';
+}
+
+/**
+ * Exact section flexural capacity Mu for provided reinforcement per HK BD CoP Concrete 2013
+ * Cl. 6.1.2.4(c) & Fig. 6.1 (0.45*fcu uniform rectangular stress block, depth s = lambda*x,
+ * neutral axis capped at x_max consistent with K' and redistribution beta_b).
+ *
+ * - Singly-reinforced sections pass As_prime_eff_mm2 = 0 (nominal top carrier/hanger bars are
+ *   excluded per IVE CON4339 CH4 §4.2.3(a) / Cl. 9.2.1 unless designed and restrained).
+ * - Doubly-reinforced sections evaluate strain-compatible compression steel stress
+ *   f_sc = clamp(Es * eps_cu * (1 - d'/x), -0.87*fy, 0.87*fy) with Es = 200,000 MPa.
+ */
+export function calcProvidedFlexuralCapacityHK2013(params: {
+  bw: number;
+  beff: number;
+  hf: number;
+  d: number;
+  d_prime: number;
+  fcu: number;
+  fy: number;
+  As_prov_mm2: number;
+  As_prime_eff_mm2: number;
+  K_prime: number;
+  stressBlockFactor: number;
+  alpha_z: number;
+  eps_cu: number;
+}): ProvidedFlexuralCapacityResult {
+  const {
+    bw,
+    beff,
+    hf,
+    d,
+    d_prime,
+    fcu,
+    fy,
+    As_prov_mm2,
+    As_prime_eff_mm2,
+    K_prime,
+    stressBlockFactor,
+    alpha_z,
+    eps_cu,
+  } = params;
+
+  const fyd = 0.87 * fy;
+  const T_prov = fyd * Math.max(0, As_prov_mm2);
+  if (T_prov <= 0 || bw <= 0 || d <= 0 || fcu <= 0 || stressBlockFactor <= 0 || alpha_z <= 0) {
+    return {
+      Mu_cap_kNm: 0,
+      x_cap_mm: 0,
+      s_cap_mm: 0,
+      z_cap_mm: 0,
+      fsc_cap_MPa: 0,
+      governingMode: 'tension',
+    };
+  }
+
+  const Es = 200_000;
+  const z_lim = d * (0.5 + Math.sqrt(Math.max(0.25 - K_prime / 0.9, 0)));
+  const x_max = Math.max(1e-6, (d - z_lim) / alpha_z);
+  const flangeInComp = beff > bw && hf > 0;
+  const effAsPrime = Math.max(0, As_prime_eff_mm2);
+
+  const evalConcrete = (x: number): { Cc: number; Mc: number; s: number } => {
+    const s = Math.min(Math.max(0, stressBlockFactor * x), d);
+    if (!flangeInComp || s <= hf) {
+      const bActive = flangeInComp ? beff : bw;
+      const Cc = 0.45 * fcu * bActive * s;
+      return { Cc, Mc: Cc * (d - 0.5 * s), s };
+    }
+    const Cc_ovh = 0.45 * fcu * (beff - bw) * hf;
+    const Cc_web = 0.45 * fcu * bw * s;
+    return {
+      Cc: Cc_ovh + Cc_web,
+      Mc: Cc_ovh * (d - 0.5 * hf) + Cc_web * (d - 0.5 * s),
+      s,
+    };
+  };
+
+  const evalFsc = (x: number): number => {
+    if (effAsPrime <= 0 || x <= 0) return 0;
+    const eps_sc = eps_cu * (1 - d_prime / x);
+    return Math.max(-fyd, Math.min(fyd, Es * eps_sc));
+  };
+
+  const concMax = evalConcrete(x_max);
+  const fscMax = evalFsc(x_max);
+  const C_tot_max = concMax.Cc + fscMax * effAsPrime;
+
+  // Compression-controlled / balanced neutral-axis ceiling x = x_max
+  if (T_prov >= C_tot_max) {
+    const M_Nmm = Math.max(0, concMax.Mc + fscMax * effAsPrime * Math.max(0, d - d_prime));
+    return {
+      Mu_cap_kNm: M_Nmm / 1e6,
+      x_cap_mm: x_max,
+      s_cap_mm: concMax.s,
+      z_cap_mm: C_tot_max > 0 ? M_Nmm / C_tot_max : z_lim,
+      fsc_cap_MPa: fscMax,
+      governingMode: 'compression_balanced',
+    };
+  }
+
+  // Tension-controlled: solve C_tot(x) = T_prov
+  let x_cap: number;
+  if (effAsPrime === 0) {
+    // Exact closed-form singly-reinforced equilibrium
+    const C_flange_full = flangeInComp ? 0.45 * fcu * beff * hf : Infinity;
+    if (!flangeInComp || T_prov <= C_flange_full) {
+      const bActive = flangeInComp ? beff : bw;
+      const s_cap = T_prov / (0.45 * fcu * bActive);
+      x_cap = s_cap / stressBlockFactor;
+    } else {
+      const Cc_ovh = 0.45 * fcu * (beff - bw) * hf;
+      const s_cap = (T_prov - Cc_ovh) / (0.45 * fcu * bw);
+      x_cap = s_cap / stressBlockFactor;
+    }
+    x_cap = Math.min(Math.max(x_cap, 1e-6), x_max);
+  } else {
+    // Doubly-reinforced: C_tot(x) is strictly monotonically increasing on (0, x_max]
+    let lo = 1e-6;
+    let hi = x_max;
+    for (let i = 0; i < 64; i++) {
+      const mid = 0.5 * (lo + hi);
+      const cTot = evalConcrete(mid).Cc + evalFsc(mid) * effAsPrime;
+      if (cTot < T_prov) lo = mid;
+      else hi = mid;
+    }
+    x_cap = 0.5 * (lo + hi);
+  }
+
+  const concCap = evalConcrete(x_cap);
+  const fscCap = evalFsc(x_cap);
+  const M_raw_Nmm = Math.max(0, concCap.Mc + fscCap * effAsPrime * Math.max(0, d - d_prime));
+  // Enforce pure-bending lever arm cap z <= 0.95d (Cl. 6.1.2.4(a)(v))
+  const M_cap_Nmm = Math.min(M_raw_Nmm, T_prov * 0.95 * d);
+  const z_cap_mm = T_prov > 0 ? M_cap_Nmm / T_prov : 0;
+
+  return {
+    Mu_cap_kNm: M_cap_Nmm / 1e6,
+    x_cap_mm: x_cap,
+    s_cap_mm: concCap.s,
+    z_cap_mm,
+    fsc_cap_MPa: fscCap,
+    governingMode: 'tension',
+  };
+}
+
 /**
  * Pure section flexural design strictly per HK BD CoP Concrete 2013
  * Cl. 6.1.2.4(b)-(d), Figure 6.1, Equations 6.1 to 6.18 & Table 9.1 (pp. 45-48, 136).
@@ -864,14 +1017,27 @@ export function designBeamFlexureHK2013(params: {
   const asPrimeProvOk = As_prime_prov_mm2 >= As_prime_req_mm2 - 1e-4;
   const asProvRatio = targetAs > 0 ? As_prov_mm2 / targetAs : 1;
 
-  // Provided ultimate moment capacity Mu based on As_prov & As'_prov
-  const Mu_conc_limit =
-    Mf_lim_kNm !== null
-      ? Mf_lim_kNm
-      : (K_prime * fcu * bComp_mm * d * d) / 1e6;
-  const Mu_comp_steel = (0.87 * fy * As_prime_prov_mm2 * (d - d_prime)) / 1e6;
-  const Mu_tension_prov = (0.87 * fy * As_prov_mm2 * z_mm) / 1e6;
-  const Mu_cap_kNm = Math.min(Mu_tension_prov, Mu_conc_limit + Mu_comp_steel);
+  // Provided ultimate moment capacity Mu via exact HKCP-2013 Cl. 6.1.2.4(c) 0.45*fcu
+  // rectangular stress-block equilibrium:
+  // - Singly-reinforced (As'_req == 0): nominal top carrier/hanger bars are NOT counted
+  //   as compression reinforcement (IVE CON4339 CH4 §4.2.3(a) / Cl. 9.2.1).
+  // - Doubly-reinforced (As'_req > 0): compression steel uses strain-compatible stress
+  //   f_sc = clamp(Es * eps_cu * (1 - d'/x), -0.87*fy, 0.87*fy) with neutral axis x <= x_max.
+  const Mu_cap_kNm = calcProvidedFlexuralCapacityHK2013({
+    bw,
+    beff: isFlanged && momentSign === 'sagging' ? effectiveBeff : bw,
+    hf: isFlanged && momentSign === 'sagging' ? effectiveHf : 0,
+    d,
+    d_prime,
+    fcu,
+    fy,
+    As_prov_mm2,
+    As_prime_eff_mm2: mode === 'doubly_reinforced' ? As_prime_prov_mm2 : 0,
+    K_prime,
+    stressBlockFactor,
+    alpha_z,
+    eps_cu,
+  }).Mu_cap_kNm;
 
   return {
     M_kNm: Math.abs(M_kNm),
@@ -1587,6 +1753,7 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
 
     stations.push({
       x: activeSt.x,
+      side: activeSt.side,
       M: repM,
       V: repV,
       N: repN,
@@ -2140,8 +2307,8 @@ export function analyzeBeam(inputs: BeamInputs): BeamAnalysisResult {
           : flexure.compSteelYieldOk
           ? 'PASS'
           : 'WARN',
-      note: `主控區：${governingFlexureZone === 'hogging' ? '支座負彎區 Hogging' : '跨中正彎區 Sagging'}｜正彎需筋 ${saggingFlexure.As_req_mm2.toFixed(1)} mm² / 負彎需筋 ${hoggingFlexure.As_req_mm2.toFixed(1)} mm²｜實配承載力 Mu = ${flexure.Mu_cap_kNm.toFixed(2)} kNm｜受壓／架立筋 ${flexure.compBarLabel} = ${flexure.As_prime_prov_mm2.toFixed(1)} mm²。`,
-      noteEn: `Governing: ${governingFlexureZone} | Sagging As,req = ${saggingFlexure.As_req_mm2.toFixed(1)} mm², Hogging As,req = ${hoggingFlexure.As_req_mm2.toFixed(1)} mm² | Mu = ${flexure.Mu_cap_kNm.toFixed(2)} kNm.`,
+      note: `主控區：${governingFlexureZone === 'hogging' ? '支座負彎區 Hogging' : '跨中正彎區 Sagging'}｜正彎需筋 ${saggingFlexure.As_req_mm2.toFixed(1)} mm² / 負彎需筋 ${hoggingFlexure.As_req_mm2.toFixed(1)} mm²｜嚴格 0.45 fcu 應力塊平衡承載力 Mu = ${flexure.Mu_cap_kNm.toFixed(2)} kNm（${flexure.mode === 'singly_reinforced' ? '單筋不含頂部架立筋' : '雙筋按應變相容計 fsc'}）｜受壓／架立筋 ${flexure.compBarLabel} = ${flexure.As_prime_prov_mm2.toFixed(1)} mm²。`,
+      noteEn: `Governing: ${governingFlexureZone} | Sagging As,req = ${saggingFlexure.As_req_mm2.toFixed(1)} mm², Hogging As,req = ${hoggingFlexure.As_req_mm2.toFixed(1)} mm² | Exact 0.45 fcu stress-block Mu = ${flexure.Mu_cap_kNm.toFixed(2)} kNm (${flexure.mode === 'singly_reinforced' ? 'carrier bars excluded' : 'strain-compatible fsc'}).`,
       copSource: makeRef(
         'Section 3, Section 6 & Section 9',
         'Cl. 3.2.3, Cl. 6.1.2.4(c)-(d) & Cl. 9.2.1.1',

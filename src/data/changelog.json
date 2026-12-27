@@ -1,5 +1,30 @@
 [
   {
+    "version": "0.17.0",
+    "releaseDate": "2026-12-27",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.1.2.4(c) Fig. 6.1, Table 6.3, Table 7.3–7.5) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",
+    "calculationImpact": true,
+    "summary": "Phase 1 地基收口與工程嚴謹度大升級：梁實配抗彎承載力 Mu 全面改為嚴格 0.45 fcu 矩形應力塊平衡法（單筋不含頂部架立筋、雙筋採應變相容 fsc，BM1 由 321.7 修正為 307.3 kN·m）；合入梁剪力跳點左右截面選取與工況／A4 物理側別保持（原 PR #8/#7）；整合桌面單頁三欄無外捲修復、BMD 同步顯示作用彎矩 M 與 Cap Mu、CEDD Geoguides 1–7 規範溯源，並升級使用說明書 PDF 為正宗香港繁體字體（Noto CJK HK）及完整 CON4339 CH1–CH7 逐行代入格式。Phase 1 foundation release: exact 0.45 fcu rectangular stress-block Mu equilibrium, beam jump-point L/R side selection, single-screen desktop tri-pane fix, BMD M + Cap Mu readout, CEDD Geoguides 1–7 skill provenance, and HK Traditional CJK CH1–CH7 expanded manual.",
+    "added": [
+      "新增嚴格矩形應力塊抗彎承載力求解函式 calcProvidedFlexuralCapacityHK2013（src/engine/beamSolver.ts）：依 HKCP-2013 Cl. 6.1.2.4(c) 0.45 fcu 壓應力塊與 x ≤ x_max 上限精確計算矩形單筋、翼緣梁（中性軸落入翼緣或腹板）與雙筋梁實配承載力 Mu，單筋梁依 IVE CH4 §4.2.3(a) 排除頂部架立筋，雙筋梁依應變相容計算受壓筋應力 f_sc = min(0.87 fy, Es ε_cu(1 − d'/x))，並新增完整單元測試覆蓋。Added exact 0.45 fcu rectangular stress-block Mu solver (calcProvidedFlexuralCapacityHK2013) excluding top carrier bars for singly-reinforced beams and using strain-compatible f_sc for doubly-reinforced beams, with unit tests.",
+      "合入梁跳點（支座／集中力）左右截面獨立選取與物理側別保持（beamSectionSelection.ts、useBeamStore.ts、BeamSectionPrint.tsx、BeamStationScene.tsx、ForceDiagrams.tsx 及 3 套測試與 D5 Python 檢核腳本）：按上一站／下一站可明確切換點載左右剪力（如 +30 vs −30 kN），切換工況與 A4 列印均嚴格保持物理側別且絕不插值補造缺失側。Ported beam jump-point left/right side selection and physical side preservation across load cases, 3D scene, diagrams, and native A4 print with full test coverage.",
+      "合入 CEDD GEO Geoguides 1–7 與 Foundations 2017 官方條文溯源參考（skills/hk-bd-cop-structural/references/cedd-geoguides.md，PR #2）。Added official CEDD Geoguides 1–7 provenance reference to hk-bd-cop-structural skill (PR #2).",
+      "擴充單一數據源算例快照（export_worked_examples.ts）與雙語說明書生成器（build_bilingual_manual_typ.py）：全部 30 個算例改採 CON4339 CH1–CH7 四欄「=」對齊手算排版，並直接輸出求解器中間代入步驟（d、K、z、x、精確 Mu、Table 6.3 vc 因子、Table 7.3–7.5 撓度 fs/mt/mc 及基礎 u0/u1/Vp）。Expanded single-source worked example snapshots and rewrote all 30 manual examples in CON4339 CH1–CH7 aligned step-by-step substitution format."
+    ],
+    "changed": [
+      "將說明書 Typst 排版主題（scripts/manual/report-theme.typ）切換為環境內建之正宗香港繁體字體 Noto Serif CJK HK / Noto Sans CJK HK（region: hk），徹底消除編譯缺字警告並修正港式繁體字形。Switched Typst User Manual typography to authentic Hong Kong Traditional Chinese fonts (Noto Serif/Sans CJK HK), eliminating missing-font warnings.",
+      "桌面版根容器改為單頁視窗高度鎖定（App.tsx: lg:h-screen lg:overflow-hidden）並將 7 大工作區三欄改為 lg:h-full lg:min-h-0；深度連結（?example=audit-*）改用內部捲動 scrollElementBelowHeader，消除外層捲動與下方深色空白。Locked desktop root layout to single viewport height across all 7 workspaces and confined audit deep-link scrolling to the inner workings pane.",
+      "梁彎矩圖（ForceDiagrams.tsx）標題改為同時顯示作用設計彎矩 M（單跨簡支純均布荷載自動附註 0.125wL²）與精確截面承載力 Cap Mu =（由近似符號 ≈ 改為精確等號 =）。Updated Beam BMD header to display applied design moment M (noting 0.125wL² for simply-supported pure UDL) alongside exact Cap Mu =."
+    ],
+    "fixed": [
+      "修正梁實配抗彎承載力 Mu 沿用設計彎矩內力臂 z 線性放大所導致之偏不保守高估（BM1 由 321.70 修正為嚴格平衡 307.30 kN·m；BM4 C80 雙筋梁準確檢出受壓筋未屈服 f_sc = 428.7 MPa，由 1223.03 修正為 1218.22 kN·m）。Fixed unconservative linear lever-arm overestimate of beam Mu_cap_kNm (BM1 321.70 → 307.30 kN·m; BM4 C80 unyielded compression steel 1223.03 → 1218.22 kN·m).",
+      "修正梁剪力跳點無法選取左側截面及切換工況遺失物理側別的缺陷。Fixed beam shear jump-point left-side selection and cross-case physical side rebinding."
+    ],
+    "removed": [
+      "移除梁 Mu 計算中之設計內力臂線性近似與單筋梁架立筋計入抗壓承載力之舊邏輯，並清理舊版 public/HKStructViz-User-Manual-v0.16.9.pdf。Removed legacy linear lever-arm Mu approximation, singly-reinforced carrier-bar compression credit, and obsolete v0.16.9 manual PDF."
+    ]
+  },
+  {
     "version": "0.16.9",
     "releaseDate": "2026-12-10",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",

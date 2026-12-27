@@ -85,10 +85,10 @@
   )
 
   set text(
-    font: ("Libertinus Serif", "Noto Serif CJK SC"),
+    font: ("Libertinus Serif", "Noto Serif CJK HK", "Noto Serif CJK TC"),
     size: body-size,
     lang: "zh",
-    region: "cn",
+    region: "hk",
   )
 
   set par(
@@ -104,7 +104,7 @@
 
   set heading(numbering: "1.1")
   show heading: set text(
-    font: ("Noto Sans", "Noto Sans CJK SC"),
+    font: ("DejaVu Sans", "Noto Sans CJK HK", "Noto Sans CJK TC"),
     fill: report-accent,
   )
 

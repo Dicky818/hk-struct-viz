@@ -1,9 +1,9 @@
 ---
 name: hk-bd-cop-structural
-description: Authoritative Hong Kong Buildings Department (BD) structural engineering code reference and calculation provenance standard. Use whenever designing, coding, verifying, or reviewing Hong Kong reinforced concrete structures (Beam, Column, Slab, Wall, Staircase), dead/imposed loads, wind loads, or generating BD-compliant calculation sheets and TraceableResult metadata.
+description: Authoritative Hong Kong Buildings Department (BD) structural code and CEDD GEO Geoguides (Geoguide 1–7) reference and calculation provenance standard. Use whenever designing, coding, verifying, or reviewing Hong Kong reinforced concrete structures (Beam, Column, Slab, Wall, Staircase, Pad Footing, Retaining Wall), foundations, site investigation/rock-soil descriptions, slopes/soil nails/reinforced fill/caverns, dead/imposed loads, wind loads, or generating traceable HK calculation sheets and TraceableResult metadata.
 ---
 
-# HK BD Structural Code of Practice Reference
+# HK BD Structural Codes & CEDD Geoguides Reference
 
 Enforce strict compliance with Hong Kong Buildings Department (BD) Codes of Practice. Never substitute BS 8110, Eurocode 2, or ACI 318 constants when HK BD clauses differ (for example: HK Concrete CoP 2013 caps shear stress at `7.0 N/mm²` instead of BS 8110's `5.0 N/mm²`, scales `v_r = 0.4(f_cu/40)^(2/3)` for `f_cu > 40`, and applies three strength tiers up to C100).
 
@@ -12,6 +12,23 @@ Enforce strict compliance with Hong Kong Buildings Department (BD) Codes of Prac
 1. **Concrete**: *Code of Practice for Structural Use of Concrete 2013 (2020 Edition)* including Amendments of Feb 2022, Jun 2023, and Apr 2024. Load `references/cop-concrete-2013.md` before coding or auditing concrete calculations.
 2. **Dead & Imposed Loads**: *Code of Practice for Dead and Imposed Loads 2011 (2021 Edition)*. Load `references/cop-loads-wind.md` before coding load presets or reductions.
 3. **Wind**: *Code of Practice on Wind Effects in Hong Kong 2019* including Dec 2023 Amendments. Load `references/cop-loads-wind.md` before coding lateral wind forces.
+4. **Foundations**: *Code of Practice for Foundations 2017 (2024 Edition)* including Sep 2025 Amendments (PNAP APP-18). Load `references/cop-foundations-2017.md` before coding or auditing pad footings, shallow foundations, bearing capacity, settlement, or ground investigation submission requirements.
+
+## CEDD GEO Geoguides Baseline (Geoguides 1–7)
+
+Load `references/cedd-geoguides.md` whenever geotechnical evidence, site investigation, rock/soil descriptions, retaining walls, spread-foundation geotechnical checks, reinforced fill, soil nails, rock caverns, or slope/wall maintenance are involved. All seven Geoguides are issued by the **Geotechnical Engineering Office (GEO), Civil Engineering and Development Department (CEDD)** as **recommended standards of good practice** (non-mandatory; distinct from statutory/deemed-to-satisfy BD Codes):
+
+- **Geoguide 1 (2020 Version)**: *Guide to Retaining Wall Design* — permanent on-land retaining walls, partial safety factors (Tables 6–7), earth/water pressures, and spread foundation design (Appendix A).
+- **Geoguide 2 (2017 Version)**: *Guide to Site Investigation* — GI planning, foundation exploration depth (`>= 1.5B` for shallow foundations), plate load test limits (Ch. 29), and two-part factual/interpretative GI reports (Ch. 40).
+- **Geoguide 3 (2017 Version)**: *Guide to Rock and Soil Descriptions* — rock strength (Table 2), decomposition grades I–VI (Table 4), rock mass weathering zones (Table 10), saprolites/residual soils (§3.5), and SPT `N` / `su` classification (Table 12).
+- **Geoguide 4 (2nd Ed., 2018)**: *Guide to Cavern Engineering* — cavern siting/cover (`>= 0.5 × span` feasibility rule), rock mass classification (Q/RMR/RMi), stability `FS >= 1.5`, linings, and blast vibration criteria.
+- **Geoguide 5 (4th Ed., 2023)**: *Guide to Slope Maintenance* — routine (1/2-yr) and RPE(G) engineer (5/10-yr) maintenance inspections, Class 1/2 condition ratings, and natural terrain mitigation maintenance.
+- **Geoguide 6 (2022 Version)**: *Guide to Reinforced Fill Structure and Slope Design* — reinforced fill structures (`<= 20°`) and slopes (`> 20°`), partial factors `gamma_n`, `gamma_m`, `gamma_f` (Tables 3, 6–8), and Model Specification (Appendix A).
+- **Geoguide 7 (2023 Version)**: *Guide to Soil Nail Design and Construction* — drill-and-grout soil nails, aggressivity/corrosion protection Classes 1–3, global FoS (Tables 5.4–5.8), and pullout/creep/NDT testing.
+
+**Geotechnical provenance guardrail**: Never relabel a CEDD Geoguide as a BD Code clause, never conflate Geoguides with the separate *GEO Publication No. 1/2006 (Foundation Design and Construction)*, and never treat Geoguide 2/3 logging standards or Geoguide 1 typical soil parameter ranges as a default project allowable bearing pressure `qa`. Site-specific `qa` and `gross`/`net` basis must always come from project GI evidence and BD CoP Foundations 2017 assessment.
+
+## Secondary RC Manual
 
 For RC explanation, manual derivations or wall worked examples, also load `references/ha-rc-manual-2013.md`: *Manual for Design and Detailing of Reinforced Concrete to the Code of Practice for Structural Use of Concrete 2013*, September 2013, provided on the Hong Kong Housing Authority website. Treat it as a **non-authoritative secondary source**, not a BD Code or amendment. Resolve current design requirements against the primary baseline above; do not conflate it with the 2004 manual or the separate HKIE Explanatory Handbook. Do not redistribute the complete PDF.
 
@@ -44,7 +61,7 @@ export interface TraceableStep {
 }
 ```
 
-Count `pdfPage` from the first page of the cited official PDF, one-based, not from its printed page label. Keep `copSource` tied to the primary BD source; record manual examples/derived methods separately as secondary citations with their own title, date, section, printed/PDF pages, URL and applicability assumptions. Never invent a BD clause for a manual-only method or label the manual's modified-ACI wall shear equations as BD requirements.
+Count `pdfPage` from the first page of the cited official PDF, one-based, not from its printed page label. Keep `copSource` tied to the primary BD source (or explicit `CEDD_GEO_GG*` ID when citing a CEDD Geoguide good-practice method); record manual examples/derived methods separately as secondary citations with their own title, date, section, printed/PDF pages, URL and applicability assumptions. Never invent a BD clause for a Geoguide or manual-only method, and never label the manual's modified-ACI wall shear equations as BD requirements.
 
 ## Non-Negotiable HK Concrete Code Guardrails
 
@@ -66,5 +83,7 @@ Always enforce and surface UI warnings/errors for these HK-specific rules:
 ## Bundled References
 
 - `references/cop-concrete-2013.md`: Verified clause numbers, equations, and lookup tables for ULS, SLS, Beams, Slabs, Columns, Walls, Torsion, Staircases, and Detailing.
+- `references/cop-foundations-2017.md`: Verified clauses and page mappings for BD *Code of Practice for Foundations 2017 (2024 Ed.)* + Sep 2025 Amendments, Concrete CoP Section 6.7 (Pad Footings), and GEO Publication No. 1/2006 cross-reference.
 - `references/cop-loads-wind.md`: Verified clauses and tables for CoP Dead & Imposed Loads 2011 (2021 Ed.) and CoP on Wind Effects in Hong Kong 2019 (+ Dec 2023 Amend.).
+- `references/cedd-geoguides.md`: Verified official editions, PDF URLs, printed-to-PDF page offsets, partial/global safety factors, classifications, and applicability guardrails for all seven CEDD GEO Geoguides (Geoguide 1 to Geoguide 7).
 - `references/ha-rc-manual-2013.md`: Secondary September 2013 RC design/detailing manual identity, official URLs, wall examples and appendix page mapping, model assumptions, version distinctions and limitations. Load for worked-example checks or explanation, not as a replacement for primary BD clauses.

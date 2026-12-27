@@ -14,6 +14,7 @@ import { analyzeWallBars } from '../src/engine/wallDetailing';
 import { analyzeStair, stairStation } from '../src/engine/stairSolver';
 import { analyzeStairDesign, DEFAULT_STAIR_DESIGN_OPTIONS } from '../src/engine/stairDesign';
 import { analyzePadFooting } from '../src/engine/padFootingSolver';
+import { analyzePileCap } from '../src/engine/pileCapSolver';
 import { DEFAULT_PROJECT_BENCHMARK, evaluateProjectModel } from '../src/engine/projectTransferSolver';
 
 const r4 = (n: number | null | undefined) =>
@@ -240,58 +241,140 @@ const computed = ALL_WORKED_EXAMPLES.map((ex) => {
     };
   }
   // pad-footing
-  const pfRes = analyzePadFooting(ex.payload.inputs);
-  const pf5Thick =
-    ex.id === 'PF5'
-      ? analyzePadFooting({ ...ex.payload.inputs, thicknessMm: 550 })
+  if (ex.element === 'pad-footing') {
+    const pfRes = analyzePadFooting(ex.payload.inputs);
+    const pf5Thick =
+      ex.id === 'PF5'
+        ? analyzePadFooting({ ...ex.payload.inputs, thicknessMm: 550 })
+        : null;
+    return {
+      ...ex,
+      solverOutputs: {
+        blocked: pfRes.blocked,
+        slsBearingVerdict: pfRes.verdicts.slsBearing,
+        slsQMaxGrossKPa: r4(pfRes.sls.grossCorners.qMax),
+        slsQMinGrossKPa: r4(pfRes.sls.grossCorners.qMin),
+        slsComparedMaxKPa: r4(pfRes.sls.comparedMaxKPa),
+        slsKernRatio: r4(pfRes.sls.kernRatio),
+        slsIntegralResidualKN: r4(pfRes.sls.integralEquilibriumResidualKN),
+        ulsPAvgKPa: r4(pfRes.uls.netCorners.qAvg),
+        ulsPMaxKPa: r4(pfRes.uls.netCorners.qMax),
+        ulsPMinKPa: r4(pfRes.uls.netCorners.qMin),
+        dXMm: r4(pfRes.uls.oneWayShearX.dMm),
+        dYMm: r4(pfRes.uls.oneWayShearY.dMm),
+        dAvgMm: r4(pfRes.uls.punching.dAvgMm),
+        flexureX_M_kNm: r4(pfRes.uls.flexureX.momentKNm),
+        flexureX_K: r4(pfRes.uls.flexureX.kValue),
+        flexureX_zMm: r4(pfRes.uls.flexureX.zMm),
+        flexureX_AsReq: r4(pfRes.uls.flexureX.asReqTotalMm2),
+        flexureX_AsMin: r4(pfRes.uls.flexureX.asMinTotalMm2),
+        flexureX_AsGov: r4(pfRes.uls.flexureX.asGovTotalMm2),
+        flexureX_AsProv: r4(pfRes.uls.flexureX.asProvTotalMm2),
+        flexureX_Verdict: pfRes.verdicts.ulsFlexureX,
+        flexureY_M_kNm: r4(pfRes.uls.flexureY.momentKNm),
+        flexureY_Verdict: pfRes.verdicts.ulsFlexureY,
+        oneWayX_V_kN: r4(pfRes.uls.oneWayShearX.shearKN),
+        oneWayX_vMPa: r4(pfRes.uls.oneWayShearX.vMPa),
+        oneWayX_vcMPa: r4(pfRes.uls.oneWayShearX.vcMPa),
+        oneWayX_Verdict: pfRes.verdicts.ulsOneWayShearX,
+        punching_u0Mm: r4(pfRes.uls.punching.u0Mm),
+        punching_vMaxMPa: r4(pfRes.uls.punching.vMaxMPa),
+        punching_u1Mm: r4(pfRes.uls.punching.u1Mm),
+        punching_Vp_kN: r4(pfRes.uls.punching.vPunchKN),
+        punching_rhoAvgPct: r4(pfRes.uls.punching.rhoAvgPct),
+        punching_v1MPa: r4(pfRes.uls.punching.v1MPa),
+        punching_vcMPa: r4(pfRes.uls.punching.vcMPa),
+        punching_Verdict: pfRes.verdicts.ulsPunching,
+        settlementVerdict: pfRes.verdicts.settlement,
+        slidingOverturningVerdict: pfRes.verdicts.slidingOverturning,
+        ...(pf5Thick
+          ? {
+              thick550Comparison: {
+                punching_v1MPa: r4(pf5Thick.uls.punching.v1MPa),
+                punching_vcMPa: r4(pf5Thick.uls.punching.vcMPa),
+                punching_Verdict: pf5Thick.verdicts.ulsPunching,
+                oneWayX_Verdict: pf5Thick.verdicts.ulsOneWayShearX,
+              },
+            }
+          : {}),
+      },
+    };
+  }
+
+  // pile-cap (PC1–PC5)
+  const pcRes = analyzePileCap(ex.payload.inputs);
+  const pc1Q3 =
+    ex.id === 'PC1'
+      ? analyzePileCap({
+          ...ex.payload.inputs,
+          gkKN: 1200,
+          qkKN: 750,
+          pileDiaMm: 460,
+          barCountX: 13,
+          barCountY: 13,
+          pileAllowableLoadKN: 650,
+        })
       : null;
   return {
     ...ex,
     solverOutputs: {
-      blocked: pfRes.blocked,
-      slsBearingVerdict: pfRes.verdicts.slsBearing,
-      slsQMaxGrossKPa: r4(pfRes.sls.grossCorners.qMax),
-      slsQMinGrossKPa: r4(pfRes.sls.grossCorners.qMin),
-      slsComparedMaxKPa: r4(pfRes.sls.comparedMaxKPa),
-      slsKernRatio: r4(pfRes.sls.kernRatio),
-      slsIntegralResidualKN: r4(pfRes.sls.integralEquilibriumResidualKN),
-      ulsPAvgKPa: r4(pfRes.uls.netCorners.qAvg),
-      ulsPMaxKPa: r4(pfRes.uls.netCorners.qMax),
-      ulsPMinKPa: r4(pfRes.uls.netCorners.qMin),
-      dXMm: r4(pfRes.uls.oneWayShearX.dMm),
-      dYMm: r4(pfRes.uls.oneWayShearY.dMm),
-      dAvgMm: r4(pfRes.uls.punching.dAvgMm),
-      flexureX_M_kNm: r4(pfRes.uls.flexureX.momentKNm),
-      flexureX_K: r4(pfRes.uls.flexureX.kValue),
-      flexureX_zMm: r4(pfRes.uls.flexureX.zMm),
-      flexureX_AsReq: r4(pfRes.uls.flexureX.asReqTotalMm2),
-      flexureX_AsMin: r4(pfRes.uls.flexureX.asMinTotalMm2),
-      flexureX_AsGov: r4(pfRes.uls.flexureX.asGovTotalMm2),
-      flexureX_AsProv: r4(pfRes.uls.flexureX.asProvTotalMm2),
-      flexureX_Verdict: pfRes.verdicts.ulsFlexureX,
-      flexureY_M_kNm: r4(pfRes.uls.flexureY.momentKNm),
-      flexureY_Verdict: pfRes.verdicts.ulsFlexureY,
-      oneWayX_V_kN: r4(pfRes.uls.oneWayShearX.shearKN),
-      oneWayX_vMPa: r4(pfRes.uls.oneWayShearX.vMPa),
-      oneWayX_vcMPa: r4(pfRes.uls.oneWayShearX.vcMPa),
-      oneWayX_Verdict: pfRes.verdicts.ulsOneWayShearX,
-      punching_u0Mm: r4(pfRes.uls.punching.u0Mm),
-      punching_vMaxMPa: r4(pfRes.uls.punching.vMaxMPa),
-      punching_u1Mm: r4(pfRes.uls.punching.u1Mm),
-      punching_Vp_kN: r4(pfRes.uls.punching.vPunchKN),
-      punching_rhoAvgPct: r4(pfRes.uls.punching.rhoAvgPct),
-      punching_v1MPa: r4(pfRes.uls.punching.v1MPa),
-      punching_vcMPa: r4(pfRes.uls.punching.vcMPa),
-      punching_Verdict: pfRes.verdicts.ulsPunching,
-      settlementVerdict: pfRes.verdicts.settlement,
-      slidingOverturningVerdict: pfRes.verdicts.slidingOverturning,
-      ...(pf5Thick
+      blocked: pcRes.blocked,
+      overallStatus: pcRes.verdicts.overall,
+      pileCount: pcRes.geometry.pileCount,
+      capLxMm: r4(pcRes.geometry.capLxMm),
+      capLyMm: r4(pcRes.geometry.capLyMm),
+      planAreaM2: r4(pcRes.geometry.planAreaM2),
+      dDesignMm: r4(pcRes.geometry.dDesignMm),
+      spacingRatioX: r4(pcRes.geometry.spacingRatioX),
+      maxSpacingRatio: r4(pcRes.geometry.maxSpacingRatio),
+      wideSpacingTriggered: pcRes.geometry.wideSpacingTriggered,
+      nSlsColKN: r4(pcRes.loads.nSlsColKN),
+      nUlsColKN: r4(pcRes.loads.nUlsColKN),
+      capSelfWeightKN: r4(pcRes.geometry.capSelfWeightKN),
+      pSlsMaxKN: r4(pcRes.loads.pSlsMaxKN),
+      pSlsMinKN: r4(pcRes.loads.pSlsMinKN),
+      pUlsMaxKN: r4(pcRes.loads.pUlsMaxKN),
+      slsUtilMaxPct: r4(pcRes.loads.slsUtilMax * 100),
+      tensionPileDetected: pcRes.loads.tensionPileDetected,
+      equilibriumResidualKN: r4(pcRes.loads.equilibriumResidualKN),
+      tensionPerChordXKN: r4(pcRes.truss.tensionPerChordXKN),
+      tensionTotalXKN: r4(pcRes.truss.tensionTotalXKN),
+      strutAngleDeg: r4(pcRes.truss.strutAngleDeg),
+      asReqXMm2: r4(pcRes.truss.asReqXMm2),
+      asMinXMm2: r4(pcRes.truss.asMinXMm2),
+      asProvXMm2: r4(pcRes.truss.asProvXMm2),
+      asEffXMm2: r4(pcRes.truss.asEffXMm2),
+      anchorageLengthMm: r4(pcRes.truss.anchorageLengthMm),
+      availableStraightOverhangMm: r4(pcRes.truss.availableStraightOverhangMm),
+      bendUpHookRequired: pcRes.truss.bendUpHookRequired,
+      u0Mm: r4(pcRes.shear.u0Mm),
+      vMaxAppliedMPa: r4(pcRes.shear.vMaxAppliedMPa),
+      vMaxAllowMPa: r4(pcRes.shear.vMaxAllowMPa),
+      avXMm: r4(pcRes.shear.avXMm),
+      bvXMm: r4(pcRes.shear.bvXMm),
+      vDesignXKN: r4(pcRes.shear.vDesignXKN),
+      vAppliedXMPa: r4(pcRes.shear.vAppliedXMPa),
+      vcBaseXMPa: r4(pcRes.shear.vcBaseXMPa),
+      enhFactorX: r4(pcRes.shear.enhFactorX),
+      vcEnhXMPa: r4(pcRes.shear.vcEnhXMPa),
+      vcEffXMPa: r4(pcRes.shear.vcEffXMPa),
+      punchingRequired: pcRes.shear.punchingRequired,
+      u1Mm: r4(pcRes.shear.u1Mm),
+      vPunchKN: r4(pcRes.shear.vPunchKN),
+      v1MPa: r4(pcRes.shear.v1MPa),
+      vcPunchMPa: r4(pcRes.shear.vcPunchMPa),
+      verdicts: pcRes.verdicts,
+      ...(pc1Q3
         ? {
-            thick550Comparison: {
-              punching_v1MPa: r4(pf5Thick.uls.punching.v1MPa),
-              punching_vcMPa: r4(pf5Thick.uls.punching.vcMPa),
-              punching_Verdict: pf5Thick.verdicts.ulsPunching,
-              oneWayX_Verdict: pf5Thick.verdicts.ulsOneWayShearX,
+            q3Exercise: {
+              nUlsColKN: r4(pc1Q3.loads.nUlsColKN),
+              asReqXMm2: r4(pc1Q3.truss.asReqXMm2),
+              vMaxAppliedMPa: r4(pc1Q3.shear.vMaxAppliedMPa),
+              avXMm: r4(pc1Q3.shear.avXMm),
+              vcBaseXMPa: r4(pc1Q3.shear.vcBaseXMPa),
+              vcEnhXMPa: r4(pc1Q3.shear.vcEnhXMPa),
+              vAppliedXMPa: r4(pc1Q3.shear.vAppliedXMPa),
+              overall: pc1Q3.verdicts.overall,
             },
           }
         : {}),

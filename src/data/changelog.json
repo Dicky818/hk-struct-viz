@@ -1,5 +1,26 @@
 [
   {
+    "version": "0.19.0",
+    "releaseDate": "2026-12-27",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.7.3, Fig. 6.19, Table 6.3, Cl. 8.4.4 / Table 8.4, Table 9.1) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., Ch. 5) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",
+    "calculationImpact": true,
+    "summary": "Phase 3 新增第 7 個核心鋼筋混凝土構件「樁承台 Pile Cap（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）」：完整支援 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形剛性樁承台，精確對標 IVE CON4339 CH7 §7.2.4 與自測題 Q.3，涵蓋剛性承台雙向偏心 SLS/ULS 單樁反力、桁架拉力類比（T=FL/4d、FL/9d、FL/8d）、L/φ > 3 之 1.5φ 拉力帶與 3φ 剪力增強帶折減、柱周 u0 壓剪、樁內緣入內 0.2φ 增強抗剪（2d/av 與 1.5d/av）、條件式 1.5d 柱周沖切及 Cl. 8.4.4 端面上彎錨固；同步內建 3D 壓拉桿模型、2D 平面／桁架立面 SVG、原生 A4 白紙黑字列印、PC1–PC5 單一數據源算例庫（擴充至 35/35 例、145 項獨立 Python 第一性原理核對）及 v0.19.0 雙語說明書專章。Phase 3 adds the 7th core RC element — Pile Cap (HKCP-2013 Cl. 6.7.3 & CoP Foundations 2017 Ch. 5) — supporting 2-, 3-, and 4-pile rigid caps with Fail-Closed tension-pile and P_allow/GI guards, 3D strut-and-tie & 2D plan/truss visuals, native A4 print, PC1–PC5 worked examples (35/35 total, 145/145 Python checks), and updated v0.19.0 bilingual Typst manual.",
+    "added": [
+      "新增樁承台完整求解引擎（src/engine/pileCapSolver.ts）與狀態管理（src/store/usePileCapStore.ts）：支援 2 樁、3 樁（精確六頂點等邊切角三角形面積與切面寬度）與 4 樁剛性承台；涵蓋 SLS/ULS 剛性承台單樁反力分配、可選承台自重（24.5 kN/m³）、桁架類比拉力與 Table 9.1 配筋界限、L/φ > 3 精確截斷 3φ/1.5φ 拉力與剪力帶加權、柱周 u0 壓剪、Fig. 6.19 0.2φ 增強抗剪（Table 6.3 無箍筋 0.67 下限與 80 MPa 上限；2 樁 2d/av、3/4 樁 1.5d/av）、Cl. 6.7.3.3 線性 ±0.3φ 插值 1.5d 沖切檢核及 Cl. 8.4.4 樁心外受拉錨固 L_anc。Added full Pile Cap solver (pileCapSolver.ts) and fail-closed Zustand store (usePileCapStore.ts) covering 2-, 3-, and 4-pile caps under HKCP-2013 Cl. 6.7.3 & CoP Foundations 2017 Ch. 5.",
+      "嚴格落實樁承台 Fail-Closed 與誠實範圍守衛：未輸入單樁容許承載力 P_allow 或岩土／試樁依據（含舊檔 JSON／分享網址匯入）、出現負反力受拉拔樁（P_min < 0）、兩樁面外彎矩 My ≠ 0 或基樁重疊（L ≤ φ）一律封鎖輸出 BLOCKED；單樁岩土承載力及群樁沉降／水平抗力明示 NOT ASSESSED。Enforced Fail-Closed BLOCKED guards for missing P_allow/GI provenance, tension/uplift piles (P_min < 0), 2-pile out-of-plane My != 0, and overlapping piles, while marking pile geotechnical capacity and group settlement/lateral response NOT ASSESSED.",
+      "新增樁承台互動工作區（PileCapWorkspace.tsx）與 3D/2D 視覺元件（PileCapVisuals.tsx）：整合 Three.js 擠出承台與 3D 壓桿／拉桿／條件 1.5d 沖切框線視口、並排 2D 平面基樁反力圖與桁架立面詳圖 SVG、4 格 KPI 卡片、右側 6 步 KaTeX CoP 條文溯源抽屜及原生 A4 白紙黑字列印表（含 BLOCKED 頁首聯動）。Added PileCapWorkspace.tsx and PileCapVisuals.tsx with Three.js 3D strut-and-tie viewport, 2D plan/truss SVG, 4-card KPIs, 6-step KaTeX provenance drawer, and native A4 print sheet.",
+      "單一數據源算例庫擴充至 7 大構件共 35 個算例（新增 PC1–PC5：PC1 IVE CH7 §7.2.4 基準暨 Q.3 練習、PC2 兩樁偏心含自重與 2d/av、PC3 等邊三樁 T=FuL/9d、PC4 大樁距 L/φ=4.50 觸發 1.5d 沖切與 3φ 帶折減、PC5 傾覆拉力樁 Fail-Closed 封鎖）；新增單元測試、SSR 元件測試及 33 項獨立 Python 核對（總計 145/145 通過），並於雙語說明書增設樁承台專章與參考規範文件（cop-foundations-2017.md §3）。Expanded Worked Examples Library to 35 examples (adding PC1–PC5) with unit/component tests, 33 new independent Python checks (145/145 total), a dedicated Pile Cap manual chapter, and CoP Foundations 2017 Ch. 5 skill reference."
+    ],
+    "changed": [
+      "頂部導覽列（App.tsx）、算例庫視窗（WorkedExamplesModal.tsx）、JSON／網址匯入匯出（elementTransfer.ts）與主動算例橫幅（ActiveExampleBannerHost.tsx）全面接入第 7 構件「樁承台 Pile Cap」，並保持程式碼分割使梁首屏啟動體積不受影響。Wired Pile Cap across App navigation, Worked Examples Modal, JSON/URL transfer, and Active Example Banner while preserving lazy code-splitting for Beam initial startup budget.",
+      "更新發版守衛腳本（sync_release.mjs）與雙語 Typst 說明書生成器（build_bilingual_manual_typ.py）之封面、總覽、規範表及算例數目由 6 構件／30 算例升級至 7 構件／35 算例。Updated sync_release.mjs and build_bilingual_manual_typ.py metadata from 6 elements / 30 examples to 7 elements / 35 examples."
+    ],
+    "fixed": [],
+    "removed": [
+      "移除舊版 public/HKStructViz-User-Manual-v0.18.0.pdf，由 v0.19.0 說明書取代。Replaced obsolete public/HKStructViz-User-Manual-v0.18.0.pdf with v0.19.0 manual."
+    ]
+  },
+  {
     "version": "0.18.0",
     "releaseDate": "2026-12-27",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.6.1 Eq. 6.70, Cl. 6.6.2.1, Table 6.3, Table 7.3–7.5, Cl. 8.4.4, Cl. 9.3.1.1) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",

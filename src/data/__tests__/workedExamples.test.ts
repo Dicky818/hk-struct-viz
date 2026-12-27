@@ -12,13 +12,14 @@ import { analyzeColumn } from '../../engine/columnSolver';
 import { analyzeSlab } from '../../engine/slabSolver';
 import { analyzeWall } from '../../engine/wallSolver';
 import { analyzePadFooting } from '../../engine/padFootingSolver';
+import { analyzePileCap } from '../../engine/pileCapSolver';
 
-describe('Single-Source Worked Examples Library (30/30 across 6 RC elements)', () => {
-  it('contains exactly 30 unique worked examples (5 per element) with complete metadata', () => {
-    expect(ALL_WORKED_EXAMPLES).toHaveLength(30);
+describe('Single-Source Worked Examples Library (35/35 across 7 RC elements)', () => {
+  it('contains exactly 35 unique worked examples (5 per element) with complete metadata', () => {
+    expect(ALL_WORKED_EXAMPLES).toHaveLength(35);
     const ids = new Set(ALL_WORKED_EXAMPLES.map((e) => e.id));
-    expect(ids.size).toBe(30);
-    for (const el of ['beam', 'column', 'slab', 'wall', 'staircase', 'pad-footing'] as const) {
+    expect(ids.size).toBe(35);
+    for (const el of ['beam', 'column', 'slab', 'wall', 'staircase', 'pad-footing', 'pile-cap'] as const) {
       expect(ALL_WORKED_EXAMPLES.filter((e) => e.element === el)).toHaveLength(5);
     }
   });
@@ -41,7 +42,7 @@ describe('Single-Source Worked Examples Library (30/30 across 6 RC elements)', (
     expect(ex15Res.maxMoment).toBeCloseTo(30.3624, 3);
   });
 
-  it('loads every one of the 25 examples cleanly into its store, tracks diffs on edit, and restores cleanly', () => {
+  it('loads every one of the 35 examples cleanly into its store, tracks diffs on edit, and restores cleanly', () => {
     const store = useWorkedExampleStore.getState();
     for (const ex of ALL_WORKED_EXAMPLES) {
       const loaded = store.loadExampleById(ex.id);
@@ -61,7 +62,7 @@ describe('Single-Source Worked Examples Library (30/30 across 6 RC elements)', (
     expect(useStairStore.getState().inputs.finishesKPa).toBe(1.0);
   });
 
-  it('evaluates all 25 examples through their respective solvers without crashing and respects fail-closed gates', () => {
+  it('evaluates all 35 examples through their respective solvers without crashing and respects fail-closed gates', () => {
     for (const ex of ALL_WORKED_EXAMPLES) {
       if (ex.element === 'beam') {
         const res = analyzeBeam(ex.payload.inputs);
@@ -82,6 +83,13 @@ describe('Single-Source Worked Examples Library (30/30 across 6 RC elements)', (
       } else if (ex.element === 'pad-footing') {
         const res = analyzePadFooting(ex.payload.inputs);
         if (ex.id === 'PF4') {
+          expect(res.blocked).toBe(true);
+        } else {
+          expect(res.blocked).toBe(false);
+        }
+      } else if (ex.element === 'pile-cap') {
+        const res = analyzePileCap(ex.payload.inputs);
+        if (ex.id === 'PC5') {
           expect(res.blocked).toBe(true);
         } else {
           expect(res.blocked).toBe(false);

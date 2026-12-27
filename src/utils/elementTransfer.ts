@@ -58,6 +58,9 @@ export async function exportActiveElementJson(
   if (activeElement === 'project') {
     const { useProjectStore } = await import('../store/useProjectStore');
     elementPayload = { element: 'project', project: useProjectStore.getState().model };
+  } else if (activeElement === 'pile-cap') {
+    const { usePileCapStore } = await import('../store/usePileCapStore');
+    elementPayload = { element: 'pile-cap', inputs: usePileCapStore.getState().inputs };
   } else if (activeElement === 'pad-footing') {
     const { usePadFootingStore } = await import('../store/usePadFootingStore');
     elementPayload = { element: 'pad-footing', inputs: usePadFootingStore.getState().inputs };
@@ -114,6 +117,17 @@ export async function importElementJsonPayload(
     const { useProjectStore } = await import('../store/useProjectStore');
     if (useProjectStore.getState().importProjectJson(parsed)) {
       setActiveElement('project');
+      return true;
+    }
+    return false;
+  }
+
+  if (parsed.element === 'pile-cap') {
+    const { usePileCapStore, parsePileCapProject } = await import('../store/usePileCapStore');
+    const pc = parsePileCapProject(parsed);
+    if (pc) {
+      usePileCapStore.getState().setInputs(pc);
+      setActiveElement('pile-cap');
       return true;
     }
     return false;
@@ -185,6 +199,12 @@ export async function buildActiveShareUrl(activeElement: ActiveElement): Promise
   if (activeElement === 'column') {
     const { useColumnStore } = await import('../store/useColumnStore');
     return useColumnStore.getState().encodeShareUrl();
+  }
+  if (activeElement === 'pile-cap') {
+    const { usePileCapStore } = await import('../store/usePileCapStore');
+    const payload = { element: 'pile-cap', inputs: usePileCapStore.getState().inputs };
+    const base = window.location.href.split(/[?#]/)[0];
+    return `${base}#state=${btoa(encodeURIComponent(JSON.stringify(payload)))}`;
   }
   if (activeElement === 'pad-footing') {
     const { usePadFootingStore } = await import('../store/usePadFootingStore');

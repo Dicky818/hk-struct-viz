@@ -5,6 +5,7 @@ import { DEFAULT_WALL, type WallInputs } from '../engine/wallSolver';
 import { DEFAULT_WALL_BARS, type WallBars } from '../engine/wallDetailing';
 import { DEFAULT_STAIR, type StairInputs } from '../engine/stairSolver';
 import { DEFAULT_PAD_FOOTING_INPUTS, type PadFootingInputs } from '../engine/padFootingSolver';
+import { DEFAULT_PILE_CAP_INPUTS, type PileCapInputs } from '../engine/pileCapSolver';
 import type { ActiveElement, BeamInputs, ColumnInputs } from '../types/structural';
 import type { SlabInputs } from '../types/slab';
 import { version as PACKAGE_VERSION } from '../../package.json';
@@ -60,6 +61,10 @@ export type PadFootingWorkedExample = WorkedExampleBase<
   'pad-footing',
   { inputs: PadFootingInputs }
 >;
+export type PileCapWorkedExample = WorkedExampleBase<
+  'pile-cap',
+  { inputs: PileCapInputs }
+>;
 
 export type AnyWorkedExample =
   | BeamWorkedExample
@@ -67,7 +72,8 @@ export type AnyWorkedExample =
   | SlabWorkedExample
   | WallWorkedExample
   | StairWorkedExample
-  | PadFootingWorkedExample;
+  | PadFootingWorkedExample
+  | PileCapWorkedExample;
 
 function clone<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
@@ -1017,6 +1023,233 @@ export const PAD_FOOTING_WORKED_EXAMPLES: PadFootingWorkedExample[] = [
   },
 ];
 
+// ======================== 7. PILE CAP (PC1–PC5) ========================
+
+const pc1Inputs: PileCapInputs = clone(DEFAULT_PILE_CAP_INPUTS);
+
+const pc2Inputs: PileCapInputs = {
+  ...clone(DEFAULT_PILE_CAP_INPUTS),
+  pileCount: 2,
+  pileDiaMm: 600,
+  pileSpacingXMm: 1800,
+  pileSpacingYMm: 1800,
+  edgeClearanceMm: 150,
+  thicknessMm: 850,
+  colCxMm: 450,
+  colCyMm: 450,
+  coverMm: 75,
+  fcu: 40,
+  steelGrade: '500B',
+  barDiaXMm: 25,
+  barCountX: 8,
+  barDiaYMm: 12,
+  barCountY: 8,
+  gkKN: 1600,
+  qkKN: 900,
+  mxSlsKNm: 150,
+  mySlsKNm: 0,
+  mxUlsKNm: 210,
+  myUlsKNm: 0,
+  includeCapSelfWeight: true,
+  pileAllowableLoadKN: 1600,
+  pileProvenanceNote: 'BD CoP Foundations 2017 Ch. 5 · Ø600 Driven H/Bored Pile Static Load Test (P_allow=1600 kN)',
+};
+
+const pc3Inputs: PileCapInputs = {
+  ...clone(DEFAULT_PILE_CAP_INPUTS),
+  pileCount: 3,
+  pileDiaMm: 600,
+  pileSpacingXMm: 1800,
+  pileSpacingYMm: 1800,
+  edgeClearanceMm: 150,
+  thicknessMm: 1200,
+  colCxMm: 500,
+  colCyMm: 500,
+  coverMm: 75,
+  fcu: 40,
+  steelGrade: '500B',
+  barDiaXMm: 25,
+  barCountX: 7,
+  barDiaYMm: 25,
+  barCountY: 7,
+  gkKN: 1600,
+  qkKN: 800,
+  mxSlsKNm: 0,
+  mySlsKNm: 0,
+  mxUlsKNm: 0,
+  myUlsKNm: 0,
+  includeCapSelfWeight: true,
+  pileAllowableLoadKN: 1000,
+  pileProvenanceNote: 'BD CoP Foundations 2017 Ch. 5 · Ø600 Equilateral 3-Pile Group (P_allow=1000 kN)',
+};
+
+const pc4Inputs: PileCapInputs = {
+  ...clone(DEFAULT_PILE_CAP_INPUTS),
+  pileCount: 4,
+  pileDiaMm: 400,
+  pileSpacingXMm: 1800,
+  pileSpacingYMm: 1800,
+  edgeClearanceMm: 150,
+  thicknessMm: 550,
+  colCxMm: 400,
+  colCyMm: 400,
+  coverMm: 75,
+  fcu: 35,
+  steelGrade: '500B',
+  barDiaXMm: 20,
+  barCountX: 16,
+  barDiaYMm: 20,
+  barCountY: 16,
+  concentrateBarsInPileBands: false,
+  gkKN: 800,
+  qkKN: 500,
+  mxSlsKNm: 0,
+  mySlsKNm: 0,
+  mxUlsKNm: 0,
+  myUlsKNm: 0,
+  includeCapSelfWeight: false,
+  pileAllowableLoadKN: 450,
+  pileProvenanceNote: 'BD CoP Foundations 2017 Ch. 5 · Wide-Spacing Ø400 Group L/φ=4.50 (P_allow=450 kN)',
+};
+
+const pc5Inputs: PileCapInputs = {
+  ...clone(DEFAULT_PILE_CAP_INPUTS),
+  pileCount: 4,
+  pileDiaMm: 500,
+  pileSpacingXMm: 1500,
+  pileSpacingYMm: 1500,
+  edgeClearanceMm: 150,
+  thicknessMm: 800,
+  colCxMm: 450,
+  colCyMm: 450,
+  coverMm: 75,
+  fcu: 40,
+  steelGrade: '500B',
+  barDiaXMm: 25,
+  barCountX: 10,
+  barDiaYMm: 25,
+  barCountY: 10,
+  gkKN: 600,
+  qkKN: 200,
+  mxSlsKNm: 1400,
+  mySlsKNm: 0,
+  mxUlsKNm: 1960,
+  myUlsKNm: 0,
+  includeCapSelfWeight: false,
+  pileAllowableLoadKN: 1200,
+  pileProvenanceNote: 'BD CoP Foundations 2017 Ch. 5 · Wind Overturning Uplift Gate Test (P_allow=1200 kN)',
+};
+
+export const PILE_CAP_WORKED_EXAMPLES: PileCapWorkedExample[] = [
+  {
+    id: 'PC1',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pile-cap',
+    titleZh: '標準四樁方形承台（IVE CH7 §7.2.4 基準算例）',
+    titleEn: 'Standard 4-Pile Square Cap (IVE CON4339 CH7 §7.2.4 Benchmark)',
+    summaryZh: '4 支 Ø450 基樁、L=1350 mm（L/φ=3.0）、承台 2.1×2.1×0.70 m、C35、11T20、Gk=1100 / Qk=600 kN（Fu=2500 kN），精確對標 CH7 桁架類比 T=FuL/8d 與 0.2φ 增強抗剪。',
+    summaryEn: '4 × Ø450 piles at L=1350 mm (L/φ=3.0), 2.1×2.1×0.70 m cap, C35, 11T20, Fu=2500 kN; exact IVE CH7 §7.2.4 benchmark for T=FuL/8d & 0.2φ enhanced shear.',
+    stationHint: '4-Pile Truss · av = 327.5 mm (0.2φ inside pile)',
+    payload: { inputs: pc1Inputs },
+    independentRef: {
+      metric: 'd=595 mm, T=709.0 kN/chord, As,req=3260 mm², vmax=2.47 MPa, av=327.5 mm, vc=0.417 MPa, vc,enh=1.136 MPa, v=1.000 MPa (PASS)',
+      formula: 'T=Fu·L/(8d); av=(L-c-φ)/2+0.2φ; vc,enh=vc·(1.5d/av)',
+      unit: 'kN / mm² / MPa',
+      toleranceDesc: '相對誤差 < 0.5%',
+      applicability: 'HKCP-2013 Cl. 6.7.3.1–6.7.3.3, Fig. 6.19 & IVE CON4339 CH7 §7.2.4',
+    },
+    singleParamExercise: {
+      field: 'gkKN / qkKN / pileDiaMm / barCountX',
+      fromValue: '1100/600/450/11',
+      toValue: '1200/750/460/13 (CH7 Q.3)',
+      noteZh: 'IVE CH7 自測題 Q.3 練習：改為 Gk=1200、Qk=750 kN（Fu=2880 kN）、Ø460 樁與 13T20，As,req 升至 3755 mm²、vmax=2.85 MPa、av=324.5 mm、vc,enh=1.21 MPa，L/φ=2.93≤3 仍豁免沖切。',
+      noteEn: 'IVE CH7 Self-Assessment Q.3 exercise: change to Gk=1200, Qk=750 kN (Fu=2880 kN), Ø460 pile & 13T20 -> As,req=3755 mm², vmax=2.85 MPa, av=324.5 mm, vc,enh=1.21 MPa.',
+    },
+  },
+  {
+    id: 'PC2',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pile-cap',
+    titleZh: '兩樁深梁式承台（含單向偏心 Mx 與承台自重）',
+    titleEn: '2-Pile Beam-Type Cap (Eccentric Mx & Cap Self-Weight)',
+    summaryZh: '2 支 Ø600 基樁、L=1800 mm（L/φ=3.0）、承台 2.7×0.9×0.85 m、C40、8T25、計入自重 50.6 kN 與偏心 Mx（150 SLS / 210 ULS kN·m），驗證 2-Pile 桁架 T=Pmax·L/(2d) 與 2d/av 梁式短剪跨增強。',
+    summaryEn: '2 × Ø600 piles at L=1800 mm, 2.7×0.9×0.85 m cap, C40, 8T25, incl. self-weight and eccentric Mx; verifies 2-pile T=Pmax·L/(2d) & 2d/av beam shear enhancement.',
+    stationHint: '2-Pile Cap · Beam Shear Enhancement 2d/av',
+    payload: { inputs: pc2Inputs },
+    independentRef: {
+      metric: 'P_SLS,max = 1358.6 kN ≤ 1600, d = 762.5 mm, T = 2079.9 kN, 2d/av enhancement PASS',
+      formula: 'P_i = N/2 ± Mx/L; T = P_max·L/(2d); vc,enh = vc·(2d/av)',
+      unit: 'kN / MPa',
+      toleranceDesc: '相對誤差 < 0.5%',
+      applicability: 'HKCP-2013 Cl. 6.7.3.2–6.7.3.3 & Cl. 6.1.2.5(g) (My = 0; ground tie beam required for My)',
+    },
+  },
+  {
+    id: 'PC3',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pile-cap',
+    titleZh: '等邊三角形三樁承台（T = Fu·L / 9d 環帶拉力）',
+    titleEn: 'Equilateral 3-Pile Triangular Cap (T = Fu·L / 9d Band Tie)',
+    summaryZh: '3 支 Ø600 等邊三角形基樁（L=1800 mm, h=1200 mm = 2φ, C40, 每帶 7T25, Gk=1600 / Qk=800 kN 含自重），驗證等邊三樁形心平衡、環帶拉力 T=Pmax·L/(3d) 與切角三角形 0.2φ 抗剪全項 PASS。',
+    summaryEn: '3 × Ø600 equilateral piles (L=1800 mm, h=1200 mm = 2φ, C40, 7T25/band, Gk=1600 / Qk=800 kN incl. cap SW); verifies centroidal symmetry, T=Pmax·L/(3d)=Fu·L/(9d), and truncated-triangle shear PASS.',
+    stationHint: '3-Pile Equilateral · T = Fu·L / (9d)',
+    payload: { inputs: pc3Inputs },
+    independentRef: {
+      metric: 'T_band = P_max·L/(3d) = Fu·L/(9d), truncated triangle area & cut width bv exact (PASS)',
+      formula: 'T = Fu·L/(9d); av = L/√3 - c/2 - 0.3φ; bv = 2(2r_off + 0.3φ)/√3',
+      unit: 'kN / mm² / MPa',
+      toleranceDesc: '相對誤差 < 0.5%',
+      applicability: 'HKCP-2013 Cl. 6.7.3.2–6.7.3.3 & IVE CON4339 CH7 Table 7.1',
+    },
+  },
+  {
+    id: 'PC4',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pile-cap',
+    titleZh: '大樁距四樁承台（L/φ = 4.50 > 3 → 觸發 1.5d 沖切與 3φ 帶折減）',
+    titleEn: 'Wide-Spacing 4-Pile Cap (L/φ = 4.50 > 3 → 1.5d Punching & 3φ Band)',
+    summaryZh: '4 支 Ø400 基樁配 L=1800 mm（L/φ=4.50 > 3.0）及 h=550 mm（16T20 均布未集中、Fu=1920 kN），同步觸發 Cl. 6.7.3.1 1.5φ 拉力帶折減（76% 有效）、Cl. 6.7.3.3 3φ 剪力帶加權與柱周 1.5d 沖切檢核（V_p=1220 kN）。',
+    summaryEn: '4 × Ø400 piles at L=1800 mm (L/φ=4.50 > 3.0) with h=550 mm (16T20 uniformly spaced, Fu=1920 kN); activates Cl. 6.7.3.1 1.5φ tie band reduction (76%), 3φ shear strip weighting, and active 1.5d punching (V_p=1220 kN).',
+    stationHint: 'Wide Spacing L/φ = 4.50 > 3 · 1.5d Punching Active',
+    payload: { inputs: pc4Inputs },
+    independentRef: {
+      metric: 'L/φ=4.50, bandWidth=1900/2500 mm (76%), vc_eff < vc_enh, V_punch=1220 kN, u1=6940 mm, v1=0.395 MPa',
+      formula: 'L/φ = 4.50 > 3 -> 1.5φ tie band + 3φ strip shear weighting + 1.5d punching check',
+      unit: 'kN / MPa',
+      toleranceDesc: '相對誤差 < 0.5% 暨離散分支精確匹配',
+      applicability: 'HKCP-2013 Cl. 6.7.3.1 & Cl. 6.7.3.3 (L > 3φ mandatory rules)',
+    },
+  },
+  {
+    id: 'PC5',
+    revision: WORKED_EXAMPLES_REVISION,
+    solverVersion: WORKED_EXAMPLES_SOLVER_VERSION,
+    schemaVersion: WORKED_EXAMPLES_SCHEMA_VERSION,
+    element: 'pile-cap',
+    titleZh: '大偏心傾覆拉力樁（Fail-Closed 封鎖示範）',
+    titleEn: 'High-Eccentricity Tension Pile Uplift (Fail-Closed BLOCKED)',
+    summaryZh: '輕軸力（Gk=600, Qk=200 kN）疊加巨幅風傾覆彎矩（Mx_SLS=1400 kN·m）導致迎風側兩樁出現負反力受拉（P_min < 0），系統依安全閘直接封鎖受壓桁架結果（BLOCKED）。',
+    summaryEn: 'Light axial load (800 kN SLS) with high overturning Mx=1400 kN·m puts windward piles into tension (P_min < 0), triggering Fail-Closed BLOCKED because compression-only truss analogy is invalid.',
+    stationHint: 'Tension Pile Uplift Gate -> BLOCKED',
+    payload: { inputs: pc5Inputs },
+    independentRef: {
+      metric: 'P_min,SLS = -266.7 kN < 0 -> tensionPileDetected = true, blocked = true',
+      formula: 'P_min = N/4 - Mx·(L/2)/L² < 0 -> BLOCKED',
+      unit: 'kN',
+      toleranceDesc: '精確布林封鎖閘',
+      applicability: 'CoP Foundations 2017 Ch. 5 & Concrete CoP Cl. 6.7.3 (compression-only truss guard)',
+    },
+  },
+];
+
 export const ALL_WORKED_EXAMPLES: AnyWorkedExample[] = [
   ...BEAM_WORKED_EXAMPLES,
   ...COLUMN_WORKED_EXAMPLES,
@@ -1024,6 +1257,7 @@ export const ALL_WORKED_EXAMPLES: AnyWorkedExample[] = [
   ...WALL_WORKED_EXAMPLES,
   ...STAIR_WORKED_EXAMPLES,
   ...PAD_FOOTING_WORKED_EXAMPLES,
+  ...PILE_CAP_WORKED_EXAMPLES,
 ];
 
 export function findWorkedExampleById(id: string | null | undefined): AnyWorkedExample | undefined {

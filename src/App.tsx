@@ -34,6 +34,8 @@ const loadStairWorkspace = () =>
   import('./components/StairWorkspace').then((m) => ({ default: m.StairWorkspace }));
 const loadPadFootingWorkspace = () =>
   import('./components/PadFootingWorkspace').then((m) => ({ default: m.PadFootingWorkspace }));
+const loadPileCapWorkspace = () =>
+  import('./components/PileCapWorkspace').then((m) => ({ default: m.PileCapWorkspace }));
 const loadProjectWorkspace = () =>
   import('./components/ProjectWorkspace').then((m) => ({ default: m.ProjectWorkspace }));
 
@@ -43,6 +45,7 @@ const SlabWorkspace = lazy(loadSlabWorkspace);
 const WallWorkspace = lazy(loadWallWorkspace);
 const StairWorkspace = lazy(loadStairWorkspace);
 const PadFootingWorkspace = lazy(loadPadFootingWorkspace);
+const PileCapWorkspace = lazy(loadPileCapWorkspace);
 const ProjectWorkspace = lazy(loadProjectWorkspace);
 
 const ChangelogModal = lazy(() =>
@@ -62,6 +65,7 @@ const PRELOADERS: Record<ActiveElement, () => Promise<unknown>> = {
   wall: loadWallWorkspace,
   staircase: loadStairWorkspace,
   'pad-footing': loadPadFootingWorkspace,
+  'pile-cap': loadPileCapWorkspace,
   project: loadProjectWorkspace,
 };
 
@@ -162,6 +166,7 @@ export function App() {
     { id: 'wall', label: t.navWall },
     { id: 'staircase', label: t.navStaircase },
     { id: 'pad-footing', label: t.navPadFooting },
+    { id: 'pile-cap', label: t.navPileCap },
     { id: 'project', label: t.navProject },
   ];
 
@@ -293,14 +298,25 @@ export function App() {
 
       <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex items-center gap-x-3 overflow-x-auto no-scrollbar whitespace-nowrap border-b border-slate-800 bg-slate-900/50 px-3 py-1 text-[11px] lg:text-xs">
         <span className="text-slate-400">
-          {elementTabs.find((tab) => tab.id === activeElement)?.label} · {activeElement === 'staircase' ? 'v0.7.0' : 'v0.6.1'} 驗算 / Audit
+          {elementTabs.find((tab) => tab.id === activeElement)?.label} ·{' '}
+          {activeElement === 'pile-cap'
+            ? 'v0.19.0 驗算 / Audit'
+            : activeElement === 'staircase'
+            ? 'v0.7.0 驗算 / Audit'
+            : 'v0.6.1 驗算 / Audit'}
         </span>
         <a
           data-testid="audit-open"
           className="text-sky-300 underline underline-offset-2 hover:text-sky-100"
-          href={activeElement === 'staircase' ? '?example=stair-flight' : `?example=audit-${activeElement}`}
+          href={
+            activeElement === 'pile-cap'
+              ? '?example=PC1'
+              : activeElement === 'staircase'
+              ? '?example=stair-flight'
+              : `?example=audit-${activeElement}`
+          }
         >
-          載入固定算例 / Open example
+          {activeElement === 'pile-cap' ? '載入 CH7 §7.2.4 基準 / Open PC1' : '載入固定算例 / Open example'}
         </a>
         <a
           data-testid="audit-report"
@@ -417,6 +433,8 @@ export function App() {
                 })();
               }}
             />
+          ) : activeElement === 'pile-cap' ? (
+            <PileCapWorkspace version={LATEST_VERSION} sha={GIT_SHA} />
           ) : activeElement === 'pad-footing' ? (
             <PadFootingWorkspace version={LATEST_VERSION} sha={GIT_SHA} />
           ) : activeElement === 'staircase' ? (

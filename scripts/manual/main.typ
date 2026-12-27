@@ -1,9 +1,9 @@
-// HKStructViz v0.18.0 Bilingual Traditional Chinese + English User Manual
+// HKStructViz v0.19.0 Bilingual Traditional Chinese + English User Manual
 // AUTO-GENERATED from package.json, src/data/changelog.json & src/data/workedExamples.snapshot.json
 #import "report-theme.typ": report-accent, report-theme
 
 #show: report-theme.with(
-  title: "HKStructViz v0.18.0 使用說明書 · User Manual",
+  title: "HKStructViz v0.19.0 使用說明書 · User Manual",
   author: "HKStructViz · HK BD CoP & CEDD Geoguides",
   rhythm: "longform",
   body-size: 9.6pt,
@@ -16,14 +16,14 @@
   #align(center)[
     #text(size: 11pt, weight: "bold", fill: rgb("#0f766e"))[香港屋宇署規範互動式結構工程分析平台 · HK BD CoP Interactive Structural Platform]
     #v(0.7em)
-    #text(size: 24pt, weight: "bold", fill: report-accent)[HKStructViz v0.18.0 結構工程師使用說明書]
+    #text(size: 24pt, weight: "bold", fill: report-accent)[HKStructViz v0.19.0 結構工程師使用說明書]
     #v(0.22em)
     #text(size: 15.5pt, weight: "bold", fill: luma(50))[Structural Engineer Bilingual User Manual (繁中加英文)]
     #v(0.8em)
     #text(size: 10.2pt, fill: luma(80))[
-      六大鋼筋混凝土構件（梁／轉換梁 · 柱 · 樓板／轉換板 · 剪力牆 · 樓梯 · 獨立基礎）#linebreak()
-      共 30 個單一數據源算例暨「工程模型 Project」多層重力傳力與風荷載指南 #linebreak()
-      6 RC Elements (30 Single-Source Worked Examples), Transfer Structures & Project Load Transfer Guide
+      七大鋼筋混凝土構件（梁／轉換梁 · 柱 · 樓板／轉換板 · 剪力牆 · 樓梯 · 獨立基礎 · 樁承台）#linebreak()
+      共 35 個單一數據源算例暨「工程模型 Project」多層重力傳力與風荷載指南 #linebreak()
+      7 RC Elements (35 Single-Source Worked Examples), Transfer Structures & Project Load Transfer Guide
     ]
     #v(1.3em)
     #line(length: 55%, stroke: 0.7pt + report-accent)
@@ -33,10 +33,10 @@
       inset: 5.8pt,
       stroke: 0.5pt + luma(190),
       fill: (_, y) => if calc.odd(y) { rgb("#f8fafc") } else { white },
-      [*版本 · Release*], [v0.18.0 (Schema v1.0.0 · Per-Release Auto-Synced PDF)],
+      [*版本 · Release*], [v0.19.0 (Schema v1.0.0 · Per-Release Auto-Synced PDF)],
       [*規範基準 · Standards*], [BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7 · CS2:2012],
-      [*算例覆蓋 · Coverage*], [30 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
-      [*核對基準 · Verification*], [單一數據源算例快照（112 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
+      [*算例覆蓋 · Coverage*], [35 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5、PC1–PC5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
+      [*核對基準 · Verification*], [單一數據源算例快照（145 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
       [*發布日期 · Date*], [2026-12-27 · GitHub Pages Static App (No Supabase)],
     )
     #v(1.3em)
@@ -64,9 +64,9 @@
 
 = 平台總覽、統一三欄介面與單一數據源算例庫 · Platform Overview & Worked Examples Library
 
-HKStructViz 採用純前端靜態架構部署於 GitHub Pages（無需 Supabase 或外部資料庫），為六大鋼筋混凝土構件（梁／轉換梁 Beam、柱 Column、樓板／轉換板 Slab、結構牆 Wall、樓梯 Staircase、獨立基礎 Pad Footing）及「工程模型 Project」多層重力傳力與風荷載工作區提供一致的深色三欄排版。自 `v0.15.1` 起，梁與樓板優先呈現工程計算結果，3D 視口進入可視範圍時才延遲載入以加快首屏反應；自 `v0.16.9` 起，本雙語使用說明書已納入每一次版本更新之強制發版管線（`npm run build:manual` 及 `scripts/sync_release.mjs`）。
+HKStructViz 採用純前端靜態架構部署於 GitHub Pages（無需 Supabase 或外部資料庫），為七大鋼筋混凝土構件（梁／轉換梁 Beam、柱 Column、樓板／轉換板 Slab、結構牆 Wall、樓梯 Staircase、獨立基礎 Pad Footing、樁承台 Pile Cap）及「工程模型 Project」多層重力傳力與風荷載工作區提供一致的深色三欄排版。自 `v0.15.1` 起，梁與樓板優先呈現工程計算結果，3D 視口進入可視範圍時才延遲載入以加快首屏反應；自 `v0.16.9` 起，本雙語使用說明書已納入每一次版本更新之強制發版管線（`npm run build:manual` 及 `scripts/sync_release.mjs`）。
 
-HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/backend dependency) providing one unified dark-slate tri-pane layout across all six RC elements plus the traceable Project workspace. Since `v0.15.1`, engineering results render immediately while 3D viewports defer loading until visible; since `v0.16.9`, this bilingual PDF manual is rebuilt and enforced automatically on every version update.
+HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/backend dependency) providing one unified dark-slate tri-pane layout across all seven RC elements plus the traceable Project workspace. Since `v0.15.1`, engineering results render immediately while 3D viewports defer loading until visible; since `v0.16.9`, this bilingual PDF manual is rebuilt and enforced automatically on every version update.
 
 #table(
   columns: (22%, 39%, 39%),
@@ -75,24 +75,24 @@ HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/ba
   fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
   [*介面區域 · Pane*], [*功能與操作方式（繁體中文）*], [*Functionality & Controls (English)*],
   [*左側參數欄* #linebreak() Left Sidebar], [提供所有幾何、支承、材料（C30–C100、CS2 鋼筋）、荷載、錨固確認與自重開關（24.5 kN/m³）。每個連續數值均支援「拖動滑桿」與「直接輸入兩位小數」雙向同步；清空未完成輸入絕不靜默當作 0。], [All geometry, supports, materials (C30–C100, CS2 bars), loads, anchorage confirmations, and self-weight toggles (24.5 kN/m³). Every continuous field provides both a slider and 2-decimal numeric box; blank edits never silently revert to 0.],
-  [*中央視口區* #linebreak() Center Pane], [由上至下依序為：4 格核心 KPI 儀表板 → 3D 鋼筋與變形模型（具自動 2D 向量後備）→ 同步互動式內力圖（BMD 受拉側向下、SFD、AFD、N–M 互動面、基底反力雲圖）。梁模組支援於 3D 直接點選求解站與內力圖同步。], [Strict top-to-bottom scan order: 4-card KPI strip, interactive Three.js 3D model (with 2D SVG fallback for print), and synchronized interactive force diagrams (BMD, SFD, AFD, N–M curves, or bearing heatmap). Beam supports direct 3D station picking synced with diagrams and A4 print.],
+  [*中央視口區* #linebreak() Center Pane], [由上至下依序為：4 格核心 KPI 儀表板 → 3D 鋼筋與變形模型（具自動 2D 向量後備）→ 同步互動式內力圖（BMD 受拉側向下、SFD、AFD、N–M 互動面、基底反力雲圖或樁承台平面／桁架立面圖）。梁模組支援於 3D 直接點選求解站與內力圖同步。], [Strict top-to-bottom scan order: 4-card KPI strip, interactive Three.js 3D model (with 2D SVG fallback for print), and synchronized interactive force diagrams (BMD, SFD, AFD, N–M curves, bearing heatmap, or pile-cap plan/truss elevation). Beam supports direct 3D station picking synced with diagrams and A4 print.],
   [*右側溯源抽屜* #linebreak() Right CoP Drawer], [每一檢核步驟嚴格按三層次展示：(1) 規範公式 → (2) 當前數值代入 → (3) 逐步推導與香港屋宇署 CoP / CEDD Geoguides 確切書名、條文、公式／表號、印刷頁碼及官方 PDF 連結。], [Every verification card follows a strict 3-tier order: (1) Code/mechanics formula, (2) Live unrounded value substitution, and (3) Step-by-step derivation citing exact HK BD CoP / CEDD Geoguides book, clause, table/equation, printed page, and official PDF link.],
 )
 
-== 算例庫（Worked Examples Library）與資料保護操作 · Using the 30-Example Library
+== 算例庫（Worked Examples Library）與資料保護操作 · Using the 35-Example Library
 
-點擊頂部導覽列「算例庫 Examples」或透過網址參數（例如 `?example=ST1`、`?example=PF1`、`?example=BM1`）即可一鍵載入全部 30 個經獨立 Python 腳本核對的完整算例。系統提供四大防錯保障：
+點擊頂部導覽列「算例庫 Examples」或透過網址參數（例如 `?example=ST1`、`?example=PF1`、`?example=PC1`、`?example=BM1`）即可一鍵載入全部 35 個經獨立 Python 腳本核對的完整算例。系統提供四大防錯保障：
 
-Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, or `?example=BM1`) loads any of the 30 independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
+Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, `?example=PC1`, or `?example=BM1`) loads any of the 35 independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
 
-1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v0.18.0` 之求解器。
+1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v0.19.0` 之求解器。
 2. *未儲存修改三選一保護 · Dirty-State 3-Choice Guard:* 若當前構件已有未儲存修改，切換算例前會彈出確認窗，提供「另存副本 JSON 並載入」、「直接覆蓋」或「取消」三個選項。
 3. *即時欄位差異與一鍵還原 · Live Diff & Restore:* 載入算例後若調整任何參數，頂部橫幅立即列出被修改欄位（如 `finishesKPa: 1→1.5`），並提供「還原此例 Restore」一鍵回復基準。
 4. *JSON 與 A4 列印元資料 · Export & Print Traceability:* 匯出 JSON 與 A4 列印表頭自動記錄算例 ID、修訂號、軟件版本與作用截面提示；若觸發 `BLOCKED` 則 A4 頁首亦同步標註 `BLOCKED`。
 
-= 版本演進與最新功能摘要 · Release Evolution & Recent Updates (`v0.11.0 → v0.18.0`)
+= 版本演進與最新功能摘要 · Release Evolution & Recent Updates (`v0.11.0 → v0.19.0`)
 
-下表由 `src/data/changelog.json` 自動同步生成，匯總近期版本之核心工程升級、規範修正與發版守衛演進（完整歷史請於網頁右上角點擊版本徽章 `v0.18.0` 查閱）：
+下表由 `src/data/changelog.json` 自動同步生成，匯總近期版本之核心工程升級、規範修正與發版守衛演進（完整歷史請於網頁右上角點擊版本徽章 `v0.19.0` 查閱）：
 
 The table below is auto-generated from `src/data/changelog.json` on every release, summarizing key structural upgrades, CoP fixes, and fail-closed safeguards:
 
@@ -102,6 +102,7 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
   stroke: 0.5pt + luma(185),
   fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
   table.header([*版本 · Ver.*], [*性質 · Scope*], [*更新摘要 · Release Summary (Auto-Synced from `changelog.json`)*]),
+  [*v0.19.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-27]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[Phase 3 新增第 7 個核心鋼筋混凝土構件「樁承台 Pile Cap（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）」：完整支援 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形剛性樁承台，精確對標 IVE CON4339 CH7 §7.2.4 與自測題 Q.3，涵蓋剛性承台雙向偏心 SLS/ULS 單樁反力、桁架拉力類比（T=FL/4d、FL/9d、FL/8d）、L/φ \> 3 之 1.5φ 拉力帶與 3φ 剪力增強帶折減、柱周 u0 壓剪、樁內緣入內 0.2φ...]],
   [*v0.18.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-27]], [#text(size: 7.8pt)[文件／介面／管線 · Docs/UI/CI]], [#text(size: 8.0pt)[Phase 2 全構件內力圖讀數統一、樓梯進階檢核深度整合與實機瀏覽器全面驗證：統一梁 SFD/AFD、樓板、柱、結構牆及樓梯內力圖標題之作用極值、承載／限值與單位格式；將樓梯 stairDesign.ts（Eq. 6.70 整體現澆上下平台、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比及 Cl. 8.4.4 陰角錨固）深度接通至 KPI 儀表板、右側 CoP 溯源邊界橫幅、A4 原生白紙黑字列印與 ST1–ST5 雙語說明書（112 項獨立 Python 核...]],
   [*v0.17.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-27]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[Phase 1 地基收口與工程嚴謹度大升級：梁實配抗彎承載力 Mu 全面改為嚴格 0.45 fcu 矩形應力塊平衡法（單筋不含頂部架立筋、雙筋採應變相容 fsc，BM1 由 321.7 修正為 307.3 kN·m）；合入梁剪力跳點左右截面選取與工況／A4 物理側別保持（原 PR \#8/\#7）；整合桌面單頁三欄無外捲修復、BMD 同步顯示作用彎矩 M 與 Cap Mu、CEDD Geoguides 1–7 規範溯源，並升級使用說明書 PDF 為正宗香港繁體字體（Noto CJK HK）及完整 CON4339...]],
   [*v0.16.9* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-10]], [#text(size: 7.8pt)[文件／介面／管線 · Docs/UI/CI]], [#text(size: 8.0pt)[使用說明書全面同步與每版自動發版守衛：將繁中加英文雙語 PDF 使用說明書由 v0.11.0 升級至 v0.16.9，納入轉換梁／轉換板、CEDD Geoguides 1–7、多層傳力與風荷載及 D2-SLAB-01 三階段樓板抗剪與沖切完整指南；右上角下載按鈕、單一數據源算例快照與 CI 發版檢查改為每版強制同步。Bilingual User Manual synchronized to v0.16.9 with dynamic version binding and mandatory per-relea...]],
@@ -113,7 +114,6 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
   [*v0.16.3* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.]],
   [*v0.16.2* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.]],
   [*v0.16.1* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[基腳匯入不再擅自補上 250 kPa 或示例岩土依據。缺少有效承壓值或來源，畫面與 A4 均封鎖判定。Pad footing imports require an explicit allowable pressure and its source; bearing formulas are unchanged.]],
-  [*v0.16.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[P0–P2 轉換梁／轉換板計算準確度、誠實範圍判定與手機首屏驗收升級：全面停止轉換梁及轉換板在畫面、舊檔匯入及 A4 列印中發出無條件全局 PASS（改為誠實 FAIL／BLOCKED／NOT ASSESSED）；修正多工況同源包絡與排序不變性、左右雙斜壓桿檢核、移除 1e-6 閾值平移、獨立上下層有效高度、Eq. 6.40/6.41 柱端彎矩傳遞、Fig. 6.15 邊／角柱截斷周界與重疊受力區檢出、Fig. 6.14 開孔精確放射扣減、上柱同向面載與官方 PDF 頁碼；同時瘦身手機頁頂至 105 px、首...]],
 )
 
 
@@ -123,12 +123,12 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
 
 Always cross-verify interactive outputs against these six first-principles sanity checks before relying on results:
 
-1. *荷載平衡與分項係數 · Equilibrium & Load Factors:* 核對重混凝土單位重為 `24.5 kN/m³`（CoP DIL 2011 Appendix A）、重力極限組合為 `1.4 G_k + 1.6 Q_k`（CoP Concrete 2013 Table 2.1），且支座反力總和必等於總向下外荷載（如基準模型殘差 `≤ 0.0001 kN`）。
-2. *靜定內力量級校核 · Determinate Benchmarks:* 簡支均布荷載必滿足 `M_max = w L² / 8` 與 `V_max = w L / 2`；懸臂均布荷載必滿足 `M_root = w L² / 2` 與 `V_root = w L`。
+1. *荷載平衡與分項係數 · Equilibrium & Load Factors:* 核對重混凝土單位重為 `24.5 kN/m³`（CoP DIL 2011 Appendix A）、重力極限組合為 `1.4 G_k + 1.6 Q_k`（CoP Concrete 2013 Table 2.1），且支座／基樁反力總和必等於總向下外荷載（如基準模型殘差 `≤ 0.0001 kN`）。
+2. *靜定內力量級校核 · Determinate Benchmarks:* 簡支均布荷載必滿足 `M_max = w L² / 8` 與 `V_max = w L / 2`；懸臂均布荷載必滿足 `M_root = w L² / 2` 與 `V_root = w L`；對稱四樁承台每弦拉力必滿足 `T = F_u L / (8 d)`。
 3. *高強混凝土延性界限 · High-Strength Ductility (`K'`):* 香港 CoP Concrete 2013 Cl. 6.1.2.4 隨強度下調 `K'`（C30–C45 為 `0.156`、C50–C70 為 `0.120`、C80–C100 為 `0.094`）；當 `K > K'` 必須轉入雙筋設計並提供受壓筋。
-4. *無放水邊界與嚴格抗剪／沖切判據 · Unpadded Limits & Strict Shear/Punching:* 獨立基礎容量檢核不套用 `1e-6` 偏移（`v0.16.5`）；樓板密肋與沖切採嚴格 `v < v_c`（等於臨界值須覆核不直接給無箍筋 `PASS`），且所有受拉縱筋計入 `v_c` 前須由工程師勾選確認 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 錨固長度。
-5. *邊界條件與 Fail-Closed 封鎖 · Fail-Closed Boundaries:* 當輸入違反規範適用範圍（如零梁高／零板厚、柱無效端部條件組合、剪力牆 `L/t ≤ 4.0`、獨立基礎欠缺岩土 `q_a` 依據或基底脫空 `q_min < 0`、無梁平板托板舊檔漏填外緣頂筋、雙向井字板 `1.5d` 切入密肋區、多孔沖切開孔或轉換結構未驗證範圍）時，系統必須明確顯示 `BLOCKED` 或 `NOT ASSESSED`，絕不可輸出虛假 `PASS`。
-6. *自重開關隔離檢查 · Self-Weight Isolation:* 關閉自重時，樓板／樓梯彎矩與牆底軸力必須按精確自重分量下降，而牆身純側向剪力與彎矩須維持不變。
+4. *無放水邊界與嚴格抗剪／沖切判據 · Unpadded Limits & Strict Shear/Punching:* 獨立基礎與樁承台容量檢核不套用 `1e-6` 偏移；樓板密肋與沖切採嚴格 `v < v_c`（等於臨界值須覆核不直接給無箍筋 `PASS`），且所有受拉縱筋計入 `v_c` 前須由工程師勾選確認 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 錨固長度。
+5. *邊界條件與 Fail-Closed 封鎖 · Fail-Closed Boundaries:* 當輸入違反規範適用範圍（如零梁高／零板厚、柱無效端部條件組合、剪力牆 `L/t ≤ 4.0`、獨立基礎欠缺岩土 `q_a` 依據或基底脫空 `q_min < 0`、樁承台欠缺 `P_allow`／地勘依據或出現拉力樁 `P_min < 0`／兩樁面外 `M_y ≠ 0`、無梁平板托板舊檔漏填外緣頂筋、雙向井字板 `1.5d` 切入密肋區、多孔沖切開孔或轉換結構未驗證範圍）時，系統必須明確顯示 `BLOCKED` 或 `NOT ASSESSED`，絕不可輸出虛假 `PASS`。
+6. *自重開關隔離檢查 · Self-Weight Isolation:* 關閉自重時，樓板／樓梯彎矩、樁承台反力與牆底軸力必須按精確自重分量下降，而牆身純側向剪力與彎矩須維持不變。
 
 = 工程模型：多層重力傳力與風荷載 · Project Workspace: Gravity Transfer & Wind (`HK-PROJ-01`)
 
@@ -200,7 +200,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -305,7 +305,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -411,7 +411,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -517,7 +517,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -623,7 +623,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -749,7 +749,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -812,7 +812,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -875,7 +875,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -938,7 +938,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -1001,7 +1001,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -1087,7 +1087,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1167,7 +1167,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1245,7 +1245,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1323,7 +1323,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1402,7 +1402,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1490,7 +1490,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1550,7 +1550,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1608,7 +1608,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1666,7 +1666,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Wall Classification Gate (Cl. 6.2.1.1)]
     #table(
@@ -1713,7 +1713,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1780,7 +1780,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1854,7 +1854,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1925,7 +1925,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1996,7 +1996,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -2067,7 +2067,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -2149,7 +2149,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2222,7 +2222,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2295,7 +2295,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2368,7 +2368,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Bearing Pressure & Uplift Gate (CH7)]
     #table(
@@ -2417,7 +2417,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.18.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2460,6 +2460,382 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 ]
 #v(0.35em)
 
+= 樁承台模組指南（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）與 5 個實算例子 · Pile Cap Workspace (PC1–PC5)
+
+第 7 個核心構件（v0.19.0 新增）：剛性 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形鋼筋混凝土樁承台，依據屋宇署《混凝土作業守則 2013（2020 版）》Cl. 6.7.3、Fig. 6.19、Table 6.3、Cl. 8.4.4 與《基礎作業守則 2017（2024 版）》第 5 章編寫，並精確對標 IVE CON4339 CH7 §7.2.4 基準例與自測題 Q.3。嚴格執行 Fail-Closed 守衛：欠缺明確單樁容許工作荷載 P\_allow 或地勘／試樁依據（含舊檔 JSON／網址匯入）、兩樁面外彎矩 My ≠ 0、基樁重疊（L ≤ φ）或任一基樁受拉拔（P\_min \< 0，如 PC5）均直接封鎖輸出 BLOCKED；當樁心距 L/φ \> 3.0（如 PC4）自動觸發 Cl. 6.7.3.1 1.5φ 拉力帶折減、Cl. 6.7.3.3 3φ 剪力增強帶加權與柱周 1.5d 沖切檢核；單樁岩土承載力及群樁沉降／水平抗力均誠實標示 NOT ASSESSED。
+
+#text(fill: luma(70))[7th RC element (added in v0.19.0): rigid 2-pile beam-type, 3-pile truncated equilateral triangular, and 4-pile rectangular RC pile caps compliant with HK BD CoP Concrete 2013 Cl. 6.7.3, Fig. 6.19, Table 6.3, Cl. 8.4.4, and CoP Foundations 2017 Ch. 5, benchmarked directly against IVE CON4339 CH7 §7.2.4 and Self-Assessment Q.3. Enforces Fail-Closed BLOCKED on missing P\_allow/GI provenance, 2-pile out-of-plane My != 0, overlapping piles, or tension/uplift piles (PC5); activates 1.5φ tie band reduction, 3φ shear strip weighting, and 1.5d punching check whenever L/φ \> 3.0 (PC4); explicitly reports pile geotechnical capacity and group settlement/lateral resistance as NOT ASSESSED.]
+
+#block(breakable: false)[
+== 2 樁／3 樁／4 樁承台桁架公式與短剪跨增強對照（IVE CH7 Table 7.1 & HKCP Cl. 6.7.3）
+
+#table(
+  columns: (16%, 24%, 22%, 38%),
+  inset: 5.5pt,
+  stroke: 0.5pt + luma(185),
+  fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+  table.header([*承台型式 · Cap*], [*桁架底筋拉力 · Truss Tie*], [*短剪跨增強 · Shear Enh.*], [*適用條件與安全閘 · Guards & Cl. 6.7.3 Rules*]),
+  [*2 樁承台* #linebreak() 2-Pile Beam], [`T = F_u L / (4 d)` #linebreak() `= P_max L / (2 d)`], [梁式增強 `v_c · (2.0 d / a_v)`], [面外彎矩 `M_y ≠ 0` 強制 `BLOCKED`（須另設地梁 Ground Tie Beam）；承台寬 ≥ `max(φ+2e, c_y+200)`。],
+  [*3 樁承台* #linebreak() 3-Pile Triangle], [`T_band = F_u L / (9 d)` #linebreak() `= P_max L / (3 d)`（每條邊帶）], [板式增強 `v_c · (1.5 d / a_v)`], [六頂點等邊切角三角形精確面積與 `0.2φ` 截面寬度 `b_v = 2(2r_off+0.3φ)/√3`。],
+  [*4 樁承台* #linebreak() 4-Pile Square/Rect], [`T_chord = F_u L / (8 d)` #linebreak() 全寬 `2 T_chord = V_side L / (2 d)`], [板式增強 `v_c · (1.5 d / a_v)`], [`L/φ ≤ 3` 全寬增強且豁免 1.5d 沖切；`L/φ > 3` 觸發 `1.5φ` 拉力帶折減、`3φ` 剪力帶加權與柱周 `1.5d` 沖切。],
+)
+]
+#v(0.4em)
+== 五個單一數據源實算例題 · Five Single-Source Worked Examples
+
+#block(
+  breakable: true,
+  width: 100%,
+  inset: 7.5pt,
+  radius: 4pt,
+  stroke: 0.6pt + luma(190),
+  fill: rgb("#fcfdff"),
+)[
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[PC1 — 標準四樁方形承台（IVE CH7 §7.2.4 基準算例）] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| Standard 4-Pile Square Cap (IVE CON4339 CH7 §7.2.4 Benchmark) (`?example=PC1`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#ecfdf5"), stroke: 0.4pt + rgb("#065f46"))[#text(size: 7.3pt, weight: "bold", fill: rgb("#065f46"))[PASS]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* 4 支 Ø450 基樁、L=1350 mm（L/φ=3.0）、承台 2.1×2.1×0.70 m、C35、11T20、Gk=1100 / Qk=600 kN（Fu=2500 kN），精確對標 CH7 桁架類比 T=FuL/8d 與 0.2φ 增強抗剪。 #text(fill: luma(95))[— 4 × Ø450 piles at L=1350 mm (L/φ=3.0), 2.1×2.1×0.70 m cap, C35, 11T20, Fu=2500 kN; exact IVE CH7 §7.2.4 benchmark for T=FuL/8d & 0.2φ enhanced shear.]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Group / Spacing]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[4 × Ø450 mm, L = 1350 mm]], [#text(size: 7.3pt, fill: luma(85))[L/φ = 3.00 (Edge 150 mm)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Cap Size & Depth]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2100 × 2100 × 700 mm (A = 4.41 m²)]], [#text(size: 7.3pt, fill: luma(85))[Col: 425×425 mm, c = 75 mm]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Materials / Steel]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[C35, Grade 500B · 11T20 (X) & 11T20 (Y)]], [#text(size: 7.3pt, fill: luma(85))[1.5φ conc.: YES]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Column Loads & Moments]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[G\_k = 1100 kN, Q\_k = 600 kN · M\_x,SLS/ULS = 0/0 kN·m]], [#text(size: 7.3pt, fill: luma(85))[Cap SW: OFF (75.6 kN)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Allowable Pile Load]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[P\_allow = 600 kN (SLS)]], [#text(size: 7.3pt, fill: luma(85))[CoP Foundations 2017 Ch. 5]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Design column load, F\_u]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[1.4(1100) + 1.6(600) = 2500.0 kN]], [#text(size: 7.3pt, fill: luma(85))[SLS Col = 1700.0 kN]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile SLS max / min]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[425.0 / 425.0 kN (Util 70.8%)]]], [#text(size: 7.3pt, fill: luma(85))[vs P\_allow = 600 kN (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Effective depth, d]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[595.0 mm]]], [#text(size: 7.3pt, fill: luma(85))[Upper bottom bar layer (3/4-pile)]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(1) Bottom Tension Steel — Truss Analogy (Cl. 6.7.3.1–6.7.3.2)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Tie force, T\_chord / T\_tot]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[709.0 kN/chord (Total 1418.1 kN)]], [#text(size: 7.3pt, fill: luma(85))[Strut θ = 31.9°]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[A\_s,req vs A\_s,eff (prov)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[3259.9 vs 3455.8 mm² (Prov 3455.8)]]], [#text(size: 7.3pt, fill: luma(85))[min 1911 (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Anchorage L\_anc (Cl. 8.4.4)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[740 mm beyond pile c/l (Straight 300 mm)]], [#text(size: 7.3pt, fill: luma(85))[Bend up end faces]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(2)–(4) Shear, Punching & Scope Checks (Cl. 6.7.3.3 / Fig. 6.19)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(2) Col face u\_0 / v\_max]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[u\_0 = 1700 mm → v\_max = 2.472 vs 4.73 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (min 0.8√f\_cu, 7.0)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(3) Critical section 0.2φ]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[a\_v = 327.5 mm, b\_v = 2100 mm, V = 1250.0 kN]], [#text(size: 7.3pt, fill: luma(85))[Fig. 6.19 (0.2φ inside pile)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[v\_c → v\_c,enh / v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[0.417 × 2.73 (1.5d/a\_v) = 1.137 → eff 1.137 MPa]], [#text(size: 7.3pt, fill: luma(85))[Full width enhanced]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Applied v vs v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[v = 1.000 vs v\_c,eff = 1.137 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (Table 6.3)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(4) 1.5d Punching Check]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[EXEMPT — L/φ = 3.00 ≤ 3.0]], [#text(size: 7.3pt, fill: luma(85))[Cl. 6.7.3.3]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Geotech / Settlement]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[NOT\_ASSESSED / NOT\_ASSESSED]], [#text(size: 7.3pt, fill: luma(85))[Separate GI / pile design required]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[CH7 Q.3 Exercise (Ø460)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[→]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[F\_u=2880 kN, A\_s,req=3755 mm², v\_max=2.85, a\_v=324.5 mm, v\_c,enh=1.21 MPa]], [#text(size: 7.3pt, fill: luma(85))[(PASS)]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* d=595 mm, T=709.0 kN/chord, As,req=3260 mm², vmax=2.47 MPa, av=327.5 mm, vc=0.417 MPa, vc,enh=1.136 MPa, v=1.000 MPa (PASS) (`T=Fu·L/(8d); av=(L-c-φ)/2+0.2φ; vc,enh=vc·(1.5d/av)` · HKCP-2013 Cl. 6.7.3.1–6.7.3.3, Fig. 6.19 & IVE CON4339 CH7 §7.2.4)]
+  #v(0.15em)
+  #text(size: 7.6pt, fill: rgb("#92400e"))[*只改一項練習 · Single-Parameter Exercise:* IVE CH7 自測題 Q.3 練習：改為 Gk=1200、Qk=750 kN（Fu=2880 kN）、Ø460 樁與 13T20，As,req 升至 3755 mm²、vmax=2.85 MPa、av=324.5 mm、vc,enh=1.21 MPa，L/φ=2.93≤3 仍豁免沖切。 / IVE CH7 Self-Assessment Q.3 exercise: change to Gk=1200, Qk=750 kN (Fu=2880 kN), Ø460 pile & 13T20 -\> As,req=3755 mm², vmax=2.85 MPa, av=324.5 mm, vc,enh=1.21 MPa.]
+]
+#v(0.35em)
+#block(
+  breakable: true,
+  width: 100%,
+  inset: 7.5pt,
+  radius: 4pt,
+  stroke: 0.6pt + luma(190),
+  fill: rgb("#fcfdff"),
+)[
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[PC2 — 兩樁深梁式承台（含單向偏心 Mx 與承台自重）] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| 2-Pile Beam-Type Cap (Eccentric Mx & Cap Self-Weight) (`?example=PC2`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#fef2f2"), stroke: 0.4pt + rgb("#991b1b"))[#text(size: 7.3pt, weight: "bold", fill: rgb("#991b1b"))[FAIL]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* 2 支 Ø600 基樁、L=1800 mm（L/φ=3.0）、承台 2.7×0.9×0.85 m、C40、8T25、計入自重 50.6 kN 與偏心 Mx（150 SLS / 210 ULS kN·m），驗證 2-Pile 桁架 T=Pmax·L/(2d) 與 2d/av 梁式短剪跨增強。 #text(fill: luma(95))[— 2 × Ø600 piles at L=1800 mm, 2.7×0.9×0.85 m cap, C40, 8T25, incl. self-weight and eccentric Mx; verifies 2-pile T=Pmax·L/(2d) & 2d/av beam shear enhancement.]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Group / Spacing]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2 × Ø600 mm, L = 1800 mm]], [#text(size: 7.3pt, fill: luma(85))[L/φ = 3.00 (Edge 150 mm)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Cap Size & Depth]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2700 × 900 × 850 mm (A = 2.43 m²)]], [#text(size: 7.3pt, fill: luma(85))[Col: 450×450 mm, c = 75 mm]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Materials / Steel]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[C40, Grade 500B · 8T25 (main tie)]], [#text(size: 7.3pt, fill: luma(85))[1.5φ conc.: YES]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Column Loads & Moments]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[G\_k = 1600 kN, Q\_k = 900 kN · M\_x,SLS/ULS = 150/210 kN·m]], [#text(size: 7.3pt, fill: luma(85))[Cap SW: ON (50.6 kN)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Allowable Pile Load]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[P\_allow = 1600 kN (SLS)]], [#text(size: 7.3pt, fill: luma(85))[CoP Foundations 2017 Ch. 5]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Design column load, F\_u]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[1.4(1600) + 1.6(900) = 3680.0 kN]], [#text(size: 7.3pt, fill: luma(85))[SLS Col = 2500.0 kN]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile SLS max / min]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[1358.6 / 1192.0 kN (Util 84.9%)]]], [#text(size: 7.3pt, fill: luma(85))[vs P\_allow = 1600 kN (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Effective depth, d]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[762.5 mm]]], [#text(size: 7.3pt, fill: luma(85))[Bottom bar centroid (2-pile)]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(1) Bottom Tension Steel — Truss Analogy (Cl. 6.7.3.1–6.7.3.2)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Tie force, T\_chord / T\_tot]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2351.3 kN/chord (Total 2351.3 kN)]], [#text(size: 7.3pt, fill: luma(85))[Strut θ = 40.3°]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[A\_s,req vs A\_s,eff (prov)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[5405.3 vs 3927.0 mm² (Prov 3927.0)]]], [#text(size: 7.3pt, fill: luma(85))[min 994 (FAIL)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Anchorage L\_anc (Cl. 8.4.4)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[860 mm beyond pile c/l (Straight 375 mm)]], [#text(size: 7.3pt, fill: luma(85))[Bend up end faces]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(2)–(4) Shear, Punching & Scope Checks (Cl. 6.7.3.3 / Fig. 6.19)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(2) Col face u\_0 / v\_max]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[u\_0 = 1800 mm → v\_max = 2.681 vs 5.06 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (min 0.8√f\_cu, 7.0)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(3) Critical section 0.2φ]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[a\_v = 495.0 mm, b\_v = 900 mm, V = 1992.1 kN]], [#text(size: 7.3pt, fill: luma(85))[Fig. 6.19 (0.2φ inside pile)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[v\_c → v\_c,enh / v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[0.522 × 3.08 (2.0d/a\_v) = 1.609 → eff 1.609 MPa]], [#text(size: 7.3pt, fill: luma(85))[Full width enhanced]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Applied v vs v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[v = 2.903 vs v\_c,eff = 1.609 MPa]]], [#text(size: 7.3pt, fill: luma(85))[FAIL (Table 6.3)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(4) 1.5d Punching Check]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[EXEMPT — L/φ = 3.00 ≤ 3.0]], [#text(size: 7.3pt, fill: luma(85))[Cl. 6.7.3.3]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Geotech / Settlement]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[NOT\_ASSESSED / NOT\_ASSESSED]], [#text(size: 7.3pt, fill: luma(85))[Separate GI / pile design required]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* P\_SLS,max = 1358.6 kN ≤ 1600, d = 762.5 mm, T = 2079.9 kN, 2d/av enhancement PASS (`P_i = N/2 ± Mx/L; T = P_max·L/(2d); vc,enh = vc·(2d/av)` · HKCP-2013 Cl. 6.7.3.2–6.7.3.3 & Cl. 6.1.2.5(g) (My = 0; ground tie beam required for My))]
+]
+#v(0.35em)
+#block(
+  breakable: true,
+  width: 100%,
+  inset: 7.5pt,
+  radius: 4pt,
+  stroke: 0.6pt + luma(190),
+  fill: rgb("#fcfdff"),
+)[
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[PC3 — 等邊三角形三樁承台（T = Fu·L / 9d 環帶拉力）] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| Equilateral 3-Pile Triangular Cap (T = Fu·L / 9d Band Tie) (`?example=PC3`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#ecfdf5"), stroke: 0.4pt + rgb("#065f46"))[#text(size: 7.3pt, weight: "bold", fill: rgb("#065f46"))[PASS]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* 3 支 Ø600 等邊三角形基樁（L=1800 mm, h=1200 mm = 2φ, C40, 每帶 7T25, Gk=1600 / Qk=800 kN 含自重），驗證等邊三樁形心平衡、環帶拉力 T=Pmax·L/(3d) 與切角三角形 0.2φ 抗剪全項 PASS。 #text(fill: luma(95))[— 3 × Ø600 equilateral piles (L=1800 mm, h=1200 mm = 2φ, C40, 7T25/band, Gk=1600 / Qk=800 kN incl. cap SW); verifies centroidal symmetry, T=Pmax·L/(3d)=Fu·L/(9d), and truncated-triangle shear PASS.]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Group / Spacing]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[3 × Ø600 mm, L = 1800 mm]], [#text(size: 7.3pt, fill: luma(85))[L/φ = 3.00 (Edge 150 mm)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Cap Size & Depth]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2700 × 2459 × 1200 mm (A = 4.53 m²)]], [#text(size: 7.3pt, fill: luma(85))[Col: 500×500 mm, c = 75 mm]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Materials / Steel]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[C40, Grade 500B · 7T25 (per band)]], [#text(size: 7.3pt, fill: luma(85))[1.5φ conc.: YES]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Column Loads & Moments]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[G\_k = 1600 kN, Q\_k = 800 kN · M\_x,SLS/ULS = 0/0 kN·m]], [#text(size: 7.3pt, fill: luma(85))[Cap SW: ON (133.3 kN)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Allowable Pile Load]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[P\_allow = 1000 kN (SLS)]], [#text(size: 7.3pt, fill: luma(85))[CoP Foundations 2017 Ch. 5]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Design column load, F\_u]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[1.4(1600) + 1.6(800) = 3520.0 kN]], [#text(size: 7.3pt, fill: luma(85))[SLS Col = 2400.0 kN]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile SLS max / min]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[844.4 / 844.4 kN (Util 84.4%)]]], [#text(size: 7.3pt, fill: luma(85))[vs P\_allow = 1000 kN (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Effective depth, d]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[1087.5 mm]]], [#text(size: 7.3pt, fill: luma(85))[Upper bottom bar layer (3/4-pile)]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(1) Bottom Tension Steel — Truss Analogy (Cl. 6.7.3.1–6.7.3.2)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Tie force, T\_chord / T\_tot]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[681.7 kN/chord (Total 681.7 kN)]], [#text(size: 7.3pt, fill: luma(85))[Strut θ = 46.3°]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[A\_s,req vs A\_s,eff (prov)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[1567.1 vs 3436.1 mm² (Prov 3436.1)]]], [#text(size: 7.3pt, fill: luma(85))[min 1945 (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Anchorage L\_anc (Cl. 8.4.4)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[860 mm beyond pile c/l (Straight 375 mm)]], [#text(size: 7.3pt, fill: luma(85))[Bend up end faces]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(2)–(4) Shear, Punching & Scope Checks (Cl. 6.7.3.3 / Fig. 6.19)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(2) Col face u\_0 / v\_max]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[u\_0 = 2000 mm → v\_max = 1.618 vs 5.06 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (min 0.8√f\_cu, 7.0)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(3) Critical section 0.2φ]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[a\_v = 609.2 mm, b\_v = 1247 mm, V = 1235.5 kN]], [#text(size: 7.3pt, fill: luma(85))[Fig. 6.19 (0.2φ inside pile)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[v\_c → v\_c,enh / v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[0.364 × 2.68 (1.5d/a\_v) = 0.975 → eff 0.975 MPa]], [#text(size: 7.3pt, fill: luma(85))[Full width enhanced]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Applied v vs v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[v = 0.911 vs v\_c,eff = 0.975 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (Table 6.3)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(4) 1.5d Punching Check]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[EXEMPT — L/φ = 3.00 ≤ 3.0]], [#text(size: 7.3pt, fill: luma(85))[Cl. 6.7.3.3]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Geotech / Settlement]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[NOT\_ASSESSED / NOT\_ASSESSED]], [#text(size: 7.3pt, fill: luma(85))[Separate GI / pile design required]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* T\_band = P\_max·L/(3d) = Fu·L/(9d), truncated triangle area & cut width bv exact (PASS) (`T = Fu·L/(9d); av = L/√3 - c/2 - 0.3φ; bv = 2(2r_off + 0.3φ)/√3` · HKCP-2013 Cl. 6.7.3.2–6.7.3.3 & IVE CON4339 CH7 Table 7.1)]
+]
+#v(0.35em)
+#block(
+  breakable: true,
+  width: 100%,
+  inset: 7.5pt,
+  radius: 4pt,
+  stroke: 0.6pt + luma(190),
+  fill: rgb("#fcfdff"),
+)[
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[PC4 — 大樁距四樁承台（L/φ = 4.50 \> 3 → 觸發 1.5d 沖切與 3φ 帶折減）] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| Wide-Spacing 4-Pile Cap (L/φ = 4.50 \> 3 → 1.5d Punching & 3φ Band) (`?example=PC4`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#fef2f2"), stroke: 0.4pt + rgb("#991b1b"))[#text(size: 7.3pt, weight: "bold", fill: rgb("#991b1b"))[FAIL]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* 4 支 Ø400 基樁配 L=1800 mm（L/φ=4.50 \> 3.0）及 h=550 mm（16T20 均布未集中、Fu=1920 kN），同步觸發 Cl. 6.7.3.1 1.5φ 拉力帶折減（76% 有效）、Cl. 6.7.3.3 3φ 剪力帶加權與柱周 1.5d 沖切檢核（V\_p=1220 kN）。 #text(fill: luma(95))[— 4 × Ø400 piles at L=1800 mm (L/φ=4.50 \> 3.0) with h=550 mm (16T20 uniformly spaced, Fu=1920 kN); activates Cl. 6.7.3.1 1.5φ tie band reduction (76%), 3φ shear strip weighting, and active 1.5d punching (V\_p=1220 kN).]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Group / Spacing]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[4 × Ø400 mm, L = 1800 mm]], [#text(size: 7.3pt, fill: luma(85))[L/φ = 4.50 (Edge 150 mm)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Cap Size & Depth]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2500 × 2500 × 550 mm (A = 6.25 m²)]], [#text(size: 7.3pt, fill: luma(85))[Col: 400×400 mm, c = 75 mm]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Materials / Steel]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[C35, Grade 500B · 16T20 (X) & 16T20 (Y)]], [#text(size: 7.3pt, fill: luma(85))[1.5φ conc.: NO]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Column Loads & Moments]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[G\_k = 800 kN, Q\_k = 500 kN · M\_x,SLS/ULS = 0/0 kN·m]], [#text(size: 7.3pt, fill: luma(85))[Cap SW: OFF (84.2 kN)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Allowable Pile Load]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[P\_allow = 450 kN (SLS)]], [#text(size: 7.3pt, fill: luma(85))[CoP Foundations 2017 Ch. 5]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Design column load, F\_u]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[1.4(800) + 1.6(500) = 1920.0 kN]], [#text(size: 7.3pt, fill: luma(85))[SLS Col = 1300.0 kN]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile SLS max / min]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[325.0 / 325.0 kN (Util 72.2%)]]], [#text(size: 7.3pt, fill: luma(85))[vs P\_allow = 450 kN (PASS)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Effective depth, d]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[445.0 mm]]], [#text(size: 7.3pt, fill: luma(85))[Upper bottom bar layer (3/4-pile)]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(1) Bottom Tension Steel — Truss Analogy (Cl. 6.7.3.1–6.7.3.2)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Tie force, T\_chord / T\_tot]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[970.8 kN/chord (Total 1941.6 kN)]], [#text(size: 7.3pt, fill: luma(85))[Strut θ = 19.3°]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[A\_s,req vs A\_s,eff (prov)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[4463.4 vs 3820.2 mm² (Prov 5026.5)]]], [#text(size: 7.3pt, fill: luma(85))[min 1788 (FAIL)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Anchorage L\_anc (Cl. 8.4.4)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[740 mm beyond pile c/l (Straight 275 mm)]], [#text(size: 7.3pt, fill: luma(85))[Bend up end faces]],
+)
+  ]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[(2)–(4) Shear, Punching & Scope Checks (Cl. 6.7.3.3 / Fig. 6.19)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(2) Col face u\_0 / v\_max]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[u\_0 = 1600 mm → v\_max = 2.697 vs 4.73 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (min 0.8√f\_cu, 7.0)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(3) Critical section 0.2φ]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[a\_v = 580.0 mm, b\_v = 2500 mm, V = 960.0 kN]], [#text(size: 7.3pt, fill: luma(85))[Fig. 6.19 (0.2φ inside pile)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[v\_c → v\_c,enh / v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[0.528 × 1.15 (1.5d/a\_v) = 0.608 → eff 0.589 MPa]], [#text(size: 7.3pt, fill: luma(85))[3φ strip weighted]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Applied v vs v\_c,eff]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[v = 0.863 vs v\_c,eff = 0.589 MPa]]], [#text(size: 7.3pt, fill: luma(85))[FAIL (Table 6.3)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[(4) 1.5d Punching (L \> 3φ)]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[u\_1 = 6940 mm, V\_p = 1220.0 kN → v\_1 = 0.395 vs v\_c = 0.528 MPa]]], [#text(size: 7.3pt, fill: luma(85))[PASS (Cl. 6.7.3.3)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Geotech / Settlement]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[NOT\_ASSESSED / NOT\_ASSESSED]], [#text(size: 7.3pt, fill: luma(85))[Separate GI / pile design required]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* L/φ=4.50, bandWidth=1900/2500 mm (76%), vc\_eff \< vc\_enh, V\_punch=1220 kN, u1=6940 mm, v1=0.395 MPa (`L/φ = 4.50 > 3 -> 1.5φ tie band + 3φ strip shear weighting + 1.5d punching check` · HKCP-2013 Cl. 6.7.3.1 & Cl. 6.7.3.3 (L \> 3φ mandatory rules))]
+]
+#v(0.35em)
+#block(
+  breakable: true,
+  width: 100%,
+  inset: 7.5pt,
+  radius: 4pt,
+  stroke: 0.6pt + luma(190),
+  fill: rgb("#fcfdff"),
+)[
+  #block(breakable: false, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      [#text(size: 9.4pt, weight: "bold", fill: report-accent)[PC5 — 大偏心傾覆拉力樁（Fail-Closed 封鎖示範）] #h(0.3em) #text(size: 8.0pt, fill: luma(90))[| High-Eccentricity Tension Pile Uplift (Fail-Closed BLOCKED) (`?example=PC5`)]],
+      [#box(inset: (x: 5pt, y: 2pt), radius: 3pt, fill: rgb("#fef2f2"), stroke: 0.4pt + rgb("#991b1b"))[#text(size: 7.3pt, weight: "bold", fill: rgb("#991b1b"))[BLOCKED]]],
+    )
+    #v(0.15em)
+    #line(length: 100%, stroke: 0.4pt + luma(210))
+    #v(0.15em)
+    #text(size: 8.0pt)[*Question / 題目：* 輕軸力（Gk=600, Qk=200 kN）疊加巨幅風傾覆彎矩（Mx\_SLS=1400 kN·m）導致迎風側兩樁出現負反力受拉（P\_min \< 0），系統依安全閘直接封鎖受壓桁架結果（BLOCKED）。 #text(fill: luma(95))[— Light axial load (800 kN SLS) with high overturning Mx=1400 kN·m puts windward piles into tension (P\_min \< 0), triggering Fail-Closed BLOCKED because compression-only truss analogy is invalid.]]
+    #v(0.18em)
+    #text(size: 8.1pt, weight: "bold", fill: rgb("#1e293b"))[Design parameters]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Pile Group / Spacing]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[4 × Ø500 mm, L = 1500 mm]], [#text(size: 7.3pt, fill: luma(85))[L/φ = 3.00 (Edge 150 mm)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Cap Size & Depth]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[2300 × 2300 × 800 mm (A = 5.29 m²)]], [#text(size: 7.3pt, fill: luma(85))[Col: 450×450 mm, c = 75 mm]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Materials / Steel]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[C40, Grade 500B · 10T25 (X) & 10T25 (Y)]], [#text(size: 7.3pt, fill: luma(85))[1.5φ conc.: YES]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Column Loads & Moments]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[G\_k = 600 kN, Q\_k = 200 kN · M\_x,SLS/ULS = 1400/1960 kN·m]], [#text(size: 7.3pt, fill: luma(85))[Cap SW: OFF (103.7 kN)]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Allowable Pile Load]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[P\_allow = 1200 kN (SLS)]], [#text(size: 7.3pt, fill: luma(85))[CoP Foundations 2017 Ch. 5]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.19.0 — CON4339 CH1–CH7 Aligned Format)]
+  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
+    #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Reactions & Fail-Closed Uplift Gate (Cl. 6.7.3)]
+    #table(
+  columns: (27%, 3.5%, 44.5%, 25%),
+  inset: (x: 2.2pt, y: 1.7pt),
+  stroke: none,
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[P\_SLS,max / P\_SLS,min]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[=]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[#underline[666.7 / -266.7 kN]]], [#text(size: 7.3pt, fill: luma(85))[Tension/uplift pile \< 0 → BLOCKED]],
+    [#align(right)[#text(size: 7.8pt, fill: rgb("#1e293b"))[Verdicts]]], [#align(center)[#text(size: 7.8pt, fill: rgb("#0f4c81"))[:]]], [#text(size: 7.8pt, fill: rgb("#0f4c81"))[Overall: BLOCKED · Truss: BLOCKED · Shear: BLOCKED]], [#text(size: 7.3pt, fill: luma(85))[Geotech/Sett: NOT\_ASSESSED]],
+)
+  ]
+  #v(0.16em)
+  #text(size: 7.4pt, fill: luma(90))[*獨立核對 · Independent Ref:* P\_min,SLS = -266.7 kN \< 0 -\> tensionPileDetected = true, blocked = true (`P_min = N/4 - Mx·(L/2)/L² < 0 -> BLOCKED` · CoP Foundations 2017 Ch. 5 & Concrete CoP Cl. 6.7.3 (compression-only truss guard))]
+]
+#v(0.35em)
+
 #pagebreak(weak: true)
 = 香港屋宇署官方規範與 CEDD 岩土指南清單 · Authoritative HK BD Codes & CEDD Geoguides
 
@@ -2472,9 +2848,9 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   stroke: 0.5pt + luma(185),
   fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
   table.header([*官方守則／指南 · Authority & Code*], [*版本與修訂 · Edition*], [*涵蓋條文與構件範圍 · Covered Clauses & Scope*]),
-  [BD CoP for Structural Use of Concrete 2013], [2020 Edition + Feb 2022, Jun 2023 & Apr 2024 Amendments], [Table 2.1 荷載組合、Cl. 5.5 轉換結構、Cl. 6.1.2 抗彎、Cl. 6.1.3 & Table 6.3 抗剪（`f_cu` 上限 80）、Cl. 6.1.4 密肋／井字板、Cl. 6.1.5 沖切與 Fig. 6.14 開孔扣減、Cl. 6.2 柱與牆、Cl. 6.6 樓梯、Cl. 6.7 獨立基礎、Cl. 6.9 壓拉桿模型（STM）、Cl. 7.2–7.3 裂縫與撓度、Cl. 9 最小配筋與細部。],
-  [BD CoP for Foundations 2017], [2024 Edition + Sep 2025 Amendments (PNAP APP-18)], [Cl. 2.2 & Table 2.1 容許承載力、Cl. 2.3.1–2.3.2 沉降（標示 NOT ASSESSED）、Cl. 2.5.4 穩定性、Cl. 4.1–4.2 淺基礎容許承壓、Cl. 4.3 結構要求、Cl. 4.4.1 獨立基礎（PDF p. 55–57）。],
-  [CEDD Geoguides 1–7 (GEO)], [Current Hong Kong Geotechnical Engineering Office Editions], [岩土工程依據：Geoguide 1（擋土牆設計）、Geoguide 2（地質勘探與取樣）、Geoguide 3（香港岩土分類與描述）、Geoguide 4（洞室工程）、Geoguide 5（斜坡維修）、Geoguide 6（大理岩／喀斯特地區基礎）、Geoguide 7（斜坡穩定性與加固）。供獨立基礎容許承載力 `q_a` 與地勘依據溯源參考。],
+  [BD CoP for Structural Use of Concrete 2013], [2020 Edition + Feb 2022, Jun 2023 & Apr 2024 Amendments], [Table 2.1 荷載組合、Cl. 5.5 轉換結構、Cl. 6.1.2 抗彎、Cl. 6.1.3 & Table 6.3 抗剪（`f_cu` 上限 80）、Cl. 6.1.4 密肋／井字板、Cl. 6.1.5 沖切與 Fig. 6.14 開孔扣減、Cl. 6.2 柱與牆、Cl. 6.6 樓梯、Cl. 6.7.1–6.7.2 獨立基礎、Cl. 6.7.3 & Fig. 6.19 樁承台、Cl. 6.9 壓拉桿模型（STM）、Cl. 7.2–7.3 裂縫與撓度、Cl. 8.4.4 錨固、Cl. 9 最小配筋與細部。],
+  [BD CoP for Foundations 2017], [2024 Edition + Sep 2025 Amendments (PNAP APP-18)], [Cl. 2.2 & Table 2.1 容許承載力、Cl. 2.3.1–2.3.2 沉降（標示 NOT ASSESSED）、Cl. 2.5.4 穩定性、Cl. 4.1–4.4 淺基礎與獨立基礎（PDF p. 55–57）、Ch. 5（Cl. 5.1–5.5）深基礎樁基、樁距與剛性樁承台。],
+  [CEDD Geoguides 1–7 (GEO)], [Current Hong Kong Geotechnical Engineering Office Editions], [岩土工程依據：Geoguide 1（擋土牆設計）、Geoguide 2（地質勘探與取樣）、Geoguide 3（香港岩土分類與描述）、Geoguide 4（洞室工程）、Geoguide 5（斜坡維修）、Geoguide 6（大理岩／喀斯特地區基礎）、Geoguide 7（斜坡穩定性與加固）。供獨立基礎 `q_a` 與樁基 `P_allow` 地勘依據溯源參考。],
   [BD CoP for Dead and Imposed Loads 2011], [2021 Edition], [Appendix A 鋼筋混凝土單位重 `24.5 kN/m³`、Table 3.1–3.9 各類用途及樓梯活荷載、Table 3.12 多層樓面活荷載折減。],
   [BD CoP on Wind Effects in Hong Kong 2019], [2019 Edition + Dec 2023 Amendments], [Table 3.1 參考風壓插值、Eq. 2-1 設計風壓及工程模型側向風力計算。],
   [Construction Standard CS2:2012], [2012 Edition], [香港標準鋼筋直徑（6–50 mm）及 Grade 500B / 500C / 250 鋼材參數。],
@@ -2490,7 +2866,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   #text(size: 8.4pt, fill: rgb("#0f172a"))[
     *線上平台與開源倉庫 · Live Static Webapp & Repository:* #linebreak()
     Webapp: `https://dicky818.github.io/hk-struct-viz/` · GitHub: `https://github.com/Dicky818/hk-struct-viz` #linebreak()
-    本手冊對應版本：`v0.18.0`（`HKStructViz-User-Manual-v0.18.0.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PF5` 一鍵重現全部 30 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
+    本手冊對應版本：`v0.19.0`（`HKStructViz-User-Manual-v0.19.0.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 35 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
   ]
 ]
 ]

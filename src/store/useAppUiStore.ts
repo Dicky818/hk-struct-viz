@@ -9,6 +9,7 @@ const VALID_ELEMENTS: ActiveElement[] = [
   'wall',
   'staircase',
   'pad-footing',
+  'pile-cap',
   'project',
 ];
 

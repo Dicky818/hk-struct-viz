@@ -22,7 +22,7 @@ Enforce quantitative accuracy (`< 0.5%` relative error) and mandatory code-guard
    - Equilibrium check for numerical FEM / analytical solvers: sum of vertical reactions equals total applied vertical load within `1e-4` kN; shear force matches `-dM/dx` at interior nodes.
 4. **Regenerate benchmarks via Python whenever adding new structural elements**:
    ```bash
-   python3 /home/ubuntu/skills/structural-qa-benchmark/scripts/verify_benchmarks.py
+   python3 .agents/skills/structural-qa-benchmark/scripts/verify_benchmarks.py
    ```
    Never compute reference values mentally; always verify in Python.
 

@@ -94,7 +94,7 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **全截面**：H = 6 m，L = 3 m，t = 250 mm；P = +120 kN，q = +10 kN/m，Nₜ = +600 kN（壓為正）。`a = H − z`；`V = P + qa`，`M = Pa + qa²/2`。A = 0.75 m²，牆身自重 = 24.5 × 0.75 = 18.375 kN/m。γG = 1.4 僅乘自重；牆底 **N = +754.35 kN、V = +180 kN、M = +900 kN·m**。關閉自重，N 變 +600 kN，V 及 M 不變。此 6 m 算例是專案獨立示例，不是摘錄手冊的例題。
 - **每米牆帶**：在非搭接區、兩面均勻且等量，每面 T12 @ 200 mm 時，`As,prov = 2 × (π × 12²/4) × 1000/200 = 1130.973 mm²/m`。0.4% 最小值為 1000 mm²/m。僅比對垂直筋面積與間距，並非軸彎或抗剪承載力；不代表整牆通過。
 - **適用範圍**：[Concrete CoP 2013 (2020 Edition), Cl. 6.2.2.2(d)，印刷 p.86／PDF 100](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=100) 容許從單牆靜力求面內彎矩，以上是平衡推導，不是編號規範式。[Cl. 5.4，p.43／PDF 57](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=57) 要求從整體分析分配結構牆側力；本版只接收已分配荷載，沒有自動風壓或側力分配。構件定義 L/t > 4，等於 4 本模組停止；[Cl. 9.6.1–2，pp.143–144／PDF 157–158](https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=157) 的詳圖範圍另寫為 ≥ 4。開孔、耦合牆、面外／二階、邊界構件、完整強度／延性及 SLS **未檢核**。
-- **手冊與守則分列**：香港房屋委員會網站的 [*Manual for Design and Detailing of Reinforced Concrete to the Code of Practice for Structural Use of Concrete 2013*，September 2013，§7 Walls，p.106／PDF 110](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=110) 為解說及算例來源；[Worked Example 7.1，p.108／PDF 112](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=112) 是軸力＋面內彎矩**截面設計**，不是本版內力或承載力驗證。以現行屋宇署 CoP 及適用修訂為準。[本專案規範技能及手冊索引](skills/hk-bd-cop-structural/SKILL.md)。
+- **手冊與守則分列**：香港房屋委員會網站的 [*Manual for Design and Detailing of Reinforced Concrete to the Code of Practice for Structural Use of Concrete 2013*，September 2013，§7 Walls，p.106／PDF 110](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=110) 為解說及算例來源；[Worked Example 7.1，p.108／PDF 112](https://www.housingauthority.gov.hk/common/pdf/business-partnerships/resources/concrete.pdf#page=112) 是軸力＋面內彎矩**截面設計**，不是本版內力或承載力驗證。以現行屋宇署 CoP 及適用修訂為準。[本專案規範技能及手冊索引](.agents/skills/hk-bd-cop-structural/SKILL.md)。
 
 ## Staircase：簡支直跑腰板樓梯 / Longitudinal waist-slab flight
 
@@ -118,17 +118,17 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 | **Pad Footing（獨立基礎）** | 已上線：單柱剛性矩形基礎、SLS/ULS 分離、脫空 Fail-Closed 與 PF1–PF5 (`v0.11.0`) | Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) Cl. 4.2–4.4.1；Concrete 2013 Cl. 6.7.1–6.7.2 |
 | **Project（工程模型傳力）** | 已上線：`S1 → B1/B2 → C1–C4` 可追溯重力傳力與 7 項防錯守衛 (`v0.10.0`) | Concrete 2013 Table 2.1；283.2 kN 全域垂直平衡（殘差 ≤ 0.0001 kN） |
 
-## 專案自訂 Skills 索引（`skills/`）
+## 專案自訂 Skills 索引（`.agents/skills/`）
 
 | Skill 名稱 | 路徑 | 用途說明 |
 | :--- | :--- | :--- |
-| **hk-bd-cop-structural** | [`skills/hk-bd-cop-structural/SKILL.md`](skills/hk-bd-cop-structural/SKILL.md) | 香港屋宇署 CoP Concrete 2013（含 2022–2024 修訂）、DIL 2011、Wind 2019 及 HKHA RC Manual 規範條文與公式溯源基準。 |
-| **github-release-changelog-sync** | [`skills/github-release-changelog-sync/SKILL.md`](skills/github-release-changelog-sync/SKILL.md) | 純靜態 GitHub Pages 發布 SOP（SemVer、Changelog、README 同步、測試與建置門禁）。 |
-| **structural-qa-benchmark** | [`skills/structural-qa-benchmark/SKILL.md`](skills/structural-qa-benchmark/SKILL.md) | HKIE 手冊與房委會 RC 手冊標準算例基準驗算協議（誤差控制 < 0.5%）。 |
-| **threejs-engineering-viz** | [`skills/threejs-engineering-viz/SKILL.md`](skills/threejs-engineering-viz/SKILL.md) | 五大構件 3D 模型座標、鋼筋色標、BMD 受拉側向下慣例與同步內力圖視覺標準。 |
-| **rc-element-refinement** | [`skills/rc-element-refinement/SKILL.md`](skills/rc-element-refinement/SKILL.md) | RC 構件逐輪精修方法論（公式 → 數值代入 → 逐步推導與來源、工況包絡與列印一致）。 |
-| **hkstructviz-element-layout** | [`skills/hkstructviz-element-layout/SKILL.md`](skills/hkstructviz-element-layout/SKILL.md) | 五大構件統一深色三欄佈局規範、設計 Token、Fail-Closed 與 A4 列印模板。 |
-| **structural-calculation-audit** | [`skills/structural-calculation-audit/SKILL.md`](skills/structural-calculation-audit/SKILL.md) | 更新後獨立計算與決策邏輯稽核協議（Pilot A/B/C、嚴格 PASS/FAIL 門檻紀律、舊檔缺欄、4/4 突變驗證及歷史影響分軌結案）。 |
+| **hk-bd-cop-structural** | [`.agents/skills/hk-bd-cop-structural/SKILL.md`](.agents/skills/hk-bd-cop-structural/SKILL.md) | 香港屋宇署 CoP Concrete 2013（含 2022–2024 修訂）、DIL 2011、Wind 2019 及 HKHA RC Manual 規範條文與公式溯源基準。 |
+| **github-release-changelog-sync** | [`.agents/skills/github-release-changelog-sync/SKILL.md`](.agents/skills/github-release-changelog-sync/SKILL.md) | 純靜態 GitHub Pages 發布 SOP（SemVer、Changelog、README 同步、測試與建置門禁）。 |
+| **structural-qa-benchmark** | [`.agents/skills/structural-qa-benchmark/SKILL.md`](.agents/skills/structural-qa-benchmark/SKILL.md) | HKIE 手冊與房委會 RC 手冊標準算例基準驗算協議（誤差控制 < 0.5%）。 |
+| **threejs-engineering-viz** | [`.agents/skills/threejs-engineering-viz/SKILL.md`](.agents/skills/threejs-engineering-viz/SKILL.md) | 五大構件 3D 模型座標、鋼筋色標、BMD 受拉側向下慣例與同步內力圖視覺標準。 |
+| **rc-element-refinement** | [`.agents/skills/rc-element-refinement/SKILL.md`](.agents/skills/rc-element-refinement/SKILL.md) | RC 構件逐輪精修方法論（公式 → 數值代入 → 逐步推導與來源、工況包絡與列印一致）。 |
+| **hkstructviz-element-layout** | [`.agents/skills/hkstructviz-element-layout/SKILL.md`](.agents/skills/hkstructviz-element-layout/SKILL.md) | 五大構件統一深色三欄佈局規範、設計 Token、Fail-Closed 與 A4 列印模板。 |
+| **structural-calculation-audit** | [`.agents/skills/structural-calculation-audit/SKILL.md`](.agents/skills/structural-calculation-audit/SKILL.md) | 更新後獨立計算與決策邏輯稽核協議（Pilot A/B/C、嚴格 PASS/FAIL 門檻紀律、舊檔缺欄、4/4 突變驗證及歷史影響分軌結案）。 |
 
 ## 最新版本更新總結（Recent Changelog）
 

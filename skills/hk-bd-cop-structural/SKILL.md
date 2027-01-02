@@ -1,18 +1,29 @@
 ---
 name: hk-bd-cop-structural
-description: Authoritative Hong Kong Buildings Department (BD) structural code and CEDD GEO Geoguides (Geoguide 1–7) reference and calculation provenance standard. Use whenever designing, coding, verifying, or reviewing Hong Kong reinforced concrete structures (Beam, Column, Slab, Wall, Staircase, Pad Footing, Retaining Wall), foundations, site investigation/rock-soil descriptions, slopes/soil nails/reinforced fill/caverns, dead/imposed loads, wind loads, or generating traceable HK calculation sheets and TraceableResult metadata.
+description: Authoritative Hong Kong Buildings Department (BD) Codes of Practice, Design Manuals, and Guidelines (all 39 official publications across Structure, Site & Building Works, Planning & Construction, Miscellaneous, and Guidelines) plus CEDD GEO Geoguides (Geoguide 1–7) reference and calculation provenance standard. Use whenever designing, coding, verifying, or reviewing Hong Kong reinforced concrete, precast concrete, structural steel, structural glass, foundations/pile caps, retaining walls, dead/imposed loads, wind loads, demolition/site supervision, fire safety, barrier-free/universal accessibility, MBIS/MWIS, bamboo scaffolds, BIM statutory submissions, or generating traceable HK calculation sheets and TraceableResult metadata.
 ---
 
-# HK BD Structural Codes & CEDD Geoguides Reference
+# HK BD Structural Codes, Design Manuals, Guidelines & CEDD Geoguides Reference
 
-Enforce strict compliance with Hong Kong Buildings Department (BD) Codes of Practice. Never substitute BS 8110, Eurocode 2, or ACI 318 constants when HK BD clauses differ (for example: HK Concrete CoP 2013 caps shear stress at `7.0 N/mm²` instead of BS 8110's `5.0 N/mm²`, scales `v_r = 0.4(f_cu/40)^(2/3)` for `f_cu > 40`, and applies three strength tiers up to C100).
+Enforce strict compliance with Hong Kong Buildings Department (BD) Codes of Practice, Design Manuals, and Guidelines ([official BD index](https://www.bd.gov.hk/en/resources/codes-and-references/codes-and-design-manuals/index.html), verified 29 September 2026). Never substitute BS 8110, Eurocode 2, or ACI 318 constants when HK BD clauses differ (for example: HK Concrete CoP 2013 caps shear stress at `7.0 N/mm²` instead of BS 8110's `5.0 N/mm²`, scales `v_r = 0.4(f_cu/40)^(2/3)` for `f_cu > 40`, and applies three strength tiers up to C100).
 
-## Active HK BD Code Baseline (2026)
+## Active HK BD Code Baseline — Structure (2026)
 
 1. **Concrete**: *Code of Practice for Structural Use of Concrete 2013 (2020 Edition)* including Amendments of Feb 2022, Jun 2023, and Apr 2024. Load `references/cop-concrete-2013.md` before coding or auditing concrete calculations.
 2. **Dead & Imposed Loads**: *Code of Practice for Dead and Imposed Loads 2011 (2021 Edition)*. Load `references/cop-loads-wind.md` before coding load presets or reductions.
-3. **Wind**: *Code of Practice on Wind Effects in Hong Kong 2019* including Dec 2023 Amendments. Load `references/cop-loads-wind.md` before coding lateral wind forces.
-4. **Foundations**: *Code of Practice for Foundations 2017 (2024 Edition)* including Sep 2025 Amendments (PNAP APP-18). Load `references/cop-foundations-2017.md` before coding or auditing pad footings, shallow foundations, bearing capacity, settlement, or ground investigation submission requirements.
+3. **Wind**: *Code of Practice on Wind Effects in Hong Kong 2019* including Dec 2023 Amendments, plus *Explanatory Notes to the Code of Practice on Wind Effects in Hong Kong 2019* (incl. Dec 2023 Amendments). Load `references/cop-loads-wind.md` before coding lateral wind forces.
+4. **Foundations**: *Code of Practice for Foundations 2017 (2024 Edition)* including Sep 2025 Amendments (PNAP APP-18). Load `references/cop-foundations-2017.md` before coding or auditing pad footings, pile caps, shallow/deep foundations, bearing capacity, settlement, or ground investigation submission requirements.
+5. **Precast Concrete**: *Code of Practice for Precast Concrete Construction 2016* including Amendments of Nov 2020 and **Jun 2026** (PNAP APP-174). Load `references/bd-codes-manuals-guidelines.md`.
+6. **Structural Steel**: *Code of Practice for the Structural Use of Steel 2011 (2023 Edition)* including Amendments of **Apr 2026** (PNAP APP-168), plus *Explanatory Materials to Code of Practice for the Structural Use of Steel 2011*. Load `references/bd-codes-manuals-guidelines.md`.
+7. **Structural Glass**: *Code of Practice for Structural Use of Glass 2018* including Amendments of Jul 2020 and Feb 2024. Load `references/bd-codes-manuals-guidelines.md`.
+
+## Full BD Codes, Design Manuals & Guidelines Catalogue (All 39 Publications)
+
+Load `references/bd-codes-manuals-guidelines.md` for the complete, verified catalogue of all **39** publications on the official BD *Codes, design manuals and guidelines* page (24 Codes of Practice & Design Manuals + 15 Guidelines), including:
+- **Site and Building Works (3)**: *Demolition of Buildings 2004* (+ Sep 2016, Oct 2023), *Site Supervision 2009 (2024 Ed.)*, *Technical Memorandum for Supervision Plans 2009* (statutory under BO s. 39A).
+- **Planning and Construction (9)**: *Fire Safety in Buildings 2011 (2024 Ed.)* (replacing 1996/2004 FRC/MoE/MoA codes), *Building Works for Lifts and Escalators 2011 (2020 Ed.)*, *OTTV 1995*, *Access for External Maintenance 2021 (2024 Ed.)*, *Design Manual - Barrier Free Access 2008 (2025 Ed.)*, *Design Manual on Universal Accessibility 2026*.
+- **Miscellaneous (3)**: *MBIS & MWIS 2012 (2023 Ed.)*, *Oil Storage Installations 1992*, *Guide to Fire Safety Design for Caverns 1994*.
+- **Guidelines (15)**: *Energy Efficiency of Residential Buildings 2014 (RTTV/NVTC)*, *General & Technical Guidelines on MWCS (2024 Ed. + Oct 2025 / Aug 2026)*, *Adaptive Re-use & A&A to Heritage Buildings 2012 (2021 Ed.)*, *Bamboo Scaffolds (Rev. Apr 2025)*, *Water Seepage in New Buildings*, *Drainage & Sanitary Fitments M&R*, *Advertising / Abandoned & Dangerous Signboards*, *Building Maintenance Guidebook*, *Greening in Buildings*, *BIM in GBP Submission 2019*, *BIM in Statutory Plan Submissions (other than GBP) 2023*, and BD Internal Guidelines on Defaulted Works Surcharge & UBW Prioritisation.
 
 ## CEDD GEO Geoguides Baseline (Geoguides 1–7)
 
@@ -82,8 +93,9 @@ Always enforce and surface UI warnings/errors for these HK-specific rules:
 
 ## Bundled References
 
+- `references/bd-codes-manuals-guidelines.md`: Complete verified catalogue of all 39 official Hong Kong BD Codes of Practice, Design Manuals, and Guidelines from [bd.gov.hk](https://www.bd.gov.hk/en/resources/codes-and-references/codes-and-design-manuals/index.html) (verified 29 Sep 2026) — covering Structure (incl. Precast Concrete 2016 + Jun 2026, Steel 2011 (2023 Ed.) + Apr 2026, Glass 2018 + Feb 2024, Explanatory Materials/Notes), Site & Building Works, Planning & Construction, Miscellaneous, and all 15 Guidelines.
 - `references/cop-concrete-2013.md`: Verified clause numbers, equations, and lookup tables for ULS, SLS, Beams, Slabs, Columns, Walls, Torsion, Staircases, and Detailing.
-- `references/cop-foundations-2017.md`: Verified clauses and page mappings for BD *Code of Practice for Foundations 2017 (2024 Ed.)* + Sep 2025 Amendments, Concrete CoP Section 6.7 (Pad Footings), and GEO Publication No. 1/2006 cross-reference.
+- `references/cop-foundations-2017.md`: Verified clauses and page mappings for BD *Code of Practice for Foundations 2017 (2024 Ed.)* + Sep 2025 Amendments, Concrete CoP Section 6.7 (Pad Footings & Pile Caps), and GEO Publication No. 1/2006 cross-reference.
 - `references/cop-loads-wind.md`: Verified clauses and tables for CoP Dead & Imposed Loads 2011 (2021 Ed.) and CoP on Wind Effects in Hong Kong 2019 (+ Dec 2023 Amend.).
 - `references/cedd-geoguides.md`: Verified official editions, PDF URLs, printed-to-PDF page offsets, partial/global safety factors, classifications, and applicability guardrails for all seven CEDD GEO Geoguides (Geoguide 1 to Geoguide 7).
 - `references/ha-rc-manual-2013.md`: Secondary September 2013 RC design/detailing manual identity, official URLs, wall examples and appendix page mapping, model assumptions, version distinctions and limitations. Load for worked-example checks or explanation, not as a replacement for primary BD clauses.

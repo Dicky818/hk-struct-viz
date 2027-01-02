@@ -30,6 +30,7 @@ import {
 import { useProjectStore } from '../store/useProjectStore';
 import { invalidSectionGeometry } from '../engine/geometryValidation';
 import { BlockedSectionGeometry } from './BlockedSectionGeometry';
+import { NumericParamField } from './NumericParamField';
 
 const CombinedProjectReportModal = lazy(() =>
   import('./CombinedProjectReportModal').then((m) => ({ default: m.CombinedProjectReportModal }))
@@ -46,56 +47,11 @@ interface ProjectWorkspaceProps {
     evalResult: ProjectEvaluationResult,
     multiCol?: MultiStoreyColumnDemand
   ) => void;
-}
-
-function DualInput({
-  label,
-  unit,
-  value,
-  min,
-  max,
-  step,
-  onChange,
-}: {
-  label: string;
-  unit: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-300">{label}</span>
-        <div className="flex items-center gap-1">
-          <input
-            type="number"
-            step={step}
-            min={min}
-            max={max}
-            value={Number(value.toFixed(2))}
-            onChange={(e) => {
-              const n = Number(e.target.value);
-              if (Number.isFinite(n)) onChange(Math.min(max, Math.max(min, n)));
-            }}
-            className="w-[74px] rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-right font-mono text-xs text-sky-300"
-          />
-          <span className="text-[10px] text-slate-400 w-9">{unit}</span>
-        </div>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-sky-500 h-1.5"
-      />
-    </div>
-  );
+  onSendColumnToPileCap?: (
+    colId: string,
+    evalResult: ProjectEvaluationResult,
+    multiCol?: MultiStoreyColumnDemand
+  ) => void;
 }
 
 export function ProjectWorkspace(props: ProjectWorkspaceProps) {
@@ -115,6 +71,7 @@ function SolvedProjectWorkspace({
   onSendBeamToBeam,
   onSendColumnToColumn,
   onSendColumnToPadFooting,
+  onSendColumnToPileCap,
 }: ProjectWorkspaceProps) {
   const store = useProjectStore();
   const { model, selectedNodeId, previewOpen, lastError, lastActionNotice } = store;
@@ -232,7 +189,7 @@ function SolvedProjectWorkspace({
             {selectedSlab && (
               <div className="space-y-3">
                 <div className="text-xs font-semibold text-sky-300">{selectedSlab.label} (Rev {selectedSlab.revision})</div>
-                <DualInput
+                <NumericParamField
                   label="單向短跨 Short Span Lx"
                   unit="m"
                   value={selectedSlab.spanShortM}
@@ -241,7 +198,7 @@ function SolvedProjectWorkspace({
                   step={0.1}
                   onChange={(v) => store.updateSlab(selectedSlab.id, { spanShortM: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="支承邊長 Length Ly"
                   unit="m"
                   value={selectedSlab.lengthLongM}
@@ -250,7 +207,7 @@ function SolvedProjectWorkspace({
                   step={0.1}
                   onChange={(v) => store.updateSlab(selectedSlab.id, { lengthLongM: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="恆載總面荷載 Gk (含板自重)"
                   unit="kPa"
                   value={selectedSlab.gkTotalKPa}
@@ -259,7 +216,7 @@ function SolvedProjectWorkspace({
                   step={0.1}
                   onChange={(v) => store.updateSlab(selectedSlab.id, { gkTotalKPa: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="活載面荷載 Qk (Imposed)"
                   unit="kPa"
                   value={selectedSlab.qkKPa}
@@ -292,7 +249,7 @@ function SolvedProjectWorkspace({
             {selectedBeam && (
               <div className="space-y-3">
                 <div className="text-xs font-semibold text-sky-300">{selectedBeam.label} (Rev {selectedBeam.revision})</div>
-                <DualInput
+                <NumericParamField
                   label="簡支跨度 Span L"
                   unit="m"
                   value={selectedBeam.spanM}
@@ -332,7 +289,7 @@ function SolvedProjectWorkspace({
                     </select>
                   </div>
                 </div>
-                <DualInput
+                <NumericParamField
                   label="梁寬 Web Width bw"
                   unit="mm"
                   value={selectedBeam.widthMm}
@@ -341,7 +298,7 @@ function SolvedProjectWorkspace({
                   step={25}
                   onChange={(v) => store.updateBeam(selectedBeam.id, { widthMm: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="梁高 Overall Depth h"
                   unit="mm"
                   value={selectedBeam.depthMm}
@@ -350,7 +307,7 @@ function SolvedProjectWorkspace({
                   step={25}
                   onChange={(v) => store.updateBeam(selectedBeam.id, { depthMm: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="本構件額外恆載 Local Extra Gk"
                   unit="kN/m"
                   value={selectedBeam.localExtraGkLineKNm}
@@ -359,7 +316,7 @@ function SolvedProjectWorkspace({
                   step={0.5}
                   onChange={(v) => store.updateBeam(selectedBeam.id, { localExtraGkLineKNm: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="本構件額外活載 Local Extra Qk"
                   unit="kN/m"
                   value={selectedBeam.localExtraQkLineKNm}
@@ -395,7 +352,7 @@ function SolvedProjectWorkspace({
                   />
                   計入本柱自重 Include Column SW (24.5 kN/m³)
                 </label>
-                <DualInput
+                <NumericParamField
                   label="本柱額外集中恆載 Local Extra Gk"
                   unit="kN"
                   value={selectedCol.localExtraGkKN}
@@ -404,7 +361,7 @@ function SolvedProjectWorkspace({
                   step={5}
                   onChange={(v) => store.updateColumn(selectedCol.id, { localExtraGkKN: v })}
                 />
-                <DualInput
+                <NumericParamField
                   label="本柱額外集中活載 Local Extra Qk"
                   unit="kN"
                   value={selectedCol.localExtraQkKN}
@@ -413,7 +370,7 @@ function SolvedProjectWorkspace({
                   step={5}
                   onChange={(v) => store.updateColumn(selectedCol.id, { localExtraQkKN: v })}
                 />
-                {onSendColumnToPadFooting && (
+                {(onSendColumnToPadFooting || onSendColumnToPileCap) && (
                   <div className="space-y-1.5">
                     {onSendColumnToColumn && multiStoreyRes.columns[selectedCol.id] && (
                       <button
@@ -425,16 +382,31 @@ function SolvedProjectWorkspace({
                         將 {selectedCol.id} ({windCfg.storeys}F+風載) 傳送至柱模組 · Send to Column →
                       </button>
                     )}
-                  <button
-                    type="button"
-                    disabled={evalRes.printBlocked}
-                    onClick={() =>
-                      onSendColumnToPadFooting(selectedCol.id, evalRes, multiStoreyRes.columns[selectedCol.id])
-                    }
-                    className="w-full rounded-md border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 disabled:opacity-40"
-                  >
-                    將 {selectedCol.id} ({windCfg.storeys}F+風剪力) 傳送至獨立基礎 · Send to Pad Footing →
-                  </button>
+                    {onSendColumnToPadFooting && (
+                      <button
+                        type="button"
+                        disabled={evalRes.printBlocked}
+                        onClick={() =>
+                          onSendColumnToPadFooting(selectedCol.id, evalRes, multiStoreyRes.columns[selectedCol.id])
+                        }
+                        className="w-full rounded-md border border-emerald-500/50 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 disabled:opacity-40"
+                      >
+                        將 {selectedCol.id} ({windCfg.storeys}F+風剪力) 傳送至獨立基礎 · Send to Pad Footing →
+                      </button>
+                    )}
+                    {onSendColumnToPileCap && (
+                      <button
+                        type="button"
+                        data-testid="send-column-to-pile-cap"
+                        disabled={evalRes.printBlocked}
+                        onClick={() =>
+                          onSendColumnToPileCap(selectedCol.id, evalRes, multiStoreyRes.columns[selectedCol.id])
+                        }
+                        className="w-full rounded-md border border-amber-500/50 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 disabled:opacity-40"
+                      >
+                        將 {selectedCol.id} ({windCfg.storeys}F Gk/Qk+風彎矩) 傳送至樁承台 · Send to Pile Cap →
+                      </button>
+                    )}
                   </div>
                 )}
               </div>
@@ -458,7 +430,7 @@ function SolvedProjectWorkspace({
                 啟用風載
               </label>
             </div>
-            <DualInput
+            <NumericParamField
               label="樓層數 Storeys (DIL Table 3.12)"
               unit="層"
               value={windCfg.storeys}
@@ -467,7 +439,7 @@ function SolvedProjectWorkspace({
               step={1}
               onChange={(v) => setWindCfg((c) => ({ ...c, storeys: Math.round(v) }))}
             />
-            <DualInput
+            <NumericParamField
               label="標準層高 Storey Height"
               unit="m"
               value={windCfg.storeyHeightM}
@@ -476,7 +448,7 @@ function SolvedProjectWorkspace({
               step={0.1}
               onChange={(v) => setWindCfg((c) => ({ ...c, storeyHeightM: v }))}
             />
-            <DualInput
+            <NumericParamField
               label="地形放大係數 S_t (Cl. 3.3)"
               unit="—"
               value={windCfg.topographyFactorSt}
@@ -485,7 +457,7 @@ function SolvedProjectWorkspace({
               step={0.05}
               onChange={(v) => setWindCfg((c) => ({ ...c, topographyFactorSt: v }))}
             />
-            <DualInput
+            <NumericParamField
               label="力係數 C_f (Table 4.1)"
               unit="—"
               value={windCfg.forceCoeffCf}

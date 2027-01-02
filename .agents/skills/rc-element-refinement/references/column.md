@@ -18,4 +18,4 @@
 2. 包絡可列每個工況的結果及控制**完整工況**，不可用最大 N、最大 Mx、最大 My 拼出不存在的需求。測試正負號，以及矩形柱交換兩軸後可能有不同容量；環向離散鋼筋也不保證任何方位都完全相同。
 3. 附加同截面抗剪需核實同一 `N, Mx, My, Vx, Vy` 集合、當地座標及二階效應是否已計入。把已核實輸入中的 `Mx` 改為空白：不得當零，須阻止該項通過並說明缺哪一值。把同欄明確填 `0` 則是有效數字。抗剪通過不等於抗彎或整柱通過。
 
-HKStructViz 定位：`src/engine/columnSolver.ts`、`src/engine/__tests__/columnSameSectionShear.test.ts`、`src/engine/__tests__/columnInteractionProvenance.test.ts`、`COLUMN_INTERACTION_MODEL_AUDIT.md`。從實際方法及證據定名；不要因舊欄位叫 `exact` 就宣稱是精確規範解。
+HKStructViz 定位：`src/engine/columnSolver.ts`、`src/engine/__tests__/columnSameSectionShear.test.ts`、`src/engine/__tests__/columnInteractionProvenance.test.ts`、`docs/COLUMN_INTERACTION_MODEL_AUDIT.md`。從實際方法及證據定名；不要因舊欄位叫 `exact` 就宣稱是精確規範解。

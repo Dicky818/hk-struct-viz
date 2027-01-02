@@ -3,6 +3,8 @@ import {
   AlertTriangle,
   BookOpen,
   Box,
+  ChevronDown,
+  ChevronUp,
   Layers,
   RotateCcw,
   ShieldAlert,
@@ -17,6 +19,7 @@ import {
 import { usePadFootingStore } from '../store/usePadFootingStore';
 import { PadFootingPlanHeatmapSVG, PadFootingViewport3D } from './PadFootingVisuals';
 import { MathBlock } from './MathBlock';
+import { NumericParamField } from './NumericParamField';
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
 
 const CONCRETE_GRADES: ConcreteGrade[] = [30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
@@ -35,56 +38,6 @@ function verdictPillClass(v: CheckVerdict): string {
     default:
       return 'border-slate-600 bg-slate-800/70 text-slate-300';
   }
-}
-
-function DualSlider({
-  label,
-  unit,
-  value,
-  min,
-  max,
-  step,
-  onChange,
-}: {
-  label: string;
-  unit: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-300">{label}</span>
-        <div className="flex items-center gap-1">
-          <input
-            type="number"
-            step={step}
-            min={min}
-            max={max}
-            value={Number(value.toFixed(2))}
-            onChange={(e) => {
-              const n = Number(e.target.value);
-              if (Number.isFinite(n)) onChange(n);
-            }}
-            className="w-[74px] rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-right font-mono text-xs text-sky-300"
-          />
-          <span className="text-[10px] text-slate-400 w-9">{unit}</span>
-        </div>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={Math.min(max, Math.max(min, value))}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-sky-500 h-1.5"
-      />
-    </div>
-  );
 }
 
 export function PadFootingWorkspace({ version, sha }: { version: string; sha: string }) {
@@ -181,13 +134,13 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
               <Sliders className="h-3.5 w-3.5 text-sky-400" />
               幾何尺寸 · Geometry
             </div>
-            <DualSlider label="基礎長 Lx" unit="m" value={inputs.lxM} min={1.0} max={6.0} step={0.1} onChange={(v) => set('lxM', v)} />
-            <DualSlider label="基礎寬 Ly" unit="m" value={inputs.lyM} min={1.0} max={6.0} step={0.1} onChange={(v) => set('lyM', v)} />
-            <DualSlider label="底板厚 h" unit="mm" value={inputs.thicknessMm} min={250} max={1400} step={25} onChange={(v) => set('thicknessMm', v)} />
-            <DualSlider label="柱寬 cx" unit="mm" value={inputs.colCxMm} min={200} max={1200} step={25} onChange={(v) => set('colCxMm', v)} />
-            <DualSlider label="柱深 cy" unit="mm" value={inputs.colCyMm} min={200} max={1200} step={25} onChange={(v) => set('colCyMm', v)} />
-            <DualSlider label="底保護層 Cover" unit="mm" value={inputs.coverMm} min={40} max={100} step={5} onChange={(v) => set('coverMm', v)} />
-            <DualSlider label="回填覆土深 h_soil" unit="m" value={inputs.backfillDepthM} min={0} max={2.5} step={0.1} onChange={(v) => set('backfillDepthM', v)} />
+            <NumericParamField label="基礎長 Lx" unit="m" value={inputs.lxM} min={1.0} max={6.0} step={0.1} onChange={(v) => set('lxM', v)} />
+            <NumericParamField label="基礎寬 Ly" unit="m" value={inputs.lyM} min={1.0} max={6.0} step={0.1} onChange={(v) => set('lyM', v)} />
+            <NumericParamField label="底板厚 h" unit="mm" value={inputs.thicknessMm} min={250} max={1400} step={25} onChange={(v) => set('thicknessMm', v)} />
+            <NumericParamField label="柱寬 cx" unit="mm" value={inputs.colCxMm} min={200} max={1200} step={25} onChange={(v) => set('colCxMm', v)} />
+            <NumericParamField label="柱深 cy" unit="mm" value={inputs.colCyMm} min={200} max={1200} step={25} onChange={(v) => set('colCyMm', v)} />
+            <NumericParamField label="底保護層 Cover" unit="mm" value={inputs.coverMm} min={40} max={100} step={5} onChange={(v) => set('coverMm', v)} />
+            <NumericParamField label="回填覆土深 h_soil" unit="m" value={inputs.backfillDepthM} min={0} max={2.5} step={0.1} onChange={(v) => set('backfillDepthM', v)} />
             <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
@@ -204,9 +157,9 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
             <div className="text-xs font-bold uppercase tracking-wider text-sky-300">
               SLS 服務荷載（地基承壓專用 · Unfactored）
             </div>
-            <DualSlider label="N_SLS (+向下)" unit="kN" value={inputs.nSlsKN} min={50} max={5000} step={10} onChange={(v) => set('nSlsKN', v)} />
-            <DualSlider label="Mx_SLS (沿 X 偏心)" unit="kNm" value={inputs.mxSlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mxSlsKNm', v)} />
-            <DualSlider label="My_SLS (沿 Y 偏心)" unit="kNm" value={inputs.mySlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mySlsKNm', v)} />
+            <NumericParamField label="N_SLS (+向下)" unit="kN" value={inputs.nSlsKN} min={50} max={5000} step={10} onChange={(v) => set('nSlsKN', v)} />
+            <NumericParamField label="Mx_SLS (沿 X 偏心)" unit="kNm" value={inputs.mxSlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mxSlsKNm', v)} />
+            <NumericParamField label="My_SLS (沿 Y 偏心)" unit="kNm" value={inputs.mySlsKNm} min={-1000} max={1000} step={10} onChange={(v) => set('mySlsKNm', v)} />
             <label className="flex items-center gap-2 text-[11px] text-amber-200 cursor-pointer pt-1">
               <input
                 type="checkbox"
@@ -234,9 +187,9 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
                 啟用
               </label>
             </div>
-            <DualSlider label="水平剪力 Hx_SLS" unit="kN" value={inputs.hxSlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hxSlsKN', v)} />
-            <DualSlider label="水平剪力 Hy_SLS" unit="kN" value={inputs.hySlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hySlsKN', v)} />
-            <DualSlider label="基底摩擦係數 μ" unit="tanδ" value={inputs.baseFrictionCoeff ?? 0.45} min={0.25} max={0.65} step={0.05} onChange={(v) => set('baseFrictionCoeff', v)} />
+            <NumericParamField label="水平剪力 Hx_SLS" unit="kN" value={inputs.hxSlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hxSlsKN', v)} />
+            <NumericParamField label="水平剪力 Hy_SLS" unit="kN" value={inputs.hySlsKN ?? 0} min={0} max={600} step={5} onChange={(v) => set('hySlsKN', v)} />
+            <NumericParamField label="基底摩擦係數 μ" unit="tanδ" value={inputs.baseFrictionCoeff ?? 0.45} min={0.25} max={0.65} step={0.05} onChange={(v) => set('baseFrictionCoeff', v)} />
           </div>
 
           {/* ULS Factored Actions */}
@@ -244,9 +197,9 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
             <div className="text-xs font-bold uppercase tracking-wider text-rose-300">
               ULS 極限荷載（RC 配筋/抗剪專用 · Factored）
             </div>
-            <DualSlider label="N_ULS (+向下)" unit="kN" value={inputs.nUlsKN} min={50} max={7500} step={10} onChange={(v) => set('nUlsKN', v)} />
-            <DualSlider label="Mx_ULS (沿 X 偏心)" unit="kNm" value={inputs.mxUlsKNm} min={-1500} max={1500} step={10} onChange={(v) => set('mxUlsKNm', v)} />
-            <DualSlider label="My_ULS (沿 Y 偏心)" unit="kNm" value={inputs.myUlsKNm} min={-1500} max={1500} step={10} onChange={(v) => set('myUlsKNm', v)} />
+            <NumericParamField label="N_ULS (+向下)" unit="kN" value={inputs.nUlsKN} min={50} max={7500} step={10} onChange={(v) => set('nUlsKN', v)} />
+            <NumericParamField label="Mx_ULS (沿 X 偏心)" unit="kNm" value={inputs.mxUlsKNm} min={-1500} max={1500} step={10} onChange={(v) => set('mxUlsKNm', v)} />
+            <NumericParamField label="My_ULS (沿 Y 偏心)" unit="kNm" value={inputs.myUlsKNm} min={-1500} max={1500} step={10} onChange={(v) => set('myUlsKNm', v)} />
           </div>
 
           {/* Concrete & Rebar */}
@@ -526,51 +479,64 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
               return (
                 <div
                   key={step.id}
-                  className="rounded-lg border border-slate-800 bg-slate-950/70 p-2.5 space-y-2 break-inside-avoid print:border-slate-300 print:bg-white"
+                  data-testid={`pad-footing-step-${step.id}`}
+                  className={`rounded-lg border p-2.5 space-y-2 break-inside-avoid print:border-slate-300 print:bg-white transition-colors ${
+                    expanded
+                      ? 'border-amber-500/60 bg-slate-950/90'
+                      : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
+                  }`}
                 >
                   <button
                     type="button"
+                    aria-expanded={expanded}
                     onClick={() => store.setSelectedStepId(expanded ? null : step.id)}
                     className="w-full flex items-center justify-between gap-2 text-left"
                   >
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-xs font-semibold text-slate-100 print:text-slate-900">{step.titleZh}</div>
                       <div className="text-[10px] text-slate-400">{step.titleEn}</div>
                     </div>
-                    <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${verdictPillClass(step.verdict)}`}>
-                      {step.verdict}
-                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${verdictPillClass(step.verdict)}`}>
+                        {step.verdict}
+                      </span>
+                      {expanded ? (
+                        <ChevronUp className="h-3.5 w-3.5 text-slate-400 print:hidden" />
+                      ) : (
+                        <ChevronDown className="h-3.5 w-3.5 text-slate-400 print:hidden" />
+                      )}
+                    </div>
                   </button>
 
-                  {/* 1. Formula */}
-                  <div className="rounded bg-slate-900/90 px-2 py-1.5 overflow-x-auto print:bg-slate-50">
-                    <MathBlock latex={step.formula} />
-                  </div>
-
-                  {/* 2. Current Values */}
+                  {/* Current Values always visible for quick scanning */}
                   <div className="font-mono text-[10.5px] text-sky-300 print:text-slate-800">{step.values}</div>
 
-                  {/* 3. Derivation & Primary Source */}
-                  <div className="text-[11px] text-slate-300 print:text-slate-700 leading-relaxed">{step.derivation}</div>
-                  <div className="border-t border-slate-800/80 pt-1.5 text-[10px] text-slate-400">
-                    <div>
-                      <strong>{step.source.codeTitle}</strong> ({step.source.amendmentStatus})
+                  {/* Expandable Formula, Derivation & Primary Source (auto-expanded on A4 print) */}
+                  <div className={expanded ? 'space-y-2 pt-1 border-t border-slate-800/80' : 'hidden print:block space-y-2 pt-1 border-t border-slate-800/80'}>
+                    <div className="rounded bg-slate-900/90 px-2 py-1.5 overflow-x-auto print:bg-slate-50">
+                      <MathBlock latex={step.formula} />
                     </div>
-                    <div>
-                      {step.source.clause} · PDF p. {step.source.pdfPage}
-                      {step.source.pdfUrl && (
-                        <>
-                          {' · '}
-                          <a
-                            href={`${step.source.pdfUrl}#page=${step.source.pdfPage}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-sky-400 underline"
-                          >
-                            官方 PDF ↗
-                          </a>
-                        </>
-                      )}
+                    <div className="text-[11px] text-slate-300 print:text-slate-700 leading-relaxed">{step.derivation}</div>
+                    <div className="border-t border-slate-800/80 pt-1.5 text-[10px] text-slate-400">
+                      <div>
+                        <strong>{step.source.codeTitle}</strong> ({step.source.amendmentStatus})
+                      </div>
+                      <div>
+                        {step.source.clause} · PDF p. {step.source.pdfPage}
+                        {step.source.pdfUrl && (
+                          <>
+                            {' · '}
+                            <a
+                              href={`${step.source.pdfUrl}#page=${step.source.pdfPage}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-sky-400 underline"
+                            >
+                              官方 PDF ↗
+                            </a>
+                          </>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

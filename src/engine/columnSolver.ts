@@ -17,6 +17,7 @@ import {
   barAreaMm2,
   concreteElasticModulus,
   concreteUltimateStrain,
+  evaluateTable63Vc,
   gradeToFy,
   gradeToPrefix,
   makeCopRef,
@@ -747,13 +748,19 @@ export function checkColumnShear(
     const extreme = Math.max(...bars.map(bar => Math.abs(isY ? bar.y : bar.x)));
     const As = bars.filter(bar => Math.abs((isY ? bar.y : bar.x) + extreme) < 1e-6)
       .reduce((sum, bar) => sum + bar.area, 0);
-    const rho = Math.min(3, Math.max(0.15, 100 * As / Math.max(bvd, 1)));
     const minAsv = vr * b * svRect / (0.87 * fyv);
     const hasMinimumLinks = AsvProv >= minAsv;
     // Official Table 6.3 Note 2: size floor 1 WITH minimum links, 0.67
     // without. Note 3: strength multiplier only above C25, capped at C80.
-    const depthFactor = Math.max(hasMinimumLinks ? 1 : 0.67, Math.pow(400 / Math.max(d, 1), 0.25));
-    const vc = valid ? (0.79 / 1.25) * Math.cbrt(rho) * depthFactor * Math.cbrt(Math.max(25, Math.min(inputs.fcu, 80)) / 25) : 0;
+    const t63 = evaluateTable63Vc({
+      rhoPct: (100 * As) / Math.max(bvd, 1),
+      dMm: Math.max(d, 1),
+      fcu: inputs.fcu,
+      hasMinShearLinks: hasMinimumLinks,
+    });
+    const rho = t63.rhoEffPct;
+    const depthFactor = t63.depthFactor;
+    const vc = valid ? t63.vcMPa : 0;
     const V = Math.abs(Vsigned);
     const M = Math.abs(Msigned);
     const v = valid ? V * 1000 / bvd : 0;

@@ -1,6 +1,7 @@
 import type { StairInputs } from './stairSolver';
 import { analyzeStair } from './stairSolver';
 import type { CopSourceRef, HkBarDia, TraceableStep } from '../types/structural';
+import { evaluateTable63Vc } from './hkcpMaterials';
 
 export type StairSupportCondition = 'simply_supported' | 'monolithic';
 
@@ -342,10 +343,16 @@ export function analyzeStairDesign(
   const transverseStatus: StairCheckStatus = asTransProvMm2PerM >= asTransReqMm2PerM ? 'PASS' : 'FAIL';
 
   // Shear without links (HKCP-2020 Cl. 6.1.2.5, Table 6.3 Note 2: (400/d)^0.25 >= 0.67 without links, fcu cap 80 MPa)
-  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * asProvMm2PerM) / (1000 * dMm)));
-  const depthFactorNoLinks = Math.max(0.67, Math.pow(400 / dMm, 0.25));
-  const fcuShearFactor = Math.pow(Math.min(Math.max(25, inputs.fcu), 80) / 25, 1 / 3);
-  const vcMPa = (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactorNoLinks * fcuShearFactor;
+  const stairT63 = evaluateTable63Vc({
+    rhoPct: (100 * asProvMm2PerM) / (1000 * dMm),
+    dMm,
+    fcu: inputs.fcu,
+    hasMinShearLinks: false,
+  });
+  const rhoPct = stairT63.rhoEffPct;
+  const depthFactorNoLinks = stairT63.depthFactor;
+  const fcuShearFactor = stairT63.strengthFactor;
+  const vcMPa = stairT63.vcMPa;
   const vMaxMPa = Math.min(0.8 * Math.sqrt(inputs.fcu), 7.0);
   const vShearMPa = (maxLocalShearKNPerM * 1000) / (1000 * dMm);
   const shearUtilization = vcMPa > 1e-9 ? vShearMPa / vcMPa : Infinity;

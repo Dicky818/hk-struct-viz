@@ -184,6 +184,10 @@ export async function importElementJsonPayload(
 }
 
 export async function buildActiveShareUrl(activeElement: ActiveElement): Promise<string> {
+  if (activeElement === 'project') {
+    const { useProjectStore, projectShareUrl } = await import('../store/useProjectStore');
+    return projectShareUrl(useProjectStore.getState().model, window.location.href);
+  }
   if (activeElement === 'staircase') {
     const { useStairStore, stairShareUrl } = await import('../store/useStairStore');
     return stairShareUrl(useStairStore.getState(), window.location.href);

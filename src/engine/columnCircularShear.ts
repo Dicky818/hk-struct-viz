@@ -1,5 +1,5 @@
 import type { ColumnInputs, ColumnShearCheckResult, TraceableStep } from '../types/structural';
-import { barAreaMm2, makeCopRef } from './hkcpMaterials';
+import { barAreaMm2, evaluateTable63Vc, makeCopRef } from './hkcpMaterials';
 
 export type CircularShearResult = ColumnShearCheckResult & { circularTrace: TraceableStep[] };
 
@@ -31,15 +31,18 @@ export function checkCircularColumnShear(
   const v = valid ? V * 1000 / bvd : 0;
   const vmax = Number.isFinite(inputs.fcu) && inputs.fcu > 0 ? Math.min(.8 * Math.sqrt(inputs.fcu), 7) : 0;
   const As = Asc / 2;
-  const rho = valid ? Math.min(3, Math.max(.15, 100 * As / bvd)) : 0;
-  const fcuEff = Math.max(25, Math.min(inputs.fcu, 80));
   const vr = inputs.fcu <= 40 ? .4 : .4 * Math.pow(Math.min(inputs.fcu, 80) / 40, 2 / 3);
   const minAsv = valid ? vr * bv * sv / (.87 * fyv) : 0;
   const qualifying = valid && AsvProv >= minAsv;
-  const kdRaw = valid ? Math.pow(400 / d, .25) : 0;
+  const t63 = valid
+    ? evaluateTable63Vc({ rhoPct: (100 * As) / bvd, dMm: d, fcu: inputs.fcu, hasMinShearLinks: qualifying })
+    : null;
+  const rho = t63 ? t63.rhoEffPct : 0;
+  const fcuEff = t63 ? t63.fcuEff : Math.max(25, Math.min(inputs.fcu, 80));
+  const kdRaw = t63 ? t63.depthRaw : 0;
   const kdFloor = qualifying ? 1 : .67;
-  const kd = Math.max(kdRaw, kdFloor);
-  const vc = valid ? .79 / 1.25 * Math.cbrt(rho) * kd * Math.cbrt(fcuEff / 25) : 0;
+  const kd = t63 ? t63.depthFactor : kdFloor;
+  const vc = t63 ? t63.vcMPa : 0;
 
   // Eq.6.22 may use verified aligned co-located actions. A biaxial resultant
   // with nonparallel shear/moment planes has no independently established

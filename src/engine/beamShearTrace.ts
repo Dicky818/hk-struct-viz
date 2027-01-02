@@ -1,20 +1,26 @@
 import type { TraceableStep } from '../types/structural';
+import { evaluateTable63Vc } from './hkcpMaterials';
 
 /** Table 6.3, printed p.49 / official PDF p.63. This beam solver always
  * supplies structural minimum links; the no-shear-reinforcement 0.67 floor
  * is NOT its model. As must be continuous/anchored under Cl.6.1.2.5(c). */
 export function resolveBeamConcreteShear(params: { bv: number; d: number; As_prov: number; fcu: number }) {
   const { bv, d, As_prov, fcu } = params;
-  const rhoRaw = 100 * As_prov / (bv * d);
-  const rho = Math.min(Math.max(rhoRaw, 0.15), 3);
-  const sizeRaw = Math.pow(400 / d, 0.25);
-  const sizeFactor = Math.max(sizeRaw, 1);
-  // Note 3: the official 2020 Edition says 80, not 40 N/mm².
-  // For grades <=25 no strength enhancement is permitted.
-  const fcuForVc = Math.min(Math.max(fcu, 25), 80);
-  const strengthFactor = Math.pow(fcuForVc / 25, 1 / 3);
-  const vc_MPa = (0.79 / 1.25) * Math.pow(rho, 1 / 3) * sizeFactor * strengthFactor;
-  return { rhoRaw, rho, sizeRaw, sizeFactor, fcuForVc, strengthFactor, vc_MPa };
+  const g = evaluateTable63Vc({
+    rhoPct: (100 * As_prov) / (bv * d),
+    dMm: d,
+    fcu,
+    hasMinShearLinks: true,
+  });
+  return {
+    rhoRaw: g.rhoRawPct,
+    rho: g.rhoEffPct,
+    sizeRaw: g.depthRaw,
+    sizeFactor: g.depthFactor,
+    fcuForVc: g.fcuEff,
+    strengthFactor: g.strengthFactor,
+    vc_MPa: g.vcMPa,
+  };
 }
 
 export function createBeamConcreteShearTrace(params: {

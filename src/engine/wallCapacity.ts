@@ -3,6 +3,7 @@ import { analyzeWall } from './wallSolver';
 import type { WallBars } from './wallDetailing';
 import { analyzeWallBars } from './wallDetailing';
 import type { ConcreteGrade, CopSourceRef, HkBarDia, SteelGrade, TraceableStep } from '../types/structural';
+import { evaluateTable63Vc } from './hkcpMaterials';
 
 export interface WallLoadCase {
   id: string;
@@ -291,11 +292,12 @@ export function computeWallOopMomentCapacityPerM(
  * HKCP-2020 Table 6.3 concrete shear stress v_c (MPa) with fcu cap at 80 MPa.
  */
 function calcTable63Vc(rhoPct: number, dMm: number, fcu: number, hasMinShearSteel: boolean): number {
-  const rhoEff = Math.min(3.0, Math.max(0.15, rhoPct));
-  const depthFloor = hasMinShearSteel ? 1.0 : 0.67; // Table 6.3 Note 2: 1.0 only with >= min shear steel
-  const depthFactor = Math.max(depthFloor, Math.pow(400 / Math.max(1, dMm), 0.25));
-  const fcuFactor = Math.pow(Math.min(Math.max(25, fcu), 80) / 25, 1 / 3);
-  return (0.79 / 1.25) * Math.pow(rhoEff, 1 / 3) * depthFactor * fcuFactor;
+  return evaluateTable63Vc({
+    rhoPct,
+    dMm: Math.max(1, dMm),
+    fcu,
+    hasMinShearLinks: hasMinShearSteel,
+  }).vcMPa;
 }
 
 function statusFromUtil(util: number): WallCheckStatus {

@@ -1,9 +1,9 @@
-// HKStructViz v0.20.0 Bilingual Traditional Chinese + English User Manual
+// HKStructViz v0.21.0 Bilingual Traditional Chinese + English User Manual
 // AUTO-GENERATED from package.json, src/data/changelog.json & src/data/workedExamples.snapshot.json
 #import "report-theme.typ": report-accent, report-theme
 
 #show: report-theme.with(
-  title: "HKStructViz v0.20.0 使用說明書 · User Manual",
+  title: "HKStructViz v0.21.0 使用說明書 · User Manual",
   author: "HKStructViz · HK BD CoP & CEDD Geoguides",
   rhythm: "longform",
   body-size: 9.6pt,
@@ -16,7 +16,7 @@
   #align(center)[
     #text(size: 11pt, weight: "bold", fill: rgb("#0f766e"))[香港屋宇署規範互動式結構工程分析平台 · HK BD CoP Interactive Structural Platform]
     #v(0.7em)
-    #text(size: 24pt, weight: "bold", fill: report-accent)[HKStructViz v0.20.0 結構工程師使用說明書]
+    #text(size: 24pt, weight: "bold", fill: report-accent)[HKStructViz v0.21.0 結構工程師使用說明書]
     #v(0.22em)
     #text(size: 15.5pt, weight: "bold", fill: luma(50))[Structural Engineer Bilingual User Manual (繁中加英文)]
     #v(0.8em)
@@ -33,7 +33,7 @@
       inset: 5.8pt,
       stroke: 0.5pt + luma(190),
       fill: (_, y) => if calc.odd(y) { rgb("#f8fafc") } else { white },
-      [*版本 · Release*], [v0.20.0 (Schema v1.0.0 · Per-Release Auto-Synced PDF)],
+      [*版本 · Release*], [v0.21.0 (Schema v1.0.0 · Per-Release Auto-Synced PDF)],
       [*規範基準 · Standards*], [BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7 · CS2:2012],
       [*算例覆蓋 · Coverage*], [35 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5、PC1–PC5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
       [*核對基準 · Verification*], [單一數據源算例快照（145 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
@@ -85,14 +85,14 @@ HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/ba
 
 Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, `?example=PC1`, or `?example=BM1`) loads any of the 35 independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
 
-1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v0.20.0` 之求解器。
+1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v0.21.0` 之求解器。
 2. *未儲存修改三選一保護 · Dirty-State 3-Choice Guard:* 若當前構件已有未儲存修改，切換算例前會彈出確認窗，提供「另存副本 JSON 並載入」、「直接覆蓋」或「取消」三個選項。
 3. *即時欄位差異與一鍵還原 · Live Diff & Restore:* 載入算例後若調整任何參數，頂部橫幅立即列出被修改欄位（如 `finishesKPa: 1→1.5`），並提供「還原此例 Restore」一鍵回復基準。
 4. *JSON 與 A4 列印元資料 · Export & Print Traceability:* 匯出 JSON 與 A4 列印表頭自動記錄算例 ID、修訂號、軟件版本與作用截面提示；若觸發 `BLOCKED` 則 A4 頁首亦同步標註 `BLOCKED`。
 
-= 版本演進與最新功能摘要 · Release Evolution & Recent Updates (`v0.11.0 → v0.20.0`)
+= 版本演進與最新功能摘要 · Release Evolution & Recent Updates (`v0.11.0 → v0.21.0`)
 
-下表由 `src/data/changelog.json` 自動同步生成，匯總近期版本之核心工程升級、規範修正與發版守衛演進（完整歷史請於網頁右上角點擊版本徽章 `v0.20.0` 查閱）：
+下表由 `src/data/changelog.json` 自動同步生成，匯總近期版本之核心工程升級、規範修正與發版守衛演進（完整歷史請於網頁右上角點擊版本徽章 `v0.21.0` 查閱）：
 
 The table below is auto-generated from `src/data/changelog.json` on every release, summarizing key structural upgrades, CoP fixes, and fail-closed safeguards:
 
@@ -102,6 +102,7 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
   stroke: 0.5pt + luma(185),
   fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
   table.header([*版本 · Ver.*], [*性質 · Scope*], [*更新摘要 · Release Summary (Auto-Synced from `changelog.json`)*]),
+  [*v0.21.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2027-01-02]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[Wave B 全面重構全 7 大構件屋宇署 CoP 公式溯源抽屜、精簡梁翼緣寬度視覺化呈現，並實作 PolyU CSE30310 實戰細部與正常使用檢核：將梁、柱、板、牆、樓梯、獨立基礎與樁承台 7 個工作區的右側規範抽屜統一收斂至全新 UnifiedCopDrawer，改採「主結果 → 公式 → 實算代入 → 一鍵直開屋宇署官方 PDF 頁碼」直觀三層排版，附設「全部展開／收合」與分類篩選標籤；新增 BeamFlangePanel 即時 T/L 形截面 SVG 示意圖與三候選值比較卡片並精簡 b\_eff 算...]],
   [*v0.20.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2027-01-02]], [#text(size: 7.8pt)[文件／介面／管線 · Docs/UI/CI]], [#text(size: 8.0pt)[Wave A 全站止血修復、核心模組深化與 GitHub 倉庫大瘦身：修復「工程模型 Project」分享網址誤輸出梁連結、獨立基礎 CoP 卡片點擊展開失效、樁承台展開邏輯顛倒、剪力牆頂部過時矛盾橫幅及多處輸入框清空跳回最小值等 5 項缺陷；移除過時且含死連結之頂部 v0.6.1 驗算條；將 8 處重複 Table 6.3 混凝土抗剪強度 vc 收斂至唯一標準模組 evaluateTable63Vc、將 5 套重複滑桿統一至 NumericParamField、新增「工程模型 → 樁承台」一鍵荷載傳送；升級...]],
   [*v0.19.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-27]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[Phase 3 新增第 7 個核心鋼筋混凝土構件「樁承台 Pile Cap（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）」：完整支援 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形剛性樁承台，精確對標 IVE CON4339 CH7 §7.2.4 與自測題 Q.3，涵蓋剛性承台雙向偏心 SLS/ULS 單樁反力、桁架拉力類比（T=FL/4d、FL/9d、FL/8d）、L/φ \> 3 之 1.5φ 拉力帶與 3φ 剪力增強帶折減、柱周 u0 壓剪、樁內緣入內 0.2φ...]],
   [*v0.18.0* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-27]], [#text(size: 7.8pt)[文件／介面／管線 · Docs/UI/CI]], [#text(size: 8.0pt)[Phase 2 全構件內力圖讀數統一、樓梯進階檢核深度整合與實機瀏覽器全面驗證：統一梁 SFD/AFD、樓板、柱、結構牆及樓梯內力圖標題之作用極值、承載／限值與單位格式；將樓梯 stairDesign.ts（Eq. 6.70 整體現澆上下平台、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比及 Cl. 8.4.4 陰角錨固）深度接通至 KPI 儀表板、右側 CoP 溯源邊界橫幅、A4 原生白紙黑字列印與 ST1–ST5 雙語說明書（112 項獨立 Python 核...]],
@@ -113,7 +114,6 @@ The table below is auto-generated from `src/data/changelog.json` on every releas
   [*v0.16.5* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[基腳容量不再容許超限值因 1e-6 偏移而通過。轉換板沒有足夠幾何證據時不享小開孔豁免。Footing capacity checks use unpadded limits; unverified opening exemptions are withheld.]],
   [*v0.16.4* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[文件／介面／管線 · Docs/UI/CI]], [#text(size: 8.0pt)[梁的 3D 切面及內力圖共用求解站，可由 3D 點選截面，彎矩、剪力及軸力各自標示單位。Beam diagrams, 3D and A4 share the selected solver station.]],
   [*v0.16.3* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[修正樓板共用 Table 6.3 抗剪強度及深度因子。受影響板型仍停止工程採用，並在原生 A4 註明。Corrected Table 6.3 factors; affected slab paths remain on engineering hold.]],
-  [*v0.16.2* #linebreak() #text(size: 7.5pt, fill: luma(95))[2026-12-09]], [#text(size: 7.8pt)[CoP 計算變動 · Calc Impact]], [#text(size: 8.0pt)[梁高或板厚無效時，停止求解，畫面與 A4 顯示 BLOCKED；有效但容量不足仍為 FAIL。Invalid beam/slab depth blocks analysis and print.]],
 )
 
 
@@ -200,7 +200,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -305,7 +305,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -411,7 +411,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -517,7 +517,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -623,7 +623,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Depth & Section]
     #table(
@@ -749,7 +749,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -812,7 +812,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -875,7 +875,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -938,7 +938,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -1001,7 +1001,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Height & Slenderness (CH6)]
     #table(
@@ -1087,7 +1087,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1167,7 +1167,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1245,7 +1245,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1323,7 +1323,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1402,7 +1402,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Loading (per m width — CH5)]
     #table(
@@ -1490,7 +1490,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1550,7 +1550,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1608,7 +1608,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1666,7 +1666,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Wall Classification Gate (Cl. 6.2.1.1)]
     #table(
@@ -1713,7 +1713,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Self-Weight & Section Forces (at cut z)]
     #table(
@@ -1780,7 +1780,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1854,7 +1854,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1925,7 +1925,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -1996,7 +1996,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -2067,7 +2067,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[Effective Span & Loading (Plan Projection)]
     #table(
@@ -2149,7 +2149,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2222,7 +2222,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2295,7 +2295,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2368,7 +2368,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Bearing Pressure & Uplift Gate (CH7)]
     #table(
@@ -2417,7 +2417,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Ground Bearing Pressure (CH7)]
     #table(
@@ -2517,7 +2517,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
     #table(
@@ -2595,7 +2595,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
     #table(
@@ -2670,7 +2670,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
     #table(
@@ -2745,7 +2745,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Loads & Effective Depth (CoP Foundations 2017 Ch. 5)]
     #table(
@@ -2820,7 +2820,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
 )
   ]
   #v(0.16em)
-  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.20.0 — CON4339 CH1–CH7 Aligned Format)]
+  #text(size: 8.5pt, weight: "bold", fill: rgb("#0f4c81"))[Solution (v0.21.0 — CON4339 CH1–CH7 Aligned Format)]
   #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[
     #text(size: 8.2pt, weight: "bold", fill: rgb("#0f4c81"))[SLS Pile Reactions & Fail-Closed Uplift Gate (Cl. 6.7.3)]
     #table(
@@ -2866,7 +2866,7 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   #text(size: 8.4pt, fill: rgb("#0f172a"))[
     *線上平台與開源倉庫 · Live Static Webapp & Repository:* #linebreak()
     Webapp: `https://dicky818.github.io/hk-struct-viz/` · GitHub: `https://github.com/Dicky818/hk-struct-viz` #linebreak()
-    本手冊對應版本：`v0.20.0`（`HKStructViz-User-Manual-v0.20.0.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 35 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
+    本手冊對應版本：`v0.21.0`（`HKStructViz-User-Manual-v0.21.0.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 35 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
   ]
 ]
 ]

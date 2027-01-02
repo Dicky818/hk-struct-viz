@@ -1,10 +1,6 @@
 import { useMemo } from 'react';
 import {
-  AlertTriangle,
-  BookOpen,
   Box,
-  ChevronDown,
-  ChevronUp,
   Layers,
   RotateCcw,
   ShieldAlert,
@@ -18,8 +14,8 @@ import {
 } from '../engine/padFootingSolver';
 import { usePadFootingStore } from '../store/usePadFootingStore';
 import { PadFootingPlanHeatmapSVG, PadFootingViewport3D } from './PadFootingVisuals';
-import { MathBlock } from './MathBlock';
 import { NumericParamField } from './NumericParamField';
+import { UnifiedCopDrawer, type UnifiedCopStep } from './UnifiedCopDrawer';
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
 
 const CONCRETE_GRADES: ConcreteGrade[] = [30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
@@ -440,110 +436,59 @@ export function PadFootingWorkspace({ version, sha }: { version: string; sha: st
         </div>
       </section>
 
-      {/* 3. RIGHT PANE: HK BD CoP Formula Provenance Drawer */}
+      {/* 3. RIGHT PANE: Unified HK BD CoP Formula Provenance Drawer */}
       <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible">
-        <div className="flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
-          <div className="border-b border-slate-800 p-3 flex items-center justify-between gap-2">
-            <div>
-              <h2 className="text-xs font-bold text-amber-300 flex items-center gap-1.5 print:text-slate-900">
-                <BookOpen className="h-3.5 w-3.5 text-amber-400" />
-                屋宇署 CoP 公式溯源 · Pad Footing Provenance
-              </h2>
-              <p className="text-[10px] text-slate-400">
-                Foundation Code 2017 (2024 Ed. + Sep 2025) Cl. 4.2–4.4.1 · Concrete CoP 2013 Cl. 6.7
-              </p>
-            </div>
-            <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
-                result.blocked ? verdictPillClass('BLOCKED') : verdictPillClass('NOT_ASSESSED')
-              }`}
-            >
-              {result.blocked ? 'BLOCKED' : 'PER-CHECK'}
-            </span>
-          </div>
-
-          {result.warnings.length > 0 && (
-            <div className="bg-amber-950/30 border-b border-slate-800 p-2.5 space-y-1 text-[11px] text-amber-200">
-              {result.warnings.map((w, idx) => (
-                <div key={idx} className="flex items-start gap-1.5">
-                  <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
-                  <span>{w}</span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="flex-1 overflow-y-auto p-3 space-y-2.5 print:overflow-visible">
-            {result.steps.map((step) => {
-              const expanded = selectedStepId === step.id;
-              return (
-                <div
-                  key={step.id}
-                  data-testid={`pad-footing-step-${step.id}`}
-                  className={`rounded-lg border p-2.5 space-y-2 break-inside-avoid print:border-slate-300 print:bg-white transition-colors ${
-                    expanded
-                      ? 'border-amber-500/60 bg-slate-950/90'
-                      : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => store.setSelectedStepId(expanded ? null : step.id)}
-                    className="w-full flex items-center justify-between gap-2 text-left"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-100 print:text-slate-900">{step.titleZh}</div>
-                      <div className="text-[10px] text-slate-400">{step.titleEn}</div>
+        <UnifiedCopDrawer
+          titleZh="屋宇署 CoP 公式溯源"
+          titleEn="Pad Footing Provenance"
+          subtitle="Foundation Code 2017 (2024 Ed. + Sep 2025) Cl. 4.2–4.4.1 · Concrete CoP 2013 Cl. 6.7"
+          badgeLabel={result.blocked ? 'BLOCKED' : 'PER-CHECK'}
+          badgeTone={result.blocked ? 'BLOCKED' : 'NOT_ASSESSED'}
+          warnings={result.warnings.map((w) => ({ zh: w }))}
+          selectedStepId={selectedStepId}
+          onSelectStep={store.setSelectedStepId}
+          showStatusKey={false}
+          steps={result.steps.map((step): UnifiedCopStep => {
+            const idLower = step.id.toLowerCase();
+            const category = idLower.includes('sls') || idLower.includes('bearing')
+              ? 'SLS'
+              : idLower.includes('flex') || idLower.includes('min')
+              ? 'FLEXURE'
+              : idLower.includes('punch')
+              ? 'PUNCHING'
+              : idLower.includes('shear')
+              ? 'SHEAR'
+              : idLower.includes('stab') || idLower.includes('slide') || idLower.includes('ot')
+              ? 'STABILITY'
+              : 'DETAILING';
+            return {
+              stepId: step.id,
+              testId: `pad-footing-step-${step.id}`,
+              category,
+              title: step.titleZh,
+              titleEn: step.titleEn,
+              valueText: step.values,
+              status: step.verdict,
+              formulaLatex: step.formula,
+              codeChipLabel: `${step.source.clause} · PDF p. ${step.source.pdfPage}`,
+              codeChipUrl: step.source.pdfUrl ? `${step.source.pdfUrl}#page=${step.source.pdfPage}` : undefined,
+              detailContent: (
+                <>
+                  <p className="text-slate-200 print:text-slate-800">{step.derivation}</p>
+                  <div className="rounded bg-amber-950/20 border border-amber-500/25 p-2 text-[10px] text-slate-300 print:bg-slate-50 print:border-slate-300 print:text-slate-700">
+                    <div>
+                      <strong>{step.source.codeTitle}</strong> ({step.source.amendmentStatus})
                     </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${verdictPillClass(step.verdict)}`}>
-                        {step.verdict}
-                      </span>
-                      {expanded ? (
-                        <ChevronUp className="h-3.5 w-3.5 text-slate-400 print:hidden" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5 text-slate-400 print:hidden" />
-                      )}
-                    </div>
-                  </button>
-
-                  {/* Current Values always visible for quick scanning */}
-                  <div className="font-mono text-[10.5px] text-sky-300 print:text-slate-800">{step.values}</div>
-
-                  {/* Expandable Formula, Derivation & Primary Source (auto-expanded on A4 print) */}
-                  <div className={expanded ? 'space-y-2 pt-1 border-t border-slate-800/80' : 'hidden print:block space-y-2 pt-1 border-t border-slate-800/80'}>
-                    <div className="rounded bg-slate-900/90 px-2 py-1.5 overflow-x-auto print:bg-slate-50">
-                      <MathBlock latex={step.formula} />
-                    </div>
-                    <div className="text-[11px] text-slate-300 print:text-slate-700 leading-relaxed">{step.derivation}</div>
-                    <div className="border-t border-slate-800/80 pt-1.5 text-[10px] text-slate-400">
-                      <div>
-                        <strong>{step.source.codeTitle}</strong> ({step.source.amendmentStatus})
-                      </div>
-                      <div>
-                        {step.source.clause} · PDF p. {step.source.pdfPage}
-                        {step.source.pdfUrl && (
-                          <>
-                            {' · '}
-                            <a
-                              href={`${step.source.pdfUrl}#page=${step.source.pdfPage}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-sky-400 underline"
-                            >
-                              官方 PDF ↗
-                            </a>
-                          </>
-                        )}
-                      </div>
+                    <div>
+                      {step.source.clause} · PDF p. {step.source.pdfPage}
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                </>
+              ),
+            };
+          })}
+          codeBaselineFooter="規範基準：香港屋宇署《基礎作業守則 2017（2024 版含 2025 年 9 月修訂）》及《混凝土結構作業守則 2013（2020 版）》。各項目獨立誠實判定。"
+        />
       </div>
     </main>
   );

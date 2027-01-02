@@ -157,6 +157,9 @@ export interface BeamInputs {
   transferWebBarDia?: HkBarDia;         // Orthogonal side-face web skin bar diameter (Cl. 6.9.3.5)
   transferWebSpacingMm?: number;        // Orthogonal web skin bar spacing (mm)
   transferStoreyHeightBelowM?: number;  // Storey height Hs below transfer beam for Cl. 5.5(g) Hs/700
+  // Durability, Bond/Lap & Direct Crack Width (HKCP Table 4.1-4.2, Cl. 8.4/8.7, Cl. 7.2 Eq. 7.1)
+  exposureCondition?: 1 | 2 | 3 | 4 | 5 | 'water-retaining';
+  lapCondition?: 'standard' | 'top' | 'corner' | 'top-and-corner';
 }
 
 export type BeamStationSide = 'left' | 'right' | 'sample' | 'unavailable';

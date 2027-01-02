@@ -1,12 +1,12 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
+import { Layers, RotateCcw, Sliders } from 'lucide-react';
 import { CONCRETE_GRADES, HKCP_BAR_SIZES } from '../engine/hkcpMaterials';
 import { analyzeStair, stairStation, type StairInputs, type StairResult } from '../engine/stairSolver';
 import { analyzeStairDesign, DEFAULT_STAIR_DESIGN_OPTIONS, type StairSupportCondition } from '../engine/stairDesign';
 import type { HkBarDia } from '../types/structural';
-import { MathBlock } from './MathBlock';
 import { STAIR_FIELDS, useStairStore } from '../store/useStairStore';
 import { StairVisuals } from './StairVisuals';
+import { UnifiedCopDrawer, type UnifiedCopStep, type UnifiedStatus } from './UnifiedCopDrawer';
 import './stairWorkspace.css';
 
 type NumericKey = { [K in keyof StairInputs]: StairInputs[K] extends number ? K : never }[keyof StairInputs];
@@ -368,15 +368,17 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
         />
       ));
 
-  const badgeStatus = !resultReady
-    ? { label: 'BLOCKED', cls: 'bg-red-500/20 text-red-300 border-red-500/40' }
+  const [selectedExtStepId, setSelectedExtStepId] = useState<string | null>(null);
+
+  const badgeStatus: { label: string; tone: UnifiedStatus } = !resultReady
+    ? { label: 'BLOCKED', tone: 'BLOCKED' }
     : result?.flexureStatus === 'FAIL' || extResult?.overallStatus === 'FAIL'
-    ? { label: 'LOCAL FAIL', cls: 'bg-red-500/20 text-red-300 border-red-500/40' }
+    ? { label: 'LOCAL FAIL', tone: 'FAIL' }
     : result?.flexureStatus === 'NOT_ASSESSED'
-    ? { label: 'NOT ASSESSED', cls: 'bg-slate-700/60 text-slate-200 border-slate-600' }
+    ? { label: 'NOT ASSESSED', tone: 'NOT_ASSESSED' }
     : result?.flexureStatus === 'CONDITIONAL_PASS'
-    ? { label: 'LOCAL PASS', cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40' }
-    : { label: 'NOT ASSESSED', cls: 'bg-slate-700/60 text-slate-200 border-slate-600' };
+    ? { label: 'LOCAL PASS', tone: 'WARN' }
+    : { label: 'NOT ASSESSED', tone: 'NOT_ASSESSED' };
 
   return (
     <main
@@ -770,21 +772,6 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                       <strong>陰角防拉脫配筋提示 / Re-entrant Corner Detailing：</strong> {extResult.reentrantNote}
                     </div>
                   )}
-                  <div className="space-y-1.5 pt-1">
-                    {extResult.steps.map((st) => (
-                      <div key={st.stepId} className="stair-ext-step rounded border border-slate-800 bg-slate-950/70 p-2 space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
-                          <span className="font-semibold text-slate-100">{st.title}</span>
-                          <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.status === 'FAIL' ? 'bg-red-500/20 text-red-300' : st.status === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
-                            {st.status}
-                          </span>
-                        </div>
-                        <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
-                        <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
-                        <p className="text-[10px] text-slate-400">{st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}</p>
-                      </div>
-                    ))}
-                  </div>
                 </section>
               )}
 
@@ -899,41 +886,27 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
         )}
       </section>
 
-      {/* Right Pane: HK BD CoP Provenance, Limitations, Traceable Steps & Primary Sources */}
+      {/* Right Pane: Unified HK BD CoP Provenance, Limitations, Traceable Steps & Primary Sources */}
       <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible">
-        <div className="stair-drawer flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
-          {/* Drawer Header (matches CopDrawer.tsx) */}
-          <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2 stair-no-print">
-            <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="h-4 w-4 text-amber-400 shrink-0" />
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-slate-100 leading-tight truncate">
-                  屋宇署 CoP 公式溯源 · Stair Provenance
-                </h2>
-                <p className="text-[11px] text-slate-400 truncate">
-                  HKCP-2020 Cl. 6.6.1 · Table 6.3 · Table 7.3–7.4 · Cl. 8.4.4
-                </p>
-              </div>
-            </div>
-            <span className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 border ${badgeStatus.cls}`}>
-              {badgeStatus.label}
-            </span>
-          </div>
-
-          {/* Model Boundary Banner */}
-          <div className="stair-scope p-2.5 border-b border-slate-800 bg-amber-950/30" data-testid="stair-model-boundary">
-            <div className="flex items-start gap-2 text-xs text-amber-200 leading-relaxed">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5 stair-no-print" />
-              <div className="min-w-0 break-words">
-                <b>模型界線 / Model boundary：</b>
-                3D／切面圖僅繪製直線等級踏步梯段（Cl. 6.6.1.3）；進階檢核面板涵蓋可選平台（Eq. 6.70）、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比、橫向分布筋及 Cl. 8.4.4 陰角錨固。4.5 kN 集中活荷載、直接裂縫寬度 wk、平台梁扭轉及完整截斷詳圖屬 NOT ASSESSED — 無整體合格結論 / No global PASS.
-              </div>
-            </div>
-          </div>
-
-          {/* Scrollable Body */}
-          <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5 print:overflow-visible print:p-0">
-            {resultReady && result && station && (
+        <UnifiedCopDrawer
+          containerClassName="stair-drawer"
+          titleZh="屋宇署 CoP 公式溯源"
+          titleEn="Stair Provenance"
+          subtitle="HKCP-2020 Cl. 6.6.1 · Table 6.3 · Table 7.3–7.4 · Cl. 8.4.4"
+          badgeLabel={badgeStatus.label}
+          badgeTone={badgeStatus.tone}
+          scopeBannerTestId="stair-model-boundary"
+          scopeBanner={
+            <>
+              <b>模型界線 / Model boundary：</b>
+              3D／切面圖僅繪製直線等級踏步梯段（Cl. 6.6.1.3）；進階檢核涵蓋可選平台（Eq. 6.70）、Table 6.3 無箍筋抗剪、Table 7.3–7.4＋Cl. 6.6.2.1 撓度跨厚比、橫向分布筋及 Cl. 8.4.4 陰角錨固。4.5 kN 集中活荷載、直接裂縫寬度 wk、平台梁扭轉及完整截斷詳圖屬 NOT ASSESSED — 無整體合格結論 / No global PASS.
+            </>
+          }
+          selectedStepId={selectedExtStepId}
+          onSelectStep={setSelectedExtStepId}
+          showStatusKey={false}
+          beforeSteps={
+            resultReady && result && station ? (
               <>
                 <section
                   className="stair-card stair-limitations"
@@ -959,7 +932,43 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                 </section>
 
                 <StairWorkings result={result} />
-
+              </>
+            ) : undefined
+          }
+          steps={
+            resultReady && extResult?.valid
+              ? extResult.steps.map((st): UnifiedCopStep => ({
+                  stepId: st.stepId,
+                  category: st.category,
+                  title: st.title,
+                  titleEn: st.titleEn,
+                  symbol: st.symbol,
+                  valueText: `${st.symbol} = ${st.value}${st.unit && st.unit !== '-' ? ` ${st.unit}` : ''}`,
+                  status: st.status,
+                  formulaLatex: st.formulaLatex,
+                  substitutionLatex: st.substitutionLatex,
+                  codeChipLabel: `${st.copSource.clause}${st.sourcePages?.length ? ` (p.${st.sourcePages.join(', ')})` : ''} · PDF p.${st.copSource.pdfPage}`,
+                  codeChipUrl: `https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/CoP_SUC2013e.pdf#page=${st.copSource.pdfPage}`,
+                  detailContent:
+                    st.note || st.noteEn || st.copSource.applicabilityGuard ? (
+                      <>
+                        {st.note && <p className="text-slate-200 print:text-slate-900">{st.note}</p>}
+                        {st.noteEn && st.noteEn !== st.note && (
+                          <p className="text-slate-400 text-[10.5px] print:text-slate-700">{st.noteEn}</p>
+                        )}
+                        {st.copSource.applicabilityGuard && (
+                          <p className="text-amber-200/90 text-[10px] print:text-slate-700">
+                            {st.copSource.applicabilityGuard}
+                          </p>
+                        )}
+                      </>
+                    ) : undefined,
+                }))
+              : []
+          }
+          afterSteps={
+            <>
+              {resultReady && result && station && (
                 <section
                   className="stair-card stair-source-catalogue"
                   data-testid="stair-sources"
@@ -983,14 +992,14 @@ export function StairWorkspace({ version, sha }: { version: string; sha: string 
                     ))}
                   </ol>
                 </section>
-              </>
-            )}
+              )}
 
-            <footer className="stair-footer">
-              HKStructViz v{version} · {sha} · 梯段分析及有限設計檢核；不取代工程師設計／詳圖覆核。Stair-flight analysis and limited checks; not a substitute for engineering design and detailing review.
-            </footer>
-          </div>
-        </div>
+              <footer className="stair-footer">
+                HKStructViz v{version} · {sha} · 梯段分析及有限設計檢核；不取代工程師設計／詳圖覆核。Stair-flight analysis and limited checks; not a substitute for engineering design and detailing review.
+              </footer>
+            </>
+          }
+        />
       </div>
     </main>
   );

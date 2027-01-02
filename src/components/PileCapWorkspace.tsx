@@ -1,10 +1,6 @@
 import { useMemo } from 'react';
 import {
-  AlertTriangle,
-  BookOpen,
   Box,
-  ChevronDown,
-  ChevronUp,
   Layers,
   RotateCcw,
   ShieldAlert,
@@ -20,6 +16,7 @@ import { usePileCapStore } from '../store/usePileCapStore';
 import { PileCapPlanAndTrussSVG, PileCapViewport3D } from './PileCapVisuals';
 import { MathBlock } from './MathBlock';
 import { NumericParamField } from './NumericParamField';
+import { UnifiedCopDrawer, type UnifiedCopStep } from './UnifiedCopDrawer';
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
 
 const CONCRETE_GRADES: ConcreteGrade[] = [30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
@@ -562,101 +559,54 @@ export function PileCapWorkspace({
         </article>
       </section>
 
-      {/* 3. RIGHT PANE: HK BD CoP Provenance Drawer */}
+      {/* 3. RIGHT PANE: Unified HK BD CoP Provenance Drawer */}
       <div className="lg:h-full lg:min-h-0 lg:overflow-hidden print:hidden">
-        <div className="flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden">
-          <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="h-4 w-4 text-amber-400 shrink-0" />
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-slate-100 leading-tight truncate">
-                  屋宇署 CoP 公式溯源 · Pile Cap Provenance
-                </h2>
-                <p className="text-[11px] text-slate-400 truncate">
-                  HKCP-2020 Cl. 6.7.3 · Fig. 6.19 · CoP 2017 Ch. 5
-                </p>
-              </div>
-            </div>
-            <span
-              data-testid="pile-cap-overall-badge"
-              className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 border ${verdictPillClass(result.verdicts.overall)}`}
-            >
-              {result.verdicts.overall.replace('_', ' ')}
-            </span>
-          </div>
-
-          {/* Scope Boundary Banner */}
-          <div className="p-2.5 border-b border-slate-800 bg-amber-950/30 text-xs text-amber-200 leading-relaxed" data-testid="pile-cap-scope-banner">
-            <div className="flex items-start gap-2">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
-              <div className="min-w-0 break-words">
-                <b>模型界線 / Scope：</b>
-                單柱剛性 2/3/4 樁承台桁架類比（Cl. 6.7.3.2）、0.2φ 臨界剪力（Fig. 6.19）與 L/φ &gt; 3 條件式 1.5d 沖切。樁身岩土承載、群樁沉降及水平側力屬 <b>NOT ASSESSED</b>；出現拉力樁或欠缺 P_allow 依據一律 <b>BLOCKED</b>。
-              </div>
-            </div>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5">
-            {result.warnings.length > 0 && (
-              <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 p-2 text-[11px] text-amber-200 space-y-1">
-                {result.warnings.map((w, i) => (
-                  <p key={i}>⚠ {w}</p>
-                ))}
-              </div>
-            )}
-
-            {result.steps.map((st) => {
-              const expanded = selectedStepId === st.stepId;
-              return (
-                <div
-                  key={st.stepId}
-                  data-testid={`pile-cap-step-${st.stepId}`}
-                  className={`rounded-lg border p-2.5 space-y-1.5 transition-colors ${
-                    expanded
-                      ? 'border-amber-500/60 bg-slate-950/90'
-                      : 'border-slate-800 bg-slate-950/75 hover:border-slate-700'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={expanded}
-                    onClick={() => store.setSelectedStepId(expanded ? null : st.stepId)}
-                    className="w-full flex items-center justify-between gap-2 text-left"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-100 leading-snug">{st.titleZh}</div>
-                      <div className="text-[10px] text-slate-400">{st.titleEn}</div>
-                    </div>
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <span className={`rounded border px-1.5 py-0.5 text-[9.5px] font-mono font-bold ${verdictPillClass(st.verdict)}`}>
-                        {st.verdict}
-                      </span>
-                      {expanded ? (
-                        <ChevronUp className="h-3.5 w-3.5 text-slate-400 print:hidden" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5 text-slate-400 print:hidden" />
-                      )}
-                    </div>
-                  </button>
-                  <div className="font-mono text-[11px] text-sky-300">{st.valueText}</div>
-                  <div className={expanded ? 'space-y-1.5 pt-1 border-t border-slate-800/80' : 'hidden print:block space-y-1.5 pt-1 border-t border-slate-800/80'}>
-                    <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
-                    <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
-                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.noteZh}</p>
-                    <a
-                      href={st.codeUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block text-[10px] text-amber-300 underline underline-offset-2"
-                    >
-                      {st.clauseRef} ({st.printedPage} · PDF p.{st.pdfPage}) ↗
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <UnifiedCopDrawer
+          titleZh="屋宇署 CoP 公式溯源"
+          titleEn="Pile Cap Provenance"
+          subtitle="HKCP-2020 Cl. 6.7.3 · Fig. 6.19 · CoP 2017 Ch. 5"
+          badgeLabel={result.verdicts.overall.replace('_', ' ')}
+          badgeTone={result.verdicts.overall}
+          badgeTestId="pile-cap-overall-badge"
+          scopeBannerTestId="pile-cap-scope-banner"
+          scopeBanner={
+            <>
+              <b>模型界線 / Scope：</b>
+              單柱剛性 2/3/4 樁承台桁架類比（Cl. 6.7.3.2）、0.2φ 臨界剪力（Fig. 6.19）與 L/φ &gt; 3 條件式 1.5d 沖切。樁身岩土承載、群樁沉降及水平側力屬 <b>NOT ASSESSED</b>；出現拉力樁或欠缺 P_allow 依據一律 <b>BLOCKED</b>。
+            </>
+          }
+          warnings={result.warnings.map((w) => ({ zh: w }))}
+          selectedStepId={selectedStepId}
+          onSelectStep={store.setSelectedStepId}
+          showStatusKey={false}
+          steps={result.steps.map((st): UnifiedCopStep => {
+            const idLower = st.stepId.toLowerCase();
+            const category = idLower.includes('sls') || idLower.includes('load')
+              ? 'SLS'
+              : idLower.includes('truss') || idLower.includes('flex')
+              ? 'FLEXURE'
+              : idLower.includes('punch')
+              ? 'PUNCHING'
+              : idLower.includes('shear') || idLower.includes('col')
+              ? 'SHEAR'
+              : 'DETAILING';
+            return {
+              stepId: st.stepId,
+              testId: `pile-cap-step-${st.stepId}`,
+              category,
+              title: st.titleZh,
+              titleEn: st.titleEn,
+              valueText: st.valueText,
+              status: st.verdict,
+              formulaLatex: st.formulaLatex,
+              substitutionLatex: st.substitutionLatex,
+              codeChipLabel: `${st.clauseRef} · ${st.printedPage} · PDF p.${st.pdfPage}`,
+              codeChipUrl: st.codeUrl,
+              detailContent: st.noteZh ? <p className="text-slate-200">{st.noteZh}</p> : undefined,
+            };
+          })}
+          codeBaselineFooter="規範基準：香港屋宇署《混凝土結構作業守則 2013（2020 版）》Cl. 6.7.3 / Fig. 6.19 / Table 6.3 及《基礎作業守則 2017（2024 版）》Ch. 5。"
+        />
       </div>
     </main>
   );

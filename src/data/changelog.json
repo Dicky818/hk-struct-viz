@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.22.0",
+    "releaseDate": "2027-01-02",
+    "copBaseline": "All 39 Official HK BD Codes of Practice, Design Manuals & Guidelines (incl. Concrete 2013 2020 Ed. + 2022–2024 Amend., Foundations 2017 2024 Ed. + Sep 2025, Precast 2016 + Jun 2026, Steel 2011 2023 Ed. + Apr 2026, Wind 2019 + Dec 2023, DIL 2011 2021 Ed.) · CEDD GEO Geoguides 1–7 · PolyU CSE30310 (Lec 1–12) & IVE CON4339",
+    "calculationImpact": false,
+    "summary": "Wave C 單一數據源雙軌專業工程教科書大升級：建立統一教科書數據源 textbookData.json，同時驅動全新「線上互動專業教科書閱讀器 OnlineTextbookReader」（預設護眼紙本淺色模式並可切換深色模式、支援條文／關鍵字即時搜尋、KaTeX 公式編號、6 幅原生向量工程示意圖、PolyU CSE30310 連續三跨 T 形梁 ABCD 專題及全 35 個單一數據源算例一鍵載入工作區，採懶載入對梁首屏體積零負擔）與全新大學教科書風格 Typst 排版 PDF（真正 Typst 數學排版、動態章節頁首、章首學習目標與屋宇署條文框、向量 SVG 插圖、第 11 章預應力混凝土導論、附錄 A 全 39 份香港屋宇署官方規範與已修正之 CEDD Geoguides 1–7 總目、附錄 B PolyU 標準鋼筋截面積與雙肢箍筋 Asv/sv 查表及附錄 C 6 大手算核對法則）。Wave C delivers the single-source dual-output university textbook upgrade: textbookData.json powers both a lazy-loaded Online Interactive Textbook Reader (default Paper Light mode + Dark Slate toggle, live clause/keyword search, numbered KaTeX equations, 6 native vector SVG diagrams, PolyU Lecture 5 continuous T-beam ABCD + all 35 worked examples with one-click 'Load in Workspace', zero impact on Beam startup budget) and an upgraded academic Typst Textbook PDF (true Typst display math, running chapter headers, chapter openers, vector SVG figures, Ch. 11 Pre-stressed Concrete overview, Appendix A all 39 HK BD publications + corrected CEDD Geoguides 1–7, Appendix B PolyU standard rebar area/spacing/Asv/sv tables, and Appendix C sanity-check rules).",
+    "added": [
+      "新增單一數據源專業結構工程教科書資料庫（src/data/textbookData.json、src/data/textbookTypes.ts、scripts/build_textbook_data.py），涵蓋 11 大章節（含第 11 章 PolyU CSE30310 Lectures 11–12 預應力混凝土導論）、PolyU Lecture 5 三跨連續 T 形梁 ABCD 專題算例（含可載入 BeamInputs）、香港屋宇署官方 39 份作業守則／手冊／指引完整總目、CEDD Geoguides 1–7，以及 PolyU Lecture 8 標準鋼筋截面積（1–12 支、mm²/m、雙肢箍筋 Asv/sv）精確數據表。Added single-source textbookData.json covering 11 chapters, PolyU Lec 5 Continuous T-Beam ABCD case study, Ch. 11 Pre-stressed Concrete overview, all 39 HK BD publications + CEDD Geoguides 1–7, and PolyU Lec 8 standard rebar tables.",
+      "新增懶載入「線上專業教科書閱讀器」OnlineTextbookReader.tsx 與向量示意圖元件 TextbookDiagrams.tsx（App.tsx 頂部新增「線上教科書 Textbook」入口並支援 ?manual=1 / #textbook 深連）：預設紙本淺色模式（附深色切換與 A-/A/A+ 字級）、側欄章節目錄、條文／算例／規範即時搜尋、編號 KaTeX 公式、教學提點盒（原則原理／屋宇署條文精要／工程警戒）、一鍵載入 35 算例及 PolyU 連續 T 梁至互動工作區，並保留右上角「下載 PDF」按鈕。Added lazy-loaded OnlineTextbookReader.tsx (default Paper Light mode, Dark toggle, live search, KaTeX math, SVG diagrams, interactive Appendices A–C, and one-click workspace loaders) with zero Beam startup bundle impact.",
+      "新增印刷級向量 SVG 工程圖表生成器 scripts/generate_manual_diagrams.py（輸出 6 幅向量圖至 scripts/manual/diagrams/*.svg），並升級 scripts/manual/report-theme.typ 與 scripts/build_bilingual_manual_typ.py，以真正 Typst 數學排版（$ ... $）、動態章節頁首、章首學習目標與屋宇署條文卡、教學提點框與向量插圖編譯 HKStructViz-User-Manual-v0.22.0.pdf。Added print-ready vector SVG generator and upgraded Typst theme/compiler to genuine university textbook typography with true math, running headers, chapter openers, callout boxes, and vector figures.",
+      "新增 Wave C 自動化測試套件 src/components/__tests__/waveCTextbook.test.tsx，驗證單一數據源完整性（11 章、39 份 BD 規範、KaTeX 公式零錯誤、鋼筋面積 πφ²/4 精確一致）、線上閱讀器紙本預設模式與 App 頂部雙入口。Added Wave C regression tests verifying textbook data integrity, KaTeX validity, rebar area precision, Paper Light default mode, and dual Online/PDF header entries."
+    ],
+    "changed": [
+      "升級 PDF 說明書整體結構為三篇 11 章加三附錄（Part I 極限狀態與耐久性／錨固／裂縫理論、Part II 七大 RC 構件設計＋35 單一數據源算例＋PolyU ABCD 專題、Part III 工程傳力與預應力導論、附錄 A–C），同步保持 35/35 算例與 145/145 獨立 Python 驗算完全一致。Restructured the compiled PDF manual into a 3-part, 11-chapter, 3-appendix university textbook while preserving 100% single-source parity across all 35 worked examples."
+    ],
+    "fixed": [
+      "修正舊版 PDF 說明書附錄中對 CEDD Geoguide 6 與 Geoguide 7 名稱誤植（更正為 Geoguide 6：加筋土結構與斜坡設計；Geoguide 7：泥釘設計與施工），使線上閱讀器與 PDF 100% 對齊土力工程處官方出版品。Fixed inaccurate Geoguide 6 & 7 titles in the legacy manual PDF by sourcing directly from the verified CEDD GEO catalogue."
+    ],
+    "removed": [
+      "移除舊版 public/HKStructViz-User-Manual-v0.21.0.pdf，由全新教科書排版之 public/HKStructViz-User-Manual-v0.22.0.pdf 取代。Replaced legacy v0.21.0 manual PDF with the new textbook-grade v0.22.0 PDF."
+    ]
+  },
+  {
     "version": "0.21.0",
     "releaseDate": "2027-01-02",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.: Table 4.1–4.2 Durability Cover, Cl. 5.2.1.2 Eq. 5.1–5.3 Flange Width, Cl. 7.2 Eq. 7.1–7.2a Direct Crack Width & Table 7.1, Cl. 8.4.4 / 8.7.3 & Table 8.3–8.4 Bond/Anchorage/Lap) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023)",

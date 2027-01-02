@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="680" height="230">
+  <rect x="1" y="1" width="678" height="228" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="340" y="20" text-anchor="middle" fill="#1a4b84" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700">鋼筋混凝土柱軸力—彎矩（N–M）承載力包絡與長細柱二階路徑 (Cl. 6.2.1)</text>
+  <line x1="110" y1="36" x2="110" y2="196" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="110" y1="196" x2="420" y2="196" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="98" y="42" text-anchor="end" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700">N (kN)</text>
+  <text x="424" y="200" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700">M (kNm)</text>
+  <path d="M 110 48 L 190 48 C 285 52, 360 88, 362 126 C 362 162, 275 186, 210 196" fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2.4"/>
+  <circle cx="361" cy="126" r="5" fill="#b45309"/>
+  <line x1="110" y1="126" x2="361" y2="126" stroke="#b45309" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="372" y="130" fill="#b45309" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">平衡點 Balanced</text>
+  <text x="195" y="74" fill="#1a4b84" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">大軸壓／混凝土壓控區</text>
+  <text x="195" y="166" fill="#15803d" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">受拉鋼筋先屈服區</text>
+  <line x1="110" y1="196" x2="225" y2="96" stroke="#15803d" stroke-width="2"/>
+  <circle cx="225" cy="96" r="4.5" fill="#15803d"/>
+  <line x1="225" y1="96" x2="305" y2="96" stroke="#b91c1c" stroke-width="2.2"/>
+  <polygon points="310,96 300,91 300,101" fill="#b91c1c"/>
+  <circle cx="310" cy="96" r="4.5" fill="#b91c1c"/>
+  <text x="268" y="88" text-anchor="middle" fill="#b91c1c" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">+Madd (長細二階)</text>
+  <rect x="465" y="48" width="198" height="138" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="478" y="70" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="10.5" font-weight="700">關鍵判定準則：</text>
+  <text x="478" y="92" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5">• 短柱 Short: le/h &lt; 15 (有支撐)</text>
+  <text x="478" y="110" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5">• 最小偏心: e_min = min(0.05h, 20)</text>
+  <text x="478" y="128" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5">• 雙向彎矩: Eq. 6.53 係數 β</text>
+  <text x="478" y="146" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5">• 軸壓比紅線: Ncr ≤ 0.75 (Eq. 9.6)</text>
+  <text x="478" y="166" fill="#b91c1c" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">• 原始 DCR &gt; 1.0000 必判 FAIL</text>
+</svg>

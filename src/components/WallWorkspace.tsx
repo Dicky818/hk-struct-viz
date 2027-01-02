@@ -1,14 +1,14 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { AlertTriangle, BookOpen, Layers, RotateCcw, Sliders } from 'lucide-react';
+import { Layers, RotateCcw, Sliders } from 'lucide-react';
 import { analyzeWall, wallStation, type WallInputs, type WallResult, type WallStation } from '../engine/wallSolver';
 import { analyzeWallBars } from '../engine/wallDetailing';
 import { analyzeWallDesign, DEFAULT_WALL_DESIGN_OPTIONS } from '../engine/wallCapacity';
 import { CONCRETE_GRADES, HKCP_BAR_SIZES } from '../engine/hkcpMaterials';
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
-import { MathBlock } from './MathBlock';
 import { useWallStore, WALL_FIELDS, type WallField } from '../store/useWallStore';
 import { WallVisuals } from './WallVisuals';
 import { WallDetailing } from './WallDetailing';
+import { UnifiedCopDrawer, type UnifiedCopStep } from './UnifiedCopDrawer';
 import './wallWorkspace.css';
 
 const official = 'https://www.bd.gov.hk/doc/en/resources/codes-and-references/code-and-design-manuals/';
@@ -247,6 +247,7 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
   const s = useMemo(() => (!store.error && r.valid ? wallStation(i, store.stationM) : null), [i, r.valid, store.stationM, store.error]);
   const barsResult = useMemo(() => analyzeWallBars(i, store.bars), [i, store.bars]);
   const capResult = useMemo(() => analyzeWallDesign(i, store.bars, designOptions), [i, store.bars, designOptions]);
+  const [selectedCapStepId, setSelectedCapStepId] = useState<string | null>(null);
 
   if (store.error) {
     return (
@@ -567,7 +568,6 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
               </div>
             </div>
 
-            <WallVisuals inputs={i} result={r} station={s} onStation={store.setStation} />
             <WallVisuals inputs={i} result={r} station={s} onStation={store.setStation} bars={store.bars} designOptions={designOptions} />
             <WallCheckStations r={r} onStation={store.setStation} />
 
@@ -648,87 +648,82 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
         )}
       </section>
 
-      {/* Right Pane: HK BD CoP Provenance, Workings, Unit-Strip Vertical Bars & Sources */}
+      {/* Right Pane: Unified HK BD CoP Provenance, Workings, Unit-Strip Vertical Bars & Sources */}
       <div
         id="wall-provenance"
         className="lg:h-full lg:min-h-0 lg:overflow-hidden print:block print:h-auto print:overflow-visible"
       >
-        <div className="wall-drawer flex flex-col h-full bg-slate-900/60 border-l border-slate-800 overflow-hidden print:block print:h-auto print:bg-white print:border-0">
-          {/* Drawer Header (matches CopDrawer.tsx) */}
-          <div className="p-3 border-b border-slate-800 flex items-center justify-between gap-2 print:hidden">
-            <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="h-4 w-4 text-amber-400 shrink-0" />
-              <div className="min-w-0">
-                <h2 className="text-sm font-bold text-slate-100 leading-tight truncate">
-                  屋宇署 CoP 公式溯源 · Wall Provenance
-                </h2>
-                <p className="text-[11px] text-slate-400 truncate">
-                  HKCP-2020 Cl. 5.2.1.1(e) · 6.2.2.2(d) · 9.6
-                </p>
+        <UnifiedCopDrawer
+          containerClassName="wall-drawer"
+          titleZh="屋宇署 CoP 公式溯源"
+          titleEn="Wall Provenance"
+          subtitle="HKCP-2020 Cl. 5.2.1.1(e) · 6.2.2 · 9.6"
+          badgeLabel={!r.valid ? 'BLOCKED' : capResult.valid ? `CAP: ${capResult.overallStatus}` : 'FIRST ORDER'}
+          badgeTone={!r.valid ? 'BLOCKED' : capResult.valid ? capResult.overallStatus : 'INFO'}
+          scopeBanner={
+            <>
+              <b>分析範圍 / Scope：</b>
+              已涵蓋懸臂內力包絡、Cl. 6.2.2 短／長細軸壓、24 層面內 N–M 應變相容、面內抗剪（Table 6.3）及 Cl. 9.6 / 9.9.3.1 配筋與軸壓比；牆端邊界構件約束、面外雙向彎曲及非線性二階效應仍屬 <b>NOT ASSESSED</b>（無整體放行結論 / No global PASS）。
+            </>
+          }
+          selectedStepId={selectedCapStepId}
+          onSelectStep={setSelectedCapStepId}
+          showStatusKey={false}
+          beforeSteps={
+            <>
+              {s && r.base && r.top && <WallWorkings i={i} r={r} s={s} />}
+
+              <div id="wall-bars" className="wall-card">
+                <SectionTitle num="03">每米牆帶 / Unit strip</SectionTitle>
+                {!r.valid && (
+                  <p data-testid="wall-independent-detailing">
+                    分析不可用不等於局部配筋不可用；以下獨立採用 Cl.9.6.1 的 L/t ≥ 4 門檻及有效配筋輸入，不引用失效或凍結的 N/V/M／承載力。/ Local detailing has its own input and scope gate, not the action-analysis gate.
+                  </p>
+                )}
+                <WallDetailing wall={i} bars={store.bars} onChange={store.setBars} />
               </div>
-            </div>
-            <span
-              className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold shrink-0 border ${
-                !r.valid
-                  ? 'bg-red-500/20 text-red-300 border-red-500/40'
-                  : 'bg-sky-500/20 text-sky-300 border-sky-500/40'
-              }`}
-            >
-              {r.valid ? 'FIRST ORDER' : 'BLOCKED'}
-            </span>
-          </div>
 
-          {/* Scope / Model Boundary Banner (matches CopDrawer Warnings Banner) */}
-          <div className="wall-scope p-2.5 border-b border-slate-800 bg-amber-950/30">
-            <div className="flex items-start gap-2 text-xs text-amber-200 leading-relaxed">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5 print:hidden" />
-              <div className="min-w-0 break-words">
-                <b>分析範圍 / Scope：</b>
-                已涵蓋懸臂內力包絡、Cl. 6.2.2 短／長細軸壓、24 層面內 N–M 應變相容、面內抗剪（Table 6.3）及 Cl. 9.6 / 9.9.3.1 配筋與軸壓比；牆端邊界構件約束、面外雙向彎曲及非線性二階效應仍屬 <b>NOT ASSESSED</b>（無整體放行結論 / No global PASS）。
-              </div>
-            </div>
-          </div>
-
-          {/* Scrollable Workings + Detailing + Sources */}
-          <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5 print:overflow-visible print:p-0">
-            {s && r.base && r.top && <WallWorkings i={i} r={r} s={s} />}
-
-            <div id="wall-bars" className="wall-card">
-              <SectionTitle num="03">每米牆帶 / Unit strip</SectionTitle>
-              {!r.valid && (
-                <p data-testid="wall-independent-detailing">
-                  分析不可用不等於局部配筋不可用；以下獨立採用 Cl.9.6.1 的 L/t ≥ 4 門檻及有效配筋輸入，不引用失效或凍結的 N/V/M／承載力。/ Local detailing has its own input and scope gate, not the action-analysis gate.
-                </p>
-              )}
-              <WallDetailing wall={i} bars={store.bars} onChange={store.setBars} />
-            </div>
-
-            {capResult.valid && capResult.steps.length > 0 && (
-              <section className="wall-card space-y-2" data-testid="wall-capacity-steps">
-                <SectionTitle num="03B">承載力與抗剪溯源 / Cl. 6.2.2 Capacity Steps</SectionTitle>
-                <div className="space-y-2">
-                  {capResult.steps.map((st) => (
-                    <div key={st.stepId} className="rounded-lg border border-slate-800 bg-slate-950/70 p-2 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="font-semibold text-slate-100">{st.title} · {st.titleEn}</span>
-                        <span className={`rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.status === 'FAIL' ? 'bg-red-500/20 text-red-300' : st.status === 'WARN' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
-                          {st.status}
-                        </span>
-                      </div>
-                      <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
-                      <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
-                      <p className="text-[10px] text-slate-400">
-                        {st.copSource.clause} (p.{st.sourcePages?.join(', ') ?? '—'} / PDF p.{st.copSource.pdfPage}) — {st.note}
-                      </p>
-                    </div>
-                  ))}
+              {capResult.valid && capResult.steps.length > 0 && (
+                <div data-testid="wall-capacity-steps" className="pt-1">
+                  <SectionTitle num="03B">承載力與抗剪溯源 / Cl. 6.2.2 Capacity Steps</SectionTitle>
                 </div>
-              </section>
-            )}
-
-            <Sources />
-          </div>
-        </div>
+              )}
+            </>
+          }
+          steps={
+            capResult.valid
+              ? capResult.steps.map((st): UnifiedCopStep => ({
+                  stepId: st.stepId,
+                  category: st.category,
+                  title: st.title,
+                  titleEn: st.titleEn,
+                  symbol: st.symbol,
+                  valueText: `${st.symbol} = ${st.value}${st.unit && st.unit !== '-' ? ` ${st.unit}` : ''}`,
+                  status: st.status,
+                  formulaLatex: st.formulaLatex,
+                  substitutionLatex: st.substitutionLatex,
+                  codeChipLabel: `${st.copSource.clause}${st.sourcePages?.length ? ` (p.${st.sourcePages.join(', ')})` : ''} · PDF p.${st.copSource.pdfPage}`,
+                  codeChipUrl: `${code}${st.copSource.pdfPage}`,
+                  detailContent:
+                    st.note || st.noteEn || st.copSource.applicabilityGuard ? (
+                      <>
+                        {st.note && <p className="text-slate-200 print:text-slate-900">{st.note}</p>}
+                        {st.noteEn && st.noteEn !== st.note && (
+                          <p className="text-slate-400 text-[10.5px] print:text-slate-700">{st.noteEn}</p>
+                        )}
+                        {st.copSource.applicabilityGuard && (
+                          <p className="text-amber-200/90 text-[10px] print:text-slate-700">
+                            {st.copSource.applicabilityGuard}
+                          </p>
+                        )}
+                      </>
+                    ) : undefined,
+                }))
+              : []
+          }
+          afterSteps={<Sources />}
+          codeBaselineFooter="規範基準：香港屋宇署《混凝土結構作業守則 2013（2020 版）》Cl. 5.2.1.1(e) / Cl. 6.2.2 / Table 6.3 / Cl. 9.6 / Cl. 9.9.3.1。"
+        />
       </div>
     </main>
   );

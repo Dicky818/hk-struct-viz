@@ -4,6 +4,10 @@ import { usePrintSheet } from './usePrintSheet';
 import { DeferredViewport } from './DeferredViewport';
 import { Eye, Activity, Flame } from 'lucide-react';
 import { analyzeBeam } from '../engine/beamSolver';
+import {
+  estimateBeamSlsMomentKNm,
+  evaluateBeamDetailingAndServiceability,
+} from '../engine/hkcpDetailing';
 import { rebindBeamDisplaySection, useBeamStore } from '../store/useBeamStore';
 import { ParamSidebar } from './ParamSidebar';
 import { BeamSectionPrint } from './BeamSectionPrint';
@@ -55,6 +59,42 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
   }));
   const t = UI_STRINGS[lang];
   const beamResult = useMemo(() => analyzeBeam(beamStore.inputs), [beamStore.inputs]);
+  const detailingBundle = useMemo(() => {
+    const momentSlsKNm = estimateBeamSlsMomentKNm({
+      governingMomentKNm: beamResult.governingMoment_kNm,
+      includeSelfWeight: beamStore.inputs.includeSelfWeight,
+      selfWeightKNm: beamResult.selfWeight_kNm,
+      gkExtra: beamStore.inputs.gkExtra,
+      qk: beamStore.inputs.qk,
+      tdlGkPeak: beamStore.inputs.tdlGkPeak,
+      tdlQkPeak: beamStore.inputs.tdlQkPeak,
+      pointLoadGk: beamStore.inputs.pointLoadGk,
+      pointLoadQk: beamStore.inputs.pointLoadQk,
+      totalLengthM: beamResult.totalLengthM,
+    });
+    return evaluateBeamDetailingAndServiceability({
+      bwMm: beamStore.inputs.widthMm,
+      hMm: beamStore.inputs.depthMm,
+      dMm: beamResult.d_mm,
+      coverMm: beamStore.inputs.coverMm,
+      linkDiaMm: beamStore.inputs.linkDia,
+      mainBarDiaMm: beamStore.inputs.mainBarDia,
+      barCount: beamResult.flexure.barCount,
+      asProvMm2: beamResult.flexure.As_prov_mm2,
+      fcu: beamStore.inputs.fcu,
+      steelGrade: beamStore.inputs.mainSteelGrade,
+      momentSlsKNm,
+      exposure: beamStore.inputs.exposureCondition,
+      lapCondition: beamStore.inputs.lapCondition,
+    });
+  }, [beamStore.inputs, beamResult]);
+  const enrichedBeamResult = useMemo(
+    () => ({
+      ...beamResult,
+      steps: [...beamResult.steps, ...detailingBundle.steps],
+    }),
+    [beamResult, detailingBundle]
+  );
   useLayoutEffect(() => { rebindBeamDisplaySection(beamResult); }, [beamResult]);
 
   useEffect(() => {
@@ -151,7 +191,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             </tr>
           </thead>
           <tbody>
-            {beamResult.steps.map((step) => (
+            {enrichedBeamResult.steps.map((step) => (
               <Fragment key={step.stepId}>
                 <tr data-print-step={step.stepId}>
                   <td className="border border-slate-700 p-2 align-top space-y-1">
@@ -232,7 +272,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
           Disclaimer: Design aid only. Statutory responsibility under the Buildings Ordinance (Cap. 123) remains with the Registered Structural Engineer (RSE).
         </p>
       </section>
-  ), [printing, beamStore.inputs, beamResult, version, sha]);
+  ), [printing, beamStore.inputs, beamResult, enrichedBeamResult, version, sha]);
 
   return (
     <>
@@ -343,6 +383,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
             lang={lang}
             inputs={beamStore.inputs}
             result={beamResult}
+            detailing={detailingBundle}
             activePreset={beamStore.activePreset}
             onChange={beamStore.updateInput}
             onUpdateSpanLength={beamStore.updateSpanLength}
@@ -403,6 +444,10 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
               ...(beamResult.sectionType === 'rectangular'
                 ? []
                 : [{ id: 'beam.flange.beff', name: `翼緣 · b_eff = ${Number(beamResult.effectiveFlangeWidthMm.toFixed(2))} mm` }]),
+              {
+                id: 'beam.sls.crack',
+                name: `裂縫 · w_k = ${detailingBundle.crack.valid ? detailingBundle.crack.crackWidthMm.toFixed(2) : 'N/A'} mm`,
+              },
               ...(beamResult.transferBeam
                 ? [
                     {
@@ -549,7 +594,7 @@ function SolvedBeamWorkspace({ lang, version, sha }: BeamWorkspaceProps) {
         <div id="beam-workings-pane" data-mobile-section className="lg:h-full lg:min-h-0 lg:overflow-hidden">
           <CopDrawer
             lang={lang}
-            result={beamResult}
+            result={enrichedBeamResult}
             beamResult={beamResult}
             selectedStepId={beamStore.selectedStepId}
             onSelectStep={beamStore.setSelectedStepId}

@@ -1,5 +1,29 @@
 [
   {
+    "version": "0.21.0",
+    "releaseDate": "2027-01-02",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.: Table 4.1–4.2 Durability Cover, Cl. 5.2.1.2 Eq. 5.1–5.3 Flange Width, Cl. 7.2 Eq. 7.1–7.2a Direct Crack Width & Table 7.1, Cl. 8.4.4 / 8.7.3 & Table 8.3–8.4 Bond/Anchorage/Lap) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023)",
+    "calculationImpact": true,
+    "summary": "Wave B 全面重構全 7 大構件屋宇署 CoP 公式溯源抽屜、精簡梁翼緣寬度視覺化呈現，並實作 PolyU CSE30310 實戰細部與正常使用檢核：將梁、柱、板、牆、樓梯、獨立基礎與樁承台 7 個工作區的右側規範抽屜統一收斂至全新 UnifiedCopDrawer，改採「主結果 → 公式 → 實算代入 → 一鍵直開屋宇署官方 PDF 頁碼」直觀三層排版，附設「全部展開／收合」與分類篩選標籤；新增 BeamFlangePanel 即時 T/L 形截面 SVG 示意圖與三候選值比較卡片並精簡 b_eff 算式；新增 hkcpDetailing.ts 引擎並即時接入梁工作區，提供 HKCP Table 4.2 耐久性保護層與最低混凝土等級檢核、Table 8.3–8.4 受拉／受壓錨固與 1.0×/1.4×/2.0× 搭接長度計算，以及 Cl. 7.2 Eq. 7.1–7.2(a) 直接表面裂縫寬度 wk（0.3 mm / 儲水 0.2 mm 限值）檢核；同步修復剪力牆工作區誤重複渲染兩次 3D/SVG 視覺元件之缺陷。Wave B unifies the HK BD CoP formula provenance drawer across all 7 RC elements via UnifiedCopDrawer (direct Formula -> Substitution -> clickable official BD PDF chip, Expand/Collapse All, category filter pills, and progressive disclosure), introduces the visual BeamFlangePanel (live T/L SVG schematic + 3-candidate min comparison grid), adds PolyU CSE30310 live HKCP detailing & SLS checks (Table 4.2 durability cover, Table 8.3–8.4 anchorage/lap lengths, and Cl. 7.2 Eq. 7.1–7.2a direct surface crack width wk) wired directly into Beam workspace & A4 print sheet, and fixes a duplicate WallVisuals render defect.",
+    "added": [
+      "新增全站統一屋宇署 CoP 溯源抽屜元件 UnifiedCopDrawer.tsx，直接呈現「標題＋主數值＋狀態」→「公式 Formula → 代入 Substitution → 可點擊屋宇署官方 PDF 頁碼晶片」→「可摺疊詳細推導、適用條件與審計備註（列印自動全展開）」，並提供「全部展開／全部收合」與分類篩選按鈕。Added UnifiedCopDrawer.tsx shared across all 7 RC elements with direct Formula -> Substitution -> clickable BD CoP PDF link hierarchy, Expand/Collapse All, category filter pills, and print-safe progressive disclosure.",
+      "新增梁有效翼緣視覺化卡片 BeamFlangePanel.tsx（Cl. 5.2.1.2 Eq. 5.1–5.3）：即時繪製 T/L 形截面 SVG 示意圖（標示 bw、hf、可用板淨距 bi 與有效寬度 beff）、三候選值（0.2bi+0.1lpi、0.2lpi、bi）主控最小值卡片與 Note 1(a) 剪力標記，取代原本近 90 行純文字段落。Added BeamFlangePanel.tsx with live T/L-beam SVG schematic, 3-candidate comparison grid highlighting the governing minimum, and collapsible code assumption disclosures.",
+      "新增香港混凝土細部與正常使用極限狀態引擎 src/engine/hkcpDetailing.ts（對標 HKCP-2013 2020 版與 PolyU CSE30310 Lectures 5 & 7）：實作 Table 4.1–4.2 耐久性保護層與最低混凝土等級（Cond. 1–5 與儲水結構）、Cl. 8.4.4 / 8.7.3 Table 8.3–8.4 握裹應力（fcu 上限 60 MPa）、受拉／受壓錨固與 1.0×/1.4×/2.0×/1.25× 搭接長度（含 max(15φ, 300 mm) 下限），以及 Cl. 7.2 Eq. 7.1–7.2(a) 直接表面裂縫寬度 wk 與 Table 7.1 限值（0.3 mm / 儲水 0.2 mm），並即時接入梁側欄、右側 CoP 抽屜與 A4 列印計算書。Added hkcpDetailing.ts implementing Table 4.2 durability cover, Table 8.3–8.4 anchorage/lap lengths, and Cl. 7.2 Eq. 7.1–7.2(a) direct surface crack width wk, live-wired into Beam sidebar, CoP drawer, and A4 print sheet.",
+      "新增 Wave B 引擎與元件回歸測試（src/engine/__tests__/hkcpDetailing.test.ts、src/components/__tests__/waveBDrawerAndFlange.test.tsx），驗證 Table 4.2／8.3–8.4／Eq. 7.1 基準手算值、UnifiedCopDrawer 跨 7 構件整合、BeamFlangePanel SVG 與剪力牆單一視口守衛。Added Wave B engine and component regression tests covering hkcpDetailing, UnifiedCopDrawer across all workspaces, BeamFlangePanel, and Wall single-viewport guard."
+    ],
+    "changed": [
+      "將全部 7 大構件工作區（CopDrawer.tsx 涵蓋梁／柱／板，以及 PadFootingWorkspace.tsx、PileCapWorkspace.tsx、WallWorkspace.tsx、StairWorkspace.tsx）全面遷移至 UnifiedCopDrawer，消除 5 套重複抽屜排版並統一屋宇署 PDF 頁碼直連體驗。Migrated all 7 RC workspaces onto UnifiedCopDrawer, eliminating 5 separate hand-rolled drawer shells.",
+      "精簡 beamFlangeTrace.ts 翼緣對照算式（由 12 行精簡為 4 行重點代入，保留完整中英備註與手動自重寬度防重計提示）及 ParamSidebar.tsx 自重寬度編輯器。Streamlined beamFlangeTrace.ts comparison substitution to 4 concise lines and tightened SelfWeightWidthEditor in ParamSidebar.tsx.",
+      "將樓梯進階檢核步驟（Eq. 6.70 平台、Table 6.3 無箍筋抗剪、Table 7.3–7.4 撓度、橫向分布筋與 Cl. 8.4.4 陰角錨固）由中央主欄移入右側 UnifiedCopDrawer，令中央介面專注 KPI、3D／切面圖與同截面內力。Moved Stair extended check steps cleanly from the center pane into the right-side UnifiedCopDrawer."
+    ],
+    "fixed": [
+      "修復 WallWorkspace.tsx 因先前重複貼上而於中央欄連續渲染兩組 3D WebGL 視口與 SVG 內力圖（<WallVisuals>）的效能與畫面重疊缺陷。Fixed duplicate <WallVisuals> rendering bug in WallWorkspace.tsx that mounted two WebGL canvases and SVG diagram sets back-to-back."
+    ],
+    "removed": [
+      "移除 PadFootingWorkspace、PileCapWorkspace、WallWorkspace 與 StairWorkspace 內 4 套重複手寫右側 CoP 抽屜樣板碼及舊版 public/HKStructViz-User-Manual-v0.20.0.pdf。Removed 4 duplicate hand-rolled right-pane CoP drawer implementations and superseded v0.20.0 manual PDF."
+    ]
+  },
+  {
     "version": "0.20.0",
     "releaseDate": "2027-01-02",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., canonical Table 6.3 Notes 1–3) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., Ch. 4–5) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",

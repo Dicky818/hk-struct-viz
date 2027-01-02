@@ -34,11 +34,20 @@ import {
 } from '../engine/beamSolver';
 import { UI_STRINGS } from '../i18n/translations';
 import { NumericParamField } from './NumericParamField';
+import { BeamFlangePanel } from './BeamFlangePanel';
+import {
+  estimateBeamSlsMomentKNm,
+  evaluateBeamDetailingAndServiceability,
+  type BeamDetailingServiceabilityBundle,
+  type ExposureCondition,
+  type LapPositionCondition,
+} from '../engine/hkcpDetailing';
 
 interface ParamSidebarProps {
   lang: Language;
   inputs: BeamInputs;
   result: BeamAnalysisResult;
+  detailing?: BeamDetailingServiceabilityBundle;
   activePreset: string | null;
   onChange: <K extends keyof BeamInputs>(key: K, value: BeamInputs[K]) => void;
   onUpdateSpanLength: (index: number, lengthM: number) => void;
@@ -86,23 +95,26 @@ function SelfWeightWidthEditor({ inputs, result, onChange }: Pick<ParamSidebarPr
   };
 
   return (
-    <div data-testid="beam-self-weight-width-controls" className="rounded-lg border border-slate-700 bg-slate-950/60 p-2 space-y-2">
-      <div className="text-[11px] font-semibold text-amber-300">自重翼緣寬 Self-weight flange width</div>
-      <div className="grid grid-cols-2 gap-1 text-[10px]">
-        <button type="button" data-testid="beam-self-weight-width-legacy" aria-pressed={!editing}
-          onClick={reset}
-          className={`rounded border px-1.5 py-1 font-semibold ${!editing ? 'border-amber-400 bg-amber-600 text-white' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`}>
-          暫用 beff / Reset legacy
-        </button>
-        <button type="button" data-testid="beam-self-weight-width-explicit" aria-pressed={editing}
-          onClick={() => { setEditing(true); setError(''); }}
-          className={`rounded border px-1.5 py-1 font-semibold ${editing ? 'border-sky-400 bg-sky-600 text-white' : 'border-slate-700 text-slate-300 hover:border-slate-500'}`}>
-          輸入實際寬 Explicit width
-        </button>
+    <div data-testid="beam-self-weight-width-controls" className="rounded-lg border border-slate-700 bg-slate-950/60 p-2 space-y-1.5">
+      <div className="flex items-center justify-between gap-2 text-[11px]">
+        <span className="font-semibold text-amber-300">自重翼緣寬 Self-weight width</span>
+        <div className="inline-flex rounded border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
+          <button type="button" data-testid="beam-self-weight-width-legacy" aria-pressed={!editing}
+            onClick={reset}
+            className={`rounded px-1.5 py-0.5 font-semibold ${!editing ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+            暫用 beff
+          </button>
+          <button type="button" data-testid="beam-self-weight-width-explicit" aria-pressed={editing}
+            onClick={() => { setEditing(true); setError(''); }}
+            className={`rounded px-1.5 py-0.5 font-semibold ${editing ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+            實際寬 Explicit
+          </button>
+        </div>
       </div>
+
       {editing && (
-        <label className="block space-y-1 text-[11px] text-slate-300">
-          <span>實際／分配翼緣總寬（含腹板）Total actual / allocated width incl. web</span>
+        <label className="block space-y-1 text-[10.5px] text-slate-300">
+          <span>實際／分配總寬（含 bw）Total allocated width incl. web</span>
           <div className="flex items-center gap-2">
             <input type="text" inputMode="decimal" data-testid="beam-self-weight-flange-width"
               aria-label="自重翼緣總寬 Self-weight total flange width (mm)" aria-describedby="beam-self-weight-width-hint" aria-invalid={!!error}
@@ -116,26 +128,41 @@ function SelfWeightWidthEditor({ inputs, result, onChange }: Pick<ParamSidebarPr
         </label>
       )}
       {error && <p role="alert" className="text-[10px] text-red-300">{error}</p>}
-      <p id="beam-self-weight-width-hint" className="text-[10px] leading-relaxed text-slate-400">
-        總寬含 bw；不是板淨距 bi，也不是單側外伸。與設計 beff 獨立，輸入後按 Enter／離開欄位套用；清空則回復暫定值。
-        {' '}Includes bw, not clear bi or overhang. Independent of design beff; Enter / blur applies. Clear resets to provisional.
-      </p>
-      {value === undefined && <p className="text-[10px] leading-relaxed text-amber-200">
-        尚未提供實際寬：暫以設計有效寬 beff 計自重（舊項目假設，非實際幾何）。請核實並輸入。
-        {' '}No actual width supplied: design effective beff is a provisional legacy self-weight assumption, not actual geometry. Verify and enter the allocated width.
-      </p>}
-      {result.selfWeightWidthSource === 'invalid-effective-width-fallback' && <p role="alert" className="text-[10px] text-amber-200">
-        匯入寬度無效；以下顯示引擎回退採用寬度。請修正或重設。Imported width invalid; engine fallback width is shown below. Correct or reset.
-      </p>}
-      <div data-testid="beam-self-weight-summary" className="text-[10px] font-mono text-slate-200 space-y-1">
-        <div>採用自重寬 Width used = {result.selfWeightFlangeWidthMm.toFixed(0)} mm</div>
+      {result.selfWeightWidthSource === 'invalid-effective-width-fallback' && (
+        <p role="alert" className="text-[10px] text-amber-200">
+          匯入寬度無效；以下顯示引擎回退採用寬度。請修正或重設。Imported width invalid; engine fallback width is shown below. Correct or reset.
+        </p>
+      )}
+      <div data-testid="beam-self-weight-summary" className="text-[10px] font-mono text-slate-200 space-y-0.5">
+        <div>
+          採用寬 b_sw = <strong>{result.selfWeightFlangeWidthMm.toFixed(0)} mm</strong>
+          {value === undefined ? <span className="text-amber-300"> (暫用 beff)</span> : ''}
+        </div>
         <div>A_sw = {result.selfWeightAreaMm2.toFixed(0)} mm² · sw = {result.selfWeight_kNm.toFixed(2)} kN/m</div>
-        <div className="text-slate-400">{inputs.includeSelfWeight ? '已加入 Added to Gk' : '未加入 Disabled; sw = 0'} · A = bw(h − hf) + b_sw hf</div>
+        <div className="text-slate-400">{inputs.includeSelfWeight ? '已加入 Gk' : '未加入 sw=0'} · A = bw(h − hf) + b_sw hf</div>
       </div>
-      <p className="text-[10px] leading-relaxed text-amber-200">
-        勿重複計入 Gk／TDL 已包含的板自重；本自重包含上述分配翼緣。覆核荷載分配。
-        {' '}Do not duplicate slab self-weight already included in Gk / TDL; this self-weight includes the allocated flange above. Review load allocation.
-      </p>
+
+      <details className="text-[10px] text-slate-400">
+        <summary className="cursor-pointer font-medium text-amber-300/90 hover:text-amber-200">
+          自重分配假設與防重計提示 · Self-weight allocation notes
+        </summary>
+        <div className="mt-1 space-y-1 leading-relaxed">
+          <p id="beam-self-weight-width-hint">
+            總寬含 bw；不是板淨距 bi，也不是單側外伸。與設計 beff 獨立，輸入後按 Enter／離開欄位套用；清空則回復暫定值。
+            {' '}Includes bw, not clear bi or overhang. Independent of design beff; Enter / blur applies. Clear resets to provisional.
+          </p>
+          {value === undefined && (
+            <p className="text-amber-200">
+              尚未提供實際寬：暫以設計有效寬 beff 計自重（舊項目假設，非實際幾何）。請核實並輸入。
+              {' '}No actual width supplied: design effective beff is a provisional legacy self-weight assumption, not actual geometry. Verify and enter the allocated width.
+            </p>
+          )}
+          <p className="text-amber-200">
+            勿重複計入 Gk／TDL 已包含的板自重；本自重包含上述分配翼緣。覆核荷載分配。
+            {' '}Do not duplicate slab self-weight already included in Gk / TDL; this self-weight includes the allocated flange above. Review load allocation.
+          </p>
+        </div>
+      </details>
     </div>
   );
 }
@@ -144,6 +171,7 @@ export function ParamSidebar({
   lang,
   inputs,
   result,
+  detailing,
   activePreset,
   onChange,
   onUpdateSpanLength,
@@ -167,7 +195,35 @@ export function ParamSidebar({
     manualFlangeWidthMm: inputs.flangeWidthMm ?? Math.max(inputs.widthMm * 3, 1000),
     slabClearDistMm: inputs.slabClearDistMm ?? 2000,
     govSpanM: Math.max(...result.spanLengthsM), leftSupport, rightSupport, spanCount: result.spanCount });
-  const flangeNumber = (v: number) => Number(v.toFixed(2)).toString();
+
+  const liveDetailing =
+    detailing ??
+    evaluateBeamDetailingAndServiceability({
+      bwMm: inputs.widthMm,
+      hMm: inputs.depthMm,
+      dMm: result.d_mm,
+      coverMm: inputs.coverMm,
+      linkDiaMm: inputs.linkDia,
+      mainBarDiaMm: inputs.mainBarDia,
+      barCount: result.flexure.barCount,
+      asProvMm2: result.flexure.As_prov_mm2,
+      fcu: inputs.fcu,
+      steelGrade: inputs.mainSteelGrade,
+      momentSlsKNm: estimateBeamSlsMomentKNm({
+        governingMomentKNm: result.governingMoment_kNm,
+        includeSelfWeight: inputs.includeSelfWeight,
+        selfWeightKNm: result.selfWeight_kNm,
+        gkExtra: inputs.gkExtra,
+        qk: inputs.qk,
+        tdlGkPeak: inputs.tdlGkPeak,
+        tdlQkPeak: inputs.tdlQkPeak,
+        pointLoadGk: inputs.pointLoadGk,
+        pointLoadQk: inputs.pointLoadQk,
+        totalLengthM: result.totalLengthM,
+      }),
+      exposure: inputs.exposureCondition,
+      lapCondition: inputs.lapCondition,
+    });
 
   const supportOptions: { id: BeamSupportType; label: string }[] = [
     { id: 'simply-supported', label: t.supSimply },
@@ -400,94 +456,13 @@ export function ParamSidebar({
 
         {/* Flange Geometry Controls (T-Beam / L-Beam) */}
         {sectionType !== 'rectangular' && (
-          <div className="rounded-lg border border-amber-500/35 bg-amber-950/15 p-2 space-y-2.5">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-amber-300">
-                設計有效翼緣 Design beff
-              </span>
-              <div className="inline-flex rounded border border-slate-700 bg-slate-950 p-0.5 text-[10px]">
-                <button
-                  type="button"
-                  onClick={() => onChange('flangeWidthMode', 'auto')}
-                  className={`rounded px-1.5 py-0.5 font-semibold ${
-                    (inputs.flangeWidthMode ?? 'auto') === 'auto'
-                      ? 'bg-amber-600 text-white'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  自動 Auto
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onChange('flangeWidthMode', 'manual')}
-                  className={`rounded px-1.5 py-0.5 font-semibold ${
-                    inputs.flangeWidthMode === 'manual'
-                      ? 'bg-amber-600 text-white'
-                      : 'text-slate-400'
-                  }`}
-                >
-                  自訂 Manual
-                </button>
-              </div>
-            </div>
-
-            <NumericParamField
-              label="翼緣厚 Flange hf"
-              value={inputs.flangeThicknessMm ?? 150}
-              min={80}
-              max={Math.max(100, inputs.depthMm - 100)}
-              step={10}
-              unit="mm"
-              onChange={(v) => onChange('flangeThicknessMm', v)}
-            />
-
-            <NumericParamField
-                label="單側可用寬 Available bi"
-                value={inputs.slabClearDistMm ?? 2000}
-                min={0}
-                max={6000}
-                step={50}
-                unit="mm"
-                onChange={(v) => onChange('slabClearDistMm', v)}
-              />
-            <p className="text-[10px] leading-relaxed text-slate-400">
-              bi ≠ beff,i：bi 為腹板面至分配界線的單側幾何可用寬，beff,i 為有效部分。
-              {' '}Interior bay: bi = ½ clear gap between web faces (Fig. 5.2a); L: absent side = 0; active adjacent-web side also uses ½ gap. Only a real free slab edge uses web-face-to-edge width. Not centre spacing.
-              {' '}T 假設兩側相同；L 另一側為零。舊數值直接作 bi，沒有自動除二。Legacy numeric bi is unchanged, not auto-halved.
-            </p>
-            {inputs.flangeWidthMode === 'manual' && (
-              <NumericParamField
-                label="手動總有效寬 Total beff"
-                value={inputs.flangeWidthMm ?? Math.max(inputs.widthMm * 3, 1000)}
-                min={inputs.widthMm}
-                max={4000}
-                step={25}
-                unit="mm"
-                onChange={(v) => onChange('flangeWidthMm', v)}
-              />
-            )}
-            <div data-testid="beam-flange-candidates" className="rounded border border-slate-700 bg-slate-950/60 p-2 text-[10px] leading-relaxed text-slate-300 space-y-1 break-words">
-              <div className="font-semibold text-amber-200">{inputs.flangeWidthMode === 'manual' ? '自動比較（不是手動來源）Auto comparison only' : '單側候選值 Per-side candidates'} · mm</div>
-              <div>lpi (l0) ≈ max(500, {flange.lpiFactor} × {flangeNumber(Math.max(...result.spanLengthsM) * 1000)}) = {flangeNumber(flange.lpiMm)}</div>
-              <div>0.2bi + 0.1lpi = 0.2 × {flangeNumber(flange.biMm)} + 0.1 × {flangeNumber(flange.lpiMm)} = {flangeNumber(flange.candidatesMm[0])}</div>
-              <div>0.2lpi = 0.2 × {flangeNumber(flange.lpiMm)} = {flangeNumber(flange.candidatesMm[1])}; bi = {flangeNumber(flange.biMm)}</div>
-              <div className="text-sky-200">beff,i = min({flange.candidatesMm.map(flangeNumber).join(', ')}) = {flangeNumber(flange.beffEachSideMm)} · Governing: {['0.2bi + 0.1lpi', '0.2lpi', 'bi'].filter((_, i) => flange.candidatesMm[i] === flange.beffEachSideMm).join(' / ')}</div>
-              <div>{sectionType === 't-beam' ? `beff,1 = beff,2 = ${flangeNumber(flange.beffEachSideMm)}` : `beff,1 = ${flangeNumber(flange.beffEachSideMm)}; beff,2 = 0`}</div>
-              <div>b = bw + {flange.sideCount}bi = {inputs.widthMm} + {flange.sideCount} × {flangeNumber(flange.biMm)} = {flangeNumber(flange.geometryCapMm)} (implied geometry cap, not printed Eq. 5.1; not self-weight width)</div>
-              <div>beff,auto = min({inputs.widthMm} + {flange.sideCount} × {flangeNumber(flange.beffEachSideMm)}, b) = {flangeNumber(flange.autoBeffMm)}</div>
-              <div className="font-semibold">Used beff = {flangeNumber(result.effectiveFlangeWidthMm)} ({inputs.flangeWidthMode === 'manual' ? 'manual override; not code-verified' : 'automatic'})</div>
-              {inputs.flangeWidthMode === 'manual' && result.effectiveFlangeWidthMm > flange.geometryCapMm && <div className="text-amber-300">Manual beff exceeds modeled b: verify geometry; legacy override is not capped automatically.</div>}
-              <div className="text-amber-300">Note 1(a) {inputs.flangeWidthMode === 'manual' ? '(auto comparison)' : ''}: {flangeNumber(flange.beffEachSideMm)} {flange.beffEachSideMm > 0.1 * flange.lpiMm ? '>' : '≤'} {flangeNumber(0.1 * flange.lpiMm)} (0.1lpi). {flange.beffEachSideMm > 0.1 * flange.lpiMm ? 'Interface shear / transverse reinforcement required, NOT CHECKED.' : 'No additional width trigger; other detailing requirements remain.'} {inputs.flangeWidthMode === 'manual' ? 'Assess actual manual side allocation separately.' : ''}</div>
-            </div>
-            <p className="text-[10px] leading-relaxed text-amber-300/90">
-              lpi 是零彎矩點間距；本程式用最長跨 × 舊支承係數，最少 500 mm，並非由彎矩圖擷取的精確值。
-              {' '}lpi is an app approximation, not exact zero-moment spacing. Fig. 5.1 adjacent-span ratio 2/3–1.5 and cantilever &lt; ½ adjacent span are not validated; isolated-cantilever factor is not the figure expression. See calculation card for factor source / limits.
-            </p>
-            <p className="text-[10px] leading-relaxed text-slate-400">
-              Cl. 5.2.1.2：自動／自訂 beff 用於設計及 3D；不代表實際自重分配寬。自重寬請於下方荷載欄輸入。
-              {' '}Auto / manual beff controls design and 3D only, not actual allocated self-weight width. Enter that separately under Loads.
-            </p>
-          </div>
+          <BeamFlangePanel
+            sectionType={sectionType}
+            inputs={inputs}
+            result={result}
+            flange={flange}
+            onChange={onChange}
+          />
         )}
 
         {/* Structural System Mode */}
@@ -877,6 +852,107 @@ export function ParamSidebar({
           <div className="flex justify-between text-[10px] pt-1 border-t border-slate-800 text-slate-400">
             <span>正彎 M+ As,req: {result.saggingFlexure.As_req_mm2.toFixed(0)}</span>
             <span>負彎 M- As,req: {result.hoggingFlexure.As_req_mm2.toFixed(0)}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 4b. Durability Cover (Table 4.2), Anchorage/Lap (Table 8.3-8.4) & Crack Width (Eq. 7.1) */}
+      <section
+        data-testid="beam-detailing-panel"
+        className="space-y-2 pt-2 border-t border-slate-800"
+      >
+        <div className="flex items-center justify-between gap-1">
+          <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            耐久性・錨固・裂縫 Detailing &amp; SLS
+          </span>
+          <span className="text-[10px] font-mono text-amber-300">Table 4.2 / 8.4 / Eq. 7.1</span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-1.5 text-xs">
+          <label className="space-y-0.5">
+            <span className="text-[10.5px] text-slate-400">暴露環境等級 Exposure Condition (Table 4.1–4.2)</span>
+            <select
+              data-testid="beam-exposure-select"
+              value={String(inputs.exposureCondition ?? 1)}
+              onChange={(e) => {
+                const raw = e.target.value;
+                const parsed: ExposureCondition =
+                  raw === 'water-retaining'
+                    ? 'water-retaining'
+                    : (Number(raw) as 1 | 2 | 3 | 4 | 5);
+                onChange('exposureCondition', parsed);
+              }}
+              className="w-full rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-slate-100 font-mono text-[11px]"
+            >
+              <option value="1">Cond. 1 輕微 Mild (室內／保護室外)</option>
+              <option value="2">Cond. 2 中等 Moderate (室外雨淋／浴室)</option>
+              <option value="3">Cond. 3 嚴重 Severe (近海鹽霧 · ≥C40)</option>
+              <option value="4">Cond. 4 極嚴重 Very Severe (潮差海水 · ≥C50)</option>
+              <option value="5">Cond. 5 磨耗 Abrasive (另加磨損預留)</option>
+              <option value="water-retaining">儲水結構 Water Retaining (w_k ≤ 0.2mm)</option>
+            </select>
+          </label>
+
+          <label className="space-y-0.5">
+            <span className="text-[10.5px] text-slate-400">受拉搭接位置 Tension Lap Zone (Cl. 8.7.3)</span>
+            <select
+              data-testid="beam-lap-select"
+              value={inputs.lapCondition ?? 'standard'}
+              onChange={(e) => onChange('lapCondition', e.target.value as LapPositionCondition)}
+              className="w-full rounded-md bg-slate-950 border border-slate-700 px-2 py-1 text-slate-100 font-mono text-[11px]"
+            >
+              <option value="standard">標準底筋 Standard (1.0× L_anc)</option>
+              <option value="top">頂部受拉筋 Top cast, c&lt;2φ (1.4× L_anc)</option>
+              <option value="corner">角隅密排筋 Corner / tight (1.4× L_anc)</option>
+              <option value="top-and-corner">頂部＋角隅 Top &amp; Corner (2.0× L_anc)</option>
+            </select>
+          </label>
+        </div>
+
+        {/* Compact 3-Metric Live Readout Strip */}
+        <div className="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+          <div className="rounded border border-slate-800 bg-slate-950/80 px-1.5 py-1.5">
+            <div className="text-slate-400">保護層 Cover</div>
+            <div
+              className={`font-bold ${
+                liveDetailing.cover.status === 'FAIL'
+                  ? 'text-red-400'
+                  : liveDetailing.cover.status === 'WARN'
+                  ? 'text-amber-300'
+                  : 'text-emerald-300'
+              }`}
+            >
+              {liveDetailing.cover.providedCoverMm}
+              {liveDetailing.cover.governingMinCoverMm !== null
+                ? `/≥${liveDetailing.cover.governingMinCoverMm}`
+                : 'mm'}
+            </div>
+            <div className="text-[9px] text-slate-500">{liveDetailing.cover.status}</div>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/80 px-1.5 py-1.5">
+            <div className="text-slate-400">錨固/搭接</div>
+            <div className="font-bold text-sky-300">
+              {liveDetailing.anchorage.tensionAnchorageMm}/{liveDetailing.anchorage.tensionLapMm}
+            </div>
+            <div className="text-[9px] text-slate-500">
+              {liveDetailing.anchorage.kATension.toFixed(0)}φ · {liveDetailing.anchorage.tensionLapFactor.toFixed(1)}×
+            </div>
+          </div>
+          <div className="rounded border border-slate-800 bg-slate-950/80 px-1.5 py-1.5">
+            <div className="text-slate-400">裂縫 w_k</div>
+            <div
+              className={`font-bold ${
+                liveDetailing.crack.status === 'FAIL'
+                  ? 'text-red-400'
+                  : liveDetailing.crack.status === 'WARN'
+                  ? 'text-amber-300'
+                  : 'text-emerald-300'
+              }`}
+            >
+              {liveDetailing.crack.valid ? liveDetailing.crack.crackWidthMm.toFixed(2) : 'N/A'}/
+              {liveDetailing.crack.crackLimitMm.toFixed(1)}
+            </div>
+            <div className="text-[9px] text-slate-500">mm · {liveDetailing.crack.status}</div>
           </div>
         </div>
       </section>

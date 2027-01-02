@@ -30,7 +30,7 @@ export function buildBeamFlangeTrace(params: {
   const side = sectionType === 't-beam'
     ? `b_{eff,1}=b_{eff,2}=${n(g.beffEachSideMm)}`
     : `b_{eff,1}=${n(g.beffEachSideMm)},\\quad b_{eff,2}=0`;
-  const comparisonLatex = `\\begin{gathered}b_i=${n(bi)}\\text{ mm},\\quad b_w=${n(bw)}\\text{ mm}\\\\l_{pi}\\;(l_0\\text{ here})\\\\=\\max(500,${n(g.lpiFactor)}\\times ${n(maxSpanM * 1000)})=${n(g.lpiMm)}\\text{ mm}\\\\0.2b_i+0.1l_{pi}\\\\=0.2\\times${n(bi)}+0.1\\times${n(g.lpiMm)}\\\\=${n(a)}\\text{ mm}\\\\0.2l_{pi}=0.2\\times${n(g.lpiMm)}=${n(c)}\\text{ mm}\\\\b_i=${n(bi)}\\text{ mm}\\\\b_{eff,i}=\\min(${n(a)},${n(c)},${n(bi)})=${n(g.beffEachSideMm)}\\text{ mm}\\\\\\text{Governing: }${governing}\\\\${side}\\text{ mm}\\\\b=b_w+${g.sideCount}b_i\\\\=${n(bw)}+${g.sideCount}\\times${n(bi)}=${n(g.geometryCapMm)}\\text{ mm}\\\\b_{eff,auto}\\\\=\\min(${n(bw)}+${g.sideCount}\\times${n(g.beffEachSideMm)},${n(g.geometryCapMm)})=${n(g.autoBeffMm)}\\text{ mm}\\end{gathered}`;
+  const comparisonLatex = `\\begin{gathered}l_{pi}=\\max(500,${n(g.lpiFactor)}\\times ${n(maxSpanM * 1000)})=${n(g.lpiMm)}\\text{ mm},\\quad b_i=${n(bi)},\\;b_w=${n(bw)}\\text{ mm}\\\\b_{eff,i}=\\min(${n(a)},${n(c)},${n(bi)})=${n(g.beffEachSideMm)}\\text{ mm}\\quad(\\text{Gov: }${governing})\\\\${side}\\text{ mm},\\quad b=${n(bw)}+${g.sideCount}\\times${n(bi)}=${n(g.geometryCapMm)}\\text{ mm}\\\\b_{eff,auto}=\\min(${n(bw)}+${g.sideCount}\\times${n(g.beffEachSideMm)},${n(g.geometryCapMm)})=${n(g.autoBeffMm)}\\text{ mm}\\end{gathered}`;
   const threshold = 0.1 * g.lpiMm;
   // Manual effective side allocation is not supplied. Never invent it from an override.
   const shearEn = manual
@@ -44,7 +44,7 @@ export function buildBeamFlangeTrace(params: {
   return {
     formulaLatex: manual
       ? 'b_{eff,used}=\\max(b_w,b_{eff,input})\\quad\\text{(manual software guard)}'
-      : '\\begin{gathered}b_{eff}=b_w+\\sum_{i=1}^{2}b_{eff,i}\\quad\\text{(Eq. 5.1)}\\\\b_{eff,i}=\\min(0.2b_i+0.1l_{pi},\\ 0.2l_{pi},\\ b_i)\\\\b_{eff}\\le b\\quad\\text{(implied geometry cap)}\\end{gathered}',
+      : '\\begin{gathered}b_{eff}=b_w+\\sum_{i=1}^{2}b_{eff,i}\\le b\\quad\\text{(Eq. 5.1)}\\\\b_{eff,i}=\\min(0.2b_i+0.1l_{pi},\\ 0.2l_{pi},\\ b_i)\\end{gathered}',
     substitutionLatex: manual
       ? `\\begin{gathered}b_{eff,used}=${n(g.beffMm)}\\text{ mm (MANUAL)}\\\\\\text{Automatic comparison only:}\\\\${comparisonLatex}\\end{gathered}`
       : comparisonLatex,

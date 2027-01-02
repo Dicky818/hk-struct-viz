@@ -13,7 +13,6 @@ import {
 import { version as LATEST_VERSION } from '../package.json';
 import { useAppUiStore } from './store/useAppUiStore';
 import { ChunkErrorBoundary } from './components/ChunkErrorBoundary';
-import { auditReportUrl } from './data/refinementRoute';
 import {
   buildActiveShareUrl,
   exportActiveElementJson,
@@ -296,39 +295,6 @@ export function App() {
         </nav>
       </header>
 
-      <aside aria-label="驗算資源 / Verification resources" className="print:hidden flex items-center gap-x-3 overflow-x-auto no-scrollbar whitespace-nowrap border-b border-slate-800 bg-slate-900/50 px-3 py-1 text-[11px] lg:text-xs">
-        <span className="text-slate-400">
-          {elementTabs.find((tab) => tab.id === activeElement)?.label} ·{' '}
-          {activeElement === 'pile-cap'
-            ? 'v0.19.0 驗算 / Audit'
-            : activeElement === 'staircase'
-            ? 'v0.7.0 驗算 / Audit'
-            : 'v0.6.1 驗算 / Audit'}
-        </span>
-        <a
-          data-testid="audit-open"
-          className="text-sky-300 underline underline-offset-2 hover:text-sky-100"
-          href={
-            activeElement === 'pile-cap'
-              ? '?example=PC1'
-              : activeElement === 'staircase'
-              ? '?example=stair-flight'
-              : `?example=audit-${activeElement}`
-          }
-        >
-          {activeElement === 'pile-cap' ? '載入 CH7 §7.2.4 基準 / Open PC1' : '載入固定算例 / Open example'}
-        </a>
-        <a
-          data-testid="audit-report"
-          className="text-sky-300 underline underline-offset-2 hover:text-sky-100"
-          href={auditReportUrl(activeElement)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {activeElement === 'staircase' ? '獨立手算 / Worked example ↗' : '手算及修正前後 / Worked comparison ↗'}
-        </a>
-      </aside>
-
       {exampleSystemActive && (
         <Suspense fallback={null}>
           <ActiveExampleBannerHost
@@ -429,6 +395,28 @@ export function App() {
                       importedFromNode: `${colId} (${colSum.tracePaths.join('; ')})`,
                     });
                     setActiveElement('pad-footing');
+                  }
+                })();
+              }}
+              onSendColumnToPileCap={(colId, evalResult, multiCol) => {
+                void (async () => {
+                  const colSum = evalResult.columnSummaries[colId];
+                  const gkKN = multiCol?.gkTotalKN ?? colSum?.transferredGkKN;
+                  const qkKN = multiCol?.qkReducedKN ?? colSum?.transferredQkKN;
+                  if (typeof gkKN === 'number' && typeof qkKN === 'number' && Number.isFinite(gkKN) && Number.isFinite(qkKN)) {
+                    const { usePileCapStore } = await import('./store/usePileCapStore');
+                    const cur = usePileCapStore.getState().inputs;
+                    usePileCapStore.getState().setInputs({
+                      ...cur,
+                      gkKN: Number(gkKN.toFixed(2)),
+                      qkKN: Number(qkKN.toFixed(2)),
+                      mxSlsKNm: Number((multiCol?.mxSlsWindKNm ?? 0).toFixed(2)),
+                      mySlsKNm: 0,
+                      mxUlsKNm: Number((multiCol?.mxUlsWindKNm ?? 0).toFixed(2)),
+                      myUlsKNm: 0,
+                      importedFromNode: `${colId} (${colSum.tracePaths.join('; ')})`,
+                    });
+                    setActiveElement('pile-cap');
                   }
                 })();
               }}

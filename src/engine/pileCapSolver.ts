@@ -1,4 +1,5 @@
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
+import { evaluateTable63Vc } from './hkcpMaterials';
 
 export type PileCapCount = 2 | 3 | 4;
 export type PileCapVerdict = 'PASS' | 'WARN' | 'FAIL' | 'BLOCKED' | 'NOT_ASSESSED';
@@ -219,15 +220,18 @@ function vcTable63NoLinks(rhoPctRaw: number, dMm: number, fcu: number): {
   fcuFactor: number;
   vcMPa: number;
 } {
-  // HKCP-2013 Table 6.3 (printed p.49 / PDF p.63):
-  // - 100 As / (b d) clamped to [0.15, 3.0]
-  // - (400/d)^0.25 floor is 0.67 without shear links (no upper 1.0 cap for d < 400)
-  // - fcu capped at 80 MPa (Note 3)
-  const rhoClamped = Math.min(3.0, Math.max(0.15, rhoPctRaw));
-  const depthFactor = Math.max(0.67, Math.pow(400 / dMm, 0.25));
-  const fcuFactor = Math.pow(Math.min(Math.max(25, fcu), 80) / 25, 1 / 3);
-  const vcMPa = (0.79 / 1.25) * Math.pow(rhoClamped, 1 / 3) * depthFactor * fcuFactor;
-  return { rhoClamped, depthFactor, fcuFactor, vcMPa };
+  const g = evaluateTable63Vc({
+    rhoPct: rhoPctRaw,
+    dMm,
+    fcu,
+    hasMinShearLinks: false,
+  });
+  return {
+    rhoClamped: g.rhoEffPct,
+    depthFactor: g.depthFactor,
+    fcuFactor: g.strengthFactor,
+    vcMPa: g.vcMPa,
+  };
 }
 
 function statusFromRatio(util: number): PileCapVerdict {

@@ -20,9 +20,31 @@ function clone<T>(v: T): T {
   return JSON.parse(JSON.stringify(v)) as T;
 }
 
+export function projectShareUrl(model: ProjectModelState, base: string): string {
+  const cleanBase = base.split(/[?#]/)[0];
+  const payload = { element: 'project', project: model };
+  return `${cleanBase}#state=${btoa(encodeURIComponent(JSON.stringify(payload)))}`;
+}
+
+export function loadProjectFromHash(hash: string): ProjectModelState | null {
+  if (!hash.startsWith('#state=')) return null;
+  try {
+    const shared = JSON.parse(decodeURIComponent(atob(hash.slice('#state='.length))));
+    if (shared && (shared.element === 'project' || shared.project)) {
+      const parsed = parseProjectModelJson(shared);
+      if (parsed && evaluateProjectModel(parsed).valid) return parsed;
+    }
+  } catch {
+    // Ignore malformed share hash and fall back safely
+  }
+  return null;
+}
+
 function loadInitialProject(): ProjectModelState {
   try {
     if (typeof window !== 'undefined') {
+      const fromHash = loadProjectFromHash(window.location.hash);
+      if (fromHash) return fromHash;
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = parseProjectModelJson(JSON.parse(raw));

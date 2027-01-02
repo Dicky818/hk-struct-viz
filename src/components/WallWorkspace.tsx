@@ -684,7 +684,7 @@ export function WallWorkspace({ store: externalStore, version, sha }: { store?: 
               <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5 print:hidden" />
               <div className="min-w-0 break-words">
                 <b>分析範圍 / Scope：</b>
-                下列 N、V、M 是整幅牆的需求，不是每米牆帶的承載力。未檢核抗剪、N–M 承載力、牆邊界構件、面外穩定及二階效應。Demand and limited detailing only; no whole-wall PASS.
+                已涵蓋懸臂內力包絡、Cl. 6.2.2 短／長細軸壓、24 層面內 N–M 應變相容、面內抗剪（Table 6.3）及 Cl. 9.6 / 9.9.3.1 配筋與軸壓比；牆端邊界構件約束、面外雙向彎曲及非線性二階效應仍屬 <b>NOT ASSESSED</b>（無整體放行結論 / No global PASS）。
               </div>
             </div>
           </div>

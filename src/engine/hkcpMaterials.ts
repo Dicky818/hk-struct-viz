@@ -102,6 +102,55 @@ export function stressBlockStressMPa(fcu: number): number {
   return (0.67 * fcu) / 1.5;
 }
 
+export interface Table63VcBreakdown {
+  rhoRawPct: number;
+  rhoEffPct: number;
+  depthRaw: number;
+  depthFloor: 1 | 0.67;
+  depthFactor: number;
+  fcuEff: number;
+  strengthFactor: number;
+  vcMPa: number;
+}
+
+/**
+ * Canonical HK BD CoP Concrete 2013 (2020 Ed.) Table 6.3 Notes 1–3 (printed p.49 / PDF p.63).
+ * Single source of truth for concrete design shear stress vc across all 7 RC element solvers:
+ *  - rhoPct clamped to [0.15, 3.0]
+ *  - depth factor (400/d)^0.25 floored at 1.0 ONLY with qualifying minimum links, else 0.67
+ *  - strength multiplier (fcu/25)^(1/3) applied above C25 and capped at C80 (Note 3)
+ * Callers are responsible for validating positive finite geometry before invoking.
+ */
+export function evaluateTable63Vc(params: {
+  rhoPct: number;
+  dMm: number;
+  fcu: number;
+  hasMinShearLinks: boolean;
+  /** Preserve multiply-before-divide IEEE-754 order where pre-sealed exact-equality fixtures require 0-ULP parity. */
+  divideAfterBase?: boolean;
+}): Table63VcBreakdown {
+  const { rhoPct: rhoRawPct, dMm, fcu, hasMinShearLinks, divideAfterBase = false } = params;
+  const rhoEffPct = Math.min(3.0, Math.max(0.15, rhoRawPct));
+  const depthRaw = Math.pow(400 / dMm, 0.25);
+  const depthFloor: 1 | 0.67 = hasMinShearLinks ? 1 : 0.67;
+  const depthFactor = Math.max(depthFloor, depthRaw);
+  const fcuEff = Math.min(Math.max(fcu, 25), 80);
+  const strengthFactor = fcuEff > 25 ? Math.pow(fcuEff / 25, 1 / 3) : 1;
+  const vcMPa = divideAfterBase
+    ? ((0.79 * Math.pow(rhoEffPct, 1 / 3) * depthFactor) / 1.25) * strengthFactor
+    : (0.79 / 1.25) * Math.pow(rhoEffPct, 1 / 3) * depthFactor * strengthFactor;
+  return {
+    rhoRawPct,
+    rhoEffPct,
+    depthRaw,
+    depthFloor,
+    depthFactor,
+    fcuEff,
+    strengthFactor,
+    vcMPa,
+  };
+}
+
 /** Conditional Table 6.3 arithmetic, printed p.49 / PDF p.63.
  * W2 repairs cap80 and the no-links/minimum-links depth floors. Caller models
  * (effective provided steel, section/direction, anchorage and actual minimum
@@ -115,10 +164,10 @@ export function calcTable63Vc(
   d_mm: number,
   hasShearLinks = false
 ): number {
-  const fcuEff = Math.min(fcu, 80);
-  const rhoPct = Math.min(3.0, Math.max(0.15, (100 * As_mm2) / Math.max(bvd_mm2, 1)));
-  const sizeFloor = hasShearLinks ? 1.0 : 0.67;
-  const depthFactor = Math.max(sizeFloor, Math.pow(400 / Math.max(d_mm, 50), 0.25));
-  const strengthFactor = fcuEff > 25 ? Math.pow(fcuEff / 25, 1 / 3) : 1;
-  return (0.79 / 1.25) * Math.pow(rhoPct, 1 / 3) * depthFactor * strengthFactor;
+  return evaluateTable63Vc({
+    rhoPct: (100 * As_mm2) / Math.max(bvd_mm2, 1),
+    dMm: Math.max(d_mm, 50),
+    fcu,
+    hasMinShearLinks: hasShearLinks,
+  }).vcMPa;
 }

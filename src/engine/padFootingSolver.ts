@@ -12,6 +12,7 @@
  */
 
 import type { ConcreteGrade, CopSourceRef, HkBarDia, SteelGrade } from '../types/structural';
+import { evaluateTable63Vc } from './hkcpMaterials';
 
 export const FOOTING_CONCRETE_UNIT_WEIGHT = 24.5; // CoP DIL 2011 (2021 Ed.) Appendix A
 
@@ -274,11 +275,13 @@ function getFy(grade: SteelGrade): number {
  * with Note 3 fcu cap at 80 N/mm² and depth factor floor 0.67 (without links, Cl. 6.1.3.5).
  */
 export function computeTable63VcMPa(rhoPct: number, dMm: number, fcu: number): number {
-  const rhoEff = Math.min(3.0, Math.max(0.15, rhoPct));
-  const depthFactor = Math.max(0.67, Math.pow(400 / Math.max(1, dMm), 0.25));
-  const fcuEff = Math.min(80, Math.max(25, fcu));
-  const vc25 = (0.79 * Math.pow(rhoEff, 1 / 3) * depthFactor) / 1.25;
-  return vc25 * Math.pow(fcuEff / 25, 1 / 3);
+  return evaluateTable63Vc({
+    rhoPct,
+    dMm: Math.max(1, dMm),
+    fcu,
+    hasMinShearLinks: false,
+    divideAfterBase: true,
+  }).vcMPa;
 }
 
 /**

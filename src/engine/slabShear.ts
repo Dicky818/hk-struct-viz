@@ -1,6 +1,8 @@
+import { evaluateTable63Vc } from './hkcpMaterials';
+
 /**
  * Solid slab longitudinal shear: BD Concrete 2013 (2020 Ed.), Table 6.3
- * Notes 1–3, printed p.49 / PDF p.63. Not the legacy shared helper.
+ * Notes 1–3, printed p.49 / PDF p.63.
  * AsEffective is PROVIDED tension steel continuing >= d beyond the section,
  * or anchored/curtailed at the support per Cl.6.1.2.5(c), NOT As required.
  */
@@ -13,17 +15,22 @@ export function calculateSlabTable63(params: {
   if (![fcu, AsEffectiveMm2, bMm, dMm].every(Number.isFinite) || fcu <= 0 || AsEffectiveMm2 < 0 || bMm <= 0 || dMm <= 0) {
     throw new Error('Invalid solid-slab Table 6.3 section or reinforcement');
   }
-  const rhoRawPct = 100 * AsEffectiveMm2 / (bMm * dMm);
-  // <=0.15 row and >=3 row of Table 6.3; explicit limits, no hidden geometry clamping.
-  const rhoPct = Math.min(3, Math.max(0.15, rhoRawPct));
-  const depthRaw = (400 / dMm) ** 0.25;
-  const depthFloor = qualifyingMinimumLinks ? 1 : 0.67;
-  const depthFactor = Math.max(depthFloor, depthRaw);
-  const fcuShear = Math.min(fcu, 80);
-  // Note 3 enhancement applies above C25 only.
-  const strengthFactor = fcuShear > 25 ? (fcuShear / 25) ** (1 / 3) : 1;
-  const vcMPa = 0.79 / 1.25 * rhoPct ** (1 / 3) * depthFactor * strengthFactor;
-  return { rhoRawPct, rhoPct, depthRaw, depthFloor, depthFactor, fcuShear, strengthFactor, vcMPa };
+  const g = evaluateTable63Vc({
+    rhoPct: (100 * AsEffectiveMm2) / (bMm * dMm),
+    dMm,
+    fcu,
+    hasMinShearLinks: qualifyingMinimumLinks,
+  });
+  return {
+    rhoRawPct: g.rhoRawPct,
+    rhoPct: g.rhoEffPct,
+    depthRaw: g.depthRaw,
+    depthFloor: g.depthFloor,
+    depthFactor: g.depthFactor,
+    fcuShear: Math.min(fcu, 80),
+    strengthFactor: g.strengthFactor,
+    vcMPa: g.vcMPa,
+  };
 }
 
 /** Table 6.8 uses strict inequalities: equality does not earn a no-links PASS.

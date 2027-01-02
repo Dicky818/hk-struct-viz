@@ -3,6 +3,8 @@ import {
   AlertTriangle,
   BookOpen,
   Box,
+  ChevronDown,
+  ChevronUp,
   Layers,
   RotateCcw,
   ShieldAlert,
@@ -17,6 +19,7 @@ import {
 import { usePileCapStore } from '../store/usePileCapStore';
 import { PileCapPlanAndTrussSVG, PileCapViewport3D } from './PileCapVisuals';
 import { MathBlock } from './MathBlock';
+import { NumericParamField } from './NumericParamField';
 import type { ConcreteGrade, HkBarDia, SteelGrade } from '../types/structural';
 
 const CONCRETE_GRADES: ConcreteGrade[] = [30, 35, 40, 45, 50, 60, 70, 80, 90, 100];
@@ -35,58 +38,6 @@ function verdictPillClass(v: PileCapVerdict): string {
     default:
       return 'border-slate-600 bg-slate-800/70 text-slate-300';
   }
-}
-
-function DualSlider({
-  label,
-  unit,
-  value,
-  min,
-  max,
-  step,
-  integer = false,
-  onChange,
-}: {
-  label: string;
-  unit: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  integer?: boolean;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="text-slate-300">{label}</span>
-        <div className="flex items-center gap-1">
-          <input
-            type="number"
-            step={step}
-            min={min}
-            max={max}
-            value={integer ? Math.round(value) : Number(value.toFixed(2))}
-            onChange={(e) => {
-              const n = Number(e.target.value);
-              if (Number.isFinite(n)) onChange(integer ? Math.round(n) : n);
-            }}
-            className="w-[74px] rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5 text-right font-mono text-xs text-sky-300"
-          />
-          <span className="text-[10px] text-slate-400 w-9">{unit}</span>
-        </div>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={Math.min(max, Math.max(min, value))}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-sky-500 h-1.5"
-      />
-    </div>
-  );
 }
 
 export function PileCapWorkspace({
@@ -208,28 +159,28 @@ export function PileCapWorkspace({
                 </button>
               ))}
             </div>
-            <DualSlider label="基樁直徑 φ" unit="mm" value={inputs.pileDiaMm} min={250} max={1500} step={10} integer onChange={(v) => set('pileDiaMm', v)} />
-            <DualSlider
+            <NumericParamField label="基樁直徑 φ" unit="mm" value={inputs.pileDiaMm} min={250} max={1500} step={10} integerOnly onChange={(v) => set('pileDiaMm', v)} />
+            <NumericParamField
               label={inputs.pileCount === 3 ? '等邊樁心距 L' : 'X 向樁心距 Lx'}
               unit="mm"
               value={inputs.pileSpacingXMm}
               min={700}
               max={4500}
               step={25}
-              integer
+              integerOnly
               onChange={(v) => {
                 set('pileSpacingXMm', v);
                 if (inputs.pileCount !== 4) set('pileSpacingYMm', v);
               }}
             />
             {inputs.pileCount === 4 && (
-              <DualSlider label="Y 向樁心距 Ly" unit="mm" value={inputs.pileSpacingYMm} min={700} max={4500} step={25} integer onChange={(v) => set('pileSpacingYMm', v)} />
+              <NumericParamField label="Y 向樁心距 Ly" unit="mm" value={inputs.pileSpacingYMm} min={700} max={4500} step={25} integerOnly onChange={(v) => set('pileSpacingYMm', v)} />
             )}
-            <DualSlider label="樁邊保護距 Edge" unit="mm" value={inputs.edgeClearanceMm} min={100} max={500} step={25} integer onChange={(v) => set('edgeClearanceMm', v)} />
-            <DualSlider label="承台總高 h" unit="mm" value={inputs.thicknessMm} min={450} max={2500} step={25} integer onChange={(v) => set('thicknessMm', v)} />
-            <DualSlider label="柱寬 cx" unit="mm" value={inputs.colCxMm} min={250} max={1400} step={25} integer onChange={(v) => set('colCxMm', v)} />
-            <DualSlider label="柱深 cy" unit="mm" value={inputs.colCyMm} min={250} max={1400} step={25} integer onChange={(v) => set('colCyMm', v)} />
-            <DualSlider label="底保護層 Cover" unit="mm" value={inputs.coverMm} min={50} max={125} step={5} integer onChange={(v) => set('coverMm', v)} />
+            <NumericParamField label="樁邊保護距 Edge" unit="mm" value={inputs.edgeClearanceMm} min={100} max={500} step={25} integerOnly onChange={(v) => set('edgeClearanceMm', v)} />
+            <NumericParamField label="承台總高 h" unit="mm" value={inputs.thicknessMm} min={450} max={2500} step={25} integerOnly onChange={(v) => set('thicknessMm', v)} />
+            <NumericParamField label="柱寬 cx" unit="mm" value={inputs.colCxMm} min={250} max={1400} step={25} integerOnly onChange={(v) => set('colCxMm', v)} />
+            <NumericParamField label="柱深 cy" unit="mm" value={inputs.colCyMm} min={250} max={1400} step={25} integerOnly onChange={(v) => set('colCyMm', v)} />
+            <NumericParamField label="底保護層 Cover" unit="mm" value={inputs.coverMm} min={50} max={125} step={5} integerOnly onChange={(v) => set('coverMm', v)} />
           </div>
 
           {/* Loads */}
@@ -237,14 +188,14 @@ export function PileCapWorkspace({
             <div className="text-xs font-bold uppercase tracking-wider text-rose-300">
               柱底荷載 · Column Actions (1.4Gk + 1.6Qk)
             </div>
-            <DualSlider label="恆載 Gk (+向下)" unit="kN" value={inputs.gkKN} min={100} max={15000} step={50} onChange={(v) => set('gkKN', v)} />
-            <DualSlider label="活載 Qk (+向下)" unit="kN" value={inputs.qkKN} min={0} max={10000} step={50} onChange={(v) => set('qkKN', v)} />
-            <DualSlider label="Mx_SLS (沿 X 偏心)" unit="kNm" value={inputs.mxSlsKNm} min={-3000} max={3000} step={25} onChange={(v) => set('mxSlsKNm', v)} />
-            <DualSlider label="Mx_ULS (沿 X 偏心)" unit="kNm" value={inputs.mxUlsKNm} min={-4500} max={4500} step={25} onChange={(v) => set('mxUlsKNm', v)} />
+            <NumericParamField label="恆載 Gk (+向下)" unit="kN" value={inputs.gkKN} min={100} max={15000} step={50} onChange={(v) => set('gkKN', v)} />
+            <NumericParamField label="活載 Qk (+向下)" unit="kN" value={inputs.qkKN} min={0} max={10000} step={50} onChange={(v) => set('qkKN', v)} />
+            <NumericParamField label="Mx_SLS (沿 X 偏心)" unit="kNm" value={inputs.mxSlsKNm} min={-3000} max={3000} step={25} onChange={(v) => set('mxSlsKNm', v)} />
+            <NumericParamField label="Mx_ULS (沿 X 偏心)" unit="kNm" value={inputs.mxUlsKNm} min={-4500} max={4500} step={25} onChange={(v) => set('mxUlsKNm', v)} />
             {inputs.pileCount !== 2 && (
               <>
-                <DualSlider label="My_SLS (沿 Y 偏心)" unit="kNm" value={inputs.mySlsKNm} min={-3000} max={3000} step={25} onChange={(v) => set('mySlsKNm', v)} />
-                <DualSlider label="My_ULS (沿 Y 偏心)" unit="kNm" value={inputs.myUlsKNm} min={-4500} max={4500} step={25} onChange={(v) => set('myUlsKNm', v)} />
+                <NumericParamField label="My_SLS (沿 Y 偏心)" unit="kNm" value={inputs.mySlsKNm} min={-3000} max={3000} step={25} onChange={(v) => set('mySlsKNm', v)} />
+                <NumericParamField label="My_ULS (沿 Y 偏心)" unit="kNm" value={inputs.myUlsKNm} min={-4500} max={4500} step={25} onChange={(v) => set('myUlsKNm', v)} />
               </>
             )}
             <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
@@ -655,42 +606,52 @@ export function PileCapWorkspace({
             )}
 
             {result.steps.map((st) => {
-              const expanded = selectedStepId === st.stepId || selectedStepId === null;
+              const expanded = selectedStepId === st.stepId;
               return (
                 <div
                   key={st.stepId}
                   data-testid={`pile-cap-step-${st.stepId}`}
-                  className="rounded-lg border border-slate-800 bg-slate-950/75 p-2.5 space-y-1.5"
+                  className={`rounded-lg border p-2.5 space-y-1.5 transition-colors ${
+                    expanded
+                      ? 'border-amber-500/60 bg-slate-950/90'
+                      : 'border-slate-800 bg-slate-950/75 hover:border-slate-700'
+                  }`}
                 >
                   <button
                     type="button"
-                    onClick={() => store.setSelectedStepId(selectedStepId === st.stepId ? null : st.stepId)}
+                    aria-expanded={expanded}
+                    onClick={() => store.setSelectedStepId(expanded ? null : st.stepId)}
                     className="w-full flex items-center justify-between gap-2 text-left"
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-slate-100 leading-snug">{st.titleZh}</div>
                       <div className="text-[10px] text-slate-400">{st.titleEn}</div>
                     </div>
-                    <span className={`rounded border px-1.5 py-0.5 text-[9.5px] font-mono font-bold shrink-0 ${verdictPillClass(st.verdict)}`}>
-                      {st.verdict}
-                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className={`rounded border px-1.5 py-0.5 text-[9.5px] font-mono font-bold ${verdictPillClass(st.verdict)}`}>
+                        {st.verdict}
+                      </span>
+                      {expanded ? (
+                        <ChevronUp className="h-3.5 w-3.5 text-slate-400 print:hidden" />
+                      ) : (
+                        <ChevronDown className="h-3.5 w-3.5 text-slate-400 print:hidden" />
+                      )}
+                    </div>
                   </button>
                   <div className="font-mono text-[11px] text-sky-300">{st.valueText}</div>
-                  {expanded && (
-                    <div className="space-y-1.5 pt-1 border-t border-slate-800/80">
-                      <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
-                      <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
-                      <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.noteZh}</p>
-                      <a
-                        href={st.codeUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-block text-[10px] text-amber-300 underline underline-offset-2"
-                      >
-                        {st.clauseRef} ({st.printedPage} · PDF p.{st.pdfPage}) ↗
-                      </a>
-                    </div>
-                  )}
+                  <div className={expanded ? 'space-y-1.5 pt-1 border-t border-slate-800/80' : 'hidden print:block space-y-1.5 pt-1 border-t border-slate-800/80'}>
+                    <div className="overflow-x-auto text-[11px]"><MathBlock latex={st.formulaLatex} /></div>
+                    <div className="overflow-x-auto text-[10.5px] text-sky-300"><MathBlock latex={st.substitutionLatex} /></div>
+                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.noteZh}</p>
+                    <a
+                      href={st.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-block text-[10px] text-amber-300 underline underline-offset-2"
+                    >
+                      {st.clauseRef} ({st.printedPage} · PDF p.{st.pdfPage}) ↗
+                    </a>
+                  </div>
                 </div>
               );
             })}

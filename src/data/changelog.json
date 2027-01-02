@@ -1,5 +1,32 @@
 [
   {
+    "version": "0.20.0",
+    "releaseDate": "2027-01-02",
+    "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., canonical Table 6.3 Notes 1–3) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., Ch. 4–5) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",
+    "calculationImpact": false,
+    "summary": "Wave A 全站止血修復、核心模組深化與 GitHub 倉庫大瘦身：修復「工程模型 Project」分享網址誤輸出梁連結、獨立基礎 CoP 卡片點擊展開失效、樁承台展開邏輯顛倒、剪力牆頂部過時矛盾橫幅及多處輸入框清空跳回最小值等 5 項缺陷；移除過時且含死連結之頂部 v0.6.1 驗算條；將 8 處重複 Table 6.3 混凝土抗剪強度 vc 收斂至唯一標準模組 evaluateTable63Vc、將 5 套重複滑桿統一至 NumericParamField、新增「工程模型 → 樁承台」一鍵荷載傳送；升級 GitHub Actions 加入 PR 自動測試並更新至 Node 24 相容版本，同時封存並清理 113 MB 歷史原始稽核錄影與日誌（倉庫 docs/ 由 114 MB 瘦身至 1.6 MB）。Wave A foundation release: fixes 5 Must-Fix UI/URL bugs, removes the stale v0.6.1 top audit bar, consolidates 8 duplicate Table 6.3 vc implementations into canonical evaluateTable63Vc and 5 duplicate sliders into NumericParamField, wires Project-to-Pile-Cap handoff, adds pull_request CI checks with upgraded Actions, and slims docs/audits from 114 MB to 1.6 MB (raw artifacts archived at tag archive/audit-artifacts-v0.19).",
+    "added": [
+      "新增唯一正規 Table 6.3 混凝土抗剪核心函式 evaluateTable63Vc（src/engine/hkcpMaterials.ts），統一輸出 ρ 限幅 [0.15, 3.0]、尺寸係數下限（有合格最小箍筋 1.0／無箍筋 0.67）與 Note 3 高強上限 80 MPa，並由全站 8 個求解器共用。Added canonical evaluateTable63Vc in hkcpMaterials.ts as the single source of truth shared across all 8 shear solvers.",
+      "「工程模型 Project」新增「傳送至樁承台 · Send to Pile Cap」一鍵按鈕（App.tsx、ProjectWorkspace.tsx），直接傳遞多層特徵恆載 Gk、Table 3.12 折減活載 Qk 與風載彎矩至第 7 構件（嚴格保留 P_allow Fail-Closed 守衛）。Added Project-to-Pile-Cap load handoff passing characteristic Gk, Table 3.12 reduced Qk, and wind moments while preserving Fail-Closed P_allow guards.",
+      "新增工程模型分享網址編碼與啟動還原函式（projectShareUrl、loadProjectFromHash，useProjectStore.ts）及 Wave A 引擎與介面回歸測試（waveAConsolidation.test.ts / .tsx）。Added Project #state= share URL encode/hydration and Wave A regression tests.",
+      "GitHub Actions（.github/workflows/deploy.yml 與技能樣板）新增 pull_request 自動測試與首屏預算檢查觸發，並全面升級至 actions/checkout@v7、setup-node@v7、configure-pages@v6、upload-pages-artifact@v5 與 deploy-pages@v5。Added pull_request CI trigger and upgraded all GitHub Actions to Node 24-compatible major releases."
+    ],
+    "changed": [
+      "合併全站 5 套重複滑桿／數值輸入元件（ParamSidebar、PadFootingWorkspace、PileCapWorkspace、ProjectWorkspace）至單一共用 NumericParamField.tsx，徹底修正清空輸入欄位時即時跳回最小值的輸入卡頓問題。Consolidated 5 duplicate slider/numeric inputs onto shared NumericParamField.tsx with smooth draft editing.",
+      "全站定調維持香港工程師習慣之繁英雙語並列介面，移除未接線之死語系切換方法 setLang（useAppUiStore.ts）；將根目錄 COLUMN_INTERACTION_MODEL_AUDIT.md 整理移入 docs/。Retained side-by-side Zh-HK/En bilingual UI, pruned dead setLang setter, and relocated COLUMN_INTERACTION_MODEL_AUDIT.md into docs/."
+    ],
+    "fixed": [
+      "修復 elementTransfer.ts buildActiveShareUrl 於「工程模型 Project」頁面漏判分支而誤複製梁（Beam）分享網址之錯誤。Fixed buildActiveShareUrl falling through to Beam when sharing from the Project workspace.",
+      "修復 PadFootingWorkspace.tsx 右側 CoP 卡片點擊無反應及 PileCapWorkspace.tsx 展開條件相反之介面缺陷，並保留列印（print:block）全展開保證。Fixed dead click toggle in PadFootingWorkspace and inverted expansion logic in PileCapWorkspace while keeping full A4 print output.",
+      "修正 WallWorkspace.tsx 頂部範圍橫幅與下方 v0.13.0 Cl. 6.2.2 軸壓／24 層面內 N–M／抗剪檢核互相矛盾的過時文案，明確區分已檢核項目與 NOT ASSESSED 項目。Updated WallWorkspace scope banner to accurately reflect implemented Cl. 6.2.2 capacity & shear checks.",
+      "移除 App.tsx 頂部過時且在獨立基礎／工程模型會導向無效連結（?example=audit-pad-footing / audit-project）之永久 v0.6.1 驗算橫幅。Removed stale top v0.6.1 audit strip containing broken links on Pad Footing and Project tabs."
+    ],
+    "removed": [
+      "將 docs/audits/ 內 113 MB 歷史原始錄影（.webm）、截圖（.png）、日誌（.log/.exit）與中間檔封存於 Git Tag archive/audit-artifacts-v0.19 後移出主線（保留全數 REPORT.md 與 Vitest 回歸測試 JSON 基準檔），令 docs/ 由 114 MB 瘦身至 1.6 MB。Archived 113 MB of raw audit binaries/logs to tag archive/audit-artifacts-v0.19 and slimmed docs/ to 1.6 MB while retaining all markdown reports and test fixtures.",
+      "刪除 4 個零引用歷史腳本（scripts/compute_manual_examples.ts、qa_beam_station_design_parity.cjs、qa_audit061_browser.py、replay_audit061.mjs）及舊版 public/HKStructViz-User-Manual-v0.19.0.pdf。Removed 4 obsolete zero-ref scripts and superseded v0.19.0 manual PDF."
+    ]
+  },
+  {
     "version": "0.19.0",
     "releaseDate": "2026-12-27",
     "copBaseline": "BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend., Cl. 6.7.3, Fig. 6.19, Table 6.3, Cl. 8.4.4 / Table 8.4, Table 9.1) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., Ch. 5) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7",

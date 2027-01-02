@@ -38,7 +38,6 @@ export interface AppUiState {
   lang: Language;
   activeElement: ActiveElement;
   changelogOpen: boolean;
-  setLang: (lang: Language) => void;
   setActiveElement: (el: ActiveElement) => void;
   setChangelogOpen: (open: boolean) => void;
 }
@@ -47,7 +46,6 @@ export const useAppUiStore = create<AppUiState>((set) => ({
   lang: 'zh-HK',
   activeElement: detectInitialElement(),
   changelogOpen: false,
-  setLang: (lang) => set({ lang }),
   setActiveElement: (activeElement) => {
     try {
       if (typeof window !== 'undefined') {

@@ -1,7 +1,7 @@
 # HKStructViz — 香港屋宇署 CoP 互動式 3D 結構分析與設計平台
 
 <!-- AUTO-VERSION-START -->
-![Version](https://img.shields.io/badge/version-v0.19.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2026--12--27-0F766E?style=flat-square)
+![Version](https://img.shields.io/badge/version-v0.20.0-2563EB?style=flat-square) ![Updated](https://img.shields.io/badge/updated-2027--01--02-0F766E?style=flat-square)
 <!-- AUTO-VERSION-END -->
 
 > **Live Demo (GitHub Pages)**：https://dicky818.github.io/hk-struct-viz/  
@@ -44,7 +44,7 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **階段 C：獨立基礎（Pad Footing）模組（`v0.11.0`）**：新增第 6 個核心構件（單柱剛性矩形基礎，遵循屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1 與《混凝土 2013》Cl. 6.7.1–6.7.2），強制輸入岩土容許承載力與依據（無隱藏預設）、嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計、基底脫空 Fail-Closed 封鎖（2D 反力雲圖紅斜線標示，絕不歸零），並採獨立誠實檢核表（沉降與滑移／傾覆標示 `NOT ASSESSED`）。
 - **階段 D：樁承台（Pile Cap）模組（`v0.19.0`）**：新增第 7 個核心構件（2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形剛性樁承台，遵循《混凝土 2013》Cl. 6.7.3／Fig. 6.19／Table 6.3／Cl. 8.4.4 與《基礎作業守則 2017》第 5 章，精確對標 IVE CON4339 CH7 §7.2.4 與 Q.3），支援剛性承台雙向偏心 SLS/ULS 反力、桁架類比拉力、0.2φ 增強抗剪（`2d/av` 與 `1.5d/av`）、`L/φ > 3` 之 `1.5φ` 拉力帶／`3φ` 剪力帶折減與 `1.5d` 柱周沖切，並嚴格落實缺 `P_allow`／拉力樁受拔／兩樁 `My ≠ 0` Fail-Closed 封鎖與 `NOT ASSESSED` 岩土邊界聲明。
 <!-- AUTO-MANUAL-START -->
-- **《HKStructViz v0.19.0 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.19.0.pdf`](public/HKStructViz-User-Manual-v0.19.0.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋七大鋼筋混凝土構件（含樁承台 Pile Cap）全部 35 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
+- **《HKStructViz v0.20.0 結構工程師使用說明書（繁中加英文）》PDF（每版自動同步）**：由單一數據源快照與最新變更摘要自動以 Typst 編譯生成（[`public/HKStructViz-User-Manual-v0.20.0.pdf`](public/HKStructViz-User-Manual-v0.20.0.pdf)），點擊網頁右上角「說明書 Manual PDF」按鈕即可下載，完整涵蓋七大鋼筋混凝土構件（含樁承台 Pile Cap）全部 35 個算例、轉換梁／轉換板、D2-SLAB-01 三階段樓板抗剪與沖切指南、工程模型傳力基準、6 大工程合理性手算核對法則與屋宇署 CoP／CEDD Geoguides 1–7 對照表。
 <!-- AUTO-MANUAL-END -->
 
 ### 梁自重面積 / Beam self-weight area
@@ -80,7 +80,7 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 
 [四案比較表、逐步手算、JSON 及舊新引擎重算命令](docs/audits/v0.6.1/README.md)。直接開啟：[梁](https://dicky818.github.io/hk-struct-viz/?example=audit-beam) · [板](https://dicky818.github.io/hk-struct-viz/?example=audit-slab) · [柱](https://dicky818.github.io/hk-struct-viz/?example=audit-column) · [牆](https://dicky818.github.io/hk-struct-viz/?example=audit-wall)。特別注意：Ø600 C60 圓柱的剪力包絡由 `PASS` 改為 `FAIL`，不能以另行核實截面的局部 `PASS` 代替；6 m 牆的中段負彎矩原已算對，修正的是控制位置的辨認。
 
-三維截面模型的材料假設、迭代、測試及限制見 [Column interaction model notes](COLUMN_INTERACTION_MODEL_AUDIT.md)。以上數值模型及測試均不代替註冊結構工程師審核。
+三維截面模型的材料假設、迭代、測試及限制見 [Column interaction model notes](docs/COLUMN_INTERACTION_MODEL_AUDIT.md)。以上數值模型及測試均不代替註冊結構工程師審核。
 
 ## 同一算例覆核：Slab／Column
 
@@ -133,6 +133,14 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 ## 最新版本更新總結（Recent Changelog）
 
 <!-- AUTO-CHANGELOG-START -->
+### v0.20.0 (2027-01-02)
+> Wave A 全站止血修復、核心模組深化與 GitHub 倉庫大瘦身：修復「工程模型 Project」分享網址誤輸出梁連結、獨立基礎 CoP 卡片點擊展開失效、樁承台展開邏輯顛倒、剪力牆頂部過時矛盾橫幅及多處輸入框清空跳回最小值等 5 項缺陷；移除過時且含死連結之頂部 v0.6.1 驗算條；將 8 處重複 Table 6.3 混凝土抗剪強度 vc 收斂至唯一標準模組 evaluateTable63Vc、將 5 套重複滑桿統一至 NumericParamField、新增「工程模型 → 樁承台」一鍵荷載傳送；升級 GitHub Actions 加入 PR 自動測試並更新至 Node 24 相容版本，同時封存並清理 113 MB 歷史原始稽核錄影與日誌（倉庫 docs/ 由 114 MB 瘦身至 1.6 MB）。Wave A foundation release: fixes 5 Must-Fix UI/URL bugs, removes the stale v0.6.1 top audit bar, consolidates 8 duplicate Table 6.3 vc implementations into canonical evaluateTable63Vc and 5 duplicate sliders into NumericParamField, wires Project-to-Pile-Cap handoff, adds pull_request CI checks with upgraded Actions, and slims docs/audits from 114 MB to 1.6 MB (raw artifacts archived at tag archive/audit-artifacts-v0.19).
+
+- **新增 (Added)**：新增唯一正規 Table 6.3 混凝土抗剪核心函式 evaluateTable63Vc（src/engine/hkcpMaterials.ts），統一輸出 ρ 限幅 [0.15, 3.0]、尺寸係數下限（有合格最小箍筋 1.0／無箍筋 0.67）與 Note 3 高強上限 80 MPa，並由全站 8 個求解器共用。Added canonical evaluateTable63Vc in hkcpMaterials.ts as the single source of truth shared across all 8 shear solvers.；「工程模型 Project」新增「傳送至樁承台 · Send to Pile Cap」一鍵按鈕（App.tsx、ProjectWorkspace.tsx），直接傳遞多層特徵恆載 Gk、Table 3.12 折減活載 Qk 與風載彎矩至第 7 構件（嚴格保留 P_allow Fail-Closed 守衛）。Added Project-to-Pile-Cap load handoff passing characteristic Gk, Table 3.12 reduced Qk, and wind moments while preserving Fail-Closed P_allow guards.；新增工程模型分享網址編碼與啟動還原函式（projectShareUrl、loadProjectFromHash，useProjectStore.ts）及 Wave A 引擎與介面回歸測試（waveAConsolidation.test.ts / .tsx）。Added Project #state= share URL encode/hydration and Wave A regression tests.；GitHub Actions（.github/workflows/deploy.yml 與技能樣板）新增 pull_request 自動測試與首屏預算檢查觸發，並全面升級至 actions/checkout@v7、setup-node@v7、configure-pages@v6、upload-pages-artifact@v5 與 deploy-pages@v5。Added pull_request CI trigger and upgraded all GitHub Actions to Node 24-compatible major releases.
+- **優化與更新 (Changed)**：合併全站 5 套重複滑桿／數值輸入元件（ParamSidebar、PadFootingWorkspace、PileCapWorkspace、ProjectWorkspace）至單一共用 NumericParamField.tsx，徹底修正清空輸入欄位時即時跳回最小值的輸入卡頓問題。Consolidated 5 duplicate slider/numeric inputs onto shared NumericParamField.tsx with smooth draft editing.；全站定調維持香港工程師習慣之繁英雙語並列介面，移除未接線之死語系切換方法 setLang（useAppUiStore.ts）；將根目錄 COLUMN_INTERACTION_MODEL_AUDIT.md 整理移入 docs/。Retained side-by-side Zh-HK/En bilingual UI, pruned dead setLang setter, and relocated COLUMN_INTERACTION_MODEL_AUDIT.md into docs/.
+- **錯誤修正 (Fixed)**：修復 elementTransfer.ts buildActiveShareUrl 於「工程模型 Project」頁面漏判分支而誤複製梁（Beam）分享網址之錯誤。Fixed buildActiveShareUrl falling through to Beam when sharing from the Project workspace.；修復 PadFootingWorkspace.tsx 右側 CoP 卡片點擊無反應及 PileCapWorkspace.tsx 展開條件相反之介面缺陷，並保留列印（print:block）全展開保證。Fixed dead click toggle in PadFootingWorkspace and inverted expansion logic in PileCapWorkspace while keeping full A4 print output.；修正 WallWorkspace.tsx 頂部範圍橫幅與下方 v0.13.0 Cl. 6.2.2 軸壓／24 層面內 N–M／抗剪檢核互相矛盾的過時文案，明確區分已檢核項目與 NOT ASSESSED 項目。Updated WallWorkspace scope banner to accurately reflect implemented Cl. 6.2.2 capacity & shear checks.；移除 App.tsx 頂部過時且在獨立基礎／工程模型會導向無效連結（?example=audit-pad-footing / audit-project）之永久 v0.6.1 驗算橫幅。Removed stale top v0.6.1 audit strip containing broken links on Pad Footing and Project tabs.
+- **移除／剷除 (Removed)**：將 docs/audits/ 內 113 MB 歷史原始錄影（.webm）、截圖（.png）、日誌（.log/.exit）與中間檔封存於 Git Tag archive/audit-artifacts-v0.19 後移出主線（保留全數 REPORT.md 與 Vitest 回歸測試 JSON 基準檔），令 docs/ 由 114 MB 瘦身至 1.6 MB。Archived 113 MB of raw audit binaries/logs to tag archive/audit-artifacts-v0.19 and slimmed docs/ to 1.6 MB while retaining all markdown reports and test fixtures.；刪除 4 個零引用歷史腳本（scripts/compute_manual_examples.ts、qa_beam_station_design_parity.cjs、qa_audit061_browser.py、replay_audit061.mjs）及舊版 public/HKStructViz-User-Manual-v0.19.0.pdf。Removed 4 obsolete zero-ref scripts and superseded v0.19.0 manual PDF.
+
 ### v0.19.0 (2026-12-27) `CoP 計算變動`
 > Phase 3 新增第 7 個核心鋼筋混凝土構件「樁承台 Pile Cap（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）」：完整支援 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形剛性樁承台，精確對標 IVE CON4339 CH7 §7.2.4 與自測題 Q.3，涵蓋剛性承台雙向偏心 SLS/ULS 單樁反力、桁架拉力類比（T=FL/4d、FL/9d、FL/8d）、L/φ > 3 之 1.5φ 拉力帶與 3φ 剪力增強帶折減、柱周 u0 壓剪、樁內緣入內 0.2φ 增強抗剪（2d/av 與 1.5d/av）、條件式 1.5d 柱周沖切及 Cl. 8.4.4 端面上彎錨固；同步內建 3D 壓拉桿模型、2D 平面／桁架立面 SVG、原生 A4 白紙黑字列印、PC1–PC5 單一數據源算例庫（擴充至 35/35 例、145 項獨立 Python 第一性原理核對）及 v0.19.0 雙語說明書專章。Phase 3 adds the 7th core RC element — Pile Cap (HKCP-2013 Cl. 6.7.3 & CoP Foundations 2017 Ch. 5) — supporting 2-, 3-, and 4-pile rigid caps with Fail-Closed tension-pile and P_allow/GI guards, 3D strut-and-tie & 2D plan/truss visuals, native A4 print, PC1–PC5 worked examples (35/35 total, 145/145 Python checks), and updated v0.19.0 bilingual Typst manual.
 
@@ -163,14 +171,6 @@ python3 scripts/summarize_transfer_benchmark.py /tmp/hksv-lab
 - **優化與更新 (Changed)**：頂部右上角說明書下載按鈕（src/App.tsx）與 workedExamples.ts 算例快照版本常數改為動態讀取 package.json 版本號，不再硬編碼 v0.11.0；同步更新 README.md 與單元測試以動態比對當前版本。Bound header Manual PDF download link, workedExamples snapshot version, README manual badge, and Vitest assertions dynamically to package.json.；強化 scripts/sync_release.mjs 與 github-release-changelog-sync Skill：每次發版與 CI 推送均強制驗證對應版本之說明書 PDF 存在且非空、無舊版 PDF 殘留、且 workedExamples.snapshot.json 版本一致，違者中止建置。Enforced per-release User Manual PDF presence, stale-PDF prohibition, and snapshot version alignment inside sync_release.mjs and CI.
 - **錯誤修正 (Fixed)**：修正說明書長期停留在 v0.11.0 而未反映 v0.12.0–v0.16.8 工程修正與新功能之版本漂移問題，並以最新版本求解器重算全部 30 個算例（106/106 獨立 Python 核對全數通過）。Resolved User Manual drift from v0.11.0 and refreshed all 30 single-source worked examples (106/106 independent checks passed).
 - **移除／剷除 (Removed)**：移除過期舊檔 public/HKStructViz-User-Manual-v0.11.0.pdf 及硬編碼之 /tmp 臨時輸出路徑依賴。Removed obsolete public/HKStructViz-User-Manual-v0.11.0.pdf and hardcoded /tmp Typst build path.
-
-### v0.16.8 (2026-12-10) `CoP 計算變動`
-> D2-SLAB-01 第三階段：完成無梁平板柱周與托板外緣沖切、Fig. 6.14 精確矩形周界射線開孔扣減、雙向頂筋及雙向井字板 Cl. 6.1.4.4(a) 實心頭沖切修復，解除全系列樓板之軟件產品封鎖；歷史已發出樓板計算書覆查仍維持獨立結案界線。Phase 3 (D2-SLAB-01): Completed flat-slab column & drop-edge punching, exact Fig. 6.14 rectangular ray opening deduction, orthogonal top steel, and two-way waffle Cl. 6.1.4.4(a) punching guard; lifted product-wide software hold while keeping historical calculation-sheet closure independent.
-
-- **新增 (Added)**：新增精確矩形周界射線開孔扣減模組（punchingOpening.ts，依 Cl. 6.1.5.7(g) Fig. 6.14），取代圓弧近似並支援多孔開孔（openingCount !== 1）明確標記為 NOT_ASSESSED，且不套用無證據小孔豁免。Added exact Fig. 6.14 radial-ray projection onto rectangular perimeters with multi-opening NOT_ASSESSED guard and no unverified small-hole exemption.；無梁平板與雙向井字板側邊欄新增 Y 向頂筋（topBarDiaY / topBarSpacingYmm）、托板外緣實配頂筋（dropEdgeTopBarDia / SpacingMm / Y）、開孔數量及 Cl. 6.1.5.7(c) 錨固確認勾選；A4 列印表於 slab.punching 同步輸出柱周、托板外緣與多圈箍筋指引三組分步計算。Added orthogonal top steel, drop-edge provided top steel, opening count and anchorage confirmation controls with 3-group A4 punching workings.
-- **優化與更新 (Changed)**：完成第一至第三階段樓板抗剪與沖切修復（單向板、雙向實心板、單向密肋板、雙向井字板及無梁平板）後，解除 D2-SLAB-01 軟件產品封鎖；需沖切箍筋之周界仍一律標示 WARN（設計指引，非實配驗證），歷史已發出計算書覆查與事故結案維持獨立簽核。Lifted D2-SLAB-01 software hold across all remediated slab types; rings requiring punching links remain WARN (design guidance, not installed verification) and historical incident closure stays independent.；雙向井字板首圈 1.5d 沖切周界超出實心頭切入密肋區時，依 Cl. 6.1.4.4(a) 直接標示 NOT_ASSESSED 並禁止給出通過判定。Two-way waffle slabs whose 1.5d punching perimeter cuts into ribs are explicitly marked NOT_ASSESSED per Cl. 6.1.4.4(a).
-- **錯誤修正 (Fixed)**：修正無梁平板柱周與托板外緣沖切缺陷：托板外緣改用普通板頂層有效深度 d_slab,top,avg 及實配外緣頂筋並套用開孔扣減，徹底移除 0.75 × As_top 假設與底筋深度誤用；舊托板檔漏填外緣頂筋時直接 fail-closed BLOCKED。Fixed drop-panel outer perimeter punching to use ordinary-slab top depth, explicit outer top steel and opening deduction; legacy files omitting drop-edge steel fail-closed BLOCKED.；實作嚴格 v < vc 沖切判定（v === vc 觸發邊界覆核不給無箍筋 PASS）、h <= 200 mm 需箍筋直接判 FAIL（Cl. 6.1.5.7(e)）及無效板厚／開孔參數之 fail-closed BLOCKED 檢核。Enforced strict v < vc punching boundary, h <= 200 mm link prohibition FAIL, and fail-closed geometry validation.
-- **移除／剷除 (Removed)**：移除托板外緣 0.75 × As_top 隱性估算、沖切開孔圓弧近似公式及未驗證小開孔靜默豁免。Removed legacy 0.75 × As_top drop-edge assumption, circular-arc opening approximation and silent small-hole exemption.
 <!-- AUTO-CHANGELOG-END -->
 
 ## 本地開發與驗證指令

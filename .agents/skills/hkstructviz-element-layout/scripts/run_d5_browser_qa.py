@@ -3,7 +3,7 @@
 Use --qa QA_TREE --product PRODUCT_REPO --product-sha SHA --out NEW_DIR.
 Add --station-only for the same formal station() used by the full matrix; optionally --base URL.
 D1 UI-version strings are narrowly rebound with exact reversal and AST evidence.
-python3 skills/hkstructviz-element-layout/scripts/run_d5_browser_qa.py --root . --expected-sha $(git rev-parse HEAD) --out docs/audits/phase-1-d5/rehearsal --port 4295
+python3 .agents/skills/hkstructviz-element-layout/scripts/run_d5_browser_qa.py --root . --expected-sha $(git rev-parse HEAD) --out docs/audits/phase-1-d5/rehearsal --port 4295
 Requires Node/npm, candidate node_modules, Python Playwright, Chromium, WebKit,
 Pillow and pdftotext. Exit 0 ONLY if every frozen automated row passes and no exceptions;
 manual iPhone remains an explicit hold and makes the signed gate unavailable.

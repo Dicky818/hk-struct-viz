@@ -39,8 +39,8 @@ Classify every entry strictly as `verified`, `discrepancy open` (an absent manda
 Freeze independent first-principles expectations and tolerances **before** running the solver:
 
 ```bash
-AUDIT_REPO_ROOT="/home/ubuntu/hk-struct-viz" \
-  npx -y tsx "/home/ubuntu/skills/structural-calculation-audit/scripts/run_calculation_audit.ts"
+AUDIT_REPO_ROOT="." \
+  npx -y tsx ".agents/skills/structural-calculation-audit/scripts/run_calculation_audit.ts"
 ```
 
 Verify all three canonical pilot tracks:
@@ -57,8 +57,8 @@ Verify all three canonical pilot tracks:
 Run the disposable-sandbox mutation check to prove the audit suite actually catches real defects:
 
 ```bash
-python3 "/home/ubuntu/skills/structural-calculation-audit/scripts/run_mutation_check.py" \
-  --repo "/home/ubuntu/hk-struct-viz"
+python3 ".agents/skills/structural-calculation-audit/scripts/run_mutation_check.py" \
+  --repo "."
 ```
 
 Require **4/4 mutants detected for the exact expected assertion**:

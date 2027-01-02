@@ -7,3 +7,7 @@ dist
 # Independent Python validation artifacts
 __pycache__/
 *.py[cod]
+
+# On-demand Graphify local AST graph outputs
+graphify-out/
+.graphify/

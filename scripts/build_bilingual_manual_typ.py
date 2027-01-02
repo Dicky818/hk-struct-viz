@@ -15,6 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PKG_PATH = ROOT / "package.json"
 CHANGELOG_PATH = ROOT / "src/data/changelog.json"
 SNAPSHOT_PATH = ROOT / "src/data/workedExamples.snapshot.json"
+TEXTBOOK_PATH = ROOT / "src/data/textbookData.json"
 MANUAL_DIR = ROOT / "scripts/manual"
 OUT_TYP_PATH = MANUAL_DIR / "main.typ"
 PUBLIC_DIR = ROOT / "public"
@@ -43,11 +44,11 @@ def fmt_num(v, digits=2):
 
 def _calc_row(label: str, expr: str, note: str = "", underline: bool = False, op: str = "=") -> str:
     val_markup = f"#underline[{esc(expr)}]" if underline else esc(expr)
-    note_markup = f"#text(size: 7.3pt, fill: luma(85))[{esc(note)}]" if note else ""
+    note_markup = f"#text(size: 7.6pt, fill: luma(85))[{esc(note)}]" if note else ""
     return (
-        f"    [#align(right)[#text(size: 7.8pt, fill: rgb(\"#1e293b\"))[{esc(label)}]]], "
-        f"[#align(center)[#text(size: 7.8pt, fill: rgb(\"#0f4c81\"))[{esc(op)}]]], "
-        f"[#text(size: 7.8pt, fill: rgb(\"#0f4c81\"))[{val_markup}]], "
+        f"    [#align(right)[#text(size: 8.2pt, fill: rgb(\"#1e293b\"))[{esc(label)}]]], "
+        f"[#align(center)[#text(size: 8.2pt, fill: rgb(\"#1a4b84\"))[{esc(op)}]]], "
+        f"[#text(size: 8.2pt, fill: rgb(\"#1a4b84\"))[{val_markup}]], "
         f"[{note_markup}],"
     )
 
@@ -57,7 +58,7 @@ def _calc_table(rows: list[str]) -> str:
     return (
         "#table(\n"
         "  columns: (27%, 3.5%, 44.5%, 25%),\n"
-        "  inset: (x: 2.2pt, y: 1.7pt),\n"
+        "  inset: (x: 2.5pt, y: 2.0pt),\n"
         "  stroke: none,\n"
         f"{inner}\n"
         ")"
@@ -66,8 +67,8 @@ def _calc_table(rows: list[str]) -> str:
 
 def _calc_section(title: str, rows: list[str]) -> str:
     return (
-        "  #block(breakable: false, width: 100%, above: 0.35em, below: 0.15em)[\n"
-        f"    #text(size: 8.2pt, weight: \"bold\", fill: rgb(\"#0f4c81\"))[{esc(title)}]\n"
+        "  #block(breakable: false, width: 100%, above: 0.42em, below: 0.2em)[\n"
+        f"    #text(size: 8.6pt, weight: \"bold\", fill: rgb(\"#1a4b84\"))[{esc(title)}]\n"
         f"    {_calc_table(rows)}\n"
         "  ]"
     )
@@ -529,10 +530,352 @@ def render_release_history_table(changelog: list[dict], max_rows: int = 12) -> s
 """
 
 
+def render_textbook_table(tbl: dict) -> str:
+    headers = tbl["headers"]
+    rows = tbl["rows"]
+    ncols = len(headers)
+    col_spec = ", ".join(["1fr"] * ncols)
+    hdr_cells = ", ".join(f"[*{esc(h)}*]" for h in headers)
+    body_lines = []
+    for row in rows:
+        cells = ", ".join(f"[{esc(c)}]" for c in row)
+        body_lines.append(f"    {cells},")
+    body_str = "\n".join(body_lines)
+    return (
+        f"#block(breakable: false, width: 100%, above: 0.45em, below: 0.55em)[\n"
+        f"  #text(size: 8.3pt, weight: \"bold\", fill: report-accent)[{esc(tbl['captionZh'])}]\n"
+        f"  #v(0.2em)\n"
+        f"  #table(\n"
+        f"    columns: ({col_spec}),\n"
+        f"    inset: 4.5pt,\n"
+        f"    stroke: 0.45pt + rgb(\"#cbd5e1\"),\n"
+        f"    fill: (_, y) => if y == 0 {{ rgb(\"#e2ecf7\") }} else if calc.odd(y) {{ rgb(\"#f8fafc\") }} else {{ white }},\n"
+        f"    table.header({hdr_cells}),\n"
+        f"    ..({body_str})\n"
+        f"  )\n"
+        f"]\n"
+    )
+
+
+def render_textbook_chapter(
+    ch: dict,
+    by_el: dict[str, list[dict]],
+    case_study: dict | None = None,
+    proj_benchmark_block: str = "",
+) -> str:
+    parts: list[str] = []
+    parts.append("\n#pagebreak(weak: true)\n")
+    parts.append(f"= 第 {esc(ch['number'])} 章：{esc(ch['titleZh'])} · {esc(ch['titleEn'])}\n\n")
+
+    obj_items = "\n".join(f"- {esc(o)}" for o in ch.get("learningObjectivesZh", []))
+    clause_items = "\n".join(
+        f"- *{esc(c['clause'])}*（{esc(c['code'])}）：{esc(c['descZh'])}"
+        for c in ch.get("keyClauses", [])
+    )
+    parts.append(
+        "#chapter-opener(\n"
+        f"  [{esc(ch['partZh'])} · {esc(ch['partEn'])}],\n"
+        f"  [{esc(ch['number'])}],\n"
+        f"  [{esc(ch['titleZh'])}],\n"
+        f"  [{esc(ch['titleEn'])}],\n"
+        f"  [{esc(ch['subtitleZh'])}],\n"
+        f"  [\n{obj_items}\n  ],\n"
+        f"  [\n{clause_items}\n  ],\n"
+        ")\n\n"
+    )
+
+    if ch.get("diagramId"):
+        diag_path = f"diagrams/{ch['diagramId']}.svg"
+        parts.append(
+            f"#figure-box(\"{diag_path}\", [{esc(ch.get('diagramCaptionZh', ''))}], [{esc(ch.get('diagramCaptionEn', ''))}])\n\n"
+        )
+
+    for sec in ch.get("sections", []):
+        parts.append(f"== {esc(sec['headingZh'])} · {esc(sec['headingEn'])}\n\n")
+        p_zh = sec.get("paragraphsZh", [])
+        p_en = sec.get("paragraphsEn", [])
+        for idx, pz in enumerate(p_zh):
+            parts.append(f"{esc(pz)}\n\n")
+            if idx < len(p_en) and p_en[idx]:
+                parts.append(f"#text(size: 8.6pt, fill: luma(75))[{esc(p_en[idx])}]\n\n")
+
+        for eq in sec.get("equations", []):
+            parts.append(
+                f"#eq-box([{esc(eq['eqNo'])}], [{esc(eq['labelZh'])} · {esc(eq['labelEn'])}], [$ {eq['typst']} $])\n"
+            )
+
+        for tbl in sec.get("tables", []):
+            parts.append(render_textbook_table(tbl))
+
+        for callout in sec.get("callouts", []):
+            kind = callout["kind"]
+            badge = (
+                "原則原理 · KEY PRINCIPLE"
+                if kind == "principle"
+                else "屋宇署條文精要 · HK BD CoP SPOTLIGHT"
+                if kind == "cop"
+                else "工程警戒 · ENGINEERING CAUTION"
+            )
+            title_txt = f"{callout['titleZh']} · {callout['titleEn']}"
+            parts.append(
+                f"#callout-box(\"{kind}\", [{esc(badge)}], [{esc(title_txt)}], [{esc(callout['bodyZh'])}], [{esc(callout['bodyEn'])}])\n"
+            )
+
+    # Chapter 3 Special: PolyU CSE30310 Lecture 5 Continuous T-Beam ABCD Case Study
+    if case_study is not None:
+        parts.append(f"\n== {esc(case_study['titleZh'])}\n\n")
+        parts.append(f"#text(size: 8.4pt, fill: luma(80))[{esc(case_study['sourceNote'])}]\n\n")
+        parts.append(f"{esc(case_study['problemZh'])}\n\n")
+        parts.append(
+            "#figure-box(\"diagrams/continuous-tbeam-abcd.svg\", [圖 3.2：PolyU CSE30310 三跨連續 T 形梁 ABCD（3×5.0 m）Table 6.6 彎矩包絡與配筋分區。], [Fig. 3.2: Continuous 3-span T-beam ABCD moment envelope — midspans act as T-beams; interior supports act as doubly reinforced rectangular sections.])\n\n"
+        )
+        for st in case_study["steps"]:
+            parts.append(
+                "#block(breakable: false, width: 100%, radius: 4pt, fill: rgb(\"#f8fafc\"), stroke: 0.5pt + rgb(\"#cbd5e1\"), inset: 7pt, above: 0.35em, below: 0.4em)[\n"
+                f"  #grid(columns: (1fr, auto), gutter: 6pt, [#text(size: 8.6pt, weight: \"bold\", fill: report-accent)[{esc(st['stepNo'])} · {esc(st['headingZh'])}]], [#box(fill: rgb(\"#ecfdf5\"), stroke: 0.4pt + rgb(\"#059669\"), radius: 3pt, inset: (x: 5pt, y: 2pt))[#text(size: 7.4pt, weight: \"bold\", fill: rgb(\"#065f46\"))[{esc(st['resultBadge'])}]]])\n"
+                f"  #v(0.2em)\n"
+                f"  #text(size: 8.2pt)[{esc(st['summaryZh'])}]\n"
+                f"  #v(0.25em)\n"
+                f"  #align(center)[#text(size: 9.2pt, fill: rgb(\"#0f172a\"))[$ {st['typst']} $]]\n"
+                "]\n"
+            )
+
+    # Extra element reference tables preserved cleanly
+    el_key = ch.get("elementKey")
+    if el_key == "column":
+        parts.append(
+            """== 柱端部支承條件 1–4 與側移（Braced / Unbraced）對照表 · End Conditions 1–4 Reference
+
+#block(breakable: false)[
+#table(
+  columns: (14%, 22%, 32%, 32%),
+  inset: 5pt,
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  fill: (_, y) => if y == 0 { rgb("#e2ecf7") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+  table.header([*條件*], [*支承類型*], [*繁體中文工程含義（Cl. 6.2.1.1(e)）*], [*English Meaning (Tables 6.11–6.12)*]),
+  [*Cond. 1*], [剛接 Fixed], [柱端與剛度至少相等的梁或基礎整體澆築，轉動完全受約束。], [Monolithic connection to beams/base of at least equal stiffness.],
+  [*Cond. 2*], [半剛接 Semi-rigid], [柱端與較淺梁整體連接，提供部分轉動約束。], [Monolithic connection to shallower beams providing partial restraint.],
+  [*Cond. 3*], [鉸支 Pinned], [名義鉸接支座，可自由轉動但水平位移受約束。], [Nominal pin allowing rotation with negligible moment restraint.],
+  [*Cond. 4*], [自由端 Free End], [僅適用於*無支撐柱頂*自由懸臂端（如 CL5，`β = 2.20`）；有支撐或底端選用一律 BLOCKED。], [Free cantilever top in *Unbraced* columns only; fail-closed BLOCKED otherwise.],
+)
+]
+#v(0.4em)
+"""
+        )
+    elif el_key == "slab":
+        parts.append(
+            """== 樓板抗剪與沖切檢核清單（D2-SLAB-01 三階段新規）· Slab Shear & Punching Checklist
+
+#block(breakable: false)[
+#table(
+  columns: (22%, 39%, 39%),
+  inset: 5pt,
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  fill: (_, y) => if y == 0 { rgb("#e2ecf7") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+  table.header([*板型 Slab Type*], [*必要參數與檢核重點（繁中）*], [*Key Inputs & Fail-Closed Guards (En)*]),
+  [*雙向實心板* #linebreak() Two-Way Solid], [分別確認 X／Y 向支座頂筋（`slabYTopBarDia/SpacingMm`），逐邊按 Table 6.7 / 6.3 / 6.8 檢核。], [Explicit X & Y support top steel; per-edge Table 6.7 / 6.3 / 6.8 shear checks.],
+  [*密肋／井字板* #linebreak() Ribbed / Waffle], [實心頭外緣負彎矩肋抗剪用實配頂筋與 `d_top`，嚴格 `v < vc`；`1.5d` 切入密肋標示 `NOT_ASSESSED`。], [Solid-head hogging rib shear uses provided top steel & `d_top`, strict `v < vc`, and Cl. 6.1.4.4(a) guard.],
+  [*無梁平板* #linebreak() Flat Slab], [托板外緣獨立輸入實配外緣頂筋（缺欄 `BLOCKED`）；Fig. 6.14 精確射線扣減；`h ≤ 200 mm` 需箍筋直接 `FAIL`。], [Independent drop-edge steel (`BLOCKED` if missing); exact Fig. 6.14 ray opening deduction; `h <= 200 mm` link need `FAIL`.],
+  [*轉換板* #linebreak() Transfer Plate], [600–4000 mm 多層鋼筋形心、上下柱雙重沖切與 Cl. 6.9 3D STM；維持誠實範圍標記。], [Multi-layer steel centroid, dual punching, Cl. 6.9 3D STM; honest `NOT ASSESSED` scope verdicts.],
+)
+]
+#v(0.4em)
+"""
+        )
+    elif el_key == "pile-cap":
+        parts.append(
+            r"""== 2 樁／3 樁／4 樁承台桁架公式與短剪跨增強對照（IVE CH7 & HKCP Cl. 6.7.3）
+
+#block(breakable: false)[
+#table(
+  columns: (16%, 24%, 22%, 38%),
+  inset: 5pt,
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  fill: (_, y) => if y == 0 { rgb("#e2ecf7") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
+  table.header([*承台型式*], [*桁架底筋拉力*], [*短剪跨增強*], [*適用條件與安全閘*]),
+  [*2 樁承台*], [$T = (F_u L)/(4 d)$], [梁式 $v_c (2.0 d \/ a_v)$], [面外彎矩 $M_y != 0$ 強制 `BLOCKED`；承台寬 $>= max(phi+2e, c_y+200)$。],
+  [*3 樁承台*], [$T_("band") = (F_u L)/(9 d)$], [板式 $v_c (1.5 d \/ a_v)$], [六頂點等邊切角三角形精確面積與 `0.2φ` 切面寬度。],
+  [*4 樁承台*], [$T_("chord") = (F_u L)/(8 d)$], [板式 $v_c (1.5 d \/ a_v)$], [$L\/phi <= 3$ 豁免沖切；$L\/phi > 3$ 觸發 `1.5φ` 拉力帶、`3φ` 剪力帶與 `1.5d` 沖切。],
+)
+]
+#v(0.4em)
+"""
+        )
+
+    if proj_benchmark_block:
+        parts.append(proj_benchmark_block)
+
+    # Render linked worked examples from snapshot
+    if el_key and by_el.get(el_key):
+        parts.append("\n== 本章五個單一數據源實算例題 · Five Single-Source Worked Examples\n\n")
+        for ex in by_el[el_key]:
+            parts.append(render_example_card(ex))
+
+    return "".join(parts)
+
+
+def render_appendix_a(bd_codes: list[dict], geoguides: list[dict]) -> str:
+    parts: list[str] = []
+    parts.append("\n#pagebreak(weak: true)\n")
+    parts.append("= 附錄 A：香港屋宇署全部 39 本作業守則、設計手冊與指引總目暨 CEDD Geoguides 1–7\n\n")
+    parts.append(
+        "下表完整收錄香港特別行政區政府屋宇署（BD）官方總覽頁（`bd.gov.hk`）五大類別全部 39 份現行作業守則、設計手冊及技術指引（核對基準：2026 年 9 月），連同土木工程拓展署土力工程處（CEDD GEO）7 本岩土工程指南。線上互動教科書版本中每項均可直接點擊開啟官方 PDF。\n\n"
+    )
+    rows = []
+    for c in bd_codes:
+        rows.append(
+            f"  [*{c['no']}*], [{esc(c['categoryZh'])}], [*{esc(c['title'])}* #linebreak() #text(size: 7pt, fill: luma(90))[{esc(c['edition'])}]], [{esc(c['scopeZh'])}],"
+        )
+    parts.append(
+        "#set text(size: 7.6pt)\n"
+        "#table(\n"
+        "  columns: (5%, 12%, 41%, 42%),\n"
+        "  inset: 3.8pt,\n"
+        "  stroke: 0.4pt + rgb(\"#cbd5e1\"),\n"
+        "  fill: (_, y) => if y == 0 { rgb(\"#e2ecf7\") } else if calc.odd(y) { rgb(\"#f8fafc\") } else { white },\n"
+        "  table.header([*No.*], [*分類*], [*官方文件名稱與現行版本*], [*適用工程範疇摘要*]),\n"
+        + "\n".join(rows)
+        + "\n)\n#set text(size: 9.8pt)\n\n"
+    )
+
+    gg_rows = []
+    for g in geoguides:
+        gg_rows.append(
+            f"  [*GG{g['no']}*], [*{esc(g['title'])}*], [{esc(g['edition'])}], [{esc(g['scopeZh'])}],"
+        )
+    parts.append(
+        "== CEDD 土力工程處岩土工程指南（Geoguides 1–7，良好實務建議標準）\n\n"
+        "#block(breakable: false)[\n"
+        "#set text(size: 7.9pt)\n"
+        "#table(\n"
+        "  columns: (8%, 31%, 15%, 46%),\n"
+        "  inset: 4.5pt,\n"
+        "  stroke: 0.45pt + rgb(\"#cbd5e1\"),\n"
+        "  fill: (_, y) => if y == 0 { rgb(\"#e2ecf7\") } else if calc.odd(y) { rgb(\"#f8fafc\") } else { white },\n"
+        "  table.header([*編號*], [*指南名稱*], [*版本*], [*工程範疇與岩土溯源守則*]),\n"
+        + "\n".join(gg_rows)
+        + "\n)\n]\n"
+    )
+    return "".join(parts)
+
+
+def render_appendix_b(rebar: dict) -> str:
+    parts: list[str] = []
+    parts.append("\n#pagebreak(weak: true)\n")
+    parts.append("= 附錄 B：香港標準鋼筋截面積與雙肢箍筋 Asv/sv 速查表（PolyU CSE30310）\n\n")
+    parts.append(f"{esc(rebar['sourceNote'])}\n\n")
+
+    # Table B.1: 1-12 bars
+    counts = rebar["barCounts"]
+    hdr1 = ", ".join(["[*φ (mm)*]"] + [f"[*{n} 支*]" for n in counts])
+    rows1 = []
+    for d in rebar["barDiasMm"]:
+        vals = rebar["barCountAreasMm2"][str(d)]
+        cells = ", ".join([f"[*T{d}*]"] + [f"[{v}]" for v in vals])
+        rows1.append(f"  {cells},")
+    parts.append(
+        "== 表 B.1：1–12 支標準鋼筋總截面積（mm²）\n"
+        "#block(breakable: false)[\n"
+        "#set text(size: 7.5pt)\n"
+        "#table(\n"
+        f"  columns: (auto, {', '.join(['1fr'] * len(counts))}),\n"
+        "  align: (left, " + ", ".join(["right"] * len(counts)) + "),\n"
+        "  inset: 3.6pt,\n"
+        "  stroke: 0.4pt + rgb(\"#cbd5e1\"),\n"
+        "  fill: (_, y) => if y == 0 { rgb(\"#e2ecf7\") } else if calc.odd(y) { rgb(\"#f8fafc\") } else { white },\n"
+        f"  table.header({hdr1}),\n"
+        + "\n".join(rows1)
+        + "\n)\n]\n\n"
+    )
+
+    # Table B.2: Spacing mm2/m
+    sp = rebar["spacingsMm"]
+    hdr2 = ", ".join(["[*φ / 間距*]"] + [f"[*\\@{s}*]" for s in sp])
+    rows2 = []
+    for d in rebar["barDiasMm"]:
+        vals = rebar["barSpacingAreasMm2PerM"][str(d)]
+        cells = ", ".join([f"[*T{d}*]"] + [f"[{v}]" for v in vals])
+        rows2.append(f"  {cells},")
+    parts.append(
+        "== 表 B.2：樓板與牆身每米寬度鋼筋面積（mm²/m）\n"
+        "#block(breakable: false)[\n"
+        "#set text(size: 7.5pt)\n"
+        "#table(\n"
+        f"  columns: (auto, {', '.join(['1fr'] * len(sp))}),\n"
+        "  align: (left, " + ", ".join(["right"] * len(sp)) + "),\n"
+        "  inset: 3.6pt,\n"
+        "  stroke: 0.4pt + rgb(\"#cbd5e1\"),\n"
+        "  fill: (_, y) => if y == 0 { rgb(\"#e2ecf7\") } else if calc.odd(y) { rgb(\"#f8fafc\") } else { white },\n"
+        f"  table.header({hdr2}),\n"
+        + "\n".join(rows2)
+        + "\n)\n]\n\n"
+    )
+
+    # Table B.3: 2-leg links Asv/sv
+    lsp = rebar["linkSpacingsMm"]
+    hdr3 = ", ".join(["[*雙肢 2L / sv*]"] + [f"[*\\@{s}*]" for s in lsp])
+    rows3 = []
+    for d in rebar["linkDiasMm"]:
+        vals = rebar["linkTwoLegAsvOverSv"][str(d)]
+        cells = ", ".join([f"[*2L-φ{d}*]"] + [f"[{v:.3f}]" for v in vals])
+        rows3.append(f"  {cells},")
+    parts.append(
+        "== 表 B.3：雙肢箍筋（2-Leg Links）抗剪配筋率 Asv/sv（mm²/mm）\n"
+        "#block(breakable: false)[\n"
+        "#set text(size: 7.4pt)\n"
+        "#table(\n"
+        f"  columns: (auto, {', '.join(['1fr'] * len(lsp))}),\n"
+        "  align: (left, " + ", ".join(["right"] * len(lsp)) + "),\n"
+        "  inset: 3.4pt,\n"
+        "  stroke: 0.4pt + rgb(\"#cbd5e1\"),\n"
+        "  fill: (_, y) => if y == 0 { rgb(\"#e2ecf7\") } else if calc.odd(y) { rgb(\"#f8fafc\") } else { white },\n"
+        f"  table.header({hdr3}),\n"
+        + "\n".join(rows3)
+        + "\n)\n]\n"
+    )
+    return "".join(parts)
+
+
+def render_appendix_c(rules: list[dict], changelog: list[dict], version: str, example_count: int) -> str:
+    parts: list[str] = []
+    parts.append("\n#pagebreak(weak: true)\n")
+    parts.append("= 附錄 C：6 大結構工程合理性手算核對法則與版本演進摘要\n\n")
+    parts.append("任何軟件輸出皆須經獨立工程師心算／手算量級交叉核對，切忌盲目採信計算機報表：\n\n")
+    for r in rules:
+        parts.append(
+            f"#eq-box([{esc(r['no'])}], [{esc(r['titleZh'])} · {esc(r['titleEn'])}], [$ {r['formulaTypst']} $])\n"
+            f"#text(size: 8.4pt)[{esc(r['guidanceZh'])}]\n"
+            f"#v(0.25em)\n"
+        )
+    parts.append(f"\n== 近期版本演進摘要 · Release Evolution (`v0.12.0 → v{esc(version)}`)\n\n")
+    parts.append(render_release_history_table(changelog, max_rows=10))
+    parts.append(
+        f"""
+#v(0.7em)
+#block(
+  width: 100%,
+  inset: 8.5pt,
+  radius: 4pt,
+  fill: rgb("#eef4fb"),
+  stroke: 0.6pt + report-accent,
+  breakable: false,
+)[
+  #text(size: 8.4pt, fill: rgb("#0f172a"))[
+    *線上平台、互動教科書與開源倉庫 · Live Static Webapp, Online Textbook & Repository:* #linebreak()
+    Webapp: `https://dicky818.github.io/hk-struct-viz/` · Online Reader: `?manual=1` · GitHub: `https://github.com/Dicky818/hk-struct-viz` #linebreak()
+    本教科書 PDF 對應版本：`v{esc(version)}`（`HKStructViz-User-Manual-v{esc(version)}.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 {example_count} 個單一數據源算例，或於網頁右上角點擊「線上教科書 Textbook」以紙本淺色模式互動閱讀。
+  ]
+]
+"""
+    )
+    return "".join(parts)
+
+
 def main() -> int:
     pkg = json.loads(PKG_PATH.read_text(encoding="utf-8"))
     changelog = json.loads(CHANGELOG_PATH.read_text(encoding="utf-8"))
     data = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    textbook = json.loads(TEXTBOOK_PATH.read_text(encoding="utf-8"))
 
     version = pkg["version"]
     latest_cl = changelog[0]
@@ -550,6 +893,11 @@ def main() -> int:
         )
         return 1
 
+    # Ensure crisp vector SVG diagrams exist before Typst compilation
+    diag_gen = ROOT / "scripts" / "generate_manual_diagrams.py"
+    if diag_gen.exists():
+        subprocess.run([sys.executable, str(diag_gen)], check=True)
+
     release_date = latest_cl.get("releaseDate", "")
     examples = data["examples"]
     proj = data["projectBenchmark"]
@@ -564,184 +912,18 @@ def main() -> int:
     c1_sls = next(c for c in c1["caseTotals"] if c["caseId"] == "SLS1")
     c1_uls = next(c for c in c1["caseTotals"] if c["caseId"] == "ULS1")
 
-    sections_meta = [
-        (
-            "beam",
-            "梁與轉換梁模組指南及 5 個實算例子 · Beam & Transfer Beam Workspace (BM1–BM5)",
-            "支援簡支梁、懸臂梁、2–5 跨等跨／不等跨連續梁及「轉換梁（Transfer Beam，Cl. 5.5 + 2024 年 4 月修訂 Cl. 6.9 壓拉桿模型 STM）」模式，涵蓋矩形、T 形與 L 形截面、固定／鉸支／滾支端支座、多工況活載棋盤分佈包絡（CoP Concrete 2013 Cl. 5.2.5 / Table 2.1）、高強混凝土分段中性軸係數（K' = 0.156 / 0.120 / 0.094）、Table 6.3 抗剪及 Table 7.3–7.5 撓度核對。自 v0.16.4 起，3D 切面、內力圖（BMD/SFD/AFD）及 A4 列印嚴格共用離散求解站並支援 3D 點選截面，彎矩、剪力與軸力各自獨立標示單位；無效梁高觸發 Fail-Closed BLOCKED（v0.16.2）；轉換梁模式強制誠實範圍判定（不發出無條件全局 PASS，並依 Cl. 6.9.3.5 檢核 0.25% 腹板鋼筋網與 Cl. 7.2.4 早期熱裂）。",
-            "Supports simply-supported, cantilever, 2–5 span unequal continuous beams, and Transfer Beam mode (HKCP-2020 Cl. 5.5 + Apr 2024 Cl. 6.9 Strut-and-Tie Model, Cl. 6.1.2.5(g) short shear span, Cl. 6.9.3.5 0.25% web mesh, Cl. 7.2.4 thermal crack control, and honest FAIL/BLOCKED/NOT ASSESSED scope verdicts). Since v0.16.4, 3D cut planes, BMD/SFD/AFD diagrams, and A4 print share the exact discrete solver stations with interactive 3D picking and per-force unit labels; invalid section depth triggers Fail-Closed BLOCKED.",
-        ),
-        (
-            "column",
-            "柱模組使用指南、端部條件 1–4 詳解與 5 個實算例子 · Column Workspace, End Conditions 1–4 & Examples (CL1–CL5)",
-            "支援矩形及圓形（含螺旋箍筋 Cl. 6.2.1.4(e)(iii) Eq. 6.58a）鋼筋混凝土柱，具備多工況雙向偏心 N–Mx–My 3D 極限破壞曲面及同截面帶符號抗剪檢核（Eq. 6.22）。側欄內置端部支承條件 1–4 對照卡（Condition 1 剛接 Fixed、Condition 2 半剛接 Semi-rigid、Condition 3 鉸支 Pinned、Condition 4 自由端 Free End — 僅限無支撐柱頂 Unbraced Top，且兩端不得同為 3/4；Braced vs Unbraced 明確區分是否具側向滾支／側移自由度）。",
-            "Supports rectangular and circular (including helical links per Cl. 6.2.1.4(e)(iii) Eq. 6.58a) RC columns with multi-case biaxial N–Mx–My 3D failure surfaces and same-section signed shear checks (Eq. 6.22). Includes the interactive End Conditions 1–4 guide (Fixed / Semi-rigid / Pinned / Free End) and Braced vs Unbraced Table 6.11–6.12 fail-closed guards.",
-        ),
-        (
-            "slab",
-            "樓板與轉換板模組指南（含 D2-SLAB-01 三階段抗剪／沖切）及 5 個例子 · Slab & Transfer Plate Workspace (SL1–SL5)",
-            "涵蓋五大結構系統：單向板、雙向板（Table 6.5–6.7 九類支承邊界）、無梁平板（Flat Slab）、密肋／井字板（Waffle / Ribbed Slab）及轉換板（Transfer Plate，600–4000 mm 多層鋼筋形心、上下柱雙重沖切與 Cl. 6.9 三維 STM；缺少幾何證據時不享小開孔豁免）。自 v0.16.6–v0.16.8 完成 D2-SLAB-01 三階段修復後，全面落實：(1) 雙向實心板逐邊 Table 6.7 線剪力與獨立 Y 向頂筋檢核、取消 Table 6.3 深度因子暗夾；(2) 密肋／井字板實心頭外緣負彎矩肋抗剪改用實配頂筋與 d_top、每肋頂筋枝數（waffleTopBarsPerRib）、Cl. 6.1.4.4(g) 嚴格 v < vc 及 Cl. 6.1.4.4(a) 雙向 1.5d 沖切切入密肋區 NOT_ASSESSED 守衛；(3) 無梁平板柱周與托板外緣改用普通板頂層深度與實配外緣頂筋（舊檔缺欄 Fail-Closed BLOCKED）、Fig. 6.14 精確矩形周界射線開孔扣減（多孔開孔 NOT_ASSESSED）、h ≤ 200 mm 需沖切箍筋直接 FAIL、以及 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 鋼筋錨固確認機制。",
-            "Covers five structural systems: One-Way, Two-Way (Table 6.5–6.7), Flat Slab, Ribbed/Waffle Slab, and Transfer Plate (600–4000 mm multi-layer steel centroid, dual punching, Cl. 6.9 3D STM, and strict opening-exemption evidence rules). Following D2-SLAB-01 Phases 1–3 (v0.16.6–v0.16.8), the solver enforces: (1) two-way per-edge Table 6.7 linear shear with explicit Y top steel and un-clamped Table 6.3 depth factor; (2) ribbed/waffle solid-head hogging rib shear using provided top steel and d_top, strict v < vc (Cl. 6.1.4.4(g)), and Cl. 6.1.4.4(a) NOT_ASSESSED guard when 1.5d cuts into ribs; (3) flat-slab column and drop-panel outer-edge punching with independent drop-edge top steel (legacy missing-field Fail-Closed BLOCKED), exact Fig. 6.14 rectangular ray opening deduction (multi-opening NOT_ASSESSED), h <= 200 mm link prohibition FAIL, and Cl. 6.1.2.5(c)/6.1.5.7(c) anchorage confirmation.",
-        ),
-        (
-            "wall",
-            "結構牆／剪力牆模組指南與 5 個實算例子 · Structural Wall Workspace (WL1–WL5)",
-            "分析單片固定底懸臂結構牆在頂部軸力、側向推力、均布風壓及自重（24.5 kN/m³）下的全高軸力、剪力與彎矩包絡，自動尋找反向側荷載引起的內部 V=0 極值點（WL2）。自 v0.13.0 起進一步補齊 HKCP-2020 Cl. 6.2.2 短牆／長細軸壓、24 層面內壓彎應變協調、面內抗剪、Cl. 9.6.2 豎向筋、Cl. 9.6.3 水平筋與 Cl. 9.9.3.1 軸壓比檢核。當牆長厚比 L/t ≤ 4.0（如 WL4）時觸發 Fail-Closed 封鎖，依 Cl. 6.2.1.1 提示改按柱設計。",
-            "Analyzes fixed-base cantilevered RC shear walls under top axial/horizontal loads, lateral pressure, and self-weight (24.5 kN/m³), locating interior V=0 extrema (WL2). Since v0.13.0, also covers Cl. 6.2.2 short/slender axial capacity, 24-layer in-plane strain-compatibility flexure, in-plane shear, Cl. 9.6.2/9.6.3 vertical & horizontal detailing, and Cl. 9.9.3.1 axial ratio. Enforces a Fail-Closed block when L/t <= 4.0 (WL4, Cl. 6.2.1.1).",
-        ),
-        (
-            "staircase",
-            "樓梯模組指南、ST1 基準與 5 個實算例子 · Staircase Workspace & Examples (ST1–ST5)",
-            "分析簡支直跑及整體現澆含上下平台之鋼筋混凝土樓梯（CoP Concrete 2013 Cl. 6.6.1.2 Eq. 6.70 & Cl. 6.6.1.3），將斜腰板與三角踏步自重精確換算至水平投影面，計算有效跨度 L_eff 並同步繪製局部斜向 BMD／SFD／AFD（顯示切面值與 |max|），區分 1 m 單位板帶反力與全梯寬 B 總反力。自 v0.18.0 起深度整合 stairDesign.ts 進階檢核至 KPI、右側溯源、A4 列印與本說明書，完整涵蓋 Table 6.3 無箍筋腰板抗剪（含 0.67 深度係數下限及 80 MPa 上限）、Table 7.3–7.4 暨 Cl. 6.6.2.1（梯段佔比 ≥ 60% 之 +15% 跨厚比增益）撓度檢核、Cl. 9.3.1.1(a) 橫向分布筋與 Cl. 8.4.4 陰角防拉脫交叉錨固 L_anc；4.5 kN 集中活載與直接裂縫寬度仍誠實標示為 NOT ASSESSED。ST1 基準固定為面層 1.0 kPa（w_ULS = 18.042 kN/m、M_max = 29.228 kN·m/m），並附「只改一項至 1.5 kPa」練習對照。",
-            "Designs simply-supported and monolithic RC stair flights with optional landings (Cl. 6.6.1.2 Eq. 6.70 & Cl. 6.6.1.3), projecting inclined waist and triangular steps onto horizontal plan, plotting inclined local BMD/SFD/AFD with |max| readouts, and distinguishing 1 m strip vs full-width B reactions. Since v0.18.0, stairDesign.ts is deeply integrated into KPIs, provenance, A4 print, and this manual: Table 6.3 waist shear without links (0.67 floor, 80 MPa cap), Table 7.3–7.4 + Cl. 6.6.2.1 (+15% flight bonus) deflection, Cl. 9.3.1.1(a) transverse steel, and Cl. 8.4.4 re-entrant corner anchorage L_anc, while keeping 4.5 kN point load and direct crack width honestly NOT ASSESSED. Maintains ST1 1.0 kPa baseline + 1.5 kPa single-parameter exercise.",
-        ),
-        (
-            "pad-footing",
-            "獨立基礎模組指南（含 CEDD Geoguides 1–7）與 5 個實算例子 · Pad Footing Workspace (PF1–PF5)",
-            "第 6 個核心構件：單柱剛性矩形鋼筋混凝土獨立基礎，依據屋宇署《基礎作業守則 2017（2024 版 + 2025 年 9 月修訂）》Cl. 4.2–4.4.1、《混凝土作業守則 2013（2020 版）》Cl. 6.7.1–6.7.2 及土木工程拓展署（CEDD）Geoguides 1–7 岩土工程指南。自 v0.16.1 起，匯入舊檔或輸入介面欠缺明確容許承壓值 qa 或地勘依據時直接 Fail-Closed 封鎖（絕不擅自補上 250 kPa 預設值）；自 v0.16.5 起移除所有容量門檻之 1e-6 偏移，嚴格落實不放水邊界判定。嚴格分離 SLS 地基承壓與 ULS 淨反力 RC 設計（柱面雙向抗彎、1.0d 單向剪、柱面壓剪及 1.5d 沖切）；基底出現負壓脫空（q_min < 0，如 PF4）時以紅斜線顯示脫空區並直接封鎖；沉降與滑移／傾覆明示 NOT ASSESSED。",
-            "6th RC element: single-column rigid rectangular RC pad footing compliant with HK BD CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend.), CoP Concrete 2013 Cl. 6.7.1–6.7.2, and CEDD Geoguides 1–7. Since v0.16.1, missing soilBearingKPa or GI provenance fails closed BLOCKED on both UI and A4 print (zero silent 250 kPa fallback); since v0.16.5, all capacity checks use unpadded limits (1e-6 padding removed). Separates SLS bearing from ULS net RC flexure/1.0d shear/1.5d punching, blocks partial uplift fail-closed (PF4), and reports settlement/sliding as NOT ASSESSED.",
-        ),
-        (
-            "pile-cap",
-            "樁承台模組指南（Cl. 6.7.3 桁架類比與 CoP Foundations 2017 第 5 章）與 5 個實算例子 · Pile Cap Workspace (PC1–PC5)",
-            "第 7 個核心構件（v0.19.0 新增）：剛性 2 樁深梁式、3 樁等邊切角三角形及 4 樁矩形鋼筋混凝土樁承台，依據屋宇署《混凝土作業守則 2013（2020 版）》Cl. 6.7.3、Fig. 6.19、Table 6.3、Cl. 8.4.4 與《基礎作業守則 2017（2024 版）》第 5 章編寫，並精確對標 IVE CON4339 CH7 §7.2.4 基準例與自測題 Q.3。嚴格執行 Fail-Closed 守衛：欠缺明確單樁容許工作荷載 P_allow 或地勘／試樁依據（含舊檔 JSON／網址匯入）、兩樁面外彎矩 My ≠ 0、基樁重疊（L ≤ φ）或任一基樁受拉拔（P_min < 0，如 PC5）均直接封鎖輸出 BLOCKED；當樁心距 L/φ > 3.0（如 PC4）自動觸發 Cl. 6.7.3.1 1.5φ 拉力帶折減、Cl. 6.7.3.3 3φ 剪力增強帶加權與柱周 1.5d 沖切檢核；單樁岩土承載力及群樁沉降／水平抗力均誠實標示 NOT ASSESSED。",
-            "7th RC element (added in v0.19.0): rigid 2-pile beam-type, 3-pile truncated equilateral triangular, and 4-pile rectangular RC pile caps compliant with HK BD CoP Concrete 2013 Cl. 6.7.3, Fig. 6.19, Table 6.3, Cl. 8.4.4, and CoP Foundations 2017 Ch. 5, benchmarked directly against IVE CON4339 CH7 §7.2.4 and Self-Assessment Q.3. Enforces Fail-Closed BLOCKED on missing P_allow/GI provenance, 2-pile out-of-plane My != 0, overlapping piles, or tension/uplift piles (PC5); activates 1.5φ tie band reduction, 3φ shear strip weighting, and 1.5d punching check whenever L/φ > 3.0 (PC4); explicitly reports pile geotechnical capacity and group settlement/lateral resistance as NOT ASSESSED.",
-        ),
-    ]
-
-    typ_parts: list[str] = []
-    typ_parts.append(
-        f"""// HKStructViz v{version} Bilingual Traditional Chinese + English User Manual
-// AUTO-GENERATED from package.json, src/data/changelog.json & src/data/workedExamples.snapshot.json
-#import "report-theme.typ": report-accent, report-theme
-
-#show: report-theme.with(
-  title: "HKStructViz v{version} 使用說明書 · User Manual",
-  author: "HKStructViz · HK BD CoP & CEDD Geoguides",
-  rhythm: "longform",
-  body-size: 9.6pt,
-  running-header: true,
-)
-
-// ---------- Title page ----------
-#page(margin: (top: 15%, bottom: 9%, x: 2.2cm), numbering: none, header: none)[
-  #set par(first-line-indent: 0em)
-  #align(center)[
-    #text(size: 11pt, weight: "bold", fill: rgb("#0f766e"))[香港屋宇署規範互動式結構工程分析平台 · HK BD CoP Interactive Structural Platform]
-    #v(0.7em)
-    #text(size: 24pt, weight: "bold", fill: report-accent)[HKStructViz v{version} 結構工程師使用說明書]
-    #v(0.22em)
-    #text(size: 15.5pt, weight: "bold", fill: luma(50))[Structural Engineer Bilingual User Manual (繁中加英文)]
-    #v(0.8em)
-    #text(size: 10.2pt, fill: luma(80))[
-      七大鋼筋混凝土構件（梁／轉換梁 · 柱 · 樓板／轉換板 · 剪力牆 · 樓梯 · 獨立基礎 · 樁承台）#linebreak()
-      共 {len(examples)} 個單一數據源算例暨「工程模型 Project」多層重力傳力與風荷載指南 #linebreak()
-      7 RC Elements ({len(examples)} Single-Source Worked Examples), Transfer Structures & Project Load Transfer Guide
-    ]
-    #v(1.3em)
-    #line(length: 55%, stroke: 0.7pt + report-accent)
-    #v(1.2em)
-    #table(
-      columns: (30%, 70%),
-      inset: 5.8pt,
-      stroke: 0.5pt + luma(190),
-      fill: (_, y) => if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
-      [*版本 · Release*], [v{esc(version)} (Schema v{esc(data['schemaVersion'])} · Per-Release Auto-Synced PDF)],
-      [*規範基準 · Standards*], [BD CoP Concrete 2013 (2020 Ed. + 2022–2024 Amend.) · CoP Foundations 2017 (2024 Ed. + Sep 2025 Amend., PNAP APP-18) · CoP DIL 2011 (2021 Ed.) · CoP Wind 2019 (+ Dec 2023) · CEDD Geoguides 1–7 · CS2:2012],
-      [*算例覆蓋 · Coverage*], [{len(examples)} 個獨立完整算例（BM1–BM5、CL1–CL5、SL1–SL5、WL1–WL5、ST1–ST5、PF1–PF5、PC1–PC5）+ 工程模型重力傳力基準（HK-PROJ-01，283.20 kN 全域平衡）],
-      [*核對基準 · Verification*], [單一數據源算例快照（145 項獨立第一性原理 Python 核對誤差 < 0.5%，平衡殘差 ≤ 0.0001 kN）+ 全套自動化 Vitest、實機瀏覽器與發版守衛驗證],
-      [*發布日期 · Date*], [{esc(release_date)} · GitHub Pages Static App (No Supabase)],
-    )
-    #v(1.3em)
-    #block(
-      width: 100%,
-      inset: 8.5pt,
-      radius: 4pt,
-      fill: rgb("#fffbeb"),
-      stroke: 0.6pt + rgb("#d97706"),
-    )[
-      #text(size: 8.6pt, fill: rgb("#78350f"))[
-        *工程責任聲明 · Statutory Disclaimer:* 本軟件及說明書為香港註冊結構工程師（RSE）及土木結構工程師之設計輔助與規範教學工具，所有法定結構安全責任均須依香港《建築物條例》（第 123 章）由註冊結構工程師獨立核實並簽署負責；凡標示 `WARN`、`BLOCKED` 或 `NOT ASSESSED` 之項目，絕不可視作通過設計。 / This tool and manual are engineering design aids only; statutory responsibility under the Buildings Ordinance (Cap. 123) remains solely with the Registered Structural Engineer (RSE). Items marked `WARN`, `BLOCKED`, or `NOT ASSESSED` are never a PASS.
-      ]
-    ]
-  ]
-]
-
-// ---------- Table of contents ----------
-#page(numbering: none, header: none)[
-  #outline(title: [目錄 · Table of Contents], indent: 1.4em, depth: 2)
-]
-
-// ---------- Main body ----------
-#counter(page).update(1)
-
-= 平台總覽、統一三欄介面與單一數據源算例庫 · Platform Overview & Worked Examples Library
-
-HKStructViz 採用純前端靜態架構部署於 GitHub Pages（無需 Supabase 或外部資料庫），為七大鋼筋混凝土構件（梁／轉換梁 Beam、柱 Column、樓板／轉換板 Slab、結構牆 Wall、樓梯 Staircase、獨立基礎 Pad Footing、樁承台 Pile Cap）及「工程模型 Project」多層重力傳力與風荷載工作區提供一致的深色三欄排版。自 `v0.15.1` 起，梁與樓板優先呈現工程計算結果，3D 視口進入可視範圍時才延遲載入以加快首屏反應；自 `v0.16.9` 起，本雙語使用說明書已納入每一次版本更新之強制發版管線（`npm run build:manual` 及 `scripts/sync_release.mjs`）。
-
-HKStructViz is a pure static GitHub Pages engineering platform (zero Supabase/backend dependency) providing one unified dark-slate tri-pane layout across all seven RC elements plus the traceable Project workspace. Since `v0.15.1`, engineering results render immediately while 3D viewports defer loading until visible; since `v0.16.9`, this bilingual PDF manual is rebuilt and enforced automatically on every version update.
-
-#table(
-  columns: (22%, 39%, 39%),
-  inset: 6pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 {{ rgb("#e2e8f0") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
-  [*介面區域 · Pane*], [*功能與操作方式（繁體中文）*], [*Functionality & Controls (English)*],
-  [*左側參數欄* #linebreak() Left Sidebar], [提供所有幾何、支承、材料（C30–C100、CS2 鋼筋）、荷載、錨固確認與自重開關（24.5 kN/m³）。每個連續數值均支援「拖動滑桿」與「直接輸入兩位小數」雙向同步；清空未完成輸入絕不靜默當作 0。], [All geometry, supports, materials (C30–C100, CS2 bars), loads, anchorage confirmations, and self-weight toggles (24.5 kN/m³). Every continuous field provides both a slider and 2-decimal numeric box; blank edits never silently revert to 0.],
-  [*中央視口區* #linebreak() Center Pane], [由上至下依序為：4 格核心 KPI 儀表板 → 3D 鋼筋與變形模型（具自動 2D 向量後備）→ 同步互動式內力圖（BMD 受拉側向下、SFD、AFD、N–M 互動面、基底反力雲圖或樁承台平面／桁架立面圖）。梁模組支援於 3D 直接點選求解站與內力圖同步。], [Strict top-to-bottom scan order: 4-card KPI strip, interactive Three.js 3D model (with 2D SVG fallback for print), and synchronized interactive force diagrams (BMD, SFD, AFD, N–M curves, bearing heatmap, or pile-cap plan/truss elevation). Beam supports direct 3D station picking synced with diagrams and A4 print.],
-  [*右側溯源抽屜* #linebreak() Right CoP Drawer], [每一檢核步驟嚴格按三層次展示：(1) 規範公式 → (2) 當前數值代入 → (3) 逐步推導與香港屋宇署 CoP / CEDD Geoguides 確切書名、條文、公式／表號、印刷頁碼及官方 PDF 連結。], [Every verification card follows a strict 3-tier order: (1) Code/mechanics formula, (2) Live unrounded value substitution, and (3) Step-by-step derivation citing exact HK BD CoP / CEDD Geoguides book, clause, table/equation, printed page, and official PDF link.],
-)
-
-== 算例庫（Worked Examples Library）與資料保護操作 · Using the {len(examples)}-Example Library
-
-點擊頂部導覽列「算例庫 Examples」或透過網址參數（例如 `?example=ST1`、`?example=PF1`、`?example=PC1`、`?example=BM1`）即可一鍵載入全部 {len(examples)} 個經獨立 Python 腳本核對的完整算例。系統提供四大防錯保障：
-
-Clicking *算例庫 Examples* in the top header or opening a direct deep link (such as `?example=ST1`, `?example=PF1`, `?example=PC1`, or `?example=BM1`) loads any of the {len(examples)} independently audited examples from the single source of truth (`src/data/workedExamples.ts`). Four safeguards protect active engineering work:
-
-1. *單一數據源 · Single Source of Truth:* 算例庫、測試套件、快照檔 `workedExamples.snapshot.json` 及本說明書全部同步自目前版本 `v{esc(version)}` 之求解器。
-2. *未儲存修改三選一保護 · Dirty-State 3-Choice Guard:* 若當前構件已有未儲存修改，切換算例前會彈出確認窗，提供「另存副本 JSON 並載入」、「直接覆蓋」或「取消」三個選項。
-3. *即時欄位差異與一鍵還原 · Live Diff & Restore:* 載入算例後若調整任何參數，頂部橫幅立即列出被修改欄位（如 `finishesKPa: 1→1.5`），並提供「還原此例 Restore」一鍵回復基準。
-4. *JSON 與 A4 列印元資料 · Export & Print Traceability:* 匯出 JSON 與 A4 列印表頭自動記錄算例 ID、修訂號、軟件版本與作用截面提示；若觸發 `BLOCKED` 則 A4 頁首亦同步標註 `BLOCKED`。
-
-= 版本演進與最新功能摘要 · Release Evolution & Recent Updates (`v0.11.0 → v{esc(version)}`)
-
-下表由 `src/data/changelog.json` 自動同步生成，匯總近期版本之核心工程升級、規範修正與發版守衛演進（完整歷史請於網頁右上角點擊版本徽章 `v{esc(version)}` 查閱）：
-
-The table below is auto-generated from `src/data/changelog.json` on every release, summarizing key structural upgrades, CoP fixes, and fail-closed safeguards:
-
-{render_release_history_table(changelog, max_rows=12)}
-
-= 六大結構工程合理性手算核對法則 · Six Structural Engineering Sanity Checks
-
-操作任何構件後，建議依以下六項原則快速交叉驗算，確保電腦結果符合物理直覺與香港屋宇署規範：
-
-Always cross-verify interactive outputs against these six first-principles sanity checks before relying on results:
-
-1. *荷載平衡與分項係數 · Equilibrium & Load Factors:* 核對重混凝土單位重為 `24.5 kN/m³`（CoP DIL 2011 Appendix A）、重力極限組合為 `1.4 G_k + 1.6 Q_k`（CoP Concrete 2013 Table 2.1），且支座／基樁反力總和必等於總向下外荷載（如基準模型殘差 `≤ 0.0001 kN`）。
-2. *靜定內力量級校核 · Determinate Benchmarks:* 簡支均布荷載必滿足 `M_max = w L² / 8` 與 `V_max = w L / 2`；懸臂均布荷載必滿足 `M_root = w L² / 2` 與 `V_root = w L`；對稱四樁承台每弦拉力必滿足 `T = F_u L / (8 d)`。
-3. *高強混凝土延性界限 · High-Strength Ductility (`K'`):* 香港 CoP Concrete 2013 Cl. 6.1.2.4 隨強度下調 `K'`（C30–C45 為 `0.156`、C50–C70 為 `0.120`、C80–C100 為 `0.094`）；當 `K > K'` 必須轉入雙筋設計並提供受壓筋。
-4. *無放水邊界與嚴格抗剪／沖切判據 · Unpadded Limits & Strict Shear/Punching:* 獨立基礎與樁承台容量檢核不套用 `1e-6` 偏移；樓板密肋與沖切採嚴格 `v < v_c`（等於臨界值須覆核不直接給無箍筋 `PASS`），且所有受拉縱筋計入 `v_c` 前須由工程師勾選確認 Cl. 6.1.2.5(c) / Cl. 6.1.5.7(c) 錨固長度。
-5. *邊界條件與 Fail-Closed 封鎖 · Fail-Closed Boundaries:* 當輸入違反規範適用範圍（如零梁高／零板厚、柱無效端部條件組合、剪力牆 `L/t ≤ 4.0`、獨立基礎欠缺岩土 `q_a` 依據或基底脫空 `q_min < 0`、樁承台欠缺 `P_allow`／地勘依據或出現拉力樁 `P_min < 0`／兩樁面外 `M_y ≠ 0`、無梁平板托板舊檔漏填外緣頂筋、雙向井字板 `1.5d` 切入密肋區、多孔沖切開孔或轉換結構未驗證範圍）時，系統必須明確顯示 `BLOCKED` 或 `NOT ASSESSED`，絕不可輸出虛假 `PASS`。
-6. *自重開關隔離檢查 · Self-Weight Isolation:* 關閉自重時，樓板／樓梯彎矩、樁承台反力與牆底軸力必須按精確自重分量下降，而牆身純側向剪力與彎矩須維持不變。
-
-= 工程模型：多層重力傳力與風荷載 · Project Workspace: Gravity Transfer & Wind (`HK-PROJ-01`)
-
-== 傳力範圍、多層重力折減與 7 項防錯守衛 · Scope, Multi-Storey Reduction & 7 Guards
-
-「工程模型 Project」分頁支援從單層基準鏈（`單向簡支板 S1 (4.0 m × 6.0 m) → 兩條平行簡支梁 B1/B2 (6.0 m) → 四條支柱 C1–C4`）擴展至 *1–10 層多層框架重力累積*（依屋宇署 _CoP DIL 2011 Table 3.12_ 自動套用樓層活載折減）並接入香港《風力效應作業守則 2019》（Table 3.1 參考風壓插值與 Eq. 2-1）。每條傳力記錄保留來源修訂號、位置、方向符號轉換（例如梁支座向上反力 `+R_y` 轉換為柱頂向下軸壓 `+N_down`）、T 梁翼緣自重歸屬（`in-slab` / `web-drop-only` / `full-beam`），並嚴格執行 7 項防錯守衛（冪等防重計、單位不符攔截、同名衝突工況攔截、已分項 ULS 禁止二次分項或反推 SLS、有向無環圖防循環、上游刪除保護、以及上游變更即時標示 `待重算 Stale` 並封鎖 A4 列印直至確認同步）。
-
-The *Project* workspace supports both the single-storey traceable gravity benchmark (*S1 → B1/B2 → C1–C4*) and *1–10 storey multi-storey gravity accumulation* with _CoP DIL 2011 Table 3.12_ imposed-load reduction plus _HK CoP Wind Effects 2019_ (Table 3.1 reference pressure interpolation & Eq. 2-1), enforcing 7 anti-error guards including idempotent links, unit/factor protection, DAG cycle rejection, and stale-state print blocking.
-
+    proj_benchmark_block = f"""
 == 基準驗收模型 HK-PROJ-01 實算對照 · Benchmark Verification (`HK-PROJ-01`)
 
 以下數值直接讀取自本版單一數據源快照（`S1: 4.0 m × 6.0 m, Gk = 5.0 kPa 含板自重, Qk = 3.0 kPa`；`B1/B2` 與 `C1–C4` 額外自重關閉）：
 
+#block(breakable: false)[
 #table(
   columns: (26%, 38%, 36%),
-  inset: 6pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 {{ rgb("#e2e8f0") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
-  [*傳力階段 · Transfer Step*], [*手算公式 · Hand Formula*], [*實算輸出 · Verified Output*],
+  inset: 5.5pt,
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  fill: (_, y) => if y == 0 {{ rgb("#e2ecf7") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
+  table.header([*傳力階段 · Transfer Step*], [*手算公式 · Hand Formula*], [*實算輸出 · Verified Output*]),
   [S1 → B1 / B2 (分擔寬 2.0 m)], [`Gk = 5.0 × 2.0 = 10.00`; `Qk = 3.0 × 2.0 = 6.00`], [Gk = {b1['transferredGkLineKNm']:.2f} kN/m · Qk = {b1['transferredQkLineKNm']:.2f} kN/m],
   [B1 → C1 / C2 (簡支端反力)], [`RG = 10.0 × 6.0 / 2 = 30.00`; `RQ = 6.0 × 6.0 / 2 = 18.00`], [RG = {c1['transferredGkKN']:.2f} kN · RQ = {c1['transferredQkKN']:.2f} kN],
   [C1 SLS (1.0G + 1.0Q)], [`1.0 × 30.0 + 1.0 × 18.0 = 48.00 kN (+Down)`], [{c1_sls['totalDownKN']:.2f} kN downward (Mx/My: not_provided)],
@@ -749,122 +931,106 @@ The *Project* workspace supports both the single-storey traceable gravity benchm
   [全域垂直平衡 SLS], [`(5.0 + 3.0) × 4.0 × 6.0 = 192.0000 kN`], [Applied {eq_sls['totalAppliedDownKN']:.4f} vs ΣCols {eq_sls['totalColumnDownKN']:.4f} kN (殘差 {eq_sls['residualKN']:.6f} kN)],
   [全域垂直平衡 ULS], [`(1.4×5.0 + 1.6×3.0) × 24 = 283.2000 kN`], [Applied {eq_uls['totalAppliedDownKN']:.4f} vs ΣCols {eq_uls['totalColumnDownKN']:.4f} kN (殘差 {eq_uls['residualKN']:.6f} kN ≤ 0.0001)],
 )
-
-單獨開啟 B1 額外梁自重（僅計梁肋下垂 `h - hf` 避免與 S1 板厚重覆計重）時，僅 B1 與 C1／C2 數值改變，S1、B2 及 C3／C4 保持完全不變；同時每條支柱均支援一鍵「傳送至獨立基礎 Send to Pad Footing」，將已同步的 SLS 與 ULS 軸壓傳至第 6 構件進行獨立基礎核對。
-"""
-    )
-
-    # Render Chapters 5–11 (7 elements × 5 examples = 35 examples)
-    for el_key, heading_title, intro_zh, intro_en in sections_meta:
-        typ_parts.append(f"\n= {esc(heading_title)}\n\n")
-        typ_parts.append(f"{esc(intro_zh)}\n\n")
-        typ_parts.append(f"#text(fill: luma(70))[{esc(intro_en)}]\n\n")
-
-        if el_key == "column":
-            typ_parts.append(
-                """== 柱端部支承條件 1–4 與側移（Braced / Unbraced）對照表 · End Conditions 1–4 Reference
-
-#table(
-  columns: (14%, 24%, 31%, 31%),
-  inset: 5.5pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
-  [*條件 · Cond.*], [*支承類型 · Support*], [*繁體中文工程含義（CoP Cl. 6.2.1.1(e)）*], [*English Meaning (Tables 6.11–6.12)*],
-  [*Condition 1*], [剛接 Fixed], [柱端與剛度至少相等的梁或基礎整體澆築，轉動完全受約束。], [Monolithic connection to beams/base of at least equal stiffness (full rotational restraint).],
-  [*Condition 2*], [半剛接 Semi-rigid], [柱端與較淺梁整體連接，提供部分轉動約束。], [Monolithic connection to shallower beams providing partial rotational restraint.],
-  [*Condition 3*], [鉸支 Pinned], [名義鉸接支座，可自由轉動但水平位移受約束（僅傳軸力與剪力）。], [Nominal pin allowing rotation with negligible moment restraint.],
-  [*Condition 4*], [自由端 Free End], [僅適用於*無支撐柱頂（Unbraced Top）*之自由懸臂端（如 CL5，`β = 2.20`）；若於有支撐柱或底端選用則觸發 Fail-Closed 封鎖。], [Free cantilever top in *Unbraced* columns only (e.g., CL5 `β = 2.20`); blocked fail-closed in braced frames or at column base.],
-)
-#v(0.4em)
-"""
-            )
-
-        if el_key == "slab":
-            typ_parts.append(
-                """== 樓板抗剪與沖切輸入核對表（D2-SLAB-01 三階段新規）· Slab Shear & Punching Input Checklist
-
-#table(
-  columns: (24%, 38%, 38%),
-  inset: 5.5pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
-  [*板型 · Slab Type*], [*新增必要參數與檢核重點（繁體中文）*], [*Key Inputs & Fail-Closed Guards (English)*],
-  [*雙向實心板* #linebreak() Two-Way Solid], [須分別確認 X／Y 方向支座頂筋（`slabYTopBarDia`、`slabYTopBarSpacingMm`），逐邊按 Table 6.7 / Table 6.3 / Table 6.8 檢核，取消 `d` 暗夾與 `500` 暗補。], [Verify both X and Y support top bars (`slabYTopBarDia/SpacingMm`); per-edge Table 6.7 / Table 6.3 / Table 6.8 shear with un-clamped depth factor.],
-  [*密肋／井字板* #linebreak() Ribbed / Waffle], [實心頭外緣負彎矩肋抗剪採實配頂筋與 `d_top`（可填 `waffleTopBarsPerRib`）；嚴格 `v < v_c`；雙向井字板 `1.5d` 若切入密肋區即標示 `NOT_ASSESSED`（Cl. 6.1.4.4(a)）。], [Solid-head hogging rib shear uses provided top bars & `d_top` (`waffleTopBarsPerRib`), strict `v < vc`, and Cl. 6.1.4.4(a) `NOT_ASSESSED` if `1.5d` cuts into ribs.],
-  [*無梁平板* #linebreak() Flat Slab], [托板外緣須獨立輸入實配外緣頂筋（`dropEdgeTopBarDia/SpacingMm`），舊檔缺欄 Fail-Closed `BLOCKED`；開孔按 Fig. 6.14 精確矩形射線扣減（多孔 `NOT_ASSESSED`）；`h ≤ 200 mm` 需箍筋直接 `FAIL`。], [Independent drop-edge top steel required (legacy missing-field `BLOCKED`); exact Fig. 6.14 rectangular ray opening deduction (multi-opening `NOT_ASSESSED`); `h <= 200 mm` link need `FAIL`.],
-  [*轉換板* #linebreak() Transfer Plate], [600–4000 mm 多層配筋形心、上下柱雙重沖切與 Cl. 6.9 3D STM；無足夠幾何證據不享小開孔豁免；維持誠實 `FAIL / BLOCKED / NOT ASSESSED` 範圍標記。], [600–4000 mm multi-layer centroid, dual punching, Cl. 6.9 3D STM; unverified opening exemptions withheld; honest `FAIL / BLOCKED / NOT ASSESSED` verdicts.],
-)
-#v(0.4em)
-"""
-            )
-
-        if el_key == "pile-cap":
-            typ_parts.append(
-                """#block(breakable: false)[
-== 2 樁／3 樁／4 樁承台桁架公式與短剪跨增強對照（IVE CH7 Table 7.1 & HKCP Cl. 6.7.3）
-
-#table(
-  columns: (16%, 24%, 22%, 38%),
-  inset: 5.5pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 { rgb("#e2e8f0") } else if calc.odd(y) { rgb("#f8fafc") } else { white },
-  table.header([*承台型式 · Cap*], [*桁架底筋拉力 · Truss Tie*], [*短剪跨增強 · Shear Enh.*], [*適用條件與安全閘 · Guards & Cl. 6.7.3 Rules*]),
-  [*2 樁承台* #linebreak() 2-Pile Beam], [`T = F_u L / (4 d)` #linebreak() `= P_max L / (2 d)`], [梁式增強 `v_c · (2.0 d / a_v)`], [面外彎矩 `M_y ≠ 0` 強制 `BLOCKED`（須另設地梁 Ground Tie Beam）；承台寬 ≥ `max(φ+2e, c_y+200)`。],
-  [*3 樁承台* #linebreak() 3-Pile Triangle], [`T_band = F_u L / (9 d)` #linebreak() `= P_max L / (3 d)`（每條邊帶）], [板式增強 `v_c · (1.5 d / a_v)`], [六頂點等邊切角三角形精確面積與 `0.2φ` 截面寬度 `b_v = 2(2r_off+0.3φ)/√3`。],
-  [*4 樁承台* #linebreak() 4-Pile Square/Rect], [`T_chord = F_u L / (8 d)` #linebreak() 全寬 `2 T_chord = V_side L / (2 d)`], [板式增強 `v_c · (1.5 d / a_v)`], [`L/φ ≤ 3` 全寬增強且豁免 1.5d 沖切；`L/φ > 3` 觸發 `1.5φ` 拉力帶折減、`3φ` 剪力帶加權與柱周 `1.5d` 沖切。],
-)
 ]
-#v(0.4em)
 """
-            )
 
-        typ_parts.append("== 五個單一數據源實算例題 · Five Single-Source Worked Examples\n\n")
-        for ex in by_el.get(el_key, []):
-            typ_parts.append(render_example_card(ex))
+    meta = textbook["meta"]
+    sources_bullets = "\n".join(f"    - {esc(s)}" for s in meta["academicSources"])
 
-    # Chapter 12: Official HK BD Code & CEDD Geoguides Baseline Table
+    typ_parts: list[str] = []
     typ_parts.append(
-        f"""
-#pagebreak(weak: true)
-= 香港屋宇署官方規範與 CEDD 岩土指南清單 · Authoritative HK BD Codes & CEDD Geoguides
+        f"""// HKStructViz v{version} Hong Kong RC Structural Engineering Textbook & Bilingual User Manual
+// AUTO-GENERATED from src/data/textbookData.json, workedExamples.snapshot.json & changelog.json
+#import "report-theme.typ": report-accent, textbook-gold, report-theme, chapter-opener, eq-box, callout-box, figure-box
 
-本平台所有結構公式、條文編號、係數表、岩土依據及頁碼均核對自香港特別行政區政府屋宇署（BD）與土木工程拓展署（CEDD）官方發布之現行文件：
-
-#block(breakable: false)[
-#table(
-  columns: (29%, 23%, 48%),
-  inset: 5.8pt,
-  stroke: 0.5pt + luma(185),
-  fill: (_, y) => if y == 0 {{ rgb("#e2e8f0") }} else if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
-  table.header([*官方守則／指南 · Authority & Code*], [*版本與修訂 · Edition*], [*涵蓋條文與構件範圍 · Covered Clauses & Scope*]),
-  [BD CoP for Structural Use of Concrete 2013], [2020 Edition + Feb 2022, Jun 2023 & Apr 2024 Amendments], [Table 2.1 荷載組合、Cl. 5.5 轉換結構、Cl. 6.1.2 抗彎、Cl. 6.1.3 & Table 6.3 抗剪（`f_cu` 上限 80）、Cl. 6.1.4 密肋／井字板、Cl. 6.1.5 沖切與 Fig. 6.14 開孔扣減、Cl. 6.2 柱與牆、Cl. 6.6 樓梯、Cl. 6.7.1–6.7.2 獨立基礎、Cl. 6.7.3 & Fig. 6.19 樁承台、Cl. 6.9 壓拉桿模型（STM）、Cl. 7.2–7.3 裂縫與撓度、Cl. 8.4.4 錨固、Cl. 9 最小配筋與細部。],
-  [BD CoP for Foundations 2017], [2024 Edition + Sep 2025 Amendments (PNAP APP-18)], [Cl. 2.2 & Table 2.1 容許承載力、Cl. 2.3.1–2.3.2 沉降（標示 NOT ASSESSED）、Cl. 2.5.4 穩定性、Cl. 4.1–4.4 淺基礎與獨立基礎（PDF p. 55–57）、Ch. 5（Cl. 5.1–5.5）深基礎樁基、樁距與剛性樁承台。],
-  [CEDD Geoguides 1–7 (GEO)], [Current Hong Kong Geotechnical Engineering Office Editions], [岩土工程依據：Geoguide 1（擋土牆設計）、Geoguide 2（地質勘探與取樣）、Geoguide 3（香港岩土分類與描述）、Geoguide 4（洞室工程）、Geoguide 5（斜坡維修）、Geoguide 6（大理岩／喀斯特地區基礎）、Geoguide 7（斜坡穩定性與加固）。供獨立基礎 `q_a` 與樁基 `P_allow` 地勘依據溯源參考。],
-  [BD CoP for Dead and Imposed Loads 2011], [2021 Edition], [Appendix A 鋼筋混凝土單位重 `24.5 kN/m³`、Table 3.1–3.9 各類用途及樓梯活荷載、Table 3.12 多層樓面活荷載折減。],
-  [BD CoP on Wind Effects in Hong Kong 2019], [2019 Edition + Dec 2023 Amendments], [Table 3.1 參考風壓插值、Eq. 2-1 設計風壓及工程模型側向風力計算。],
-  [Construction Standard CS2:2012], [2012 Edition], [香港標準鋼筋直徑（6–50 mm）及 Grade 500B / 500C / 250 鋼材參數。],
+#show: report-theme.with(
+  title: "HKStructViz v{version} 結構工程教科書",
+  author: "HKStructViz · HK BD CoP & PolyU / IVE",
+  rhythm: "longform",
+  body-size: 9.6pt,
+  running-header: true,
 )
-#v(0.8em)
-#block(
-  width: 100%,
-  inset: 8pt,
-  radius: 4pt,
-  fill: rgb("#f0f9ff"),
-  stroke: 0.6pt + report-accent,
-)[
-  #text(size: 8.4pt, fill: rgb("#0f172a"))[
-    *線上平台與開源倉庫 · Live Static Webapp & Repository:* #linebreak()
-    Webapp: `https://dicky818.github.io/hk-struct-viz/` · GitHub: `https://github.com/Dicky818/hk-struct-viz` #linebreak()
-    本手冊對應版本：`v{esc(version)}`（`HKStructViz-User-Manual-v{esc(version)}.pdf`）。可於網址後方直接加上 `?example=BM1` 至 `?example=PC5` 一鍵重現全部 {len(examples)} 個單一數據源算例，並點擊頂部右上角按鈕隨時下載最新版繁中加英文 PDF 使用說明書。
-  ]
+
+// ---------- University Textbook Cover Page ----------
+#page(margin: (top: 1.8cm, bottom: 1.8cm, x: 2.0cm), numbering: none, header: none, footer: none)[
+  #set par(first-line-indent: 0em)
+  #grid(
+    columns: (8pt, 1fr),
+    gutter: 14pt,
+    [#rect(width: 8pt, height: 100%, fill: report-accent, radius: 3pt)],
+    [
+      #v(1.2em)
+      #box(fill: rgb("#fffbeb"), stroke: 0.6pt + textbook-gold, radius: 3pt, inset: (x: 8pt, y: 3.5pt))[
+        #text(size: 8.5pt, weight: "bold", fill: textbook-gold)[
+          HONG KONG STRUCTURAL ENGINEERING TEXTBOOK SERIES · VERSION {esc(version)}
+        ]
+      ]
+      #v(1.0em)
+      #text(size: 22pt, weight: "bold", fill: report-accent)[{esc(meta['bookTitleZh'])}]
+      #v(0.35em)
+      #text(size: 13.5pt, weight: "semibold", fill: luma(55))[{esc(meta['bookTitleEn'])}]
+      #v(0.8em)
+      #line(length: 100%, stroke: 1.2pt + textbook-gold)
+      #v(0.8em)
+      #text(size: 9.8pt, fill: rgb("#334155"))[{esc(meta['subtitleZh'])}]
+      #v(0.25em)
+      #text(size: 8.6pt, style: "italic", fill: luma(85))[{esc(meta['subtitleEn'])}]
+      #v(1.1em)
+      #table(
+        columns: (28%, 72%),
+        inset: 5.5pt,
+        stroke: 0.45pt + rgb("#cbd5e1"),
+        fill: (_, y) => if calc.odd(y) {{ rgb("#f8fafc") }} else {{ white }},
+        [*出版版本 · Edition*], [v{esc(version)}（發布日期：{esc(release_date)} · Schema v{esc(data['schemaVersion'])}）],
+        [*雙軌架構 · Dual Output*], [{esc(meta['editionNoteZh'])}],
+        [*構件與算例 · Scope*], [11 章專業結構設計教程（含 PolyU CSE30310 連續 T 形梁 ABCD 專題與第 11 章預應力混凝土導論）＋ 全 7 構件 {len(examples)} 個單一數據源算例（145 項獨立 Python 核對通過）],
+        [*工程附錄 · Appendices*], [附錄 A（香港屋宇署全 39 份官方規範＋CEDD Geoguides 1–7）· 附錄 B（PolyU 標準鋼筋面積與箍筋 Asv/sv 表）· 附錄 C（6 大手算核對法則與版本演進）],
+      )
+      #v(1.0em)
+      #text(size: 8.8pt, weight: "bold", fill: report-accent)[參考規範與香港大專教學體系 · Authoritative Standards & Academic Basis]
+      #v(0.2em)
+      #set text(size: 8.1pt, fill: rgb("#334155"))
+{sources_bullets}
+      #v(1.0em)
+      #block(
+        width: 100%,
+        inset: 8pt,
+        radius: 4pt,
+        fill: rgb("#fffbeb"),
+        stroke: 0.6pt + textbook-gold,
+      )[
+        #text(size: 8.2pt, fill: rgb("#78350f"))[
+          *法定工程責任聲明 · Statutory Disclaimer:* 本教科書及互動計算平台僅作結構工程教學與設計輔助用途，所有法定結構安全責任均須依香港《建築物條例》（第 123 章）由註冊結構工程師（RSE）獨立核實並簽署負責；凡標示 `WARN`、`BLOCKED` 或 `NOT ASSESSED` 之項目，絕不可視作通過設計。
+        ]
+      ]
+    ],
+  )
 ]
+
+// ---------- Table of Contents ----------
+#page(numbering: "i", header: none)[
+  #outline(title: [目錄 · Table of Contents], indent: 1.4em, depth: 2)
 ]
+
+#counter(page).update(1)
 """
     )
+
+    # Render all 11 Textbook Chapters from single-source textbookData.json
+    for ch in textbook["chapters"]:
+        cs = textbook["continuousTBeamCaseStudy"] if ch["id"] == "ch3-beam" else None
+        p_block = proj_benchmark_block if ch["id"] == "ch10-project-transfer" else ""
+        typ_parts.append(render_textbook_chapter(ch, by_el, case_study=cs, proj_benchmark_block=p_block))
+
+    # Render Appendices A, B, C
+    typ_parts.append(render_appendix_a(textbook["bdCodesCatalogue"], textbook["ceddGeoguides"]))
+    typ_parts.append(render_appendix_b(textbook["rebarTables"]))
+    typ_parts.append(render_appendix_c(textbook["sanityRules"], changelog, version, len(examples)))
 
     MANUAL_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_TYP_PATH.write_text("".join(typ_parts), encoding="utf-8")
-    print(f"[build_manual] Generated {OUT_TYP_PATH} ({len(''.join(typ_parts))} chars) for v{version} ({len(examples)} examples).")
+    full_typ = "".join(typ_parts)
+    OUT_TYP_PATH.write_text(full_typ, encoding="utf-8")
+    print(f"[build_manual] Generated {OUT_TYP_PATH} ({len(full_typ)} chars) for v{version} ({len(textbook['chapters'])} chapters, {len(examples)} examples).")
 
     target_pdf = PUBLIC_DIR / f"HKStructViz-User-Manual-v{version}.pdf"
     cmd = ["typst", "compile", str(OUT_TYP_PATH), str(target_pdf)]

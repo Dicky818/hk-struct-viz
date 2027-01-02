@@ -8,6 +8,7 @@ import {
   GitBranch,
   BookOpen,
   BookMarked,
+  BookText,
   Check,
 } from 'lucide-react';
 import { version as LATEST_VERSION } from '../package.json';
@@ -19,7 +20,7 @@ import {
   importElementJsonPayload,
 } from './utils/elementTransfer';
 import { UI_STRINGS } from './i18n/translations';
-import type { ActiveElement } from './types/structural';
+import type { ActiveElement, BeamInputs } from './types/structural';
 
 const loadBeamWorkspace = () =>
   import('./components/BeamWorkspace').then((m) => ({ default: m.BeamWorkspace }));
@@ -56,6 +57,9 @@ const WorkedExamplesModal = lazy(() =>
 const ActiveExampleBannerHost = lazy(() =>
   import('./components/ActiveExampleBannerHost').then((m) => ({ default: m.ActiveExampleBannerHost }))
 );
+const OnlineTextbookReader = lazy(() =>
+  import('./components/OnlineTextbookReader').then((m) => ({ default: m.OnlineTextbookReader }))
+);
 
 const PRELOADERS: Record<ActiveElement, () => Promise<unknown>> = {
   beam: loadBeamWorkspace,
@@ -83,6 +87,7 @@ function WorkspaceLoadingFallback() {
 export function App() {
   const { lang, activeElement, changelogOpen, setActiveElement, setChangelogOpen } = useAppUiStore();
   const [examplesModalOpen, setExamplesModalOpen] = useState(false);
+  const [textbookOpen, setTextbookOpen] = useState(false);
   // The optional library host subscribes to all elements. Mount it only after
   // a real catalog example has matched, or when the user opens the library.
   const [exampleSystemActive, setExampleSystemActive] = useState(false);
@@ -90,7 +95,16 @@ export function App() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const t = UI_STRINGS[lang];
 
-  // Deep-link ?example=BM1..PF5 (loaded lazily only when query parameter is present)
+  // Deep-link ?manual=1 or #textbook opens the Online Textbook Reader
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('manual') === '1' || window.location.hash === '#textbook') {
+      setTextbookOpen(true);
+    }
+  }, []);
+
+  // Deep-link ?example=BM1..PC5 (loaded lazily only when query parameter is present)
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.hash.startsWith('#state=')) return;
     const param = new URLSearchParams(window.location.search).get('example');
@@ -116,6 +130,22 @@ export function App() {
   const handleOpenExamples = () => {
     setExampleSystemActive(true);
     setExamplesModalOpen(true);
+  };
+
+  const handleLoadWorkedExampleFromTextbook = (exampleId: string) => {
+    setExampleSystemActive(true);
+    void (async () => {
+      const { useWorkedExampleStore } = await import('./store/useWorkedExampleStore');
+      useWorkedExampleStore.getState().loadExampleById(exampleId);
+    })();
+  };
+
+  const handleLoadContinuousTBeamCase = (inputs: BeamInputs) => {
+    void (async () => {
+      const { useBeamStore } = await import('./store/useBeamStore');
+      useBeamStore.getState().setInputs(inputs, null);
+      setActiveElement('beam');
+    })();
   };
 
   const handleExportJson = async () => {
@@ -241,6 +271,16 @@ export function App() {
               className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/25 hover:text-sky-100 transition-colors"
             >
               <BookMarked className="h-3.5 w-3.5" /> 算例庫 Examples
+            </button>
+
+            <button
+              type="button"
+              data-testid="open-online-textbook"
+              onClick={() => setTextbookOpen(true)}
+              title="線上閱讀專業工程教科書（預設紙本淺色模式，可一鍵載入算例） / Open Online Engineering Textbook"
+              className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-md border border-amber-500/45 bg-amber-500/15 px-2.5 min-h-[44px] lg:min-h-0 lg:py-1 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 hover:text-amber-100 transition-colors"
+            >
+              <BookText className="h-3.5 w-3.5" /> 線上教科書 Textbook
             </button>
 
             <a
@@ -457,6 +497,26 @@ export function App() {
             activeElement={activeElement}
             onClose={() => setExamplesModalOpen(false)}
             onExportCurrentCopy={() => void handleExportJson()}
+          />
+        </Suspense>
+      )}
+
+      {textbookOpen && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 text-xs text-slate-200">
+              正在載入線上工程教科書 · Loading Online Engineering Textbook...
+            </div>
+          }
+        >
+          <OnlineTextbookReader
+            open={textbookOpen}
+            version={LATEST_VERSION}
+            manualPdfUrl={MANUAL_PDF_URL}
+            manualPdfFilename={MANUAL_PDF_FILENAME}
+            onClose={() => setTextbookOpen(false)}
+            onLoadWorkedExample={handleLoadWorkedExampleFromTextbook}
+            onLoadContinuousTBeamCase={handleLoadContinuousTBeamCase}
           />
         </Suspense>
       )}

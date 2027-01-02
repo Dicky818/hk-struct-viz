@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 225" width="680" height="225">
+  <rect x="1" y="1" width="678" height="223" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="175" y="20" text-anchor="middle" fill="#1a4b84" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="11" font-weight="700">(a) 彈性應力疊加 (P/A ± Pe/Z ± M/Z)</text>
+  <rect x="26" y="48" width="44" height="105" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="48" y="168" text-anchor="middle" fill="#2563eb" font-family="DejaVu Sans Mono, monospace" font-size="9.5">+P/A</text>
+  <text x="82" y="105" text-anchor="middle" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="13" font-weight="700">+</text>
+  <line x1="120" y1="48" x2="120" y2="153" stroke="#1e293b" stroke-width="1"/>
+  <polygon points="120,48 96,48 120,100" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <polygon points="120,100 120,153 152,153" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="122" y="168" text-anchor="middle" fill="#b45309" font-family="DejaVu Sans Mono, monospace" font-size="9.5">∓Pe/Z</text>
+  <text x="166" y="105" text-anchor="middle" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="13" font-weight="700">+</text>
+  <line x1="208" y1="48" x2="208" y2="153" stroke="#1e293b" stroke-width="1"/>
+  <polygon points="208,48 242,48 208,100" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <polygon points="208,100 208,153 176,153" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="208" y="168" text-anchor="middle" fill="#1e293b" font-family="DejaVu Sans Mono, monospace" font-size="9.5">±M/Z</text>
+  <text x="258" y="105" text-anchor="middle" fill="#1e293b" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="13" font-weight="700">=</text>
+  <polygon points="274,48 332,48 294,153 274,153" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="303" y="168" text-anchor="middle" fill="#15803d" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700">全截面受壓</text>
+  <text x="175" y="196" text-anchor="middle" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9">抵消外荷載底緣拉應力，保持無裂縫高剛度 EI</text>
+
+  <text x="515" y="20" text-anchor="middle" fill="#1a4b84" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="11" font-weight="700">(b) 拋物線鋼束荷載平衡 (wp = 8Pe/L²)</text>
+  <rect x="372" y="68" width="286" height="58" fill="#eff6ff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="364" y1="97" x2="664" y2="97" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>
+  <path d="M 372 97 Q 515 142 658 97" fill="none" stroke="#b45309" stroke-width="2.8"/>
+  <g stroke="#15803d" stroke-width="1.6" fill="#15803d">
+    <line x1="415" y1="158" x2="415" y2="134"/><polygon points="415,130 411.5,138 418.5,138"/>
+    <line x1="455" y1="158" x2="455" y2="134"/><polygon points="455,130 451.5,138 458.5,138"/>
+    <line x1="495" y1="158" x2="495" y2="134"/><polygon points="495,130 491.5,138 498.5,138"/>
+    <line x1="535" y1="158" x2="535" y2="134"/><polygon points="535,130 531.5,138 538.5,138"/>
+    <line x1="575" y1="158" x2="575" y2="134"/><polygon points="575,130 571.5,138 578.5,138"/>
+    <line x1="615" y1="158" x2="615" y2="134"/><polygon points="615,130 611.5,138 618.5,138"/>
+  </g>
+  <g stroke="#b91c1c" stroke-width="1.5" fill="#b91c1c">
+    <line x1="415" y1="36" x2="415" y2="60"/><polygon points="415,64 411.5,56 418.5,56"/>
+    <line x1="465" y1="36" x2="465" y2="60"/><polygon points="465,64 461.5,56 468.5,56"/>
+    <line x1="515" y1="36" x2="515" y2="60"/><polygon points="515,64 511.5,56 518.5,56"/>
+    <line x1="565" y1="36" x2="565" y2="60"/><polygon points="565,64 561.5,56 568.5,56"/>
+    <line x1="615" y1="36" x2="615" y2="60"/><polygon points="615,64 611.5,56 618.5,56"/>
+  </g>
+  <text x="515" y="176" text-anchor="middle" fill="#15803d" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="700">等效向上平衡均布荷載 wp = 8Pe / L²</text>
+  <text x="515" y="196" text-anchor="middle" fill="#475569" font-family="Noto Sans CJK HK, DejaVu Sans, sans-serif" font-size="9">跨中下垂偏心距 e 產生向上反拱，抵消恆載自重撓度</text>
+</svg>
